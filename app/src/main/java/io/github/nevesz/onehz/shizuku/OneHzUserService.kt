@@ -86,6 +86,9 @@ class OneHzUserService : IOneHzService.Stub() {
     @Volatile
     private var cachedActivityAt = 0L
 
+    @Volatile
+    private var lastActivityDumpOk = true
+
     /**
      * One activity dump serves both the foreground package and the pinned/PiP task. The
      * output is parsed in-process, which avoids the two extra shell/grep processes the
@@ -98,16 +101,17 @@ class OneHzUserService : IOneHzService.Stub() {
                 if (now - cachedActivityAt < FOREGROUND_CACHE_MS) return cached
             }
         }
-        val dump = exec(
+        val result = exec(
             "/system/bin/dumpsys",
             "activity",
             "activities",
             maxBytes = 262_144,
             timeoutMs = 2_500
-        ).output
-        cachedActivityDump = dump
+        )
+        lastActivityDumpOk = result.success && !result.truncated
+        cachedActivityDump = result.output
         cachedActivityAt = now
-        return dump
+        return result.output
     }
 
     @Volatile
@@ -254,6 +258,13 @@ class OneHzUserService : IOneHzService.Stub() {
     override fun videoPlaybackWithConfig(config: String?): String {
         val cfg = VideoConfig.decode(config)
         val activity = activityDump()
+        if (!lastActivityDumpOk) {
+            return cacheVideo(
+                "",
+                cfg,
+                VideoSignals.Verdict(VideoSignals.Source.UNKNOWN, null, "probe-error")
+            )
+        }
         val pkg = parseForeground(activity) ?: ""
         if (pkg.isBlank()) {
             return cacheVideo(
@@ -280,15 +291,22 @@ class OneHzUserService : IOneHzService.Stub() {
         }
 
         // The session dump is needed by more than one branch; keep one call per probe.
+        var probeFailed = false
+        fun readDump(vararg command: String, maxBytes: Int = 131_072): String {
+            val result = exec(*command, maxBytes = maxBytes, timeoutMs = 2_500)
+            if (!result.success || result.truncated) probeFailed = true
+            return result.output
+        }
+        fun unknown(packageName: String?): String = cacheVideo(
+            packageName.orEmpty(),
+            cfg,
+            VideoSignals.Verdict(VideoSignals.Source.UNKNOWN, packageName, "probe-error")
+        )
+
         var sessionsDump: String? = null
         fun sessions(): String {
             sessionsDump?.let { return it }
-            val dump = exec(
-                "/system/bin/dumpsys",
-                "media_session",
-                maxBytes = 131_072,
-                timeoutMs = 2_500
-            ).output
+            val dump = readDump("/system/bin/dumpsys", "media_session")
             sessionsDump = dump
             return dump
         }
@@ -300,6 +318,7 @@ class OneHzUserService : IOneHzService.Stub() {
             cfg.pausedSessionBlocks
         ) {
             val pipSession = VideoSignals.sessionState(sessions(), pipPackage)
+            if (probeFailed) return unknown(pkg)
             if (pipSession != null && !VideoSignals.isActive(pipSession)) {
                 return cacheVideo(
                     pkg,
@@ -321,6 +340,7 @@ class OneHzUserService : IOneHzService.Stub() {
         }
 
         val sessions = if (cfg.useMediaSession) sessions() else ""
+        if (probeFailed) return unknown(pkg)
         val session = if (cfg.useMediaSession) VideoSignals.sessionState(sessions, pkg) else null
 
         // A session that exists but is not playing is authoritative when the rule is on. A
@@ -338,14 +358,7 @@ class OneHzUserService : IOneHzService.Stub() {
 
         val pids = if (cfg.requireVideoCodec || cfg.requireStartedAudio) {
             VideoSignals.processPids(
-                exec(
-                    "/system/bin/ps",
-                    "-A",
-                    "-o",
-                    "PID,NAME",
-                    maxBytes = 131_072,
-                    timeoutMs = 2_500
-                ).output,
+                readDump("/system/bin/ps", "-A", "-o", "PID,NAME"),
                 pkg
             )
         } else {
@@ -354,12 +367,7 @@ class OneHzUserService : IOneHzService.Stub() {
 
         val codecs = if (cfg.requireVideoCodec) {
             VideoSignals.videoCodecPids(
-                exec(
-                    "/system/bin/dumpsys",
-                    "media.resource_manager",
-                    maxBytes = 131_072,
-                    timeoutMs = 2_500
-                ).output
+                readDump("/system/bin/dumpsys", "media.resource_manager")
             )
         } else {
             emptyMap()
@@ -369,17 +377,13 @@ class OneHzUserService : IOneHzService.Stub() {
         val sessionPlaying = cfg.useMediaSession && session != null && VideoSignals.isActive(session)
         val audioStarted = if (cfg.requireStartedAudio && !sessionPlaying) {
             VideoSignals.mediaAudioStarted(
-                exec(
-                    "/system/bin/dumpsys",
-                    "audio",
-                    maxBytes = 131_072,
-                    timeoutMs = 2_500
-                ).output,
+                readDump("/system/bin/dumpsys", "audio"),
                 pids
             )
         } else {
             false
         }
+        if (probeFailed) return unknown(pkg)
 
         val decision = VideoSignals.decide(cfg, pkg, session, pids, codecs, audioStarted)
         val effective = if (decision.source == VideoSignals.Source.PLAYING) {
