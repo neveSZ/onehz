@@ -55,4 +55,7 @@ interface IOneHzService {
 
     /** Raw task line for the pinned (PiP) task, or an empty string. */
     String pipPackage();
+
+    /** Cheap liveness probe for opportunistic readiness checks. */
+    boolean isReady();
 }

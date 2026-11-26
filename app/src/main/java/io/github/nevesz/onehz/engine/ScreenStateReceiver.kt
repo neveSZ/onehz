@@ -5,6 +5,7 @@ import android.content.Context
 import android.content.Intent
 import android.os.PowerManager
 import io.github.nevesz.onehz.diagnostic.Diagnostics
+import io.github.nevesz.onehz.shizuku.ShizukuGateway
 
 class ScreenStateReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
@@ -19,6 +20,7 @@ class ScreenStateReceiver : BroadcastReceiver() {
                 Diagnostics.log("screen", "${intent.action} -> resume")
                 // Leaving idle is dispatched on the controller thread and never blocks the
                 // wake pulse below.
+                ShizukuGateway.checkReadinessAsync()
                 DozeController.onScreenOn()
                 AodBrightnessController.onScreenOn()
                 OneHzEngine.setScreenOff(false)

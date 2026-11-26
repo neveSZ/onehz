@@ -31,7 +31,7 @@ object ShizukuGateway {
     private const val TAG = "Shizuku"
     private const val SERVICE_TAG = "onehz_privileged_service"
     private const val PROCESS_SUFFIX = "onehz_core"
-    private const val API_REVISION = 15
+    private const val API_REVISION = 16
     private const val TOUCH_ACTION_DOWN = 0
     private const val TOUCH_ACTION_UP = 1
     private const val TOUCH_ACTION_STOPPED = 2
@@ -220,6 +220,15 @@ object ShizukuGateway {
 
     fun requestPermission() {
         runCatching { Shizuku.requestPermission(PERMISSION_REQUEST_CODE) }
+    }
+
+    /** Opportunistic readiness check; never starts a timer or polls. */
+    fun checkReadinessAsync() {
+        executor.execute {
+            val active = service ?: return@execute
+            val ready = runCatching { active.isReady() }.getOrDefault(false)
+            if (!ready) lost("service not ready")
+        }
     }
 
     /** One binder call per interaction; no polling. */

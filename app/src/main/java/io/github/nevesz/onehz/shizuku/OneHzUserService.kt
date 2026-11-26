@@ -18,6 +18,7 @@ import java.lang.reflect.Proxy
 import java.util.concurrent.ConcurrentHashMap
 import java.util.concurrent.Executors
 import java.util.concurrent.TimeUnit
+import java.util.concurrent.atomic.AtomicBoolean
 import java.util.concurrent.atomic.AtomicInteger
 import kotlin.system.exitProcess
 
@@ -42,6 +43,9 @@ class OneHzUserService : IOneHzService.Stub() {
     @Volatile
     private var clientBinder: IBinder? = null
 
+    private val writtenSettings = ConcurrentHashMap<SettingsKey, String?>()
+    private val cleaned = AtomicBoolean(false)
+
     private val monitors = ConcurrentHashMap<String, Monitor>()
     private val restarts = ConcurrentHashMap<String, Int>()
 
@@ -59,6 +63,7 @@ class OneHzUserService : IOneHzService.Stub() {
         // leaves orphaned UserServices behind on every app update/restart.
         stopForegroundMonitoring()
         stopTouchMonitoring()
+        restoreOwnWrites()
         exitProcess(0)
     }
 
@@ -635,8 +640,30 @@ class OneHzUserService : IOneHzService.Stub() {
         }
     }
 
+    private fun rememberSetting(namespace: String, key: String) {
+        val id = SettingsKey(namespace, key)
+        if (writtenSettings.containsKey(id)) return
+        val raw = exec("/system/bin/settings", "get", namespace, key).output.trim()
+        writtenSettings.putIfAbsent(id, raw.takeIf { it.isNotEmpty() && it != "null" })
+    }
+
+    private fun restoreOwnWrites() {
+        if (!cleaned.compareAndSet(false, true)) return
+        for ((id, value) in writtenSettings) {
+            if (value == null) {
+                exec("/system/bin/settings", "delete", id.namespace, id.key)
+            } else {
+                exec("/system/bin/settings", "put", id.namespace, id.key, value)
+            }
+        }
+        writtenSettings.clear()
+    }
+
+    override fun isReady(): Boolean = !cleaned.get()
+
     override fun writeSecureMode(key: String?, value: Int): Boolean {
         if (key == null || key !in SECURE_KEYS || value !in 0..2) return false
+        rememberSetting("secure", key)
         return writeMode(key, value)
     }
 
@@ -652,11 +679,13 @@ class OneHzUserService : IOneHzService.Stub() {
     override fun writeRefreshRateSetting(key: String?, value: String?): Boolean {
         if (key == null || key !in RATE_KEYS || value == null) return false
         val safe = value.toFloatOrNull()?.takeIf { it.isFinite() && it >= 0f }?.toString() ?: return false
+        rememberSetting("system", key)
         return exec("/system/bin/settings", "put", "system", key, safe).success
     }
 
     override fun deleteRefreshRateSetting(key: String?): Boolean {
         if (key == null || key !in RATE_KEYS) return false
+        rememberSetting("system", key)
         return exec("/system/bin/settings", "delete", "system", key).success
     }
 
@@ -674,6 +703,7 @@ class OneHzUserService : IOneHzService.Stub() {
     override fun writeSecureSetting(key: String?, value: String?): Boolean {
         if (key == null || key !in SECURE_RATE_KEYS || value == null) return false
         val safe = value.toIntOrNull()?.takeIf { it in 1..240 }?.toString() ?: return false
+        rememberSetting("secure", key)
         val result = exec("/system/bin/settings", "put", "secure", key, safe)
         if (!result.success) return false
         return exec("/system/bin/settings", "get", "secure", key).output.trim() == safe
@@ -681,11 +711,13 @@ class OneHzUserService : IOneHzService.Stub() {
 
     override fun deleteSecureSetting(key: String?): Boolean {
         if (key == null || key !in SECURE_RATE_KEYS) return false
+        rememberSetting("secure", key)
         return exec("/system/bin/settings", "delete", "secure", key).success
     }
 
     override fun writeGlobalString(key: String?, value: String?): Boolean {
         if (key == null || value == null || key !in GLOBAL_KEYS) return false
+        rememberSetting("global", key)
         val result = exec("/system/bin/settings", "put", "global", key, value)
         if (!result.success) return false
         return exec("/system/bin/settings", "get", "global", key).output.trim() == value
@@ -706,11 +738,14 @@ class OneHzUserService : IOneHzService.Stub() {
         if (value !in 0..255) return false
         // The caller deduplicates by target and keeps the key for cleanup. A read-back would
         // double the process cost of every write on a hot path (auto brightness changes).
+        rememberSetting("system", AOD_BRIGHTNESS_KEY)
         return exec("/system/bin/settings", "put", "system", AOD_BRIGHTNESS_KEY, value.toString()).success
     }
 
-    override fun clearAodBrightness(): Boolean =
-        exec("/system/bin/settings", "delete", "system", AOD_BRIGHTNESS_KEY).success
+    override fun clearAodBrightness(): Boolean {
+        rememberSetting("system", AOD_BRIGHTNESS_KEY)
+        return exec("/system/bin/settings", "delete", "system", AOD_BRIGHTNESS_KEY).success
+    }
 
     override fun readAodBrightness(): Int =
         exec("/system/bin/settings", "get", "system", AOD_BRIGHTNESS_KEY).output.trim().toIntOrNull() ?: -1
@@ -742,6 +777,7 @@ class OneHzUserService : IOneHzService.Stub() {
     override fun destroy() {
         stopForegroundMonitoring()
         stopTouchMonitoring()
+        restoreOwnWrites()
         exitProcess(0)
     }
 
@@ -804,6 +840,8 @@ class OneHzUserService : IOneHzService.Stub() {
         runCatching { destroy() }
         runCatching { if (!waitFor(500, TimeUnit.MILLISECONDS)) destroyForcibly() }
     }
+
+    private data class SettingsKey(val namespace: String, val key: String)
 
     private class Monitor(val path: String) {
         @Volatile var process: Process? = null
