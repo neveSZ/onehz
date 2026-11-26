@@ -183,6 +183,10 @@ object OneHzEngine {
         val pm = context.getSystemService(Context.POWER_SERVICE) as? PowerManager
         ecoActive = pm?.isPowerSaveMode == true
         screenOff = pm?.isInteractive == false
+        RateObserver.start(context, handler) { hz ->
+            Diagnostics.observedHz.value = hz
+            Diagnostics.log("display", "physical mode observed at $hz Hz")
+        }
         handler.post { applyCurrent("start") }
     }
 
@@ -207,6 +211,7 @@ object OneHzEngine {
         videoSource = VideoSignals.Source.NONE
         videoFailures = 0
         videoToken++
+        appContext?.let { RateObserver.stop(it) }
         SessionArbiter.release(appContext)
         ShizukuGateway.stopForegroundMonitoring()
         ShizukuGateway.stopTouchMonitoring()
