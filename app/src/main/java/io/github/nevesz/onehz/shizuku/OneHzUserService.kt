@@ -750,6 +750,24 @@ class OneHzUserService : IOneHzService.Stub() {
     override fun readAodBrightness(): Int =
         exec("/system/bin/settings", "get", "system", AOD_BRIGHTNESS_KEY).output.trim().toIntOrNull() ?: -1
 
+    /** Filtered dump used only to verify that the AOSP refresh-rate route is present. */
+    override fun displayCapabilities(): String {
+        val dump = exec(
+            "/system/bin/dumpsys",
+            "display",
+            maxBytes = 65_536,
+            timeoutMs = 2_500
+        ).output
+        return dump.lineSequence()
+            .filter {
+                it.contains("mSupportedRefreshRates") ||
+                    it.contains("mDefaultPeakRefreshRate") ||
+                    it.contains("mDefaultRefreshRate") ||
+                    it.contains("mBaseModeId")
+            }
+            .joinToString("\n")
+    }
+
     /** On-demand read-back so the hot path can trust the exit code. */
     override fun verifySettings(): String {
         val mode = readMode(MODE_KEY)

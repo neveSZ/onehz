@@ -9,6 +9,9 @@ import android.os.IBinder
 import android.os.Looper
 import android.os.SystemClock
 import io.github.nevesz.onehz.BuildConfig
+import io.github.nevesz.onehz.core.AospRoute
+import io.github.nevesz.onehz.core.DisplayProfileResolver
+import io.github.nevesz.onehz.core.DisplayRates
 import io.github.nevesz.onehz.core.PipSignals
 import io.github.nevesz.onehz.core.VideoConfig
 import io.github.nevesz.onehz.core.VideoSignals
@@ -31,7 +34,7 @@ object ShizukuGateway {
     private const val TAG = "Shizuku"
     private const val SERVICE_TAG = "onehz_privileged_service"
     private const val PROCESS_SUFFIX = "onehz_core"
-    private const val API_REVISION = 16
+    private const val API_REVISION = 17
     private const val TOUCH_ACTION_DOWN = 0
     private const val TOUCH_ACTION_UP = 1
     private const val TOUCH_ACTION_STOPPED = 2
@@ -143,6 +146,11 @@ object ShizukuGateway {
                 // Keeps the death recipient alive even when no touch monitor is running, so
                 // this UserService exits with the app instead of leaking a process.
                 runCatching { service?.registerClient(clientBinder) }
+                val capabilities = runCatching { service?.displayCapabilities() }.getOrDefault("")
+                AospRoute.evaluate(capabilities)
+                DisplayProfileResolver.invalidate()
+                DisplayRates.invalidate()
+                Diagnostics.log(TAG, "display route: ${AospRoute.detail}")
                 Diagnostics.log(
                     TAG,
                     "UserService connected (version ${BuildConfig.VERSION_CODE * 100 + API_REVISION})"
@@ -395,6 +403,9 @@ object ShizukuGateway {
         service = null
         foregroundMonitorActive = false
         binding = false
+        AospRoute.reset()
+        DisplayProfileResolver.invalidate()
+        DisplayRates.invalidate()
         publishState(ShizukuState.SERVICE_UNAVAILABLE)
         Diagnostics.log(TAG, "UserService $reason")
         onUnavailable?.invoke()

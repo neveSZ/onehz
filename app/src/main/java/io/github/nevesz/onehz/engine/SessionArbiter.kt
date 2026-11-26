@@ -76,6 +76,7 @@ object SessionArbiter {
         val outcome = when (activeProfile.vendor) {
             DisplayVendor.SAMSUNG -> applySamsung(context, request, screenOff, ecoActive)
             DisplayVendor.XIAOMI -> applyHyperOs(activeProfile, request)
+            DisplayVendor.AOSP -> applyAosp(request)
             DisplayVendor.UNSUPPORTED -> WriteOutcome.FAILED
         }
 
@@ -87,6 +88,7 @@ object SessionArbiter {
         val route = when (activeProfile.vendor) {
             DisplayVendor.SAMSUNG -> "secure/$KEY_MODE=2 + system peak/min"
             DisplayVendor.XIAOMI -> "secure/${activeProfile.hyperOsKey}"
+            DisplayVendor.AOSP -> "system/$KEY_PEAK + system/$KEY_MIN"
             DisplayVendor.UNSUPPORTED -> "blocked"
         }
         Diagnostics.controlMethod.value = route
@@ -164,6 +166,33 @@ object SessionArbiter {
         return WriteOutcome.APPLIED
     }
 
+    private fun applyAosp(request: TierRequest): WriteOutcome {
+        val peak = request.hz.toFloat()
+        var wrote = false
+        var failed = false
+        if (appliedPeak != peak) {
+            if (ShizukuGateway.writeSystemRate(KEY_PEAK, peak)) {
+                appliedPeak = peak
+                wrote = true
+            } else {
+                failed = true
+            }
+        }
+        if (appliedMin != peak) {
+            if (ShizukuGateway.writeSystemRate(KEY_MIN, peak)) {
+                appliedMin = peak
+                wrote = true
+            } else {
+                failed = true
+            }
+        }
+        return when {
+            failed -> WriteOutcome.FAILED
+            wrote -> WriteOutcome.APPLIED
+            else -> WriteOutcome.UNCHANGED
+        }
+    }
+
     /** Samsung global settings that cap the refresh rate while battery saver is active. */
     private val SAMSUNG_ECO_KEYS = listOf(
         "pms_settings_refresh_rate_enabled",
@@ -196,6 +225,7 @@ object SessionArbiter {
         val restored = when (activeProfile?.vendor) {
             DisplayVendor.XIAOMI -> context?.let { restoreRateBackup(it, activeProfile) } == true
             DisplayVendor.SAMSUNG -> restoreSamsungDefaults()
+            DisplayVendor.AOSP -> context?.let { restoreAospBackup(it) } == true
             else -> false
         }
         val ecoRestored = if (context != null && activeProfile?.supportsSamsungEcoKeys == true) {
@@ -248,6 +278,7 @@ object SessionArbiter {
         val restored = when (activeProfile.vendor) {
             DisplayVendor.XIAOMI -> restoreRateBackup(context, activeProfile)
             DisplayVendor.SAMSUNG -> restoreSamsungDefaults()
+            DisplayVendor.AOSP -> restoreAospBackup(context)
             DisplayVendor.UNSUPPORTED -> false
         }
         val ecoRestored = if (activeProfile.supportsSamsungEcoKeys) {
@@ -296,6 +327,13 @@ object SessionArbiter {
                     (appliedMin != null && min != appliedMin)
             }
 
+            DisplayVendor.AOSP -> {
+                val peak = ShizukuGateway.readSystemRate(KEY_PEAK)?.toFloatOrNull()
+                val min = ShizukuGateway.readSystemRate(KEY_MIN)?.toFloatOrNull()
+                (appliedPeak != null && peak != appliedPeak) ||
+                    (appliedMin != null && min != appliedMin)
+            }
+
             DisplayVendor.UNSUPPORTED -> false
         }
         if (mismatch) {
@@ -314,6 +352,12 @@ object SessionArbiter {
                 val current = ShizukuGateway.readSecureSetting(key) ?: ""
                 OneHzPreferences.setRateBackup(context, mapOf(key to current))
             }
+        } else if (activeProfile.vendor == DisplayVendor.AOSP) {
+            val backup = mutableMapOf<String, String>()
+            for (key in listOf(KEY_PEAK, KEY_MIN)) {
+                backup["system/$key"] = ShizukuGateway.readSystemRate(key).orEmpty()
+            }
+            OneHzPreferences.setRateBackup(context, backup)
         }
         OneHzPreferences.markSessionPending(context)
         Diagnostics.log("arbiter", "session opened (${activeProfile.label})")
@@ -367,6 +411,31 @@ object SessionArbiter {
             Diagnostics.log("arbiter", "HyperOS rate returned to panel ceiling $ceiling Hz")
         } else {
             Diagnostics.log("arbiter", "HyperOS rate ceiling restore pending")
+        }
+        return restored
+    }
+
+    private fun restoreAospBackup(context: Context): Boolean {
+        val backup = OneHzPreferences.rateBackup(context)
+        var restored = true
+        val keys = if (backup.isEmpty()) listOf(KEY_PEAK, KEY_MIN) else backup.keys.toList()
+        for (storedKey in keys) {
+            val key = storedKey.removePrefix("system/")
+            if (key !in setOf(KEY_PEAK, KEY_MIN)) continue
+            val expected = backup[storedKey].orEmpty()
+            val written = if (expected.isEmpty()) {
+                ShizukuGateway.deleteSystemRate(key)
+            } else {
+                val value = expected.toFloatOrNull()
+                value != null && ShizukuGateway.writeSystemRate(key, value)
+            }
+            val observed = ShizukuGateway.readSystemRate(key).orEmpty()
+            if (!written || !RestoreVerifier.matches(expected, observed)) restored = false
+        }
+        if (restored) {
+            Diagnostics.log("arbiter", "AOSP peak/min restored and verified")
+        } else {
+            Diagnostics.log("arbiter", "AOSP peak/min restore pending")
         }
         return restored
     }

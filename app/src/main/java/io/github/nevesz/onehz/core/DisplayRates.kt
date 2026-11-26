@@ -69,6 +69,7 @@ object DisplayRates {
             }
 
             DisplayVendor.XIAOMI -> frameworkModes(context)
+            DisplayVendor.AOSP -> frameworkModes(context)
             DisplayVendor.UNSUPPORTED -> emptyList()
         }
 

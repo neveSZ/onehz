@@ -88,6 +88,17 @@ object SystemChanges {
                     )
                 }
 
+                DisplayVendor.AOSP -> {
+                    val backup = OneHzPreferences.rateBackup(context)
+                    for (key in listOf(SAMSUNG_PEAK, SAMSUNG_MIN)) {
+                        changes += SystemChange(
+                            "system/$key",
+                            ShizukuGateway.readSystemRate(key),
+                            backup["system/$key"]
+                        )
+                    }
+                }
+
                 DisplayVendor.UNSUPPORTED -> Unit
             }
         }

@@ -58,4 +58,7 @@ interface IOneHzService {
 
     /** Cheap liveness probe for opportunistic readiness checks. */
     boolean isReady();
+
+    /** Filtered display capability dump for AOSP route detection. */
+    String displayCapabilities();
 }

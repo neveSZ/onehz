@@ -123,6 +123,7 @@ object Diagnostics {
         displayRoute.value = when (profile.vendor) {
             DisplayVendor.XIAOMI -> "secure/${profile.hyperOsKey ?: "?"}"
             DisplayVendor.SAMSUNG -> "secure/refresh_rate_mode + peak/min"
+            DisplayVendor.AOSP -> "system/peak_refresh_rate + system/min_refresh_rate"
             DisplayVendor.UNSUPPORTED -> "unsupported"
         }
     }

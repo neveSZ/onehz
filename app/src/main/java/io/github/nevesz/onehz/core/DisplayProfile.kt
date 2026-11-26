@@ -15,7 +15,7 @@ private const val SAMSUNG_MODE_KEY = "refresh_rate_mode"
  * There is intentionally no AOSP/generic route: the app only controls devices whose route
  * was validated.
  */
-enum class DisplayVendor { SAMSUNG, XIAOMI, UNSUPPORTED }
+enum class DisplayVendor { SAMSUNG, XIAOMI, AOSP, UNSUPPORTED }
 
 data class DisplayProfile(
     val vendor: DisplayVendor,
@@ -31,6 +31,7 @@ data class DisplayProfile(
         get() = when (vendor) {
             DisplayVendor.SAMSUNG -> "Samsung"
             DisplayVendor.XIAOMI -> "HyperOS" + (hyperOsMajor?.let { " $it" } ?: "")
+            DisplayVendor.AOSP -> "AOSP"
             DisplayVendor.UNSUPPORTED -> "Unsupported"
         }
 }
@@ -68,10 +69,14 @@ object DisplayProfileResolver {
         return when {
             isSamsung -> samsungProfile(context)
             isXiaomi -> xiaomiProfile(context)
+            AospRoute.verified -> DisplayProfile(
+                vendor = DisplayVendor.AOSP,
+                unsupportedReason = null
+            )
             else -> DisplayProfile(
                 vendor = DisplayVendor.UNSUPPORTED,
-                unsupportedReason = "manufacturer=${Build.MANUFACTURER.ifBlank { "?" }} " +
-                    "(supported: Samsung, Xiaomi/Redmi/POCO)"
+                unsupportedReason = "${AospRoute.detail} · manufacturer=" +
+                    Build.MANUFACTURER.ifBlank { "?" }
             )
         }
     }
@@ -79,10 +84,12 @@ object DisplayProfileResolver {
     private fun samsungProfile(context: Context): DisplayProfile =
         if (readSecureInt(context, SAMSUNG_MODE_KEY) != null) {
             DisplayProfile(DisplayVendor.SAMSUNG)
+        } else if (AospRoute.verified) {
+            DisplayProfile(vendor = DisplayVendor.AOSP)
         } else {
             DisplayProfile(
                 vendor = DisplayVendor.UNSUPPORTED,
-                unsupportedReason = "Samsung route not found ($SAMSUNG_MODE_KEY)"
+                unsupportedReason = "Samsung route not found ($SAMSUNG_MODE_KEY) · ${AospRoute.detail}"
             )
         }
 
@@ -96,11 +103,16 @@ object DisplayProfileResolver {
             else -> null
         }
         return if (key == null) {
-            DisplayProfile(
-                vendor = DisplayVendor.UNSUPPORTED,
-                hyperOsMajor = major,
-                unsupportedReason = "HyperOS refresh-rate key not found ($DEFAULT_XIAOMI_KEY/$XIAOMI_USER_KEY)"
-            )
+            if (AospRoute.verified) {
+                DisplayProfile(vendor = DisplayVendor.AOSP)
+            } else {
+                DisplayProfile(
+                    vendor = DisplayVendor.UNSUPPORTED,
+                    hyperOsMajor = major,
+                    unsupportedReason = "HyperOS refresh-rate key not found " +
+                        "($DEFAULT_XIAOMI_KEY/$XIAOMI_USER_KEY) · ${AospRoute.detail}"
+                )
+            }
         } else {
             DisplayProfile(
                 vendor = DisplayVendor.XIAOMI,
