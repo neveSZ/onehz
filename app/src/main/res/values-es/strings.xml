@@ -70,6 +70,11 @@
     <string name="video_mode_desc_off">La reproducción de vídeo mantiene el perfil normal.</string>
     <string name="video_min_hz">Tasa mínima en vídeo</string>
     <string name="video_min_hint">Sustituye la tasa del perfil mientras se reproduce el vídeo.</string>
+    <string name="video_match_title">Intentar coincidir con el vídeo</string>
+    <string name="video_match_desc_on">Usa la tasa informada por la app, si existe. Si no, mantiene el mínimo fijo.</string>
+    <string name="video_match_desc_off">Mantiene la tasa en el mínimo configurado mientras se reproduce el vídeo.</string>
+    <string name="video_match_unavailable">Activa el modo vídeo para usar esta opción.</string>
+    <string name="profile_video_summary_match">Vídeo: coincidir · mínimo %1$d Hz</string>
     <string name="video_state_playing">reproduciendo</string>
     <string name="video_state_pip">picture-in-picture</string>
     <string name="video_state_idle">Inactivo</string>

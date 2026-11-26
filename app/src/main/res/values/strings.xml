@@ -70,6 +70,11 @@
     <string name="video_mode_desc_off">Video playback keeps the normal profile.</string>
     <string name="video_min_hz">Minimum rate during video</string>
     <string name="video_min_hint">Replaces the profile rate while the video is playing.</string>
+    <string name="video_match_title">Try to match the video</string>
+    <string name="video_match_desc_on">Uses the rate reported by the app, when available. Otherwise it keeps the fixed minimum.</string>
+    <string name="video_match_desc_off">Keeps the rate at the configured minimum while the video plays.</string>
+    <string name="video_match_unavailable">Turn on video mode to use this option.</string>
+    <string name="profile_video_summary_match">Video: match · %1$d Hz minimum</string>
     <string name="video_state_playing">playing</string>
     <string name="video_state_pip">picture-in-picture</string>
     <string name="video_state_idle">Idle</string>

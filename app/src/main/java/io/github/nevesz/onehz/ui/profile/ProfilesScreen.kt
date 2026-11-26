@@ -356,8 +356,13 @@ private fun ProfileRow(
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
+                val videoSummary = if (profile.video.enabled && profile.video.matchContent) {
+                    stringResource(R.string.profile_video_summary_match, profile.video.minHz)
+                } else {
+                    stringResource(R.string.profile_video_summary, profile.video.minHz)
+                }
                 Text(
-                    text = stringResource(R.string.profile_video_summary, profile.video.minHz),
+                    text = videoSummary,
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )

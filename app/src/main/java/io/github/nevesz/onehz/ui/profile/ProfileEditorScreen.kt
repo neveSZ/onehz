@@ -98,6 +98,9 @@ fun ProfileEditorScreen(
     }
     var videoEnabled by rememberSaveable(initial.id) { mutableStateOf(initial.video.enabled) }
     var videoMinHz by rememberSaveable(initial.id) { mutableIntStateOf(initial.video.minHz) }
+    var videoMatchContent by rememberSaveable(initial.id) {
+        mutableStateOf(initial.video.enabled && initial.video.matchContent)
+    }
     var useSession by rememberSaveable(initial.id) {
         mutableStateOf(initial.video.rules.useMediaSession)
     }
@@ -127,7 +130,8 @@ fun ProfileEditorScreen(
             pausedSessionBlocks = pausedBlocks,
             requireVideoCodec = requireCodec,
             requireStartedAudio = requireAudio
-        )
+        ),
+        matchContent = videoEnabled && videoMatchContent
     )
     val isCustom = initial.kind == ProfileKind.CUSTOM
     val cleanName = name.trim()
@@ -376,7 +380,10 @@ fun ProfileEditorScreen(
                         descriptionOn = stringResource(R.string.video_mode_desc_on),
                         descriptionOff = stringResource(R.string.video_mode_desc_off),
                         checked = videoEnabled,
-                        onCheckedChange = { videoEnabled = it }
+                        onCheckedChange = {
+                            videoEnabled = it
+                            if (!it) videoMatchContent = false
+                        }
                     )
                     if (videoEnabled) {
                         Spacer(Modifier.height(10.dp))
@@ -392,6 +399,16 @@ fun ProfileEditorScreen(
                             text = stringResource(R.string.video_min_hint),
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                        Spacer(Modifier.height(4.dp))
+                        ToggleRow(
+                            title = stringResource(R.string.video_match_title),
+                            descriptionOn = stringResource(R.string.video_match_desc_on),
+                            descriptionOff = stringResource(R.string.video_match_desc_off),
+                            disabledDescription = stringResource(R.string.video_match_unavailable),
+                            checked = videoMatchContent,
+                            enabled = videoEnabled,
+                            onCheckedChange = { videoMatchContent = it }
                         )
                         Spacer(Modifier.height(8.dp))
                         SettingRow(
@@ -477,6 +494,7 @@ fun ProfileEditorScreen(
                     steps = defaultProfile.frequency.steps
                     videoEnabled = defaultProfile.video.enabled
                     videoMinHz = defaultProfile.video.minHz
+                    videoMatchContent = false
                     useSession = defaultProfile.video.rules.useMediaSession
                     pausedBlocks = defaultProfile.video.rules.pausedSessionBlocks
                     requireCodec = defaultProfile.video.rules.requireVideoCodec
