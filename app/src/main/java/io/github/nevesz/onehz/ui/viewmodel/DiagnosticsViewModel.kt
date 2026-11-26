@@ -12,7 +12,9 @@ class DiagnosticsViewModel : ViewModel() {
     val displayEligible = Diagnostics.displayEligible
     val controlMethod = Diagnostics.controlMethod
     val activeTierKey = Diagnostics.activeTierKey
+    val requestedHz = Diagnostics.requestedHz
     val observedHz = Diagnostics.observedHz
+    val writeStatus = Diagnostics.writeStatus
     val activeStep = Diagnostics.activeStep
     val activeStepCount = Diagnostics.activeStepCount
     val lastWrite = Diagnostics.lastWrite

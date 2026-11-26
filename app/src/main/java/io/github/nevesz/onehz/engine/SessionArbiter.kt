@@ -23,6 +23,8 @@ import kotlin.math.roundToInt
  */
 object SessionArbiter {
 
+    private enum class WriteOutcome { APPLIED, UNCHANGED, FAILED }
+
     private const val KEY_MODE = "refresh_rate_mode"
     private const val KEY_PEAK = "peak_refresh_rate"
     private const val KEY_MIN = "min_refresh_rate"
@@ -71,13 +73,15 @@ object SessionArbiter {
             ecoKeysWritten = false
         }
 
-        val wrote = when (activeProfile.vendor) {
+        val outcome = when (activeProfile.vendor) {
             DisplayVendor.SAMSUNG -> applySamsung(context, request, screenOff, ecoActive)
             DisplayVendor.XIAOMI -> applyHyperOs(activeProfile, request)
-            DisplayVendor.UNSUPPORTED -> false
+            DisplayVendor.UNSUPPORTED -> WriteOutcome.FAILED
         }
 
-        Diagnostics.appliedHz.value = request.hz
+        Diagnostics.requestedHz.value = request.hz
+        Diagnostics.writeStatus.value = outcome.name.lowercase()
+        if (outcome == WriteOutcome.APPLIED) Diagnostics.appliedHz.value = request.hz
         val observed = observedHz(context)
         if (observed > 0) Diagnostics.observedHz.value = observed
         val route = when (activeProfile.vendor) {
@@ -86,15 +90,19 @@ object SessionArbiter {
             DisplayVendor.UNSUPPORTED -> "blocked"
         }
         Diagnostics.controlMethod.value = route
-        Diagnostics.lastWrite.value = if (wrote) {
-            "$route · ${request.hz} Hz requested · observed ${if (observed > 0) "$observed Hz" else "?"} · ${request.source}"
-        } else {
-            "no change (dedupe) · ${request.hz} Hz · ${request.source}"
+        Diagnostics.lastWrite.value = when (outcome) {
+            WriteOutcome.APPLIED ->
+                "$route · ${request.hz} Hz applied · observed ${if (observed > 0) "$observed Hz" else "?"} · ${request.source}"
+            WriteOutcome.UNCHANGED ->
+                "unchanged · ${request.hz} Hz already set · ${request.source}"
+            WriteOutcome.FAILED ->
+                "failed · ${request.hz} Hz not applied · ${request.source}"
         }
-        if (wrote) {
+        if (outcome != WriteOutcome.UNCHANGED) {
             Diagnostics.log(
                 "arbiter",
-                "${request.source} -> ${request.hz} Hz · screen ${if (screenOff) "off/AOD" else "on"} · obs $observed · $route"
+                "${outcome.name.lowercase()} ${request.source} -> ${request.hz} Hz · " +
+                    "screen ${if (screenOff) "off/AOD" else "on"} · obs $observed · $route"
             )
         }
     }
@@ -104,40 +112,56 @@ object SessionArbiter {
         request: TierRequest,
         screenOff: Boolean,
         ecoActive: Boolean
-    ): Boolean {
+    ): WriteOutcome {
         val peak = request.hz.toFloat()
         var wrote = false
+        var failed = false
 
         if (appliedMode != MODE_ADAPTIVE) {
             if (ShizukuGateway.writeMode(KEY_MODE, MODE_ADAPTIVE)) {
                 appliedMode = MODE_ADAPTIVE
                 wrote = true
+            } else {
+                failed = true
             }
         }
         if (appliedPeak != peak) {
             if (ShizukuGateway.writeSystemRate(KEY_PEAK, peak)) {
                 appliedPeak = peak
                 wrote = true
+            } else {
+                failed = true
             }
         }
         if (appliedMin != peak) {
             if (ShizukuGateway.writeSystemRate(KEY_MIN, peak)) {
                 appliedMin = peak
                 wrote = true
+            } else {
+                failed = true
             }
         }
 
         // Cold path: disable Samsung's own ECO rate limit, after the rate is already applied.
         if (!screenOff && ecoActive) writeEcoKeysOnce(context)
-        return wrote
+        return when {
+            failed -> WriteOutcome.FAILED
+            wrote -> WriteOutcome.APPLIED
+            else -> WriteOutcome.UNCHANGED
+        }
     }
 
-    private fun applyHyperOs(activeProfile: DisplayProfile, request: TierRequest): Boolean {
-        val key = activeProfile.hyperOsKey ?: return false
-        if (appliedCap == request.hz) return false
-        if (!ShizukuGateway.writeSecureSetting(key, request.hz.toString())) return false
+    private fun applyHyperOs(
+        activeProfile: DisplayProfile,
+        request: TierRequest
+    ): WriteOutcome {
+        val key = activeProfile.hyperOsKey ?: return WriteOutcome.FAILED
+        if (appliedCap == request.hz) return WriteOutcome.UNCHANGED
+        if (!ShizukuGateway.writeSecureSetting(key, request.hz.toString())) {
+            return WriteOutcome.FAILED
+        }
         appliedCap = request.hz
-        return true
+        return WriteOutcome.APPLIED
     }
 
     /** Samsung global settings that cap the refresh rate while battery saver is active. */
