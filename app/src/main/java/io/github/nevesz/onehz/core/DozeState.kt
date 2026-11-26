@@ -27,4 +27,14 @@ object DozeState {
     /** True when either the deep or the light state is idle. */
     fun isIdleEncoded(encoded: String?): Boolean =
         encoded?.split('|')?.any { isIdle(it) } == true
+
+    /**
+     * True only when the requested mode is idle. A light idle state must not be reported as a
+     * successful deep idle request, and vice versa.
+     */
+    fun isIdleEncodedFor(encoded: String?, deep: Boolean): Boolean {
+        val parts = encoded?.split('|') ?: return false
+        if (deep) return parts.firstOrNull()?.let { isIdle(it) } == true
+        return parts.getOrNull(1)?.let { isIdle(it) } == true
+    }
 }

@@ -99,6 +99,7 @@ State is read from two independent sources:
   leaves the deep state at `INACTIVE`; checking only the deep field would report a false
   failure. The dump is about 23 KB on One UI and the state fields are at the end, so the
   read is not truncated.
+- Verification is mode-specific: a deep request accepts only `mState=IDLE` or `IDLE_MAINTENANCE`, and a light request accepts only `mLightState=IDLE` or `IDLE_MAINTENANCE`. A light idle state does not count as a successful deep request.
 
 Whitelist changes use `cmd deviceidle whitelist` and are confirmed by reading the list
 back: `dumpsys deviceidle sys-whitelist` exits successfully without changing anything on
@@ -144,6 +145,10 @@ The time window supports ranges that cross midnight (for example 23:00 to 07:00,
 08:00 to 16:00 for people who sleep during the day). If the window ends while the device
 is already asleep, OneHZ does not wake up just to leave Doze. Turning the screen on always
 exits Doze.
+
+The pause deadline is handled by one scheduled callback on the controller thread, not by a
+polling loop or a recurring alarm. If the app process is killed while the screen is off, the
+persisted deadline is re-evaluated on reconnect, boot, or the next screen event.
 
 ## Event sources and latency
 

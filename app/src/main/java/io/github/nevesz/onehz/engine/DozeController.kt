@@ -72,6 +72,13 @@ object DozeController {
         onGuardChanged(ctx, "music")
     }
 
+    private val pauseExpiry = Runnable {
+        val ctx = appContext ?: return@Runnable
+        if (SleepPreferences.pausedUntil(ctx) <= System.currentTimeMillis()) {
+            resume()
+        }
+    }
+
     private val audioCallback = object : AudioManager.AudioPlaybackCallback() {
         override fun onPlaybackConfigChanged(configs: MutableList<AudioPlaybackConfiguration>) {
             // Playback callbacks arrive in bursts when a track changes. Coalesce them and
@@ -319,6 +326,8 @@ object DozeController {
         SleepPreferences.setPausedUntil(ctx, until)
         pendingDeep = null
         handler.removeCallbacks(forceRunnable)
+        handler.removeCallbacks(pauseExpiry)
+        if (durationMs > 0L) handler.postDelayed(pauseExpiry, durationMs)
         if (SleepPreferences.forced(ctx)) {
             unforce(ctx, "pause")
         }
@@ -327,10 +336,13 @@ object DozeController {
         Diagnostics.log(TAG, "paused until $until")
     }
 
-    fun resume() = handler.post {
-        val ctx = appContext ?: return@post
-        SleepPreferences.setPausedUntil(ctx, 0L)
-        onGuardChanged(ctx, "resumed")
+    fun resume() {
+        handler.post {
+            val ctx = appContext ?: return@post
+            handler.removeCallbacks(pauseExpiry)
+            SleepPreferences.setPausedUntil(ctx, 0L)
+            onGuardChanged(ctx, "resumed")
+        }
     }
 
     /** Forces idle for a few seconds and leaves again; used by the details sheet. */
@@ -372,7 +384,7 @@ object DozeController {
         if (generation != verifyGeneration || !started || isInteractive(ctx)) return
         val quick = deep && isIdle(ctx)
         val raw = if (quick) "" else ShizukuGateway.idleState()
-        if (quick || DozeState.isIdleEncoded(raw)) {
+        if (quick || DozeState.isIdleEncodedFor(raw, deep)) {
             val now = System.currentTimeMillis()
             SleepPreferences.setForced(ctx, true, now)
             Diagnostics.dozePhase.value = DozePhase.ACTIVE

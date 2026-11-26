@@ -82,4 +82,25 @@ class DozeStateTest {
         assertEquals("IDLE", DozeState.parseLight(dump))
         assertEquals("INACTIVE", DozeState.parse(dump))
     }
+
+    @Test
+    fun requestedDeepModeIsConfirmedOnlyByDeepState() {
+        assertTrue(DozeState.isIdleEncodedFor("IDLE|ACTIVE", deep = true))
+        assertFalse(DozeState.isIdleEncodedFor("ACTIVE|IDLE", deep = true))
+        assertTrue(DozeState.isIdleEncodedFor("IDLE_MAINTENANCE|ACTIVE", deep = true))
+    }
+
+    @Test
+    fun requestedLightModeIsConfirmedOnlyByLightState() {
+        assertTrue(DozeState.isIdleEncodedFor("ACTIVE|IDLE", deep = false))
+        assertFalse(DozeState.isIdleEncodedFor("IDLE|ACTIVE", deep = false))
+        assertTrue(DozeState.isIdleEncodedFor("INACTIVE|IDLE_MAINTENANCE", deep = false))
+    }
+
+    @Test
+    fun missingEncodedStateIsNotConfirmedForEitherMode() {
+        assertFalse(DozeState.isIdleEncodedFor(null, deep = true))
+        assertFalse(DozeState.isIdleEncodedFor(null, deep = false))
+        assertFalse(DozeState.isIdleEncodedFor("IDLE", deep = false))
+    }
 }
