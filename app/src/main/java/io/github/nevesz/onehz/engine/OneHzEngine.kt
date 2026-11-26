@@ -1,6 +1,9 @@
 package io.github.nevesz.onehz.engine
 
+import android.content.BroadcastReceiver
 import android.content.Context
+import android.content.Intent
+import android.content.IntentFilter
 import android.os.BatteryManager
 import android.os.Handler
 import android.os.HandlerThread
@@ -11,6 +14,7 @@ import io.github.nevesz.onehz.core.OneHzPreferences
 import io.github.nevesz.onehz.core.RateMode
 import io.github.nevesz.onehz.core.RateStats
 import io.github.nevesz.onehz.core.ActivationRulesLogic
+import io.github.nevesz.onehz.core.ActivationSchedule
 import io.github.nevesz.onehz.core.ActivationRulesStore
 import io.github.nevesz.onehz.core.BatteryGuard
 import java.util.Calendar
@@ -128,6 +132,13 @@ object OneHzEngine {
         }
     }
 
+    private var batteryReceiver: BroadcastReceiver? = null
+
+    /** Single one-shot callback for the next activation window boundary. */
+    private val windowBoundary = Runnable {
+        if (started) applyCurrent("window")
+    }
+
     /**
      * One check shortly after the finger lifts. It catches the common "tap play" flow even
      * when the app profile is fixed (no staircase timer would fire later) and also detects a
@@ -183,6 +194,19 @@ object OneHzEngine {
         val pm = context.getSystemService(Context.POWER_SERVICE) as? PowerManager
         ecoActive = pm?.isPowerSaveMode == true
         screenOff = pm?.isInteractive == false
+        val receiver = object : BroadcastReceiver() {
+            override fun onReceive(context: Context, intent: Intent) {
+                if (!started) return
+                handler.post { applyCurrent("battery") }
+            }
+        }
+        runCatching {
+            context.applicationContext.registerReceiver(
+                receiver,
+                IntentFilter(Intent.ACTION_BATTERY_CHANGED)
+            )
+        }
+        batteryReceiver = receiver
         RateObserver.start(context, handler) { hz ->
             Diagnostics.observedHz.value = hz
             Diagnostics.log("display", "physical mode observed at $hz Hz")
@@ -211,6 +235,10 @@ object OneHzEngine {
         videoSource = VideoSignals.Source.NONE
         videoFailures = 0
         videoToken++
+        batteryReceiver?.let { receiver ->
+            appContext?.let { ctx -> runCatching { ctx.unregisterReceiver(receiver) } }
+        }
+        batteryReceiver = null
         appContext?.let { RateObserver.stop(it) }
         SessionArbiter.release(appContext)
         ShizukuGateway.stopForegroundMonitoring()
@@ -550,6 +578,12 @@ object OneHzEngine {
         val batteryLevel = battery?.getIntProperty(BatteryManager.BATTERY_PROPERTY_CAPACITY) ?: -1
         val charging = battery?.isCharging == true
         val rules = ActivationRulesStore.get(ctx)
+        handler.removeCallbacks(windowBoundary)
+        if (started) {
+            ActivationSchedule.nextBoundaryMs(rules, System.currentTimeMillis())?.let { delay ->
+                handler.postDelayed(windowBoundary, delay)
+            }
+        }
         if (batteryLevel in 0..100) {
             lowBatteryActive = BatteryGuard.update(
                 batteryLevel,

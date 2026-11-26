@@ -2,6 +2,7 @@ package io.github.nevesz.onehz.core
 
 import android.content.Context
 import androidx.core.content.edit
+import java.util.Calendar
 import io.github.nevesz.onehz.core.prefs.PreferencesStore
 import org.json.JSONObject
 
@@ -60,6 +61,36 @@ object ActivationRulesLogic {
             rules.chargingProfileId?.let { return ActivationDecision(it, "rule:charging") }
         }
         return null
+    }
+}
+
+/**
+ * Next minute boundary at which a configured time window can change verdict.
+ * Returns null when no window can change, so the engine schedules no timer at all.
+ */
+object ActivationSchedule {
+    private const val MINUTES_PER_DAY = 24 * 60
+    private const val MIN_DELAY_MS = 1_000L
+
+    fun nextBoundaryMs(rules: ActivationRules, now: Long): Long? {
+        if (!rules.windowEnabled || rules.windowProfileId == null) return null
+        val start = rules.windowStartMinute.coerceIn(0, MINUTES_PER_DAY - 1)
+        val end = rules.windowEndMinute.coerceIn(0, MINUTES_PER_DAY - 1)
+        if (start == end) return null
+
+        val calendar = Calendar.getInstance().apply { timeInMillis = now }
+        val minute = calendar.get(Calendar.HOUR_OF_DAY) * 60 + calendar.get(Calendar.MINUTE)
+        val inside = ActivationRulesLogic.inWindow(minute, start, end)
+        val target = if (inside) end else start
+        var delta = target - minute
+
+        if (start < end) {
+            if (!inside && minute >= end) delta = (MINUTES_PER_DAY - minute) + start
+        } else if (inside && minute >= start) {
+            delta = (MINUTES_PER_DAY - minute) + end
+        }
+        if (delta <= 0) delta += MINUTES_PER_DAY
+        return maxOf(MIN_DELAY_MS, delta * 60_000L)
     }
 }
 
