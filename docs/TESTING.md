@@ -232,6 +232,13 @@ Test on the target device with a clean install of the signed release APK.
       a new touch.
 - [ ] Start PiP; the floor applies while the PiP window is visible and clears after it
       closes.
+- [ ] Start playback without touching the screen; the floor is applied within two seconds.
+- [ ] Wait 15 s without touching the screen; the floor is still applied.
+- [ ] Enable **Try to match the video**; a 24 fps clip uses a compatible rate instead of the
+      fixed minimum.
+- [ ] With matching enabled, force a failed privileged dump; diagnostics reports `UNKNOWN`
+      instead of no video.
+- [ ] Disable video mode; the matching switch is disabled and its value is not stored.
 
 ### Wake, screen, and reboot
 

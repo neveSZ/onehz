@@ -28,7 +28,7 @@ want to understand, audit, or modify the app.
 │                 │                                                            │
 │                 ├── settings get/put/delete                                  │
 │                 ├── getevent -lt (one process per touchscreen)               │
-│                 ├── dumpsys activity / media_session / audio                 │
+│                 ├── task manager / dumpsys fallback / media / audio          │
 │                 ├── dumpsys media.resource_manager                           │
 │                 └── dumpsys deviceidle (whitelist, force-idle, unforce)      │
 └──────────────────────────────────────────────────────────────────────────────┘
@@ -218,16 +218,18 @@ loss.
 
 Per-app assignments also need foreground updates while the screen is on. The UserService
 registers a task-stack listener and reports the top package when it changes; the engine
-re-evaluates the policy and re-anchors the staircase. When the platform rejects the hidden
-listener, the engine falls back to one uncached foreground read after touch-up. There is no
-periodic foreground polling.
+re-evaluates the policy and re-anchors the staircase. The package is read through the
+privileged ActivityTaskManager binder, with `dumpsys activity activities` as fallback. When the
+platform rejects the hidden listener, the engine falls back to one uncached foreground read
+after touch-up. There is no periodic foreground polling.
 
 ## Video detection
 
-The UserService resolves the foreground package and gathers the signals selected by
-`VideoConfig` from a single direct activity dump (foreground and pinned task) plus
-`dumpsys media_session`, `ps` and the codec list, parsed in-process. The same probe reports a
-pinned/PiP task, so the engine does not run a second check.
+The UserService resolves the foreground package through the task manager and gathers the
+signals selected by `VideoConfig` from `dumpsys media_session`, `ps` and the codec list, parsed
+in-process. The activity dump remains the source for the pinned/PiP task and the foreground
+fallback. Failed dumps return `UNKNOWN` instead of a false negative, and the engine retries a
+bounded number of times while playback audio is active.
 
 1. `dumpsys media_session` — the app's session state (when MediaSession is enabled);
 2. `dumpsys media.resource_manager` — processes holding a video codec (when the codec
@@ -262,7 +264,11 @@ profile references fall back to Balanced.
 
 The result is cached for a short time in the UserService, keyed by package and config.
 When the configuration changes the engine re-probes immediately instead of waiting for
-a touch; otherwise it probes after a touch and rechecks while a video is active.
+a touch; otherwise it probes after a touch, on playback-audio transitions and on bounded
+retries. It rechecks while a video is active and reasserts the floor when a positive verdict
+stays unchanged. With **Try to match the video**, the configured minimum becomes the fallback
+and Android may select a compatible rate reported by the app; the engine does not read
+`MediaCodec` or poll SurfaceFlinger.
 
 ## AOD rate
 
@@ -341,7 +347,7 @@ level increased.
 - Shizuku missing/dead → stop control, release settings, show a warning.
 - Touch discovery failure → retry with backoff while monitoring is still wanted.
 - Task-stack listener unavailable → fall back to the touch-up foreground probe.
-- Foreground/video dumps fail twice → clear the video minimum rather than getting stuck.
+- Privileged video dumps fail → report `UNKNOWN`; clear the floor only after repeated failure.
 - No positive video signal enabled → no video, except for packages in the forced list.
 - Settings write failures → keep the pending restore marker.
 - Sleep disabled, engine stopped, or service destroyed → send `unforce`.

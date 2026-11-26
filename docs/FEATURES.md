@@ -146,8 +146,11 @@ while a video is playing.
 - a probe runs ~1.8 s after the finger lifts and a slow recheck runs every 12 s while a
   video is active;
 - the video minimum has priority over the profile while playback lasts;
-- the forced-app list is global and applies to every profile, but the rules and the minimum
-  are stored per profile.
+- **Try to match the video:** when enabled, the configured minimum becomes the fallback. If
+  the app reports the video rate, Android chooses a compatible display rate. Apps that do not
+  report a rate keep using the fixed minimum;
+- the forced-app list is global and applies to every profile, but the rules, the minimum and
+  the matching option are stored per profile.
 
 The defaults enable MediaSession, the paused-session veto, and the decoder rule; the
 media-audio rule is off. Every rule can be changed per profile in a focused detection

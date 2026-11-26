@@ -12,18 +12,21 @@ measure them.
    the vendor on every touch.
 2. **OneHZ app resume.** Reopening the app reconciles the system state and refreshes the
    foreground/video at most once every five seconds. Screen-on keeps the immediate path.
-3. **Video detection.** A privileged probe runs on touch-up (1.8 s later) and when the
-   staircase reaches its resting step. One direct activity dump feeds both the foreground
-   and the pinned/PiP task; `media_session`, `ps`, the codec list and audio are read
-   directly and parsed in-process, so a probe costs about five processes instead of eleven.
-   The privileged service caches a positive verdict for 10 s and a negative one for 800 ms;
-   the short negative window keeps the tap-to-play flow while repeated checks reuse a
-   confirmed playback.
-4. **Notification.** The service coalesces rate changes to one post per second, skips
+3. **Foreground changes.** The task-stack listener triggers a structured read through the
+   privileged ActivityTaskManager binder. No shell dump is spawned while that route works;
+   `dumpsys activity activities` remains the fallback for builds where the hidden API fails.
+4. **Video detection.** A privileged probe runs on touch-up (1.8 s later), when the staircase
+   reaches its resting step, on playback-audio transitions and on a bounded retry while audio
+   is active. `media_session`, `ps`, the codec list and audio are read directly and parsed
+   in-process. Failed dumps return `UNKNOWN` instead of a false negative. The privileged
+   service caches a positive verdict for 10 s and a negative one for 800 ms.
+   **Try to match the video** keeps the configured minimum as fallback and lets Android choose
+   a compatible rate from the reported video rate; it does not add polling or MediaCodec probes.
+5. **Notification.** The service coalesces rate changes to one post per second, skips
    identical content and bypasses the window for state changes (pause, idle, AOD, profile).
    The pin/active check ignores posts from the last three seconds so our own update is never
    mistaken for a dismissal.
-5. **UI lists.** App icons live in a 96-entry LRU; the diagnostics log reuses one formatter
+6. **UI lists.** App icons live in a 96-entry LRU; the diagnostics log reuses one formatter
    per thread, copies the list once and remembers the filtered result. Privileged reads for
    the System changes screen and the diagnostics actions run on `Dispatchers.IO`, with a
    loading state instead of a frozen frame.
