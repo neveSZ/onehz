@@ -52,7 +52,8 @@ data class VideoRules(
 data class VideoSettings(
     val enabled: Boolean = true,
     val minHz: Int = 60,
-    val rules: VideoRules = VideoRules()
+    val rules: VideoRules = VideoRules(),
+    val matchContent: Boolean = false
 )
 
 /**
