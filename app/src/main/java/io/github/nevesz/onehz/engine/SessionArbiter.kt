@@ -9,6 +9,7 @@ import io.github.nevesz.onehz.core.DisplayProfileResolver
 import io.github.nevesz.onehz.core.DisplayRates
 import io.github.nevesz.onehz.core.DisplayVendor
 import io.github.nevesz.onehz.core.OneHzPreferences
+import io.github.nevesz.onehz.core.RestoreVerifier
 import io.github.nevesz.onehz.diagnostic.Diagnostics
 import io.github.nevesz.onehz.shizuku.ShizukuGateway
 import kotlin.math.roundToInt
@@ -168,25 +169,35 @@ object SessionArbiter {
             return
         }
         val activeProfile = context?.let { DisplayProfileResolver.detect(it) } ?: profile
-        if (activeProfile != null) {
-            when (activeProfile.vendor) {
-                DisplayVendor.XIAOMI -> context?.let { restoreRateBackup(it, activeProfile) }
-                DisplayVendor.SAMSUNG -> resetToSystemDefault()
-                DisplayVendor.UNSUPPORTED -> Unit
-            }
-            if (context != null && activeProfile.supportsSamsungEcoKeys) {
-                restoreEcoKeys(context)
-            }
+        val restored = when (activeProfile?.vendor) {
+            DisplayVendor.XIAOMI -> context?.let { restoreRateBackup(it, activeProfile) } == true
+            DisplayVendor.SAMSUNG -> restoreSamsungDefaults()
+            else -> false
+        }
+        val ecoRestored = if (context != null && activeProfile?.supportsSamsungEcoKeys == true) {
+            restoreEcoKeys(context)
+        } else {
+            true
         }
         sessionOpen = false
         ecoKeysWritten = false
         lastAuditAt = 0L
+        bumpEpoch()
+        if (!restored || !ecoRestored) {
+            Diagnostics.log(
+                "arbiter",
+                "session closed with restore pending; rateRestored=$restored ecoRestored=$ecoRestored"
+            )
+            return
+        }
         context?.let {
             OneHzPreferences.clearSessionPending(it)
             OneHzPreferences.setRateBackup(it, emptyMap())
         }
-        bumpEpoch()
-        Diagnostics.log("arbiter", "session closed; ${activeProfile?.label ?: "display"} default restored")
+        Diagnostics.log(
+            "arbiter",
+            "session closed; ${activeProfile?.label ?: "display"} default restored and verified"
+        )
     }
 
     /**
@@ -204,21 +215,33 @@ object SessionArbiter {
         val activeProfile = DisplayProfileResolver.detect(context)
         profile = activeProfile
         if (!activeProfile.supported) {
-            OneHzPreferences.clearSessionPending(context)
-            OneHzPreferences.setRateBackup(context, emptyMap())
-            Diagnostics.log("arbiter", "pending restore skipped: ${activeProfile.unsupportedReason}")
+            Diagnostics.log(
+                "arbiter",
+                "pending restore kept: ${activeProfile.unsupportedReason ?: "unsupported device"}"
+            )
             return
         }
-        when (activeProfile.vendor) {
+        val restored = when (activeProfile.vendor) {
             DisplayVendor.XIAOMI -> restoreRateBackup(context, activeProfile)
-            DisplayVendor.SAMSUNG -> resetToSystemDefault()
-            DisplayVendor.UNSUPPORTED -> Unit
+            DisplayVendor.SAMSUNG -> restoreSamsungDefaults()
+            DisplayVendor.UNSUPPORTED -> false
         }
-        if (activeProfile.supportsSamsungEcoKeys) restoreEcoKeys(context)
+        val ecoRestored = if (activeProfile.supportsSamsungEcoKeys) {
+            restoreEcoKeys(context)
+        } else {
+            true
+        }
+        if (!restored || !ecoRestored) {
+            Diagnostics.log(
+                "arbiter",
+                "previous restore incomplete; rateRestored=$restored ecoRestored=$ecoRestored"
+            )
+            return
+        }
         OneHzPreferences.clearSessionPending(context)
         OneHzPreferences.setRateBackup(context, emptyMap())
         bumpEpoch()
-        Diagnostics.log("arbiter", "previous session restored (${activeProfile.label})")
+        Diagnostics.log("arbiter", "previous session restored and verified (${activeProfile.label})")
     }
 
     /**
@@ -276,10 +299,14 @@ object SessionArbiter {
      * Returns the Samsung display to the stock adaptive range instead of replaying captured
      * values, which could be our own AOD state and would pin the screen at a low rate.
      */
-    private fun resetToSystemDefault() {
-        ShizukuGateway.writeMode(KEY_MODE, MODE_ADAPTIVE)
-        ShizukuGateway.deleteSystemRate(KEY_PEAK)
-        ShizukuGateway.deleteSystemRate(KEY_MIN)
+    private fun restoreSamsungDefaults(): Boolean {
+        val modeOk = ShizukuGateway.writeMode(KEY_MODE, MODE_ADAPTIVE) &&
+            ShizukuGateway.readMode(KEY_MODE) == MODE_ADAPTIVE
+        val peakOk = ShizukuGateway.deleteSystemRate(KEY_PEAK) &&
+            ShizukuGateway.readSystemRate(KEY_PEAK).isNullOrEmpty()
+        val minOk = ShizukuGateway.deleteSystemRate(KEY_MIN) &&
+            ShizukuGateway.readSystemRate(KEY_MIN).isNullOrEmpty()
+        return modeOk && peakOk && minOk
     }
 
     /**
@@ -287,30 +314,37 @@ object SessionArbiter {
      * session predates the snapshot (or the key was absent), return to the panel ceiling so a
      * low cap can never be left behind.
      */
-    private fun restoreRateBackup(context: Context, activeProfile: DisplayProfile) {
-        val key = activeProfile.hyperOsKey ?: return
+    private fun restoreRateBackup(context: Context, activeProfile: DisplayProfile): Boolean {
+        val key = activeProfile.hyperOsKey ?: return false
         val backup = OneHzPreferences.rateBackup(context)
         if (backup.isNotEmpty()) {
             var restored = true
             for ((backupKey, value) in backup) {
-                val ok = if (value.isEmpty()) {
+                val written = if (value.isEmpty()) {
                     ShizukuGateway.deleteSecureSetting(backupKey)
                 } else {
                     ShizukuGateway.writeSecureSetting(backupKey, value)
                 }
-                if (!ok) restored = false
+                val observed = ShizukuGateway.readSecureSetting(backupKey)
+                if (!written || !RestoreVerifier.matches(value, observed)) restored = false
             }
             if (restored) {
-                OneHzPreferences.setRateBackup(context, emptyMap())
-                Diagnostics.log("arbiter", "HyperOS rate snapshot restored")
+                Diagnostics.log("arbiter", "HyperOS rate snapshot restored and verified")
             } else {
                 Diagnostics.log("arbiter", "HyperOS rate restore pending")
             }
-            return
+            return restored
         }
         val ceiling = DisplayRates.main(context).maxOrNull() ?: 120
-        ShizukuGateway.writeSecureSetting(key, ceiling.toString())
-        Diagnostics.log("arbiter", "HyperOS rate returned to panel ceiling $ceiling Hz")
+        val written = ShizukuGateway.writeSecureSetting(key, ceiling.toString())
+        val observed = ShizukuGateway.readSecureSetting(key)
+        val restored = written && RestoreVerifier.matches(ceiling.toString(), observed)
+        if (restored) {
+            Diagnostics.log("arbiter", "HyperOS rate returned to panel ceiling $ceiling Hz")
+        } else {
+            Diagnostics.log("arbiter", "HyperOS rate ceiling restore pending")
+        }
+        return restored
     }
 
     private fun writeEcoKeysOnce(context: Context) {
@@ -334,19 +368,22 @@ object SessionArbiter {
      * Restores the Samsung keys changed by [writeEcoKeysOnce]. Keep the backup when any write
      * fails so the next connection can retry instead of leaving the system modified.
      */
-    private fun restoreEcoKeys(context: Context) {
+    private fun restoreEcoKeys(context: Context): Boolean {
         val backup = OneHzPreferences.ecoGlobalBackup(context)
-        if (backup.isEmpty()) return
+        if (backup.isEmpty()) return true
         var restored = true
         for ((key, value) in backup) {
-            if (!ShizukuGateway.writeGlobalString(key, value)) restored = false
+            val written = ShizukuGateway.writeGlobalString(key, value)
+            val observed = ShizukuGateway.readGlobalString(key)
+            if (!written || !RestoreVerifier.matches(value, observed)) restored = false
         }
         if (restored) {
             OneHzPreferences.setEcoGlobalBackup(context, emptyMap())
-            Diagnostics.log("arbiter", "Samsung ECO settings restored")
+            Diagnostics.log("arbiter", "Samsung ECO settings restored and verified")
         } else {
             Diagnostics.log("arbiter", "Samsung ECO settings restore pending")
         }
+        return restored
     }
 
     private fun observedHz(context: Context): Int = try {
