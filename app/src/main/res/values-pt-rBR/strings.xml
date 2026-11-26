@@ -444,4 +444,7 @@
     <string name="diag_observed_label">Frequência</string>
     <string name="diag_hz">%1$d Hz</string>
     <string name="diag_details">Detalhes</string>
+    <string name="usage_apps_title">Apps</string>
+    <string name="usage_apps_empty">Ainda não há dados por app.</string>
+    <string name="usage_apps_partial">Apenas enquanto o listener de foreground está ativo.</string>
 </resources>

@@ -35,6 +35,8 @@ import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.repeatOnLifecycle
 import io.github.nevesz.onehz.R
+import io.github.nevesz.onehz.core.AppUsage
+import io.github.nevesz.onehz.core.AppUsageBucket
 import io.github.nevesz.onehz.core.OneHzPreferences
 import io.github.nevesz.onehz.core.RateStats
 import io.github.nevesz.onehz.core.RateStatsSummary
@@ -52,6 +54,7 @@ import io.github.nevesz.onehz.ui.home.formatSleepDuration
 import io.github.nevesz.onehz.ui.home.formatSleepRate
 import io.github.nevesz.onehz.ui.icons.AppIcons
 import io.github.nevesz.onehz.ui.profile.profileLabel
+import io.github.nevesz.onehz.shizuku.ShizukuGateway
 import kotlinx.coroutines.delay
 
 @Composable
@@ -83,6 +86,7 @@ fun UsageScreen(
     val now = remember(dataVersion, refresh) { System.currentTimeMillis() }
     val today = remember(dataVersion, refresh) { RateStats.summary(context, 1) }
     val week = remember(dataVersion, refresh) { RateStats.summary(context, 7) }
+    val appUsage = remember(dataVersion, refresh) { AppUsage.summary(context, 7) }
     val records = remember(dataVersion, refresh) { SleepPreferences.records(context) }
     val sleepUsage = remember(records, now) { SleepLedger.usage(records, now) }
     val lastRest = remember(records, now) { SleepLedger.lastRest(records, now) }
@@ -161,6 +165,12 @@ fun UsageScreen(
                     onDetails = { showSleepDetails = true }
                 )
             }
+            item {
+                AppUsageCard(
+                    usage = appUsage,
+                    partial = !ShizukuGateway.foregroundMonitorActive
+                )
+            }
         }
     }
 
@@ -170,6 +180,40 @@ fun UsageScreen(
             now = now,
             onDismiss = { showSleepDetails = false }
         )
+    }
+}
+
+@Composable
+private fun AppUsageCard(usage: List<AppUsageBucket>, partial: Boolean) {
+    OneHzCard {
+        Text(
+            text = stringResource(R.string.usage_apps_title),
+            style = MaterialTheme.typography.titleMedium,
+            fontWeight = FontWeight.SemiBold
+        )
+        Spacer(Modifier.height(8.dp))
+        if (partial) {
+            Text(
+                text = stringResource(R.string.usage_apps_partial),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+            Spacer(Modifier.height(4.dp))
+        }
+        if (usage.isEmpty()) {
+            Text(
+                text = stringResource(R.string.usage_apps_empty),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+        } else {
+            usage.take(5).forEach { bucket ->
+                MetricRow(
+                    label = bucket.packageName,
+                    value = formatSleepDuration(bucket.durationMs)
+                )
+            }
+        }
     }
 }
 

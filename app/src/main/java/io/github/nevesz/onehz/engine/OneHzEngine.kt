@@ -14,6 +14,7 @@ import io.github.nevesz.onehz.core.OneHzPreferences
 import io.github.nevesz.onehz.core.RateMode
 import io.github.nevesz.onehz.core.RateStats
 import io.github.nevesz.onehz.core.ActivationRulesLogic
+import io.github.nevesz.onehz.core.AppUsage
 import io.github.nevesz.onehz.core.ActivationSchedule
 import io.github.nevesz.onehz.core.ActivationRulesStore
 import io.github.nevesz.onehz.core.BatteryGuard
@@ -239,6 +240,7 @@ object OneHzEngine {
             appContext?.let { ctx -> runCatching { ctx.unregisterReceiver(receiver) } }
         }
         batteryReceiver = null
+        appContext?.let { AppUsage.flush(it) }
         appContext?.let { RateObserver.stop(it) }
         SessionArbiter.release(appContext)
         ShizukuGateway.stopForegroundMonitoring()
@@ -368,7 +370,10 @@ object OneHzEngine {
      * SCREEN_OFF means "screen off / AOD"; SCREEN_ON and USER_PRESENT resume normal control.
      * Refresh-rate changes never reach this method.
      */
-    fun setScreenOff(value: Boolean) = handler.post { applyScreenState(value, fromBroadcast = true) }
+    fun setScreenOff(value: Boolean) = handler.post {
+        if (value) appContext?.let { AppUsage.flush(it) }
+        applyScreenState(value, fromBroadcast = true)
+    }
 
     private fun applyScreenState(value: Boolean, fromBroadcast: Boolean) {
         val changed = value != screenOff
@@ -793,6 +798,7 @@ object OneHzEngine {
         val changed = packageName != foregroundPackage
         foregroundPackage = packageName
         Diagnostics.foregroundPackage.value = packageName
+        if (started && !screenOff) appContext?.let { AppUsage.noteForeground(it, packageName) }
         if (!changed) return
         if (videoActive && packageName != videoPackage) {
             clearVideoState("foreground:$source")

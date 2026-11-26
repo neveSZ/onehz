@@ -444,4 +444,7 @@
     <string name="diag_observed_label">Frecuencia</string>
     <string name="diag_hz">%1$d Hz</string>
     <string name="diag_details">Detalles</string>
+    <string name="usage_apps_title">Apps</string>
+    <string name="usage_apps_empty">Aún no hay datos por aplicación.</string>
+    <string name="usage_apps_partial">Solo mientras el escucha de primer plano está activo.</string>
 </resources>

@@ -364,9 +364,10 @@ atualizar. Sem dados, mostra um único estado vazio; quando o OneHZ está deslig
 estado oferece **Ativar OneHZ**.
 
 Os dados de taxa vêm só de transições do motor, ficam locais em buckets diários e são
-apagados após 30 dias. Nada é enviado e não há atribuição por app, que exigiria consultar
-o app em primeiro plano o tempo todo. Os números de Doze são os mesmos registros locais da
-tela Sono.
+apagados após 30 dias. Nada é enviado. A atribuição por app usa apenas as mudanças de
+foreground que o motor já recebe — listener de task-stack ou sonda após o toque — sem
+polling e sem `PACKAGE_USAGE_STATS`. Quando o listener não está ativo, a tela marca os
+dados por app como parciais. Os números de Doze são os mesmos registros locais da tela Sono.
 
 ## 20. Regras de ativação
 
