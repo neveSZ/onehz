@@ -754,6 +754,7 @@ class OneHzUserService : IOneHzService.Stub() {
         var process: Process? = null
         var timeoutTask: java.util.concurrent.ScheduledFuture<*>? = null
         val timedOut = java.util.concurrent.atomic.AtomicBoolean(false)
+        val startedAt = SystemClock.elapsedRealtime()
         return try {
             commandCount.incrementAndGet()
             val started = ProcessBuilder(*command).redirectErrorStream(true).start()
@@ -780,12 +781,34 @@ class OneHzUserService : IOneHzService.Stub() {
                     total += read
                 }
             }
-            if (total >= maxBytes && started.isAlive) started.destroyForcibly()
+            val truncated = total >= maxBytes && started.isAlive
+            if (truncated) started.destroyForcibly()
             val done = started.waitFor(2, TimeUnit.SECONDS)
             val success = done && !timedOut.get() && started.exitValue() == 0
-            CommandResult(success, output.toString(Charsets.UTF_8.name()))
+            val result = CommandResult(
+                success = success,
+                output = output.toString(Charsets.UTF_8.name()),
+                elapsedMs = SystemClock.elapsedRealtime() - startedAt,
+                timedOut = timedOut.get(),
+                truncated = truncated
+            )
+            if (!success || truncated) {
+                Log.w(
+                    TAG,
+                    "command failed binary=${command.firstOrNull()} " +
+                        "success=$success timeout=${result.timedOut} truncated=$truncated " +
+                        "bytes=$total in=${result.elapsedMs}ms"
+                )
+            }
+            result
         } catch (t: Throwable) {
-            CommandResult(false, "")
+            Log.w(TAG, "command exception binary=${command.firstOrNull()}: ${t.message}")
+            CommandResult(
+                success = false,
+                output = "",
+                elapsedMs = SystemClock.elapsedRealtime() - startedAt,
+                timedOut = timedOut.get()
+            )
         } finally {
             timeoutTask?.cancel(false)
             process?.destroySafely()
@@ -814,7 +837,13 @@ class OneHzUserService : IOneHzService.Stub() {
         val parser = MtTouchParser()
     }
 
-    private data class CommandResult(val success: Boolean, val output: String)
+    private data class CommandResult(
+        val success: Boolean,
+        val output: String,
+        val elapsedMs: Long = 0L,
+        val timedOut: Boolean = false,
+        val truncated: Boolean = false
+    )
 
     private companion object {
         const val TAG = "OneHzForeground"

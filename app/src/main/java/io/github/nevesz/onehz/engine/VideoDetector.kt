@@ -2,8 +2,10 @@ package io.github.nevesz.onehz.engine
 
 import android.os.Handler
 import android.os.HandlerThread
+import android.os.SystemClock
 import io.github.nevesz.onehz.core.VideoConfig
 import io.github.nevesz.onehz.core.VideoSignals
+import io.github.nevesz.onehz.diagnostic.Diagnostics
 import io.github.nevesz.onehz.shizuku.ShizukuGateway
 import java.util.concurrent.atomic.AtomicBoolean
 
@@ -41,10 +43,23 @@ object VideoDetector {
         while (true) {
             val request = pending ?: break
             pending = null
+            val startedAt = SystemClock.elapsedRealtime()
+            val expected = request.expectedPackage ?: "-"
+            Diagnostics.log(
+                "video",
+                "probe start reason=${request.reason} token=${request.token} expected=$expected"
+            )
             val verdict = runCatching { ShizukuGateway.videoPlayback(request.config) }
                 .getOrElse {
                     VideoSignals.Verdict(VideoSignals.Source.UNKNOWN, null, "probe-error")
                 }
+            val detail = verdict.detail ?: "-"
+            val elapsed = SystemClock.elapsedRealtime() - startedAt
+            Diagnostics.log(
+                "video",
+                "probe done reason=${request.reason} token=${request.token} " +
+                    "verdict=${verdict.source.name.lowercase()} detail=$detail in=${elapsed}ms"
+            )
             runCatching { request.onResult(verdict, request) }
         }
         busy.set(false)

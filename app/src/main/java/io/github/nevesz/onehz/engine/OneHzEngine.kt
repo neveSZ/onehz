@@ -164,6 +164,7 @@ object OneHzEngine {
         if (!started || screenOff || !videoActive) return@Runnable
         val ctx = appContext ?: return@Runnable
         if (isDown || timersPending) {
+            Diagnostics.log("video", "recheck skipped (interaction pending)")
             scheduleVideoRecheck()
             return@Runnable
         }
@@ -805,6 +806,8 @@ object OneHzEngine {
             OneHzPreferences.forcedVideoPackages(ctx)
         )
         val expected = foregroundPackage
+        val expectedLabel = expected ?: "-"
+        Diagnostics.log("video", "request reason=$reason token=$token expected=$expectedLabel")
         VideoDetector.request(
             VideoDetector.Request(config, reason, token, expected) { verdict, request ->
                 handler.post { applyVideoVerdict(verdict, request) }
@@ -813,10 +816,18 @@ object OneHzEngine {
     }
 
     private fun applyVideoVerdict(verdict: VideoSignals.Verdict, request: VideoDetector.Request) {
-        if (!started || screenOff) return
-        if (request.token != videoToken) return
+        if (!started || screenOff) {
+            val reason = if (screenOff) "screen-off" else "stopped"
+            Diagnostics.log("video", "discard reason=$reason token=${request.token}")
+            return
+        }
+        if (request.token != videoToken) {
+            Diagnostics.log("video", "discard reason=token token=${request.token}")
+            return
+        }
         if (request.expectedPackage != null && foregroundPackage != request.expectedPackage) {
             // The user changed apps while the probe was running; a newer request covers it.
+            Diagnostics.log("video", "discard reason=foreground token=${request.token}")
             return
         }
 
