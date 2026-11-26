@@ -123,6 +123,11 @@ class OneHzUserService : IOneHzService.Stub() {
     @Volatile
     private var lastForegroundNotified: String? = null
 
+    @Volatile
+    private var foregroundFromTaskManager = false
+
+    private val taskResolver = TaskManagerForegroundResolver()
+
     private val foregroundDeath = IBinder.DeathRecipient {
         stopForegroundMonitoring()
     }
@@ -132,6 +137,12 @@ class OneHzUserService : IOneHzService.Stub() {
     override fun foregroundPackageFresh(): String = queryForeground(force = true)
 
     private fun queryForeground(force: Boolean): String {
+        val structured = taskResolver.topPackage()
+        if (!structured.isNullOrBlank()) {
+            foregroundFromTaskManager = true
+            return structured
+        }
+        foregroundFromTaskManager = false
         return parseForeground(activityDump(force)) ?: ""
     }
 
@@ -727,9 +738,14 @@ class OneHzUserService : IOneHzService.Stub() {
         return "mode=$mode · peak=$peak · min=$min"
     }
 
-    override fun serviceStats(): String =
-        "commands=${commandCount.get()} · monitors=${monitors.size} · " +
-            "foreground=${if (foregroundCallback != null) "listener" else "off"}"
+    override fun serviceStats(): String {
+        val source = when {
+            foregroundCallback == null -> "off"
+            foregroundFromTaskManager -> "task-manager"
+            else -> "dump-fallback"
+        }
+        return "commands=${commandCount.get()} · monitors=${monitors.size} · foreground=$source"
+    }
 
     override fun registerClient(client: IBinder?) {
         if (client == null || client === clientBinder) return
