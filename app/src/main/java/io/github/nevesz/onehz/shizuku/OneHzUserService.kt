@@ -133,7 +133,56 @@ class OneHzUserService : IOneHzService.Stub() {
     override fun foregroundPackageFresh(): String = queryForeground(force = true)
 
     private fun queryForeground(force: Boolean): String {
+        topPackageFromTaskManager()?.let { return it }
         return parseForeground(activityDump(force)) ?: ""
+    }
+
+    /**
+     * Reads the top task through the ActivityTaskManager binder. The shell has
+     * REAL_GET_TASKS/MANAGE_ACTIVITY_TASKS, so this avoids a `dumpsys` process per foreground
+     * change. ABI differences are handled by trying the known getTasks signatures; any failure
+     * falls back to the existing dump parser.
+     */
+    private fun topPackageFromTaskManager(): String? {
+        val manager = runCatching {
+            Class.forName("android.app.ActivityTaskManager")
+                .getMethod("getService")
+                .invoke(null)
+        }.getOrNull() ?: return null
+        val methods = runCatching {
+            manager.javaClass.methods.filter { it.name == "getTasks" }
+        }.getOrDefault(emptyList())
+        for (method in methods.sortedByDescending { it.parameterCount }) {
+            val args = when (method.parameterCount) {
+                4 -> arrayOf<Any?>(1, false, false, 0)
+                3 -> arrayOf<Any?>(1, false, 0)
+                else -> continue
+            }
+            val result = runCatching { method.invoke(manager, *args) }.getOrNull() ?: continue
+            val tasks = runCatching {
+                val getList = result.javaClass.methods.firstOrNull {
+                    it.name == "getList" && it.parameterCount == 0
+                }
+                (getList?.invoke(result) as? List<*>) ?: (result as? List<*>)
+            }.getOrNull() ?: continue
+            val task = tasks.firstOrNull() ?: continue
+            val component = runCatching {
+                val accessor = task.javaClass.methods.firstOrNull {
+                    it.name == "getTopActivity" && it.parameterCount == 0
+                } ?: task.javaClass.getField("topActivity")
+                when (accessor) {
+                    is java.lang.reflect.Method -> accessor.invoke(task)
+                    is java.lang.reflect.Field -> accessor.get(task)
+                    else -> null
+                }
+            }.getOrNull()
+            val pkg = component?.let {
+                runCatching { it.javaClass.getMethod("getPackageName").invoke(it) as? String }
+                    .getOrNull()
+            }
+            if (!pkg.isNullOrBlank() && PACKAGE_NAME.matches(pkg)) return pkg
+        }
+        return null
     }
 
     /**
