@@ -1,6 +1,21 @@
 # Testing
 
-## Automated checks
+## Local reliability checks
+
+The reliability branch adds these checks before any device validation:
+
+- restore markers are cleared only after every captured setting is read back;
+- requested, applied and observed rates are reported separately;
+- physical display mode callbacks are deduplicated by mode id and rate;
+- deep and light Doze requests are verified against their own idle state;
+- the Sleep pause expires through one scheduled callback, with no alarm or polling;
+- activation rules react to battery, charging and the next time-window boundary without polling;
+- the privileged service restores settings it wrote when its client dies and exposes an
+  opportunistic readiness probe;
+- backups include the Samsung AOD night schedule and imports roll back on failure;
+- the AOSP route is selected only after a privileged capability probe;
+- foreground lookup prefers an ActivityTaskManager binder query and keeps the dump fallback;
+- per-app usage is accumulated from foreground transitions already delivered to the engine.
 
 ```powershell
 .\gradlew.bat testDebugUnitTest
@@ -414,3 +429,26 @@ Samsung (AOD rate):
 | POCO X7 Pro (`2412DPC0AG`, `rodin`) | 16 / API 36 | HyperOS 3.0 (`OS3.0.304.0.WOJMIXM`) | `BP2A.250605.031.A3` | Tested |
 
 Other devices are **untested**. Report results with the bug report template.
+
+## Reliability branch device sequence
+
+Device validation is deferred until a compatible signed build is available. The POCO X7 Pro
+is validated first; the Galaxy S25+ is left untouched until explicitly authorized.
+
+1. Install the compatible build once.
+2. Capture baseline CPU, wake locks, alarms, cold start and display-mode output.
+3. Confirm `requested`, `applied` and `observed` rates agree on a normal touch cycle.
+4. Force a rate divergence with an app that chooses its own rate; confirm the diagnostic
+   reports the mismatch without a write loop.
+5. Force-stop the app during an active session and reopen it; confirm the pending restore
+   completes and no key is left behind.
+6. Kill the Shizuku server and reconnect; confirm the readiness probe fails closed.
+7. Test deep and light Sleep separately; a light idle state must not confirm a deep request.
+8. Pause Sleep, wait for expiry, and confirm the next screen-off re-evaluates the guards.
+9. Change battery level and charger state without touching the screen; confirm the activation
+   rule updates.
+10. Import a backup with the AOD night schedule and confirm the night brightness target.
+11. Confirm foreground changes come from the binder query and the Usage screen shows per-app
+    time, marked partial when the listener is inactive.
+12. Repeat CPU, wake lock, alarm, cold start and process-count checks; no new wake lock,
+    recurring alarm or hot-path process is accepted.
