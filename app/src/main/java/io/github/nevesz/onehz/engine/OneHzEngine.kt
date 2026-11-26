@@ -15,6 +15,8 @@ import io.github.nevesz.onehz.core.RateStats
 import io.github.nevesz.onehz.core.ActivationRulesLogic
 import io.github.nevesz.onehz.core.ActivationRulesStore
 import io.github.nevesz.onehz.core.BatteryGuard
+import io.github.nevesz.onehz.core.DisplayRates
+import io.github.nevesz.onehz.core.VideoContentFloor
 import java.util.Calendar
 import io.github.nevesz.onehz.core.TierStep
 import io.github.nevesz.onehz.core.VideoRetryPolicy
@@ -656,11 +658,18 @@ object OneHzEngine {
                     return
                 }
                 val videoApplied = videoActive && !screenOff && videoSettings.enabled
+                val matchContent = videoApplied && videoSettings.matchContent
+                val effectiveFloor = if (matchContent) {
+                    VideoContentFloor.choose(videoSettings.minHz, DisplayRates.main(ctx))
+                } else {
+                    videoSettings.minHz
+                }
                 val hz = if (videoApplied) {
-                    VideoSignals.floorHz(baseHz, videoSettings.minHz)
+                    VideoSignals.floorHz(baseHz, effectiveFloor)
                 } else {
                     baseHz
                 }
+                val peakHz = if (matchContent) policy.profile.steps.first().hz else null
                 if (screenOff) timersPending = false
 
                 Diagnostics.idleReason.value = null
@@ -675,7 +684,11 @@ object OneHzEngine {
                     index == policy.profile.steps.lastIndex -> "LOW"
                     else -> "MID"
                 }
-                val layer = if (videoApplied) "${policy.layer}·video" else policy.layer
+                val layer = when {
+                    !videoApplied -> policy.layer
+                    matchContent -> "${policy.layer}·video-match"
+                    else -> "${policy.layer}·video"
+                }
                 Diagnostics.activeTier.value = if (screenOff) {
                     "AOD (${hz} Hz)"
                 } else {
@@ -699,7 +712,7 @@ object OneHzEngine {
                 )
                 SessionArbiter.apply(
                     ctx,
-                    TierRequest(hz, index, policy.profile.steps.size, layer),
+                    TierRequest(hz, index, policy.profile.steps.size, layer, peakHz),
                     screenOff,
                     ecoActive
                 )

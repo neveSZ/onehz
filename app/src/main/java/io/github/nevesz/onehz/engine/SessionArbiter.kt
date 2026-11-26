@@ -85,10 +85,12 @@ object SessionArbiter {
             DisplayVendor.UNSUPPORTED -> "blocked"
         }
         Diagnostics.controlMethod.value = route
+        val peakLabel = if (request.peakHz != null) " peak=${request.peakHz}" else ""
+        val observedLabel = if (observed > 0) "$observed Hz" else "?"
         Diagnostics.lastWrite.value = if (wrote) {
-            "$route · ${request.hz} Hz requested · observed ${if (observed > 0) "$observed Hz" else "?"} · ${request.source}"
+            "$route · ${request.hz} Hz requested$peakLabel · observed $observedLabel · ${request.source}"
         } else {
-            "no change (dedupe) · ${request.hz} Hz · ${request.source}"
+            "no change (dedupe) · ${request.hz} Hz$peakLabel · ${request.source}"
         }
         if (wrote) {
             Diagnostics.log(
@@ -104,7 +106,7 @@ object SessionArbiter {
         screenOff: Boolean,
         ecoActive: Boolean
     ): Boolean {
-        val peak = request.hz.toFloat()
+        val peak = (request.peakHz ?: request.hz).toFloat()
         var wrote = false
 
         if (appliedMode != MODE_ADAPTIVE) {
