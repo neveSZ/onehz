@@ -2,6 +2,7 @@ package io.github.nevesz.onehz.core.backup
 
 import io.github.nevesz.onehz.core.ActivationRules
 import io.github.nevesz.onehz.core.ActivationRulesCodec
+import io.github.nevesz.onehz.core.AodBrightnessMath
 import io.github.nevesz.onehz.core.SleepWindow
 import io.github.nevesz.onehz.core.profile.ProfileCodec
 import io.github.nevesz.onehz.core.profile.ProfileState
@@ -31,6 +32,10 @@ data class BackupData(
     val aodBrightnessPct: Int,
     val aodBrightnessMinPct: Int,
     val aodBrightnessMaxPct: Int,
+    val aodScheduleEnabled: Boolean = false,
+    val aodScheduleStartMinute: Int = 22 * 60,
+    val aodScheduleEndMinute: Int = 7 * 60,
+    val aodSchedulePct: Int = 15,
     val forcedVideoPackages: Set<String>,
     /** Null means the file was created before Sleep settings were part of the backup. */
     val sleep: SleepBackup? = null,
@@ -60,6 +65,10 @@ object BackupCodec {
             put("aodBrightnessPct", data.aodBrightnessPct)
             put("aodBrightnessMinPct", data.aodBrightnessMinPct)
             put("aodBrightnessMaxPct", data.aodBrightnessMaxPct)
+            put("aodScheduleEnabled", data.aodScheduleEnabled)
+            put("aodScheduleStartMinute", data.aodScheduleStartMinute)
+            put("aodScheduleEndMinute", data.aodScheduleEndMinute)
+            put("aodSchedulePct", data.aodSchedulePct)
             put("forcedVideoPackages", JSONArray(data.forcedVideoPackages.sorted()))
         })
         data.sleep?.let { sleep ->
@@ -152,6 +161,13 @@ object BackupCodec {
                 aodBrightnessPct = settings.optInt("aodBrightnessPct", 10).coerceIn(1, 100),
                 aodBrightnessMinPct = settings.optInt("aodBrightnessMinPct", 5).coerceIn(1, 99),
                 aodBrightnessMaxPct = settings.optInt("aodBrightnessMaxPct", 30).coerceIn(2, 100),
+                aodScheduleEnabled = settings.optBoolean("aodScheduleEnabled", false),
+                aodScheduleStartMinute = settings.optInt("aodScheduleStartMinute", 22 * 60)
+                    .coerceIn(0, SleepWindow.MINUTES_PER_DAY - 1),
+                aodScheduleEndMinute = settings.optInt("aodScheduleEndMinute", 7 * 60)
+                    .coerceIn(0, SleepWindow.MINUTES_PER_DAY - 1),
+                aodSchedulePct = settings.optInt("aodSchedulePct", 15)
+                    .coerceIn(AodBrightnessMath.MIN_PCT, AodBrightnessMath.MAX_PCT),
                 forcedVideoPackages = forced,
                 sleep = sleep,
                 rules = root.optJSONObject("rules")?.let {

@@ -3,6 +3,7 @@ package io.github.nevesz.onehz.core.backup
 import android.content.Context
 import android.net.Uri
 import io.github.nevesz.onehz.BuildConfig
+import io.github.nevesz.onehz.core.ActivationRules
 import io.github.nevesz.onehz.core.ActivationRulesStore
 import io.github.nevesz.onehz.core.OneHzPreferences
 import io.github.nevesz.onehz.core.SleepPreferences
@@ -45,6 +46,10 @@ object BackupManager {
             aodBrightnessPct = OneHzPreferences.aodBrightnessPct(context),
             aodBrightnessMinPct = OneHzPreferences.aodBrightnessMinPct(context),
             aodBrightnessMaxPct = OneHzPreferences.aodBrightnessMaxPct(context),
+            aodScheduleEnabled = OneHzPreferences.aodScheduleEnabled(context),
+            aodScheduleStartMinute = OneHzPreferences.aodScheduleStart(context),
+            aodScheduleEndMinute = OneHzPreferences.aodScheduleEnd(context),
+            aodSchedulePct = OneHzPreferences.aodSchedulePct(context),
             forcedVideoPackages = OneHzPreferences.forcedVideoPackages(context),
             rules = ActivationRulesStore.get(context),
             sleep = SleepBackup(
@@ -76,6 +81,7 @@ object BackupManager {
             ?: return ImportResult(false, error = "invalid-backup")
         val rates = ProfileDefaults.normalizedRates(panelRates)
         val defaults = ProfileDefaults.forRates(rates).associateBy { it.kind }
+        val snapshot = snapshotCurrent(context, panelRates)
         var adapted = 0
 
         val profiles = mutableListOf<DeviceProfile>()
@@ -126,44 +132,56 @@ object BackupManager {
             assignments = assignments.distinctBy { it.packageName },
             autoEconomyOnBatterySaver = data.state.autoEconomyOnBatterySaver
         )
-        ProfileStore.save(context, state)
+        try {
+            ProfileStore.save(context, state)
 
-        data.rules?.let { rules ->
-            ActivationRulesStore.set(
-                context,
-                rules.copy(
-                    lowBatteryProfileId = rules.lowBatteryProfileId?.takeIf { it in validIds },
-                    chargingProfileId = rules.chargingProfileId?.takeIf { it in validIds },
-                    windowProfileId = rules.windowProfileId?.takeIf { it in validIds }
+            data.rules?.let { rules ->
+                ActivationRulesStore.set(
+                    context,
+                    rules.copy(
+                        lowBatteryProfileId = rules.lowBatteryProfileId?.takeIf { it in validIds },
+                        chargingProfileId = rules.chargingProfileId?.takeIf { it in validIds },
+                        windowProfileId = rules.windowProfileId?.takeIf { it in validIds }
+                    )
                 )
-            )
-        }
+            }
 
-        OneHzPreferences.setEnabled(context, data.enabled)
-        OneHzPreferences.setAodSettings(
-            context,
-            master = data.aodMasterEnabled,
-            rate = data.aodRateEnabled,
-            brightness = data.aodBrightnessEnabled
-        )
-        OneHzPreferences.setAodBrightnessPct(context, data.aodBrightnessPct)
-        OneHzPreferences.setAodBrightnessBand(
-            context,
-            data.aodBrightnessMinPct,
-            data.aodBrightnessMaxPct
-        )
-        OneHzPreferences.setForcedVideoPackages(context, data.forcedVideoPackages)
-        data.sleep?.let { sleep ->
-            SleepPreferences.setEnabled(context, sleep.enabled)
-            SleepPreferences.setDeep(context, sleep.deep)
-            SleepPreferences.setDozeWhileCharging(context, sleep.dozeWhileCharging)
-            SleepPreferences.setDozeWithMusic(context, sleep.dozeWithMusic)
-            SleepPreferences.setWindowEnabled(context, sleep.windowEnabled)
-            SleepPreferences.setWindow(
+            OneHzPreferences.setEnabled(context, data.enabled)
+            OneHzPreferences.setAodSettings(
                 context,
-                sleep.windowStartMinute,
-                sleep.windowEndMinute
+                master = data.aodMasterEnabled,
+                rate = data.aodRateEnabled,
+                brightness = data.aodBrightnessEnabled
             )
+            OneHzPreferences.setAodBrightnessPct(context, data.aodBrightnessPct)
+            OneHzPreferences.setAodBrightnessBand(
+                context,
+                data.aodBrightnessMinPct,
+                data.aodBrightnessMaxPct
+            )
+            OneHzPreferences.setAodScheduleEnabled(context, data.aodScheduleEnabled)
+            OneHzPreferences.setAodScheduleWindow(
+                context,
+                data.aodScheduleStartMinute,
+                data.aodScheduleEndMinute
+            )
+            OneHzPreferences.setAodSchedulePct(context, data.aodSchedulePct)
+            OneHzPreferences.setForcedVideoPackages(context, data.forcedVideoPackages)
+            data.sleep?.let { sleep ->
+                SleepPreferences.setEnabled(context, sleep.enabled)
+                SleepPreferences.setDeep(context, sleep.deep)
+                SleepPreferences.setDozeWhileCharging(context, sleep.dozeWhileCharging)
+                SleepPreferences.setDozeWithMusic(context, sleep.dozeWithMusic)
+                SleepPreferences.setWindowEnabled(context, sleep.windowEnabled)
+                SleepPreferences.setWindow(
+                    context,
+                    sleep.windowStartMinute,
+                    sleep.windowEndMinute
+                )
+            }
+        } catch (t: Throwable) {
+            restoreSnapshot(context, snapshot)
+            return ImportResult(false, error = "import-failed")
         }
 
         return ImportResult(
@@ -173,6 +191,87 @@ object BackupManager {
             adapted = adapted,
             missingAssignments = missingAssignments,
             sleepIncluded = data.sleep != null
+        )
+    }
+
+    private data class CurrentSnapshot(
+        val state: io.github.nevesz.onehz.core.profile.ProfileState,
+        val rules: ActivationRules,
+        val enabled: Boolean,
+        val aodMasterEnabled: Boolean,
+        val aodRateEnabled: Boolean,
+        val aodBrightnessEnabled: Boolean,
+        val aodBrightnessPct: Int,
+        val aodBrightnessMinPct: Int,
+        val aodBrightnessMaxPct: Int,
+        val aodScheduleEnabled: Boolean,
+        val aodScheduleStartMinute: Int,
+        val aodScheduleEndMinute: Int,
+        val aodSchedulePct: Int,
+        val forcedVideoPackages: Set<String>,
+        val sleep: SleepBackup
+    )
+
+    private fun snapshotCurrent(context: Context, panelRates: List<Int>): CurrentSnapshot =
+        CurrentSnapshot(
+            state = ProfileStore.state(context, panelRates),
+            rules = ActivationRulesStore.get(context),
+            enabled = OneHzPreferences.isEnabled(context),
+            aodMasterEnabled = OneHzPreferences.aodMasterEnabled(context),
+            aodRateEnabled = OneHzPreferences.aodRateEnabled(context),
+            aodBrightnessEnabled = OneHzPreferences.aodBrightnessEnabled(context),
+            aodBrightnessPct = OneHzPreferences.aodBrightnessPct(context),
+            aodBrightnessMinPct = OneHzPreferences.aodBrightnessMinPct(context),
+            aodBrightnessMaxPct = OneHzPreferences.aodBrightnessMaxPct(context),
+            aodScheduleEnabled = OneHzPreferences.aodScheduleEnabled(context),
+            aodScheduleStartMinute = OneHzPreferences.aodScheduleStart(context),
+            aodScheduleEndMinute = OneHzPreferences.aodScheduleEnd(context),
+            aodSchedulePct = OneHzPreferences.aodSchedulePct(context),
+            forcedVideoPackages = OneHzPreferences.forcedVideoPackages(context),
+            sleep = SleepBackup(
+                enabled = SleepPreferences.enabled(context),
+                deep = SleepPreferences.deep(context),
+                dozeWhileCharging = SleepPreferences.dozeWhileCharging(context),
+                dozeWithMusic = SleepPreferences.dozeWithMusic(context),
+                windowEnabled = SleepPreferences.windowEnabled(context),
+                windowStartMinute = SleepPreferences.window(context).startMinute,
+                windowEndMinute = SleepPreferences.window(context).endMinute
+            )
+        )
+
+    private fun restoreSnapshot(context: Context, snapshot: CurrentSnapshot) {
+        ProfileStore.save(context, snapshot.state)
+        ActivationRulesStore.set(context, snapshot.rules)
+        OneHzPreferences.setEnabled(context, snapshot.enabled)
+        OneHzPreferences.setAodSettings(
+            context,
+            snapshot.aodMasterEnabled,
+            snapshot.aodRateEnabled,
+            snapshot.aodBrightnessEnabled
+        )
+        OneHzPreferences.setAodBrightnessPct(context, snapshot.aodBrightnessPct)
+        OneHzPreferences.setAodBrightnessBand(
+            context,
+            snapshot.aodBrightnessMinPct,
+            snapshot.aodBrightnessMaxPct
+        )
+        OneHzPreferences.setAodScheduleEnabled(context, snapshot.aodScheduleEnabled)
+        OneHzPreferences.setAodScheduleWindow(
+            context,
+            snapshot.aodScheduleStartMinute,
+            snapshot.aodScheduleEndMinute
+        )
+        OneHzPreferences.setAodSchedulePct(context, snapshot.aodSchedulePct)
+        OneHzPreferences.setForcedVideoPackages(context, snapshot.forcedVideoPackages)
+        SleepPreferences.setEnabled(context, snapshot.sleep.enabled)
+        SleepPreferences.setDeep(context, snapshot.sleep.deep)
+        SleepPreferences.setDozeWhileCharging(context, snapshot.sleep.dozeWhileCharging)
+        SleepPreferences.setDozeWithMusic(context, snapshot.sleep.dozeWithMusic)
+        SleepPreferences.setWindowEnabled(context, snapshot.sleep.windowEnabled)
+        SleepPreferences.setWindow(
+            context,
+            snapshot.sleep.windowStartMinute,
+            snapshot.sleep.windowEndMinute
         )
     }
 

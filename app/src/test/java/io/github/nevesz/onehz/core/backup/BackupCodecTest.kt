@@ -30,6 +30,10 @@ class BackupCodecTest {
         aodBrightnessPct = 12,
         aodBrightnessMinPct = 6,
         aodBrightnessMaxPct = 25,
+        aodScheduleEnabled = true,
+        aodScheduleStartMinute = 22 * 60,
+        aodScheduleEndMinute = 6 * 60,
+        aodSchedulePct = 18,
         forcedVideoPackages = setOf("com.example.video"),
         sleep = SleepBackup(
             enabled = true,
@@ -59,6 +63,24 @@ class BackupCodecTest {
     fun `round trip preserves profiles settings and assignments`() {
         val decoded = BackupCodec.decode(BackupCodec.encode(data))
         assertEquals(data, decoded)
+    }
+
+    @Test
+    fun `older backup without aod schedule keeps defaults`() {
+        val json = JSONObject(BackupCodec.encode(data))
+        val settings = json.getJSONObject("settings")
+        settings.remove("aodScheduleEnabled")
+        settings.remove("aodScheduleStartMinute")
+        settings.remove("aodScheduleEndMinute")
+        settings.remove("aodSchedulePct")
+
+        val decoded = BackupCodec.decode(json.toString())
+
+        assertNotNull(decoded)
+        assertEquals(false, decoded?.aodScheduleEnabled)
+        assertEquals(22 * 60, decoded?.aodScheduleStartMinute)
+        assertEquals(7 * 60, decoded?.aodScheduleEndMinute)
+        assertEquals(15, decoded?.aodSchedulePct)
     }
 
     @Test

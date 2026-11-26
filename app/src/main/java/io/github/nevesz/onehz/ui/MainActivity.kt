@@ -281,10 +281,12 @@ private fun OneHzShell(
                     importResult = result
                     dataVersion++
                     if (OneHzPreferences.isEnabled(context)) {
+                        OneHzKeepAliveService.start(context)
                         OneHzEngine.start(context)
                         OneHzEngine.reapply()
                     } else {
-                        OneHzEngine.reapply()
+                        OneHzEngine.stop()
+                        OneHzKeepAliveService.stop(context)
                     }
                     DozeController.onPrefsChanged()
                 }
