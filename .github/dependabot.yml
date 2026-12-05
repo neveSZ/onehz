@@ -11,6 +11,10 @@ updates:
     groups:
       gradle-minor-patch:
         update-types: ["minor", "patch"]
+    # CodeQL's Kotlin extractor supports versions below 2.4.30.
+    ignore:
+      - dependency-name: "org.jetbrains.kotlin.plugin.compose"
+        versions: [">= 2.4.30"]
 
   - package-ecosystem: github-actions
     directory: "/"
