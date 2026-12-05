@@ -8,17 +8,17 @@ Recursos
 * Atribuições por app que seguem um perfil salvo, fixam uma taxa ou devolvem o controle ao sistema.
 * Regras de ativação por bateria baixa, carregador e janela de horário, cada uma apontando para um perfil salvo.
 * Mínimo de vídeo e regras de detecção por perfil, além de uma lista global de apps sempre tratados como vídeo. Picture-in-picture é detectado pela tarefa fixada.
-* O controle do AOD tem uma chave principal única na Home; taxa e brilho são independentes. O AOD sempre usa a menor taxa da tela; brilho do AOD somente Samsung com faixa de segurança, agenda noturna e restauração do sistema.
-* Sono (Doze forçado) opcional, com aviso antes do primeiro enable, proteções e medições locais. O Uso mostra o resumo de Sono/Doze, e o detalhe do Sono mantém um resumo compacto.
-* Backup e restauração de perfis, atribuições e alvos por app, regras de ativação, vídeo, AOD, configurações do Sono e switch mestre.
+* O controle do AOD tem uma chave principal única na tela inicial; taxa e brilho são independentes. O AOD sempre usa a menor taxa da tela; brilho do AOD somente Samsung com faixa de segurança, agenda noturna e restauração do sistema.
+* Sono (Doze forçado) opcional, com aviso antes da primeira ativação, proteções e medições locais. O Uso mostra o resumo de Sono/Doze, e o detalhe do Sono mantém um resumo compacto.
+* Backup e restauração de perfis, atribuições e alvos por app, regras de ativação, vídeo, AOD, configurações do Sono e chave principal.
 * Controles rápidos: pausa de uma hora, tile liga/desliga, notificação com estado e modo fixado opcional, e atalhos do app.
 * Tela de alterações no sistema com as chaves que o OneHZ pode gravar, valores atuais e originais, restauração total e um relatório do painel.
 * Perfis padrão de acordo com o aparelho em uma instalação nova.
 * Configuração guiada para compatibilidade da tela, Shizuku, otimização de bateria, Doze e notificações.
-* Diagnóstico, temas claro/escuro/AMOLED e interface em português (Brasil), inglês e espanhol.
+* Diagnóstico, temas claro/escuro/AMOLED e interface em português (Brasil), inglês, espanhol, alemão, russo e chinês simplificado.
 
 Requisitos
-* Um celular Samsung ou Xiaomi/Redmi/POCO com tela que exponha pelo menos duas taxas de atualização. LTPO não é obrigatório.
+* Um celular Samsung, Xiaomi/Redmi/POCO (HyperOS/MIUI) ou uma ROM AOSP/LineageOS com capacidade confirmada (beta, não testada) cuja tela exponha pelo menos duas taxas de atualização. LTPO não é obrigatório.
 * Android 12 (API 31) ou mais recente.
 * Shizuku instalado e em execução.
 

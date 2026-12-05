@@ -5,7 +5,8 @@
 ### O OneHZ é gratuito?
 
 Sim. Todas as funcionalidades são gratuitas e de código aberto (MIT). Doações pelo
-<https://livepix.gg/onehz> são opcionais e nunca desbloqueiam nada.
+[GitHub Sponsors](https://github.com/sponsors/neveSZ) ou <https://livepix.gg/onehz> são
+opcionais e nunca desbloqueiam nada.
 
 ### O OneHZ precisa de root?
 
@@ -20,10 +21,11 @@ explícito.
 
 ### Por que somente Samsung e Xiaomi/Redmi/POCO?
 
-O controle da tela usa ajustes específicos de cada fabricante: `refresh_rate_mode` e
-`peak/min` na Samsung, e `miui_refresh_rate` (ou `user_refresh_rate`) no HyperOS. Outros
-fabricantes usam rotas diferentes, então o app os bloqueia em vez de fingir que
-funciona.
+O controle de tela validado usa ajustes específicos de cada fabricante: `refresh_rate_mode`
+e `peak/min` na Samsung, e `miui_refresh_rate` (ou `user_refresh_rate`) no HyperOS. A
+partir da `1.3.2-beta.1`, o OneHZ inclui também uma rota AOSP/LineageOS por capacidade
+confirmada pelo Shizuku, ainda não validada em aparelho físico. Aparelhos sem rota
+confirmada continuam bloqueados em vez de fingir que funcionam.
 
 ### Por que a tela precisa de duas taxas de atualização?
 
@@ -100,7 +102,7 @@ antes de o Sono existir **não** altera as configurações atuais do Sono.
 O Sono é um recurso opcional que pede ao Android para entrar em **Doze** assim que a tela
 apaga. Doze é o estado de repouso profundo do Android. Ligações normais e alarmes
 continuam funcionando, mas notificações e chamadas por internet (WhatsApp, Telegram etc.)
-podem atrasar. O Sono vem desligado, pede confirmação antes do primeiro enable e pode ser
+podem atrasar. O Sono vem desligado, pede confirmação antes da primeira ativação e pode ser
 pausado por 1 hora a qualquer momento. Veja [SONO](SLEEP.md).
 
 ### O brilho do AOD funciona no Xiaomi?
@@ -144,8 +146,8 @@ estável.
 - Controles rápidos: pausa de uma hora, tile liga/desliga nas Configurações Rápidas,
   notificação com estado e modo fixado opcional, além de atalhos do app. A pausa restaura
   os valores do sistema e volta sozinha.
-- O Uso é a quarta aba da barra inferior (Início, Apps, Uso, Ajustes). Ele atualiza ao
-  voltar e a cada 30 segundos enquanto está visível, e mostra tempo por taxa, AOD e sem
+- O Uso é a terceira aba da barra inferior (Início, Apps, Uso, Ajustes). Ele atualiza ao
+  voltar e a cada 30 segundos enquanto está visível, e mostra tempo por taxa, AOD e fora do
   controle hoje e nos últimos sete dias, além do resumo de Sono/Doze e do histórico de
   sessões. O detalhe do Sono mantém um resumo compacto e aponta para a aba Uso. Com o OneHZ
   desligado e sem dados, a aba oferece **Ativar OneHZ**.
@@ -203,7 +205,7 @@ estável.
 - Perfis por app agora referenciam um perfil salvo em vez de copiar a escada.
 - Mínimo de vídeo e regras de detecção por perfil; a lista de apps forçados é global.
 - O AOD sempre usa a mínima da tela; o brilho do AOD tem ação de restauração do sistema.
-- **Sono** opcional (Doze forçado), com aviso antes do primeiro enable, proteções e
+- **Sono** opcional (Doze forçado), com aviso antes da primeira ativação, proteções e
   medições locais.
 - Backup inclui as configurações do Sono; um backup sem Sono não altera as atuais.
 - Home reorganizada; AOD e Sono agora têm telas de detalhe.
@@ -311,10 +313,11 @@ Sim, se ele tiver pelo menos duas taxas de atualização e a rota do fabricante 
 Não foi testado em outros modelos. Relate modelo, build, taxas do painel e diagnóstico se
 você testar.
 
-### Por que inglês e espanhol são marcados como gerados por IA?
+### Por que os outros idiomas são marcados como gerados por IA?
 
-Porque são. O autor revisou o português. Inglês e espanhol foram gerados e revisados para
-consistência, mas não por falantes nativos. Correções são bem-vindas.
+Porque são. O autor revisou o português (Brasil). Inglês, espanhol, alemão, russo e chinês
+simplificado foram gerados com IA e não foram revisados por falantes nativos. Correções são
+bem-vindas.
 
 ### O Sono força o Doze? Vou perder notificações?
 
@@ -322,8 +325,8 @@ O Sono é opcional e vem desligado. Quando ativado, ele pede ao Android para ent
 Doze assim que a tela apaga, então rede e trabalho em segundo plano esperam as janelas de
 manutenção. Chamadas tradicionais e alarmes ainda acordam o aparelho, mas uma chamada VoIP
 que depende de conexão em segundo plano pode não chegar até a próxima janela. Use
-**Pausar por 1 hora**, a janela de horário ou adicione o app em **Apps que podem acordar o
-aparelho** quando precisar dele em tempo real.
+**Pausar por 1 hora**, a janela de horário ou adicione o app em **Apps que podem acordar**
+quando precisar dele em tempo real.
 
 ### O Sono pausa quando tem música tocando?
 
@@ -352,9 +355,9 @@ com o prefixo “parcial”.
 
 ### Como pauso o OneHZ rapidamente?
 
-Use **Pausar por 1 hora** no card da Home, na notificação, no tile das Configurações
-Rápidas ou no atalho do app. A pausa restaura os valores do sistema e volta sozinha;
-**Retomar agora** encerra antes.
+Use **Pausar por 1 hora** no card da Home, na notificação ou no atalho do app (o tile das
+Configurações Rápidas liga e desliga o OneHZ). A pausa restaura os valores do sistema e
+volta sozinha; **Retomar agora** encerra antes.
 
 ### O que as regras de ativação fazem?
 
@@ -376,8 +379,10 @@ bateria e brilho do AOD. O relatório do painel não inclui lista de apps nem da
 
 ### O Uso coleta dados por app?
 
-Não. Ele registra tempo por taxa, AOD e sem controle a partir das transições do motor.
-Atribuição por app exigiria ler o app em primeiro plano o tempo todo.
+A partir da `1.3.2-beta.1`, o Uso registra localmente o tempo por app a partir das
+transições de primeiro plano que o motor já recebe — sem polling e sem acesso de uso
+(`PACKAGE_USAGE_STATS`). Tudo fica no aparelho e é apagado após 30 dias. Quando o
+acompanhamento contínuo não está ativo, o card marca os dados por app como parciais.
 
 ### Outro app pode controlar o OneHZ?
 

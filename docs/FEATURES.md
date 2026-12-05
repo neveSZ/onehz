@@ -146,7 +146,7 @@ while a video is playing.
 - a probe runs ~1.8 s after the finger lifts and a slow recheck runs every 12 s while a
   video is active;
 - the video minimum has priority over the profile while playback lasts;
-- **Try to match the video:** when enabled, the configured minimum becomes the fallback. If
+- **Try to match video rate:** when enabled, the configured minimum becomes the fallback. If
   the app reports the video rate, Android chooses a compatible display rate. Apps that do not
   report a rate keep using the fixed minimum;
 - the forced-app list is global and applies to every profile, but the rules, the minimum and
@@ -198,7 +198,7 @@ the new 30/60/60 defaults.
 - battery-optimization exemption;
 - Doze exception list (through Shizuku);
 - notification permission;
-- persistent foreground-service notification;
+- foreground-service notification (optionally pinned in Quick controls);
 - an optional Quick Settings tile, shown as **Optional** or **Added**.
 
 The optional step offers only the tile. Usage has its own bottom-bar tab, and activation
@@ -254,7 +254,8 @@ System, light, dark, and AMOLED themes. AMOLED uses true black on OLED panels.
 
 ## 15. Languages
 
-Portuguese (Brazil), English, and Spanish. See [translation status](TRANSLATIONS.md).
+Portuguese (Brazil), English, Spanish, German, Russian, and Simplified Chinese. See
+[translation status](TRANSLATIONS.md).
 
 ## 16. Sleep (forced Doze)
 
@@ -276,7 +277,7 @@ enter Doze immediately instead of waiting for the inactivity timers:
   it off to pause while charging;
 - a **Doze with music** switch (off by default) that keeps idle even during audio;
 - `unforce` on screen-on, when the feature is disabled, and after a crash or reboot;
-- verification through the real device-idle state, with an explicit "the ROM did not
+- verification through the real device-idle state, with an explicit "The phone did not
   enter Doze" message instead of a false success;
 - a wake-up list that adds apps to the system Doze exception list through Shizuku;
 - local measurements: the detail shows a compact summary (screen-off, Doze and last
@@ -294,8 +295,8 @@ time-boxed and survives a restart; the engine resumes on its own.
 
 **Quick Settings tile.** The OneHZ tile turns the app on and off; pause and resume stay in
 the notification, Home and the launcher shortcut. Settings → Quick controls has an **Add
-Quick Settings tile** action that asks the system to place it. The tile reports when
-Shizuku is unavailable.
+tile** action that asks the system to place it. The tile reports when Shizuku is
+unavailable.
 
 **Notification.** The foreground notification shows the active profile and the current
 rate, and exposes **Pause for 1 hour** / **Resume now** plus **Disable**. Settings → Quick
@@ -350,22 +351,24 @@ installed-app list or personal data.
 
 ## 19. Usage
 
-Usage is the fourth bottom-bar tab (Home, Apps, Usage, Settings), so the quantitative data
+Usage is the third bottom-bar tab (Home, Apps, Usage, Settings), so the quantitative data
 is one tap away. The screen shows how long OneHZ spent at each rate today and in the last
 seven days, plus the Always On Display time, the uncontrolled time and the profile split.
 The rates are listed from the lowest to the highest, so the layout is stable regardless of
-which tier was used the most. It also contains the Sleep/Doze summary and the session
-history, so the quantitative data lives in one place. The Sleep detail keeps a compact
-summary and links here.
+which tier was used the most. It also contains the Sleep/Doze summary, the session
+history, and per-app time for the last seven days, so the quantitative data lives in one
+place. The Sleep detail keeps a compact summary and links here.
 
 The tab refreshes when you return to it, every 30 seconds while it is visible, and through
 the refresh button. With no data it shows a single empty state; when OneHZ is off, that
 state offers **Enable OneHZ**.
 
 Rate data is recorded from engine transitions only, stored locally in daily buckets, and
-pruned after 30 days. It is not uploaded and does not include per-app attribution, which
-would require polling the foreground app. The Doze numbers are the same local records the
-Sleep screen uses.
+pruned after 30 days. Nothing is uploaded. Per-app attribution uses only the foreground
+transitions the engine already receives — the task-stack listener or post-touch probe —
+without polling and without `PACKAGE_USAGE_STATS`. When continuous foreground tracking is
+inactive, the card marks per-app data as partial. The Doze numbers are the same local
+records the Sleep screen uses.
 
 ## 20. Activation rules
 

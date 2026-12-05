@@ -1,1 +1,1 @@
-Video rate matching, faster foreground detection and reliability fixes. The AOSP/LineageOS route is untested in this beta.
+Video rate matching, faster foreground detection, reliability fixes and German, Russian and Simplified Chinese translations. The AOSP/LineageOS route is untested in this beta.

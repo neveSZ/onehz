@@ -7,8 +7,8 @@ Obtainium. Ele não está no Google Play e depende do Shizuku.
 
 ## Requisitos
 
-- Celular Samsung **ou** Xiaomi/Redmi/POCO (HyperOS/MIUI) cuja tela exponha pelo menos
-  duas taxas de atualização.
+- Celular Samsung, Xiaomi/Redmi/POCO (HyperOS/MIUI) ou ROM AOSP/LineageOS com capacidade
+  confirmada (beta, não testada) cuja tela exponha pelo menos duas taxas de atualização.
 - Android 12 (API 31) ou superior.
 - Shizuku instalado e em execução.
 - A mesma chave de assinatura em toda atualização.
@@ -53,8 +53,7 @@ permissão do Shizuku que já existe.
 ## Builds beta
 
 Builds beta são publicadas como **pré-releases** na mesma página de releases e usam o
-mesmo nome de pacote e a mesma chave. **A 1.3.0 é a estável atual. A linha beta 1.2.2
-(beta.1 e beta.2) veio antes desta estável.**
+mesmo nome de pacote e a mesma chave. **A 1.3.1 é a estável atual.**
 
 - Estável e beta não podem ser instaladas lado a lado.
 - O `versionCode` da beta é maior que o da estável atual, então ela instala por cima da

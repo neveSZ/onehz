@@ -23,11 +23,12 @@ Todo o resto é **não testado**.
 
 `DisplayGate.evaluate()` aceita um aparelho somente quando todas as verificações passam:
 
-1. o fabricante/marca é **Samsung** ou **Xiaomi/Redmi/POCO**;
-2. a rota do fabricante existe:
+1. uma rota de exibição suportada é confirmada:
    - Samsung: `Settings.Secure.refresh_rate_mode`;
-   - Xiaomi: `Settings.Secure.miui_refresh_rate` ou `user_refresh_rate`;
-3. a tela expõe **pelo menos duas taxas de atualização distintas**.
+   - Xiaomi/Redmi/POCO: `Settings.Secure.miui_refresh_rate` ou `user_refresh_rate`;
+   - AOSP/LineageOS: rota `DisplayModeDirector` confirmada por capacidade via Shizuku (não
+     testada em aparelho físico nesta beta);
+2. a tela expõe **pelo menos duas taxas de atualização distintas**.
 
 **LTPO não é obrigatório.** Uma tela 120/90/60/30 é aceita. Se qualquer verificação
 falhar, o OneHZ mostra “Tela não suportada” com o motivo e não grava nada.
@@ -113,7 +114,7 @@ deixaria a tela inteira mais escura.
 - O brilho do AOD é **somente Samsung** (`debug_aod_brightness`). No Xiaomi a linha
   aparece como um switch desabilitado explicando que o painel cuida disso.
 - **O Sono (Doze forçado) depende do fabricante.** Algumas ROMs ignoram ou revertem o
-  idle forçado; o card mostra “A ROM não entrou em Doze” em vez de fingir que funcionou.
+  idle forçado; o card mostra “O aparelho não entrou em Doze” em vez de fingir que funcionou.
 - **Light idle no HyperOS:** no POCO X7 Pro testado, o deep idle é forçado
   (`mForceIdle=true`), enquanto o light idle já é o estado normal com a tela apagada
   (`mState=IDLE`, `mLightState=OVERRIDE`) e não altera `mForceIdle`.
@@ -137,10 +138,10 @@ deixaria a tela inteira mais escura.
 
 ## Não suportado / não testado
 
-- outros fabricantes (bloqueados pela verificação);
+- aparelhos sem rota Samsung, HyperOS/MIUI nem rota AOSP/LineageOS confirmada (bloqueados pela verificação);
 - aparelhos com uma única taxa de atualização (bloqueados);
-- Samsung sem `refresh_rate_mode` (bloqueado);
-- Xiaomi sem `miui_refresh_rate`/`user_refresh_rate` (bloqueado);
+- Samsung sem `refresh_rate_mode` e sem rota AOSP confirmada (bloqueado);
+- Xiaomi sem `miui_refresh_rate`/`user_refresh_rate` e sem rota AOSP confirmada (bloqueado);
 - brilho do AOD no Xiaomi (somente Samsung; aparece desabilitado com explicação);
 - dobráveis e telas de capa (não testados);
 - tablets (não testados);

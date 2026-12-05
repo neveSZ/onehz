@@ -1,0 +1,1 @@
+Управление частотой экрана Samsung и Xiaomi/Redmi/POCO через Shizuku

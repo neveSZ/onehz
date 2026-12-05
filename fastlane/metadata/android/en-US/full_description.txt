@@ -15,10 +15,10 @@ Features
 * System changes screen with the keys OneHZ may write, current and original values, restore-all and a panel report.
 * Device-aware default profiles on a fresh install.
 * Guided setup for display compatibility, Shizuku, battery optimization, Doze, and notifications.
-* Diagnostics, light/dark/AMOLED themes, and English, Portuguese (Brazil), and Spanish UI.
+* Diagnostics, light/dark/AMOLED themes, and English, Portuguese (Brazil), Spanish, German, Russian, and Simplified Chinese UI.
 
 Requirements
-* A Samsung phone or a Xiaomi/Redmi/POCO phone whose display exposes at least two refresh rates. LTPO is not required.
+* A Samsung phone, a Xiaomi/Redmi/POCO phone (HyperOS/MIUI), or a capability-confirmed AOSP/LineageOS ROM (beta, untested) whose display exposes at least two refresh rates. LTPO is not required.
 * Android 12 (API 31) or newer.
 * Shizuku installed and running.
 

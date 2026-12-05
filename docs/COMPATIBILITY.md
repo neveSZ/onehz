@@ -23,11 +23,12 @@ Everything else is **untested**.
 
 `DisplayGate.evaluate()` accepts a device only when all checks pass:
 
-1. manufacturer/brand is **Samsung** or **Xiaomi/Redmi/POCO**;
-2. the vendor route exists:
+1. a supported display route is confirmed:
    - Samsung: `Settings.Secure.refresh_rate_mode`;
-   - Xiaomi: `Settings.Secure.miui_refresh_rate` or `user_refresh_rate`;
-3. the display exposes **at least two distinct refresh rates**.
+   - Xiaomi/Redmi/POCO: `Settings.Secure.miui_refresh_rate` or `user_refresh_rate`;
+   - AOSP/LineageOS: capability-confirmed `DisplayModeDirector` route via Shizuku (untested
+     on physical hardware in this beta);
+2. the display exposes **at least two distinct refresh rates**.
 
 **LTPO is not required.** A 120/90/60/30 panel is accepted. If any check fails,
 OneHZ shows “Display not supported” with the reason and does not write anything.
@@ -117,7 +118,7 @@ brightness there is no headroom to compensate upward, and dimming 60/120 Hz to m
 - AOD brightness is **Samsung-only** (`debug_aod_brightness`). On Xiaomi the row is
   shown as a disabled switch that explains the panel manages it.
 - **Sleep (forced Doze) is vendor-dependent.** Some ROMs ignore or quickly revert the
-  forced idle; the card reports “The ROM did not enter Doze” instead of pretending it
+  forced idle; the card reports “The phone did not enter Doze” instead of pretending it
   worked.
 - **HyperOS light idle:** on the tested POCO X7 Pro, deep idle is forced
   (`mForceIdle=true`), while light idle is already the normal screen-off state
@@ -141,10 +142,10 @@ brightness there is no headroom to compensate upward, and dimming 60/120 Hz to m
 
 ## Not supported / untested
 
-- other manufacturers (blocked by the gate);
+- devices without a Samsung, HyperOS/MIUI or capability-confirmed AOSP/LineageOS route (blocked by the gate);
 - devices with a single refresh rate (blocked);
-- Samsung without `refresh_rate_mode` (blocked);
-- Xiaomi without `miui_refresh_rate`/`user_refresh_rate` (blocked);
+- Samsung without `refresh_rate_mode` and without a confirmed AOSP route (blocked);
+- Xiaomi without `miui_refresh_rate`/`user_refresh_rate` and without a confirmed AOSP route (blocked);
 - AOD brightness on Xiaomi (Samsung-only; shown disabled with an explanation);
 - foldables and cover screens (untested);
 - tablets (untested);

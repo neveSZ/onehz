@@ -8,7 +8,7 @@ All notable changes to OneHZ are documented here. The format follows
 
 ### Added
 
-- Profile video settings now offer **Try to match the video**. When enabled, the configured
+- Profile video settings now offer **Try to match video rate**. When enabled, the configured
   minimum becomes the fallback and Android may choose a compatible rate reported by the app.
 - A capability-based AOSP/LineageOS refresh-rate route using `Settings.System` peak/min keys.
   It is gated by a privileged capability check and is **not validated on a physical
@@ -17,6 +17,8 @@ All notable changes to OneHZ are documented here. The format follows
   fallback, plus foreground source in diagnostics.
 - Per-app time attribution from foreground transitions already delivered to the engine, without
   Usage Access or polling.
+- German (`de`), Russian (`ru`), and Simplified Chinese (`zh-CN`) UI translations
+  (AI-generated, not yet reviewed by native speakers).
 
 ### Changed
 
@@ -40,6 +42,9 @@ All notable changes to OneHZ are documented here. The format follows
 - The video floor survives playback starting without a touch and stable positive verdicts are
   reasserted.
 - Foreground attribution is seeded when the engine starts with the screen already on.
+- UI copy and state display fixes: Doze exception status in System changes, video summary when
+  Video mode is off, pluralization of active video rules, friendly app labels in Usage, and
+  copy/translation consistency across locales.
 
 ## [1.3.1] - 2026-11-24
 

@@ -62,7 +62,7 @@ device running those ROMs yet.
 
 | Requirement | Detail |
 |---|---|
-| Device | Samsung phone **or** Xiaomi/Redmi/POCO phone (HyperOS/MIUI) |
+| Device | Samsung phone, Xiaomi/Redmi/POCO phone (HyperOS/MIUI), or capability-confirmed AOSP/LineageOS ROM (beta, untested) |
 | Display | At least **two refresh rates** (for example 120/90/60/30) |
 | Android | **12 (API 31) or newer** (`minSdk 31`; Android 16 and 17 tested) |
 | Shizuku | Installed and running |
@@ -89,7 +89,7 @@ Updates, uninstall, beta channel, APK verification, and recovery commands:
 | **Quick controls** | One-hour pause, Quick Settings tile, state-aware notification (optionally pinned) and launcher shortcuts. |
 | **Activation rules** | Low-battery guard, charging and a time window, each pointing at a saved profile. |
 | **Per-app targets** | Follow a profile, pin a fixed rate or hand control back to the system. |
-| **Usage** | Fourth bottom-bar tab. Time per rate, AOD and uncontrolled time, plus the profile split, all local. |
+| **Usage** | Third bottom-bar tab. Time per rate, AOD, uncontrolled time, profile split and per-app time, all local. |
 | **System changes** | Lists the keys OneHZ may write, shows original values, restores everything and exports a panel report. |
 | **Automation** | Explicit pause, resume, profile and toggle broadcasts for automation tools. |
 | **AOD night schedule** | Samsung-only brightness window inside the safety band. |
@@ -100,7 +100,7 @@ Updates, uninstall, beta channel, APK verification, and recovery commands:
 | **AOD brightness** | Samsung only, with a safety band and a system restore action; on other devices the row is shown disabled with an explanation. |
 | **Sleep (forced Doze)** | Optional and off by default. Enters Doze as soon as the screen turns off, with guards and local measurements. |
 | **Per-app profiles** | Apps reference a saved profile, without copying the staircase or polling. |
-| **Video mode** | A per-profile minimum rate while a video plays. Detection rules and the global forced-app list open in a dedicated sheet, and the card warns when no rule is active. |
+| **Video mode** | A per-profile minimum rate while a video plays, with an optional **Try to match video rate** setting. Detection rules and the global forced-app list open in a dedicated sheet, and the card warns when no rule is active. |
 | **Picture-in-picture** | Detected from the pinned task; the video floor stays active while the window is visible. |
 | **Backup and restore** | Versioned JSON export/import of profiles, app assignments, activation rules, video, AOD, Sleep settings and the master switch. Sleep measurements, the notification pin and the system Doze exceptions are not included. |
 | **Wake pulse** | Applies the first tier on screen-on/unlock for about one second. |
@@ -109,7 +109,7 @@ Updates, uninstall, beta channel, APK verification, and recovery commands:
 | **No wake locks** | The optional foreground service does not keep the phone awake. |
 | **Diagnostics** | In-memory log, filters, test actions, and a copyable report. |
 | **Appearance** | System, light, dark, and AMOLED themes. |
-| **Languages** | Portuguese (Brazil), English, and Spanish. |
+| **Languages** | Portuguese (Brazil), English, Spanish, German, Russian, and Simplified Chinese. |
 
 Details, defaults, and behavior: [docs/FEATURES.md](docs/FEATURES.md).
 
@@ -150,7 +150,7 @@ Every release includes a `.sha256` file. The signing certificate SHA-256 is:
 `D8:E8:24:B2:5F:6B:1D:29:75:BD:72:D6:89:5F:C4:7F:7B:EB:C2:05:78:41:F7:83:3C:25:67:0A:C2:04:F8:0A`
 
 ```powershell
-apksigner verify --print-certs OneHZ-1.3.0.apk
+apksigner verify --print-certs OneHZ-1.3.1.apk
 ```
 
 See [docs/INSTALL.md#verify-the-apk](docs/INSTALL.md#verify-the-apk).
@@ -200,6 +200,9 @@ No code or assets from closed-source applications are included.
 - **English:** AI-generated, **not reviewed by a native speaker**.
 - **Español:** AI-generated, reviewed for consistency, **not reviewed by a native
   speaker**.
+- **Deutsch:** AI-generated, **not reviewed by a native speaker**.
+- **Русский:** AI-generated, **not reviewed by a native speaker**.
+- **简体中文:** AI-generated, **not reviewed by a native speaker**.
 
 Corrections are welcome. See [docs/TRANSLATIONS.md](docs/TRANSLATIONS.md).
 

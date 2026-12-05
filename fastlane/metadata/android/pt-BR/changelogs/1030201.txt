@@ -1,1 +1,1 @@
-Correspondência de taxa de vídeo, foreground mais rápido e correções de confiabilidade. A rota AOSP/LineageOS não foi testada nesta beta.
+Ajuste à taxa do vídeo, detecção mais rápida do app em primeiro plano, correções de confiabilidade e traduções para alemão, russo e chinês simplificado. A rota AOSP/LineageOS não foi testada nesta beta.

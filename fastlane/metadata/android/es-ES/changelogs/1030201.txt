@@ -1,1 +1,1 @@
-Coincidencia de tasa de vídeo, primer plano más rápido y correcciones de fiabilidad. La ruta AOSP/LineageOS no fue probada en esta beta.
+Ajuste a la tasa del vídeo, detección más rápida de la app en primer plano, correcciones de fiabilidad y traducciones al alemán, ruso y chino simplificado. La ruta AOSP/LineageOS no se ha probado en esta beta.

@@ -7,8 +7,8 @@ not on Google Play, and it requires Shizuku.
 
 ## Requirements
 
-- Samsung phone **or** Xiaomi/Redmi/POCO phone (HyperOS/MIUI) whose display exposes at
-  least two refresh rates.
+- Samsung phone, Xiaomi/Redmi/POCO phone (HyperOS/MIUI), or a capability-confirmed
+  AOSP/LineageOS ROM (beta, untested) whose display exposes at least two refresh rates.
 - Android 12 (API 31) or newer.
 - Shizuku installed and running.
 - The same signing key for every update.
@@ -51,8 +51,7 @@ existing Shizuku permission.
 ## Beta builds
 
 Beta builds are published as **pre-releases** on the same releases page and use the same
-package name and signing key. **1.3.0 is the current stable. The 1.2.2 beta line (beta.1
-and beta.2) came before this stable.**
+package name and signing key. **1.3.1 is the current stable.**
 
 - Stable and beta cannot be installed side by side.
 - A beta `versionCode` is higher than the current stable, so you can install it over the

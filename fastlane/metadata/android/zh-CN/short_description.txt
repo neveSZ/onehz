@@ -1,0 +1,1 @@
+通过 Shizuku 控制 Samsung 与 Xiaomi/Redmi/POCO 屏幕刷新率

@@ -63,7 +63,7 @@ aparelho com essa ROM.
 
 | Requisito | Detalhe |
 |---|---|
-| Aparelho | Celular Samsung **ou** Xiaomi/Redmi/POCO (HyperOS/MIUI) |
+| Aparelho | Celular Samsung, Xiaomi/Redmi/POCO (HyperOS/MIUI) ou ROM AOSP/LineageOS com capacidade confirmada (beta, não testada) |
 | Tela | Pelo menos **duas taxas de atualização** (por exemplo 120/90/60/30) |
 | Android | **12 (API 31) ou superior** (`minSdk 31`; Android 16 e 17 testados) |
 | Shizuku | Instalado e em execução |
@@ -91,7 +91,7 @@ Atualizações, desinstalação, canal beta, verificação do APK e comandos de 
 | **Controles rápidos** | Pausa de uma hora, tile nas Configurações Rápidas, notificação com estado (opcionalmente fixada) e atalhos do app. |
 | **Regras de ativação** | Proteção de bateria baixa, carregador e janela de horário, cada uma apontando para um perfil salvo. |
 | **Alvos por app** | Seguir um perfil, fixar uma taxa ou devolver o controle ao sistema. |
-| **Uso** | Quarta aba da barra inferior. Tempo por taxa, AOD e sem controle, além da divisão por perfil, tudo local. |
+| **Uso** | Terceira aba da barra inferior. Tempo por taxa, AOD, fora do controle, divisão por perfil e tempo por app, tudo local. |
 | **Alterações no sistema** | Lista as chaves que o OneHZ pode gravar, mostra os valores originais, restaura tudo e exporta um relatório do painel. |
 | **Automação** | Broadcasts explícitos de pausa, retomada, perfil e alternância para ferramentas de automação. |
 | **Agenda noturna do AOD** | Janela de brilho somente Samsung dentro da faixa de segurança. |
@@ -102,7 +102,7 @@ Atualizações, desinstalação, canal beta, verificação do APK e comandos de 
 | **Brilho do AOD** | Somente Samsung, com faixa de segurança e ação de restauração do sistema; nos demais aparelhos a linha aparece desabilitada com explicação. |
 | **Sono (Doze forçado)** | Opcional e desligado por padrão. Entra em Doze assim que a tela apaga, com filtros e medições locais. |
 | **Perfis por aplicativo** | Apps referenciam um perfil salvo, sem copiar a escada e sem polling. |
-| **Modo vídeo** | Piso de taxa por perfil enquanto um vídeo toca. As regras de detecção e a lista global de apps forçados abrem em uma sheet dedicada, e o card avisa quando nenhuma regra está ativa. |
+| **Modo vídeo** | Piso de taxa por perfil enquanto um vídeo toca, com a opção **Tentar igualar a taxa do vídeo**. As regras de detecção e a lista global de apps forçados abrem em uma sheet dedicada, e o card avisa quando nenhuma regra está ativa. |
 | **Picture-in-picture** | Detectado pela tarefa fixada; o piso de vídeo continua ativo enquanto a janela está visível. |
 | **Backup e restauração** | Exportação/importação JSON versionada de perfis, atribuições, regras de ativação, vídeo, AOD, configurações do Sono e switch mestre. Medições do Sono, a notificação fixa e exceções do Doze não entram. |
 | **Pulso de despertar** | Aplica a primeira faixa ao ligar/destravar por cerca de um segundo. |
@@ -111,7 +111,7 @@ Atualizações, desinstalação, canal beta, verificação do APK e comandos de 
 | **Sem wake locks** | O serviço opcional em primeiro plano não mantém o aparelho acordado. |
 | **Diagnóstico** | Log em memória, filtros, ações de teste e relatório copiável. |
 | **Aparência** | Temas sistema, claro, escuro e AMOLED. |
-| **Idiomas** | Português (Brasil), inglês e espanhol. |
+| **Idiomas** | Português (Brasil), inglês, espanhol, alemão, russo e chinês simplificado. |
 
 Detalhes, padrões e comportamento: [docs/FEATURES.pt-BR.md](docs/FEATURES.pt-BR.md).
 
@@ -154,7 +154,7 @@ Cada release inclui um arquivo `.sha256`. O SHA-256 do certificado de assinatura
 `D8:E8:24:B2:5F:6B:1D:29:75:BD:72:D6:89:5F:C4:7F:7B:EB:C2:05:78:41:F7:83:3C:25:67:0A:C2:04:F8:0A`
 
 ```powershell
-apksigner verify --print-certs OneHZ-1.3.0.apk
+apksigner verify --print-certs OneHZ-1.3.1.apk
 ```
 
 Veja [docs/INSTALL.pt-BR.md#verificar-o-apk](docs/INSTALL.pt-BR.md#verificar-o-apk).
@@ -205,6 +205,9 @@ Nenhum código ou asset de aplicativos closed-source está incluído.
 - **Inglês:** gerado por IA, **não revisado por falante nativo**.
 - **Espanhol:** gerado por IA, revisado para consistência, **não revisado por falante
   nativo**.
+- **Alemão:** gerado por IA, **não revisado por falante nativo**.
+- **Russo:** gerado por IA, **não revisado por falante nativo**.
+- **Chinês Simplificado:** gerado por IA, **não revisado por falante nativo**.
 
 Correções são bem-vindas. Veja [docs/TRANSLATIONS.md](docs/TRANSLATIONS.md).
 

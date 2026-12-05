@@ -7,9 +7,13 @@
 | English | `app/src/main/res/values/strings*.xml` | Base strings, **AI-generated**, not reviewed by a native speaker |
 | Portuguese (Brazil) | `app/src/main/res/values-pt-rBR/strings*.xml` | Reviewed by the author |
 | Spanish | `app/src/main/res/values-es/strings*.xml` | AI-generated, reviewed for consistency, **not reviewed by a native speaker** |
+| German | `app/src/main/res/values-de/strings*.xml` | AI-generated, **not reviewed by a native speaker** |
+| Russian | `app/src/main/res/values-ru/strings*.xml` | AI-generated, **not reviewed by a native speaker** |
+| Simplified Chinese | `app/src/main/res/values-zh-rCN/strings*.xml` | AI-generated, **not reviewed by a native speaker** |
 
-Strings are split across `strings*.xml` feature files (`strings_control.xml`,
-`strings_usage.xml`, `strings_ux.xml`, `strings_sleep.xml`). Android merges all
+Strings are split across `strings*.xml` feature files (`strings_apps.xml`,
+`strings_control.xml`, `strings_rules.xml`, `strings_sleep.xml`, `strings_system.xml`,
+`strings_usage.xml`, `strings_ux.xml`). Android merges all
 `values/*.xml` files at build time, so keys must be unique across the whole locale.
 
 The README, license, and documentation follow the same policy where applicable.
@@ -24,22 +28,31 @@ English-only.
 
 - English base: `app/src/main/res/values/strings*.xml` (`strings.xml` plus the feature
   files)
-- Portuguese: `app/src/main/res/values-pt-rBR/strings*.xml`
+- Portuguese (Brazil): `app/src/main/res/values-pt-rBR/strings*.xml`
 - Spanish: `app/src/main/res/values-es/strings*.xml`
-- Feature files: `strings_control.xml`, `strings_usage.xml`, `strings_ux.xml` and
-  `strings_sleep.xml` in each locale folder
-- Locale list: `app/src/main/res/xml/locales_config.xml`
+- German: `app/src/main/res/values-de/strings*.xml`
+- Russian: `app/src/main/res/values-ru/strings*.xml`
+- Simplified Chinese: `app/src/main/res/values-zh-rCN/strings*.xml`
+- Feature files: `strings_apps.xml`, `strings_control.xml`, `strings_rules.xml`,
+  `strings_sleep.xml`, `strings_system.xml`, `strings_usage.xml`, and `strings_ux.xml`
+  in each locale folder
+- Locale list: `app/src/main/res/xml/locales_config.xml` and `localeFilters` in
+  `app/build.gradle.kts`
 - In-app language selector: `core/LanguageManager.kt`
 
 ## Rules
 
-- Keep the same keys in all three locales, across `strings.xml` and the split
+- Keep the same keys in all six locales, across `strings.xml` and the split
   `strings*.xml` feature files.
 - State-aware switch copy uses `_on` / `_off` suffixes (`sleep_doze_music_on`, or
   `aod_hint_on` / `aod_hint_off`). Keep the title stable and describe the effect of the
   current state; see [UI guidelines](UI_GUIDELINES.md).
 - Keep placeholders exactly as in the base string (`%1$s`, `%1$d`, `%%`).
-- Keep `plurals` quantities (`one`, `other`).
+- Keep CLDR `plurals` quantities valid per locale:
+  - `en`, `de`: `one`, `other`;
+  - `pt-rBR`, `es`: `one`, `many`, `other`;
+  - `ru`: `one`, `few`, `many`, `other`;
+  - `zh-rCN`: `other`.
 - Do not translate:
   - `OneHZ`, `Shizuku`, `AOD`, `AMOLED`, `Doze`;
   - package names, commands, or settings keys;
@@ -47,11 +60,14 @@ English-only.
 - Use the platform's own term for battery saver:
   - en: battery saver;
   - pt-BR: economia de bateria;
-  - es: ahorro de batería.
+  - es: ahorro de batería;
+  - de: Energiesparmodus;
+  - ru: энергосбережение;
+  - zh-CN: 省电模式.
 - Translate the profile names:
-  - Economy / Economia / Economía;
-  - Balanced / Equilibrado / Equilibrado;
-  - Performance / Desempenho / Rendimiento.
+  - Economy / Economia / Economía / Sparsam / Экономия / 省电;
+  - Balanced / Equilibrado / Equilibrado / Ausgewogen / Баланс / 均衡;
+  - Performance / Desempenho / Rendimiento / Leistung / Производительность / 性能.
 - “ECO” may appear only in historical changelog entries and legacy key names; it is no
   longer the user-facing profile name.
 - User-facing text belongs in resources, never hardcoded in Kotlin.
@@ -95,4 +111,4 @@ English-only.
 5. If you used an LLM, disclose it.
 
 Do not claim native review unless you are a native speaker. The project intentionally
-marks English and Spanish as AI-generated until a native speaker reviews them.
+marks non-Portuguese translations as AI-generated until a native speaker reviews them.

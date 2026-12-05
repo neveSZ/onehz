@@ -148,7 +148,7 @@ um vídeo está tocando.
 - uma sondagem roda ~1,8 s depois de soltar o dedo e uma rechecagem lenta roda a cada 12 s
   enquanto um vídeo está ativo;
 - o mínimo de vídeo tem prioridade sobre o perfil enquanto a reprodução durar;
-- **Tentar combinar com o vídeo:** quando ativada, a taxa mínima configurada passa a ser o fallback. Se o app informar a taxa do vídeo, o Android ajusta a tela para uma taxa compatível. Apps que não informam a taxa continuam usando o mínimo fixo;
+- **Tentar igualar a taxa do vídeo:** quando ativada, a taxa mínima configurada passa a ser o fallback. Se o app informar a taxa do vídeo, o Android ajusta a tela para uma taxa compatível. Apps que não informam a taxa continuam usando o mínimo fixo;
 - a lista de apps forçados é global e vale para todos os perfis, mas as regras, o mínimo e a opção de combinar ficam em cada perfil.
 
 Os padrões ligam MediaSession, o veto de sessão pausada e a regra de decodificador; a
@@ -198,7 +198,7 @@ segue os novos padrões 30/60/60.
 - isenção de otimização de bateria;
 - lista de permissão do Doze (pelo Shizuku);
 - permissão de notificação;
-- notificação persistente do serviço em primeiro plano;
+- notificação do serviço em primeiro plano (opcionalmente fixada em Controles rápidos);
 - tile opcional nas Configurações Rápidas, mostrado como **Opcional** ou **Adicionado**.
 
 A etapa opcional oferece apenas o tile. O Uso tem aba própria na barra inferior, e as
@@ -254,7 +254,7 @@ Temas sistema, claro, escuro e AMOLED. O AMOLED usa preto puro em painéis OLED.
 
 ## 15. Idiomas
 
-Português (Brasil), inglês e espanhol. Veja o
+Português (Brasil), inglês, espanhol, alemão, russo e chinês simplificado. Veja o
 [status das traduções](TRANSLATIONS.md).
 
 ## 16. Sono (Doze forçado)
@@ -267,7 +267,7 @@ nota compacta quando o Sono está desligado, uma linha de status só para estado
 ativo/pausado/falha e um aviso dispensável dentro do card "Como funciona".
 
 Ao apagar a tela, o OneHZ pede ao sistema para entrar em
-Doze na hora, em vez de esperar os temporizadores de inatividade. O primeiro enable pede
+Doze na hora, em vez de esperar os temporizadores de inatividade. A primeira ativação pede
 confirmação porque notificações e chamadas por internet podem atrasar:
 
 - Doze profundo (padrão) ou leve;
@@ -277,8 +277,8 @@ confirmação porque notificações e chamadas por internet podem atrasar:
   tomada; desligue para pausar enquanto carrega;
 - um switch **Doze com música** (desligado por padrão) para manter o Doze durante o áudio;
 - `unforce` ao acender a tela, ao desligar o recurso e depois de crash ou reboot;
-- verificação pelo estado real de device-idle, com a mensagem explícita "a ROM não entrou
-  em Doze" em vez de um falso sucesso;
+- verificação pelo estado real de device-idle, com a mensagem explícita "O aparelho não
+  entrou em Doze" em vez de um falso sucesso;
 - lista de apps que podem acordar o aparelho, gravada nas exceções do Doze pelo Shizuku;
 - medições locais: o detalhe mostra um resumo compacto (tela apagada, Doze e última
   sessão); as linhas completas de 24h e o histórico de sessões ficam na aba Uso.
@@ -295,8 +295,8 @@ agora**. A pausa tem prazo, sobrevive a um reinício e o motor volta sozinho.
 
 **Tile nas Configurações Rápidas.** O tile do OneHZ liga e desliga o app; pausar e retomar
 ficam na notificação, na Home e no atalho do app. Ajustes → Controles rápidos tem a ação
-**Adicionar tile nas Configurações Rápidas**, que pede ao sistema para colocá-lo. O tile
-indica quando o Shizuku está indisponível.
+**Adicionar tile**, que pede ao sistema para colocá-lo. O tile indica quando o Shizuku
+está indisponível.
 
 **Notificação.** A notificação do serviço em primeiro plano mostra o perfil ativo e a taxa
 atual, e oferece **Pausar por 1 hora** / **Retomar agora** e **Desativar**. Em Ajustes →
@@ -352,13 +352,13 @@ acima. Não inclui lista de apps instalados nem dados pessoais.
 
 ## 19. Uso
 
-O Uso é a quarta aba da barra inferior (Início, Apps, Uso, Ajustes), então os dados
+O Uso é a terceira aba da barra inferior (Início, Apps, Uso, Ajustes), então os dados
 quantitativos ficam a um toque. A tela mostra quanto tempo o OneHZ passou em cada taxa hoje
-e nos últimos sete dias, além do tempo de Always On Display, do tempo sem controle e da
+e nos últimos sete dias, além do tempo de Always On Display, do tempo fora do controle e da
 divisão por perfil. As taxas aparecem da menor para a maior, então o layout não muda
-conforme a etapa mais usada. Ela também reúne o resumo de Sono/Doze e o histórico de sessões,
-para os dados quantitativos ficarem em um lugar só. O detalhe do Sono mantém um resumo
-compacto e aponta para cá.
+conforme a etapa mais usada. Ela também reúne o resumo de Sono/Doze, o histórico de
+sessões e o tempo por app nos últimos sete dias, para os dados quantitativos ficarem em um
+lugar só. O detalhe do Sono mantém um resumo compacto e aponta para cá.
 
 A aba atualiza ao voltar para ela, a cada 30 segundos enquanto está visível e pelo botão de
 atualizar. Sem dados, mostra um único estado vazio; quando o OneHZ está desligado, esse

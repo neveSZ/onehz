@@ -1,0 +1,45 @@
+OneHZ 让 Samsung 与 Xiaomi/Redmi/POCO 设备的屏幕刷新率尽在掌控：触控时更流畅，静置时更省心，息屏时更省电。
+
+本应用仅通过 Shizuku 调整刷新率，无需 root，无需应用内直连 ADB，无需 WRITE_SECURE_SETTINGS，且不使用无障碍服务（AccessibilityService）。
+
+功能特性
+* 可复用的“省电”“均衡”“性能”配置文件，以及自定义配置文件。
+* 手动选择配置文件，并可选在系统省电模式开启时启用“自动省电”。
+* 分应用设置：跟随已保存的配置文件、锁定固定刷新率或交还系统默认控制。
+* 激活规则：支持低电量、充电和时间段规则，分别指向已保存的配置文件。
+* 按配置文件独立的视频最低刷新率与检测规则，以及全局强制视频应用列表；支持画中画检测。
+* 首页统一 AOD 总开关，刷新率与亮度相互独立；AOD 始终使用面板最低刷新率；Samsung 专属 AOD 亮度调节支持安全范围、夜间计划与恢复系统设置。
+* 可选“休眠”（强制 Doze）功能，首次启用前提供提示，支持保护条件和本地统计。
+* 完整备份与恢复配置文件、应用分配、激活规则、视频、AOD、休眠设置及总开关。
+* 快捷控制：暂停 1 小时、快捷设置磁贴、状态通知（可选固定）及桌面快捷方式。
+* 系统更改页面：列出 OneHZ 可能写入的键值、当前值与原始值、一键全部恢复以及面板报告导出。
+* 首次安装时自动根据设备生成默认配置。
+* 引导式初始设置，涵盖兼容性检查、Shizuku、电池优化、Doze 和通知权限。
+* 内置诊断工具，提供浅色/深色/AMOLED 主题，以及英语、葡萄牙语（巴西）、西班牙语、德语、俄语和简体中文界面。
+
+系统要求
+* 屏幕提供至少两档刷新率的 Samsung 或 Xiaomi/Redmi/POCO（HyperOS/MIUI）手机，或经能力确认的 AOSP/LineageOS 系统（Beta，未在真机测试）。（不要求 LTPO）
+* Android 12 (API 31) 及以上版本。
+* 已安装并正在运行 Shizuku。
+
+Shizuku 应用需单独安装，未内置于 OneHZ 中。OneHZ 仅包含 MIT 许可的 Shizuku API 客户端库。未运行 Shizuku 时 OneHZ 无法控制屏幕。已在 Samsung Galaxy S25+ (SM-S936B, Android 17 / One UI 9.0) 和 POCO X7 Pro (2412DPC0AG, Android 16 / HyperOS 3.0) 上测试；其他机型和系统版本可能可用但未实测。
+
+说明
+* AOD 亮度调节仅支持 Samsung；Xiaomi 设备会以禁用状态显示并附带说明。
+* 在实测的 POCO X7 Pro 上，30 Hz 面板硬件亮度偏暗，OneHZ 无法补偿并在配置编辑器中给出提示。
+
+隐私保护
+* 无广告、无统计分析、无遥测、无需账号。
+* 所有配置与记录仅保留在本地设备。
+* 可选更新检查默认关闭；启用后仅在打开应用时读取 GitHub Releases 公开 API，绝不下载或安装 APK，也不在后台运行。
+
+权限说明
+* QUERY_ALL_PACKAGES：列出已安装应用以便配置分应用规则。
+* RECEIVE_BOOT_COMPLETED：重启后重新应用配置。
+* FOREGROUND_SERVICE / FOREGROUND_SERVICE_SPECIAL_USE：保持可选控制服务运行。
+* POST_NOTIFICATIONS：显示前台服务通知。
+* REQUEST_IGNORE_BATTERY_OPTIMIZATIONS：可选，避免系统终止服务。
+* INTERNET：仅用于可选的 GitHub 更新检查。
+* Shizuku 权限：执行特权屏幕与系统设置操作。
+
+OneHZ 基于 MIT 许可证开源。源代码与发布页：https://github.com/neveSZ/onehz

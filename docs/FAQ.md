@@ -5,7 +5,8 @@
 ### Is OneHZ free?
 
 Yes. All features are free and open source (MIT). Donations through
-<https://livepix.gg/onehz> are optional and never unlock features.
+[GitHub Sponsors](https://github.com/sponsors/neveSZ) or <https://livepix.gg/onehz> are
+optional and never unlock features.
 
 ### Does OneHZ need root?
 
@@ -19,10 +20,11 @@ OneHZ deliberately avoids it. Shizuku provides a narrower, explicit privileged c
 
 ### Why only Samsung and Xiaomi/Redmi/POCO?
 
-The display control uses vendor-specific settings: Samsung's `refresh_rate_mode` plus
-`peak/min`, and HyperOS's `miui_refresh_rate` (or `user_refresh_rate`). Other
-manufacturers have different routes, so the app blocks them instead of pretending to
-work.
+The validated display control uses vendor-specific settings: Samsung's `refresh_rate_mode`
+plus `peak/min`, and HyperOS's `miui_refresh_rate` (or `user_refresh_rate`). Starting in
+`1.3.2-beta.1`, OneHZ also includes a capability-based AOSP/LineageOS route confirmed
+through Shizuku, though it has not yet been validated on a physical device. Devices without
+a confirmed route remain blocked instead of pretending to work.
 
 ### Why does the display need two refresh rates?
 
@@ -133,7 +135,7 @@ it installs over the stable release and keeps your settings. The next stable has
 - Quick controls: one-hour pause, an on/off Quick Settings tile, a state-aware notification
   with an optional pinned mode, and launcher shortcuts. Pause restores the system values
   and resumes on its own.
-- Usage is the fourth bottom-bar tab (Home, Apps, Usage, Settings). It refreshes on return
+- Usage is the third bottom-bar tab (Home, Apps, Usage, Settings). It refreshes on return
   and every 30 seconds while visible, and shows time per rate, AOD and uncontrolled time
   for today and seven days, plus the Sleep/Doze summary and session history. The Sleep
   detail keeps a compact summary and links to the Usage tab. With OneHZ off and no data,
@@ -303,10 +305,11 @@ Yes. See [BUILDING](BUILDING.md). You need JDK 25, SDK 37, and build-tools 36.0.
 Yes, if it has at least two refresh rates and the vendor route exists. It is untested
 on other models. Report your model, build, panel rates, and diagnostics if you try.
 
-### Why are English and Spanish marked as AI-generated?
+### Why are other languages marked as AI-generated?
 
-Because they are. The author reviewed Portuguese. English and Spanish were generated and
-reviewed for consistency, but not by native speakers. Corrections are welcome.
+Because they are. The author reviewed Portuguese (Brazil). English, Spanish, German,
+Russian and Simplified Chinese were generated with AI and have not been reviewed by native
+speakers. Corrections are welcome.
 
 ### Does Sleep force Doze? Will I miss notifications?
 
@@ -314,7 +317,7 @@ Sleep is optional and off by default. When enabled, it asks Android to enter Doz
 as the screen turns off, so network and background work wait for the maintenance windows.
 Traditional calls and alarms still wake the device, but an incoming VoIP call that depends
 on a background connection may not arrive until the next maintenance window. Use **Pause
-for 1 hour**, the time window, or add the app to **Apps that may wake the device** when you
+for 1 hour**, the time window, or add the app to **Apps that can wake** when you
 need it in real time.
 
 ### Does Sleep pause when music is playing?
@@ -344,9 +347,9 @@ prefixed with “partial”.
 
 ### How do I pause OneHZ quickly?
 
-Use **Pause for 1 hour** on the Home card, the notification action, the Quick Settings
-tile or the launcher shortcut. Pausing restores the system values and resumes on its own;
-**Resume now** ends it early.
+Use **Pause for 1 hour** on the Home card, the notification action or the launcher
+shortcut (the Quick Settings tile toggles OneHZ on and off). Pausing restores the system
+values and resumes on its own; **Resume now** ends it early.
 
 ### What do activation rules do?
 
@@ -369,8 +372,10 @@ personal data.
 
 ### Does Usage collect per-app data?
 
-No. It records time per rate, AOD and uncontrolled time from engine transitions. Per-app
-attribution would require reading the foreground app continuously.
+Starting in `1.3.2-beta.1`, Usage records local per-app time from the foreground
+transitions the engine already receives — without polling and without `Usage Access`
+(`PACKAGE_USAGE_STATS`). Everything stays on the device and is pruned after 30 days. When
+continuous foreground tracking is inactive, the card marks per-app data as partial.
 
 ### Can another app control OneHZ?
 
