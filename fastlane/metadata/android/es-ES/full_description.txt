@@ -18,7 +18,7 @@ Funciones
 * Diagnóstico, temas claro/oscuro/AMOLED e interfaz en PT-BR, inglés, español, alemán, ruso y chino simplificado.
 
 Requisitos
-* Un teléfono Samsung, Xiaomi/Redmi/POCO (HyperOS/MIUI) o una ROM AOSP/LineageOS con capacidad confirmada (beta, sin probar) cuya pantalla exponga al menos dos tasas de actualización. LTPO no es obligatorio.
+* Samsung, Xiaomi/Redmi/POCO o ROM AOSP/LineageOS confirmada (beta, sin probar) con al menos dos tasas de actualización. Sin LTPO.
 * Android 12 (API 31) o superior.
 * Shizuku instalado y en ejecución.
 

@@ -18,7 +18,7 @@ Funktionen
 * Diagnose, Hell/Dunkel/AMOLED-Designs sowie Oberfläche auf Englisch, Portugiesisch (Brasilien), Spanisch, Deutsch, Russisch und vereinfachtem Chinesisch.
 
 Voraussetzungen
-* Ein Samsung- oder Xiaomi/Redmi/POCO-Smartphone (HyperOS/MIUI) oder ein AOSP/LineageOS-ROM mit bestätigter Unterstützung (Beta, ungetestet), dessen Display mindestens zwei Bildwiederholraten bietet. LTPO ist nicht erforderlich.
+* Ein Samsung- oder Xiaomi/Redmi/POCO-Smartphone (HyperOS/MIUI) oder ein AOSP/LineageOS-ROM mit bestätigter Route (Beta, ungetestet), dessen Display mindestens zwei Bildwiederholraten bietet. LTPO ist nicht erforderlich.
 * Android 12 (API 31) oder neuer.
 * Installiertes und laufendes Shizuku.
 
