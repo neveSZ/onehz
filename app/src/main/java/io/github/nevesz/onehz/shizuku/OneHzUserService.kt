@@ -105,7 +105,7 @@ class OneHzUserService : IOneHzService.Stub() {
             "/system/bin/dumpsys",
             "activity",
             "activities",
-            maxBytes = 262_144,
+            maxBytes = 1_048_576,
             timeoutMs = 2_500
         )
         lastActivityDumpOk = result.success && !result.truncated
@@ -303,7 +303,7 @@ class OneHzUserService : IOneHzService.Stub() {
 
         // The session dump is needed by more than one branch; keep one call per probe.
         var probeFailed = false
-        fun readDump(vararg command: String, maxBytes: Int = 131_072): String {
+        fun readDump(vararg command: String, maxBytes: Int = 1_048_576): String {
             val result = exec(*command, maxBytes = maxBytes, timeoutMs = 2_500)
             if (!result.success || result.truncated) probeFailed = true
             return result.output
