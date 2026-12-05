@@ -696,19 +696,26 @@ class OneHzUserService : IOneHzService.Stub() {
         writtenSettings.putIfAbsent(id, raw.takeIf { it.isNotEmpty() && it != "null" })
     }
 
-    private fun restoreOwnWrites() {
-        if (!cleaned.compareAndSet(false, true)) return
+    private fun restoreOwnWrites(): Boolean {
+        if (writtenSettings.isEmpty()) return true
+        if (!cleaned.compareAndSet(false, true)) return false
+        var restored = true
         for ((id, value) in writtenSettings) {
-            if (value == null) {
+            val ok = if (value == null) {
                 exec("/system/bin/settings", "delete", id.namespace, id.key)
             } else {
                 exec("/system/bin/settings", "put", id.namespace, id.key, value)
             }
+            if (!ok.success) restored = false
         }
         writtenSettings.clear()
+        cleaned.set(false)
+        return restored
     }
 
     override fun isReady(): Boolean = !cleaned.get()
+
+    override fun restoreCapturedSettings(): Boolean = restoreOwnWrites()
 
     override fun writeSecureMode(key: String?, value: Int): Boolean {
         if (key == null || key !in SECURE_KEYS || value !in 0..2) return false

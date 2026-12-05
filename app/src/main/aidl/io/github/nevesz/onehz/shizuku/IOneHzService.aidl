@@ -61,4 +61,7 @@ interface IOneHzService {
 
     /** Filtered display capability dump for AOSP route detection. */
     String displayCapabilities();
+
+    /** Restores settings captured before the first privileged write. */
+    boolean restoreCapturedSettings();
 }

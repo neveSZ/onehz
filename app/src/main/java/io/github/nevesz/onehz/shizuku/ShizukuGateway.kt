@@ -34,7 +34,7 @@ object ShizukuGateway {
     private const val TAG = "Shizuku"
     private const val SERVICE_TAG = "onehz_privileged_service"
     private const val PROCESS_SUFFIX = "onehz_core"
-    private const val API_REVISION = 17
+    private const val API_REVISION = 18
     private const val TOUCH_ACTION_DOWN = 0
     private const val TOUCH_ACTION_UP = 1
     private const val TOUCH_ACTION_STOPPED = 2
@@ -328,6 +328,9 @@ object ShizukuGateway {
 
     fun verifySettings(): String =
         runCatching { service?.verifySettings() }.getOrNull() ?: "service unavailable"
+
+    fun restoreCapturedSettings(): Boolean =
+        runCatching { service?.restoreCapturedSettings() == true }.getOrDefault(false)
 
     fun serviceStats(): String =
         runCatching { service?.serviceStats() }.getOrNull() ?: "—"

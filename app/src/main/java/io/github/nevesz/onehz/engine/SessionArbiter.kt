@@ -223,9 +223,13 @@ object SessionArbiter {
         }
         val activeProfile = context?.let { DisplayProfileResolver.detect(it) } ?: profile
         val restored = when (activeProfile?.vendor) {
-            DisplayVendor.XIAOMI -> context?.let { restoreRateBackup(it, activeProfile) } == true
+            DisplayVendor.XIAOMI ->
+                ShizukuGateway.restoreCapturedSettings() ||
+                    context?.let { restoreRateBackup(it, activeProfile) } == true
             DisplayVendor.SAMSUNG -> restoreSamsungDefaults()
-            DisplayVendor.AOSP -> context?.let { restoreAospBackup(it) } == true
+            DisplayVendor.AOSP ->
+                ShizukuGateway.restoreCapturedSettings() ||
+                    context?.let { restoreAospBackup(it) } == true
             else -> false
         }
         val ecoRestored = if (context != null && activeProfile?.supportsSamsungEcoKeys == true) {
@@ -276,9 +280,11 @@ object SessionArbiter {
             return
         }
         val restored = when (activeProfile.vendor) {
-            DisplayVendor.XIAOMI -> restoreRateBackup(context, activeProfile)
+            DisplayVendor.XIAOMI ->
+                ShizukuGateway.restoreCapturedSettings() || restoreRateBackup(context, activeProfile)
             DisplayVendor.SAMSUNG -> restoreSamsungDefaults()
-            DisplayVendor.AOSP -> restoreAospBackup(context)
+            DisplayVendor.AOSP ->
+                ShizukuGateway.restoreCapturedSettings() || restoreAospBackup(context)
             DisplayVendor.UNSUPPORTED -> false
         }
         val ecoRestored = if (activeProfile.supportsSamsungEcoKeys) {
