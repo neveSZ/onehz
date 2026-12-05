@@ -12,6 +12,9 @@
     <string name="language_pt">Português (Brasil)</string>
     <string name="language_en">English</string>
     <string name="language_es">Español</string>
+    <string name="language_de">Deutsch</string>
+    <string name="language_ru">Русский</string>
+    <string name="language_zh">简体中文</string>
 
     <string name="back">Voltar</string>
     <string name="close">Fechar</string>
@@ -62,7 +65,7 @@
     <string name="aod_schedule_off">Sem janela noturna; usa o brilho base.</string>
     <string name="aod_schedule_start">Início</string>
     <string name="aod_schedule_end">Fim</string>
-    <string name="aod_schedule_pct">Brilho noturno</string>
+    <string name="aod_schedule_pct">Brilho noturno: %1$d%%</string>
     <string name="aod_schedule_hint">O valor é escolhido quando a tela apaga; mudar a janela vale no próximo bloqueio.</string>
 
     <string name="video_mode_title">Modo vídeo</string>
@@ -70,13 +73,13 @@
     <string name="video_mode_desc_off">A reprodução de vídeo mantém o perfil normal.</string>
     <string name="video_min_hz">Taxa mínima no vídeo</string>
     <string name="video_min_hint">Substitui a taxa do perfil enquanto o vídeo está em reprodução.</string>
-    <string name="video_match_title">Tentar combinar com o vídeo</string>
+    <string name="video_match_title">Tentar igualar a taxa do vídeo</string>
     <string name="video_match_desc_on">Usa a taxa informada pelo app, quando houver. Caso contrário, mantém o mínimo fixo.</string>
     <string name="video_match_desc_off">Mantém a taxa no mínimo configurado enquanto o vídeo toca.</string>
     <string name="video_match_unavailable">Ative o modo vídeo para usar esta opção.</string>
-    <string name="profile_video_summary_match">Vídeo: combinar · mínimo %1$d Hz</string>
-    <string name="video_state_playing">tocando</string>
-    <string name="video_state_pip">picture-in-picture</string>
+    <string name="profile_video_summary_match">Vídeo: igualar taxa · mínimo %1$d Hz</string>
+    <string name="video_state_playing">Tocando</string>
+    <string name="video_state_pip">Picture-in-picture</string>
     <string name="video_state_idle">Inativo</string>
     <string name="video_diag_title">Detecção de vídeo</string>
     <string name="video_diag_state">Estado</string>
@@ -149,8 +152,8 @@
     <string name="empty_apps">Nenhum aplicativo encontrado</string>
     <string name="empty_apps_body">Tente outra busca ou inclua aplicativos do sistema.</string>
     <string name="select_apps">Selecionar aplicativos</string>
-    <string name="delete_selected">Excluir</string>
-    <string name="delete_selected_confirm_title">Excluir aplicativos?</string>
+    <string name="delete_selected">Remover</string>
+    <string name="delete_selected_confirm_title">Remover atribuições?</string>
     <string name="delete_selected_confirm_body">Os apps selecionados deixarão de ter um perfil. O OneHZ voltará a usar o perfil ativo para eles.</string>
     <string name="app_added">Aplicativo adicionado</string>
     <string name="app_removed">Aplicativo removido</string>
@@ -355,9 +358,9 @@
     <string name="about_support_livepix_subtitle">Brasil · Pix (BRL)</string>
     <string name="about_support_note">As duas opções são opcionais e nunca desbloqueiam funcionalidades.</string>
     <string name="about_project_status">Projeto pessoal, fornecido como está. Não há garantia de manutenção, mas relatos de bugs e sugestões são bem-vindos.</string>
-    <string name="about_translation_note">O português foi revisado pelo autor. Inglês e espanhol foram gerados por IA e não foram revisados por falantes nativos.</string>
+    <string name="about_translation_note">O português foi revisado pelo autor. Os demais idiomas foram gerados por IA e não foram revisados por falantes nativos.</string>
     <string name="about_llm_note">Desenvolvido com auxílio de LLM pelo harness OpenCode, depois revisado e testado pelo autor em um Galaxy S25+ e um POCO X7 Pro.</string>
-    <string name="about_not_affiliated">Sem vínculo com a Samsung. Samsung, Galaxy e One UI são marcas da Samsung Electronics.</string>
+    <string name="about_not_affiliated">Sem vínculo com a Samsung nem com a Xiaomi. Samsung, Galaxy, One UI, Xiaomi, Redmi, POCO, HyperOS e MIUI são marcas de seus respectivos proprietários.</string>
     <!-- Perfis (beta 1.2) -->
     <string name="profile_economy_title">Economia</string>
     <string name="profile_balanced_title">Equilibrado</string>
@@ -414,7 +417,7 @@
     <string name="backup_export_success">Configuração exportada.</string>
     <string name="backup_export_failed">Não foi possível exportar a configuração.</string>
     <string name="backup_import_confirm_title">Importar configuração?</string>
-    <string name="backup_import_confirm_body">Isso substitui todos os perfis, atribuições de apps, vídeo, AOD, configurações do Sono e o switch mestre atuais. Tema, idioma, medições do Sono e exceções do Doze do sistema não são alterados.</string>
+    <string name="backup_import_confirm_body">Isso substitui todos os perfis, atribuições de apps, regras de ativação, vídeo, AOD, configurações do Sono e a chave principal atuais. Tema, idioma, medições do Sono e exceções do Doze do sistema não são alterados.</string>
     <string name="backup_import_success">Perfis: %1$d · Atribuições de apps: %2$d.</string>
     <string name="backup_import_adapted">Perfis adaptados para esta tela: %1$d.</string>
     <string name="backup_import_missing">Atribuições movidas para Equilibrado: %1$d.</string>
@@ -449,7 +452,7 @@
     <string name="diag_observed_label">Frequência</string>
     <string name="diag_hz">%1$d Hz</string>
     <string name="diag_details">Detalhes</string>
-    <string name="usage_apps_title">Apps</string>
+    <string name="usage_apps_title">Apps (últimos 7 dias)</string>
     <string name="usage_apps_empty">Ainda não há dados por app.</string>
-    <string name="usage_apps_partial">Apenas enquanto o listener de foreground está ativo.</string>
+    <string name="usage_apps_partial">Dados parciais: o acompanhamento contínuo dos apps em primeiro plano não está ativo.</string>
 </resources>

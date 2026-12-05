@@ -40,3 +40,17 @@ fun profileTimes(profile: DeviceProfile): String? {
 
 fun formatSeconds(ms: Long): String =
     String.format(java.util.Locale.getDefault(), "%.1f s", ms / 1000f)
+
+@Composable
+fun profileVideoSummary(profile: DeviceProfile): String = when {
+    !profile.video.enabled -> stringResource(R.string.profile_video_summary_off)
+    profile.video.matchContent -> stringResource(R.string.profile_video_summary_match, profile.video.minHz)
+    else -> stringResource(R.string.profile_video_summary, profile.video.minHz)
+}
+
+@Composable
+fun profileVideoLink(profile: DeviceProfile): String = when {
+    !profile.video.enabled -> stringResource(R.string.profile_video_link_off)
+    profile.video.matchContent -> stringResource(R.string.profile_video_link_match, profile.video.minHz)
+    else -> stringResource(R.string.profile_video_link, profile.video.minHz)
+}

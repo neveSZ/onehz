@@ -460,7 +460,7 @@ fun DiagnosticsScreen(onOpenSleep: () -> Unit = {}) {
                                 R.string.video_diag_config,
                                 pluralStringResource(
                                     R.plurals.video_rules_summary,
-                                    VideoConfig.RULE_COUNT,
+                                    videoConfig.activeRuleCount,
                                     videoConfig.activeRuleCount,
                                     VideoConfig.RULE_COUNT
                                 ),

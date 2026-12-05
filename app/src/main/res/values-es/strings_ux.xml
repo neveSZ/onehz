@@ -28,6 +28,9 @@
     <string name="profile_auto_economy_footer">Las apps pueden mantener su propio perfil con la opción de abajo.</string>
     <string name="profile_reference_hint">Esta app usa el perfil %1$s. Editarlo cambia todas las apps que lo usan.</string>
     <string name="profile_video_link">Vídeo del perfil: mínimo %1$d Hz</string>
+    <string name="profile_video_link_match">Vídeo del perfil: igualar tasa · mínimo %1$d Hz</string>
+    <string name="profile_video_link_off">Vídeo del perfil: desactivado</string>
+    <string name="profile_video_summary_off">Vídeo: desactivado</string>
     <string name="profile_times_label">Tiempos: %1$s</string>
     <string name="profile_delete_active_note">Este es el perfil seleccionado. %1$s será seleccionado.</string>
     <string name="profile_reset_editor_body">Los campos vuelven a los valores del dispositivo. Revisa y toca Guardar.</string>
@@ -96,8 +99,8 @@
     <string name="backup_import_hint">La importación reemplaza la configuración de comportamiento actual.</string>
     <string name="backup_import_success_title">Importación completada</string>
     <string name="backup_import_error_title">Error de importación</string>
-    <string name="backup_error_invalid">Este no es un backup válido de OneHZ.</string>
+    <string name="backup_error_invalid">Esta no es una copia de seguridad válida de OneHZ.</string>
     <string name="backup_error_unreadable">No se pudo leer el archivo (o es demasiado grande).</string>
-    <string name="backup_import_sleep_not_included">Este backup no incluye Sueño; se mantuvieron los ajustes actuales.</string>
+    <string name="backup_import_sleep_not_included">Esta copia de seguridad no incluye Sueño; se mantuvieron los ajustes actuales.</string>
     <string name="backup_import_master_note">El interruptor maestro seguirá el archivo.</string>
 </resources>

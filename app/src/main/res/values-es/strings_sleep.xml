@@ -2,7 +2,7 @@
 <resources>
     <string name="sleep_title">Sueño</string>
     <string name="sleep_state_active">En Doze desde hace %1$s</string>
-    <string name="sleep_state_paused_until">En pausa hasta %1$s</string>
+    <string name="sleep_state_paused_until">En pausa hasta las %1$s</string>
     <string name="sleep_state_charging">Doze en pausa: cargando</string>
     <string name="sleep_state_music">Doze en pausa: música reproduciéndose</string>
     <string name="sleep_state_outside_window">Fuera del horario permitido</string>
@@ -17,7 +17,7 @@
     <string name="sleep_doze_charging_title">Doze mientras carga</string>
     <string name="sleep_doze_charging_desc_on">El Doze continúa mientras el dispositivo está enchufado.</string>
     <string name="sleep_doze_charging_desc_off">El Doze se pausa mientras el dispositivo está enchufado.</string>
-    <string name="sleep_state_charging_hint">Activa \"Doze mientras carga\" para mantener el Doze enchufado.</string>
+    <string name="sleep_state_charging_hint">Activa \"Doze mientras carga\" para mantener Doze activo mientras carga.</string>
     <string name="sleep_state_music_hint">Activa \"Doze con música\" para mantener el Doze durante el audio.</string>
     <string name="sleep_doze_music_title">Doze con música</string>
     <string name="sleep_doze_music_on">Doze continúa con música reproduciéndose. El audio puede fallar en algunos dispositivos.</string>

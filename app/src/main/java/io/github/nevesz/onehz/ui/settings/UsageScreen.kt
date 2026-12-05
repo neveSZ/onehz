@@ -44,6 +44,7 @@ import io.github.nevesz.onehz.core.RestSession
 import io.github.nevesz.onehz.core.SleepLedger
 import io.github.nevesz.onehz.core.SleepPreferences
 import io.github.nevesz.onehz.core.SleepUsage
+import io.github.nevesz.onehz.core.apps.AppCatalog
 import io.github.nevesz.onehz.core.profile.ProfileStore
 import io.github.nevesz.onehz.ui.components.MetricRow
 import io.github.nevesz.onehz.ui.components.OneHzCard
@@ -167,6 +168,7 @@ fun UsageScreen(
             }
             item {
                 AppUsageCard(
+                    context = context,
                     usage = appUsage,
                     partial = !ShizukuGateway.foregroundMonitorActive
                 )
@@ -184,7 +186,7 @@ fun UsageScreen(
 }
 
 @Composable
-private fun AppUsageCard(usage: List<AppUsageBucket>, partial: Boolean) {
+private fun AppUsageCard(context: Context, usage: List<AppUsageBucket>, partial: Boolean) {
     OneHzCard {
         Text(
             text = stringResource(R.string.usage_apps_title),
@@ -208,8 +210,12 @@ private fun AppUsageCard(usage: List<AppUsageBucket>, partial: Boolean) {
             )
         } else {
             usage.take(5).forEach { bucket ->
+                val label = remember(bucket.packageName) {
+                    runCatching { AppCatalog.label(context, bucket.packageName) }
+                        .getOrDefault(bucket.packageName)
+                }
                 MetricRow(
-                    label = bucket.packageName,
+                    label = label,
                     value = formatSleepDuration(bucket.durationMs)
                 )
             }

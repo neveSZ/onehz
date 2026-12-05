@@ -28,6 +28,9 @@
     <string name="profile_auto_economy_footer">Apps podem manter o próprio perfil com a opção abaixo.</string>
     <string name="profile_reference_hint">Este app usa o perfil %1$s. Editar esse perfil muda todos os apps que o usam.</string>
     <string name="profile_video_link">Vídeo do perfil: mínimo %1$d Hz</string>
+    <string name="profile_video_link_match">Vídeo do perfil: igualar taxa · mínimo %1$d Hz</string>
+    <string name="profile_video_link_off">Vídeo do perfil: desligado</string>
+    <string name="profile_video_summary_off">Vídeo: desligado</string>
     <string name="profile_times_label">Tempos: %1$s</string>
     <string name="profile_delete_active_note">Este é o perfil selecionado. %1$s será selecionado.</string>
     <string name="profile_reset_editor_body">Os campos voltam ao padrão do aparelho. Revise e toque em Salvar.</string>
@@ -89,7 +92,7 @@
     <!-- Backup: detalhe. -->
     <string name="backup_intro">Exporte ou importe a configuração de comportamento do OneHZ. O arquivo é um JSON versionado.</string>
     <string name="backup_includes_title">Inclui</string>
-    <string name="backup_includes_body">Perfis, atribuições de apps, vídeo, AOD, configurações do Sono, regras de ativação e o switch mestre.</string>
+    <string name="backup_includes_body">Perfis, atribuições de apps, vídeo, AOD, configurações do Sono, regras de ativação e a chave principal.</string>
     <string name="backup_excludes_title">Não inclui</string>
     <string name="backup_excludes_body">Tema, idioma, notificação fixa, diagnóstico, cache, medições do Sono, pausa/estado forçado e as exceções do Doze do sistema.</string>
     <string name="backup_export_hint">Exporte antes de mudar a configuração se quiser uma forma de voltar.</string>
@@ -99,5 +102,5 @@
     <string name="backup_error_invalid">Este não é um backup válido do OneHZ.</string>
     <string name="backup_error_unreadable">Não foi possível ler o arquivo (ou ele é grande demais).</string>
     <string name="backup_import_sleep_not_included">Este backup não inclui o Sono; as configurações atuais foram mantidas.</string>
-    <string name="backup_import_master_note">O switch mestre seguirá o arquivo.</string>
+    <string name="backup_import_master_note">A chave principal seguirá o arquivo.</string>
 </resources>

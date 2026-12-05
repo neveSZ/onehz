@@ -12,12 +12,12 @@
     <string name="sleep_delay_warning">Notifications and internet calls from apps such as WhatsApp and Telegram may be delayed. Regular calls and alarms still work.</string>
 
     <string name="sleep_deep_title">Deep Doze</string>
-    <string name="sleep_deep_desc_on">Use the deepest idle state. Turn it off if the Always On Display freezes.</string>
-    <string name="sleep_deep_desc_off">Use light Doze, with more frequent maintenance windows.</string>
+    <string name="sleep_deep_desc_on">Uses the deepest idle state. Turn it off if the Always On Display freezes.</string>
+    <string name="sleep_deep_desc_off">Uses light Doze, with more frequent maintenance windows.</string>
     <string name="sleep_doze_charging_title">Doze while charging</string>
     <string name="sleep_doze_charging_desc_on">Doze continues while the device is plugged in.</string>
     <string name="sleep_doze_charging_desc_off">Doze pauses while the device is plugged in.</string>
-    <string name="sleep_state_charging_hint">Turn on \"Doze while charging\" to keep Doze plugged in.</string>
+    <string name="sleep_state_charging_hint">Turn on \"Doze while charging\" to keep Doze active while plugged in.</string>
     <string name="sleep_state_music_hint">Turn on \"Doze with music\" to keep Doze during audio.</string>
     <string name="sleep_doze_music_title">Doze with music</string>
     <string name="sleep_doze_music_on">Doze continues while music is playing. Audio may stutter on some devices.</string>
@@ -60,7 +60,8 @@
     <plurals name="sleep_maintenance_count">
         <item quantity="one">%1$d maintenance window</item>
         <item quantity="other">%1$d maintenance windows</item>
-    </plurals>    <string name="sleep_session_light">light</string>
+    </plurals>
+    <string name="sleep_session_light">light</string>
     <string name="sleep_session_deep">deep</string>
     <string name="sleep_diagnostics_title">Doze not working?</string>
     <string name="sleep_diagnostics_desc">Open diagnostics and test Doze.</string>

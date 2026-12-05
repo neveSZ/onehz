@@ -395,8 +395,9 @@ fun AodScreen(
                             )
                             Spacer(Modifier.height(6.dp))
                             val scheduleLabel = stringResource(
-                                R.string.aod_schedule_pct
-                            ) + " " + state.schedulePct + "%"
+                                R.string.aod_schedule_pct,
+                                state.schedulePct
+                            )
                             Text(
                                 text = scheduleLabel,
                                 style = MaterialTheme.typography.bodyMedium

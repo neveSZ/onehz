@@ -12,6 +12,9 @@
     <string name="language_pt">Português (Brasil)</string>
     <string name="language_en">English</string>
     <string name="language_es">Español</string>
+    <string name="language_de">Deutsch</string>
+    <string name="language_ru">Русский</string>
+    <string name="language_zh">简体中文</string>
 
     <string name="back">Back</string>
     <string name="close">Close</string>
@@ -62,7 +65,7 @@
     <string name="aod_schedule_off">No night window; uses the base brightness.</string>
     <string name="aod_schedule_start">Start</string>
     <string name="aod_schedule_end">End</string>
-    <string name="aod_schedule_pct">Night brightness</string>
+    <string name="aod_schedule_pct">Night brightness: %1$d%%</string>
     <string name="aod_schedule_hint">The value is chosen when the screen turns off; changing the window applies on the next lock.</string>
 
     <string name="video_mode_title">Video mode</string>
@@ -70,13 +73,13 @@
     <string name="video_mode_desc_off">Video playback keeps the normal profile.</string>
     <string name="video_min_hz">Minimum rate during video</string>
     <string name="video_min_hint">Replaces the profile rate while the video is playing.</string>
-    <string name="video_match_title">Try to match the video</string>
+    <string name="video_match_title">Try to match video rate</string>
     <string name="video_match_desc_on">Uses the rate reported by the app, when available. Otherwise it keeps the fixed minimum.</string>
     <string name="video_match_desc_off">Keeps the rate at the configured minimum while the video plays.</string>
     <string name="video_match_unavailable">Turn on video mode to use this option.</string>
-    <string name="profile_video_summary_match">Video: match · %1$d Hz minimum</string>
-    <string name="video_state_playing">playing</string>
-    <string name="video_state_pip">picture-in-picture</string>
+    <string name="profile_video_summary_match">Video: match rate · %1$d Hz minimum</string>
+    <string name="video_state_playing">Playing</string>
+    <string name="video_state_pip">Picture-in-picture</string>
     <string name="video_state_idle">Idle</string>
     <string name="video_diag_title">Video detection</string>
     <string name="video_diag_state">State</string>
@@ -148,8 +151,8 @@
     <string name="empty_apps">No app found</string>
     <string name="empty_apps_body">Try another search or include system apps.</string>
     <string name="select_apps">Select apps</string>
-    <string name="delete_selected">Delete</string>
-    <string name="delete_selected_confirm_title">Delete apps?</string>
+    <string name="delete_selected">Remove</string>
+    <string name="delete_selected_confirm_title">Remove assignments?</string>
     <string name="delete_selected_confirm_body">The selected apps will no longer have a profile. OneHZ will use the active profile for them.</string>
     <string name="app_added">App added</string>
     <string name="app_removed">App removed</string>
@@ -351,9 +354,9 @@
     <string name="about_support_livepix_subtitle">Brazil · Pix (BRL)</string>
     <string name="about_support_note">Both options are optional and never unlock features.</string>
     <string name="about_project_status">Personal project, provided as-is. There is no maintenance guarantee, but bug reports and suggestions are welcome.</string>
-    <string name="about_translation_note">Português was reviewed by the author. English and Español are AI-generated and were not reviewed by native speakers.</string>
+    <string name="about_translation_note">Português (Brasil) was reviewed by the author. Other languages are AI-generated and were not reviewed by native speakers.</string>
     <string name="about_llm_note">Developed with LLM assistance through the OpenCode harness, then reviewed and tested by the author on a Galaxy S25+ and a POCO X7 Pro.</string>
-    <string name="about_not_affiliated">Not affiliated with Samsung. Samsung, Galaxy and One UI are trademarks of Samsung Electronics.</string>
+    <string name="about_not_affiliated">Not affiliated with Samsung or Xiaomi. Samsung, Galaxy, One UI, Xiaomi, Redmi, POCO, HyperOS and MIUI are trademarks of their respective owners.</string>
 
     <!-- Profiles (1.2 beta) -->
     <string name="profile_economy_title">Economy</string>
@@ -409,7 +412,7 @@
     <string name="backup_export_success">Configuration exported.</string>
     <string name="backup_export_failed">Could not export the configuration.</string>
     <string name="backup_import_confirm_title">Import configuration?</string>
-    <string name="backup_import_confirm_body">This replaces all current profiles, app assignments, video, AOD, Sleep settings and the master switch. Theme, language, Sleep measurements and the system Doze exceptions are not changed.</string>
+    <string name="backup_import_confirm_body">This replaces all current profiles, app assignments, activation rules, video, AOD, Sleep settings and the master switch. Theme, language, Sleep measurements and the system Doze exceptions are not changed.</string>
     <string name="backup_import_success">Profiles: %1$d · App assignments: %2$d.</string>
     <string name="backup_import_adapted">Profiles adapted to this screen: %1$d.</string>
     <string name="backup_import_missing">App assignments moved to Balanced: %1$d.</string>
@@ -444,7 +447,7 @@
     <string name="diag_observed_label">Frequency</string>
     <string name="diag_hz">%1$d Hz</string>
     <string name="diag_details">Details</string>
-    <string name="usage_apps_title">Apps</string>
+    <string name="usage_apps_title">Apps (last 7 days)</string>
     <string name="usage_apps_empty">No per-app data yet.</string>
-    <string name="usage_apps_partial">Only while the foreground listener is active.</string>
+    <string name="usage_apps_partial">Partial data: continuous foreground app tracking is inactive.</string>
 </resources>

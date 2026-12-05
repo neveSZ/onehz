@@ -28,6 +28,9 @@
     <string name="profile_auto_economy_footer">Apps can keep their own profile with the option below.</string>
     <string name="profile_reference_hint">This app uses profile %1$s. Editing it changes every app that uses it.</string>
     <string name="profile_video_link">Profile video: %1$d Hz minimum</string>
+    <string name="profile_video_link_match">Profile video: match rate · %1$d Hz minimum</string>
+    <string name="profile_video_link_off">Profile video: off</string>
+    <string name="profile_video_summary_off">Video: off</string>
     <string name="profile_times_label">Holds: %1$s</string>
     <string name="profile_delete_active_note">This is the selected profile. %1$s will be selected.</string>
     <string name="profile_reset_editor_body">The fields return to the device defaults. Review and tap Save.</string>

@@ -10,6 +10,8 @@
     <string name="system_changes_original">Original</string>
     <string name="system_changes_unknown">unknown</string>
     <string name="system_changes_doze">OneHZ in the Doze exception list</string>
+    <string name="system_changes_doze_included">Included</string>
+    <string name="system_changes_doze_not_included">Not included</string>
     <string name="system_changes_export">Export panel report</string>
     <string name="system_changes_export_failed">Could not write the report.</string>
     <string name="system_changes_restore">Restore everything</string>

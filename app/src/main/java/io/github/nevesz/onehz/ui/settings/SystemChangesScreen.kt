@@ -148,9 +148,9 @@ fun SystemChangesScreen(
                         Spacer(Modifier.height(4.dp))
                         Text(
                             text = if (whitelisted) {
-                                stringResource(R.string.system_changes_current)
+                                stringResource(R.string.system_changes_doze_included)
                             } else {
-                                stringResource(R.string.system_changes_unknown)
+                                stringResource(R.string.system_changes_doze_not_included)
                             },
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant

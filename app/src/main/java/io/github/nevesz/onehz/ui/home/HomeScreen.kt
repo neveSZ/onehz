@@ -93,6 +93,7 @@ import io.github.nevesz.onehz.ui.components.rememberPartialSheetState
 import io.github.nevesz.onehz.ui.icons.AppIcons
 import io.github.nevesz.onehz.ui.profile.profileLabel
 import io.github.nevesz.onehz.ui.profile.profileSummary
+import io.github.nevesz.onehz.ui.profile.profileVideoLink
 import io.github.nevesz.onehz.ui.update.UpdateBanner
 import io.github.nevesz.onehz.ui.viewmodel.HomeViewModel
 import java.util.Date
@@ -626,7 +627,7 @@ private fun ProfileCard(
                     modifier = Modifier.size(16.dp)
                 )
                 Text(
-                    text = stringResource(R.string.profile_video_link, selected.video.minHz),
+                    text = profileVideoLink(selected),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.weight(1f).padding(start = 6.dp)
@@ -720,10 +721,7 @@ private fun ProfileSwitcherSheet(
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
                         Text(
-                            text = stringResource(
-                                R.string.profile_video_link,
-                                profile.video.minHz
-                            ),
+                            text = profileVideoLink(profile),
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )

@@ -416,7 +416,7 @@ fun ProfileEditorScreen(
                             title = stringResource(R.string.video_detection_title),
                             subtitle = pluralStringResource(
                                 R.plurals.video_rules_summary,
-                                VideoConfig.RULE_COUNT,
+                                video.rules.activeRuleCount,
                                 video.rules.activeRuleCount,
                                 VideoConfig.RULE_COUNT
                             ),
