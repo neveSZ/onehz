@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="home_status_paused">Пауза</string>
+    <string name="home_control_paused">Пауза</string>
+    <string name="home_paused_until">Пауза до %1$s. На это время восстановлены системные значения.</string>
+    <string name="home_pause_action">Пауза на 1 час</string>
+    <string name="home_resume_action">Возобновить</string>
+    <string name="tile_on">Активно</string>
+    <string name="tile_off">Выкл.</string>
+    <string name="tile_paused">Пауза</string>
+    <string name="tile_unavailable">Shizuku недоступен</string>
+    <string name="notification_active">%1$s · %2$d Hz</string>
+    <string name="notification_paused">Пауза до %1$s</string>
+    <string name="notification_idle">Неактивно</string>
+    <string name="notification_active_simple">Активно</string>
+    <string name="notification_aod">AOD · %1$d Hz</string>
+    <string name="notification_aod_simple">AOD</string>
+    <string name="shortcut_pause_short">Пауза 1 ч</string>
+    <string name="shortcut_pause_long">Приостановить OneHZ на час</string>
+    <string name="shortcut_economy_short">Экономия</string>
+    <string name="shortcut_economy_long">Переключить на профиль Экономия</string>
+    <string name="shortcut_diagnostics_short">Диагностика</string>
+    <string name="shortcut_diagnostics_long">Открыть диагностику OneHZ</string>
+    <string name="shortcut_pause_done">Пауза на один час</string>
+    <string name="shortcut_economy_done">Выбран профиль Экономия</string>
+    <string name="settings_add_tile">Добавить плитку</string>
+    <string name="settings_add_tile_desc">Добавляет OneHZ в быстрые настройки.</string>
+    <string name="tile_add_requested">Запрос на плитку отправлен</string>
+    <string name="tile_add_unsupported">Откройте быстрые настройки, измените плитки и добавьте OneHZ.</string>
+    <string name="settings_pin_notification">Закрепить уведомление</string>
+    <string name="settings_pin_notification_desc_off">Можно смахнуть. OneHZ продолжит работу.</string>
+    <string name="settings_pin_notification_desc_on">Остаётся на экране и возвращается после смахивания.</string>
+    <string name="settings_pin_notification_dialog_title">Закрепить уведомление?</string>
+    <string name="settings_pin_notification_dialog_body">Уведомление остаётся в шторке, пока OneHZ активен. В Android 14 и новее система всё равно позволяет смахнуть его; OneHZ сразу восстановит его. Это не удерживает службу в памяти и не влияет на батарею. Можно выключить здесь в любой момент.</string>
+    <string name="settings_pin_notification_confirm">Закрепить</string>
+    <string name="settings_notifications">Уведомления</string>
+    <string name="settings_notifications_desc_on">Вкл. Нажмите, чтобы открыть системные настройки.</string>
+    <string name="settings_notifications_desc_off">Выкл. Нажмите, чтобы разрешить.</string>
+    <string name="settings_notification_details">Показывать частоту</string>
+    <string name="settings_notification_details_desc_on">Показывает частоту рядом с профилем, например Баланс · 60 Hz.</string>
+    <string name="settings_notification_details_desc_off">Показывает только профиль, например Баланс.</string>
+    <string name="settings_notification_details_desc_disabled">Включите уведомления OneHZ для этой опции.</string>
+    <string name="settings_pin_notification_desc_disabled">Включите уведомления OneHZ, чтобы закрепить.</string>
+    <!-- Battery optimization warning (F-02) -->
+    <string name="settings_battery_warning_title">Включена оптимизация батареи</string>
+    <string name="settings_battery_warning_body">Система может задерживать обновление уведомления OneHZ. Разрешите работу приложения без ограничений.</string>
+    <string name="settings_battery_warning_hyperos">В HyperOS также проверьте «Без ограничений» и Автозапуск в настройках приложения.</string>
+    <string name="settings_battery_warning_action">Разрешить</string>
+    <string name="settings_battery_warning_later">Не сейчас</string>
+    <string name="settings_battery_dialog_title">Разрешить OneHZ работу без ограничений?</string>
+</resources>

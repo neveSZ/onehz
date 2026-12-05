@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sleep_title">Schlafmodus</string>
+    <string name="sleep_state_active">In Doze seit %1$s</string>
+    <string name="sleep_state_paused_until">Pausiert bis %1$s</string>
+    <string name="sleep_state_charging">Doze pausiert: lädt</string>
+    <string name="sleep_state_music">Doze pausiert: Musik läuft</string>
+    <string name="sleep_state_outside_window">Außerhalb des Zeitfensters</string>
+    <string name="sleep_state_waiting_service">Warte auf Shizuku</string>
+    <string name="sleep_state_failed">Das Gerät ist nicht in Doze gewechselt</string>
+    <string name="sleep_requires_master">Aktiviere zuerst OneHZ.</string>
+    <string name="sleep_delay_warning">Benachrichtigungen und Internetanrufe von Apps wie WhatsApp und Telegram können sich verzögern. Normale Anrufe und Wecker funktionieren weiter.</string>
+
+    <string name="sleep_deep_title">Tiefes Doze</string>
+    <string name="sleep_deep_desc_on">Nutzt den tiefsten Ruhezustand. Ausschalten, falls das AOD einfriert.</string>
+    <string name="sleep_deep_desc_off">Nutzt leichtes Doze mit häufigeren Wartungsfenstern.</string>
+    <string name="sleep_doze_charging_title">Doze beim Laden</string>
+    <string name="sleep_doze_charging_desc_on">Doze bleibt aktiv, während das Gerät am Strom hängt.</string>
+    <string name="sleep_doze_charging_desc_off">Doze pausiert, während das Gerät am Strom hängt.</string>
+    <string name="sleep_state_charging_hint">Aktiviere „Doze beim Laden“, um Doze am Ladegerät aktiv zu halten.</string>
+    <string name="sleep_state_music_hint">Aktiviere „Doze bei Musik“, um Doze bei Audiowiedergabe aktiv zu halten.</string>
+    <string name="sleep_doze_music_title">Doze bei Musik</string>
+    <string name="sleep_doze_music_on">Doze bleibt bei Musikwiedergabe aktiv. Audio kann auf manchen Geräten stottern.</string>
+    <string name="sleep_doze_music_off">Doze pausiert, solange Musik läuft.</string>
+    <string name="sleep_window_title">Zeitfenster</string>
+    <string name="sleep_window_desc_on">Doze wird nur zwischen %1$s und %2$s genutzt.</string>
+    <string name="sleep_window_desc_off">Kein Zeitfenster: Doze bleibt jederzeit aktiv.</string>
+    <string name="sleep_window_start">Start</string>
+    <string name="sleep_window_end">Ende</string>
+
+    <string name="sleep_pause">1 Stunde pausieren</string>
+    <string name="sleep_resume">Fortsetzen</string>
+    <string name="sleep_whitelist_title">Apps mit Weckrecht</string>
+    <string name="sleep_whitelist_desc">Hält diese Apps außerhalb von Doze.</string>
+
+    <string name="sleep_usage_title">Letzte 24 Stunden</string>
+    <string name="sleep_doze_title">Schlafmodus und Doze</string>
+    <string name="sleep_row_screen_off">Display aus</string>
+    <string name="sleep_row_doze">In Doze</string>
+    <string name="sleep_row_duration">Dauer</string>
+    <string name="sleep_row_last_session">Letzte Sitzung</string>
+    <string name="sleep_row_consumption">Verbrauch</string>
+    <string name="sleep_row_battery">Akku</string>
+    <string name="sleep_value_rate">%1$s%%/h</string>
+    <string name="sleep_value_battery">%1$d%% → %2$d%%</string>
+    <string name="sleep_rest_title">Letzte Sitzung (30 Min.+)</string>
+    <string name="sleep_rest_rate">Verbrauch: %1$s%%/h</string>
+    <string name="sleep_rest_battery">Akku: %1$d%% → %2$d%%</string>
+    <string name="sleep_rest_none">Keine Sitzung von 30 Min. oder mehr in den letzten 24 Stunden.</string>
+    <string name="sleep_details">Details</string>
+    <string name="sleep_history_in_usage">Verlauf in Nutzung ansehen</string>
+
+    <string name="sleep_details_title">Schlafmodus-Sitzungen</string>
+    <string name="sleep_details_empty">Noch keine Sitzungen aufgezeichnet.</string>
+    <string name="sleep_whitelist_search">Apps suchen</string>
+    <string name="sleep_whitelist_empty">Keine App gefunden.</string>
+    <string name="sleep_whitelist_waiting">Warte auf Shizuku…</string>
+    <string name="sleep_whitelist_failed">Doze-Ausnahmen konnten nicht aktualisiert werden.</string>
+    <string name="sleep_whitelist_note">Diese Apps werden über Shizuku zu den Doze-Ausnahmen des Systems hinzugefügt.</string>
+    <plurals name="sleep_maintenance_count">
+        <item quantity="one">%1$d Wartungsfenster</item>
+        <item quantity="other">%1$d Wartungsfenster</item>
+    </plurals>
+    <string name="sleep_session_light">leicht</string>
+    <string name="sleep_session_deep">tief</string>
+    <string name="sleep_diagnostics_title">Doze funktioniert nicht?</string>
+    <string name="sleep_diagnostics_desc">Diagnose öffnen und Doze testen.</string>
+    <string name="sleep_partial_hint">OneHZ war nicht den gesamten Zeitraum aktiv.</string>
+</resources>

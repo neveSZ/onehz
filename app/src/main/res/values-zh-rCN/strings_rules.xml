@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="rules_title">激活规则</string>
+    <string name="rules_desc">根据电量、充电状态或时间段临时切换到已保存的配置文件。规则不会复制配置。</string>
+    <string name="rules_short">电量、充电与时间段</string>
+    <string name="rules_low_battery_title">低电量保护</string>
+    <string name="rules_low_battery_on">电量低于或等于阈值时使用所选配置。</string>
+    <string name="rules_low_battery_off">电量变化不会切换配置文件。</string>
+    <string name="rules_threshold">阈值</string>
+    <string name="rules_charging_title">充电时</string>
+    <string name="rules_charging_on">连接充电器时使用所选配置。</string>
+    <string name="rules_charging_off">充电不会切换配置文件。</string>
+    <string name="rules_window_title">时间段</string>
+    <string name="rules_window_on">在设定时间段内使用所选配置，支持跨午夜。</string>
+    <string name="rules_window_off">时间变化不会切换配置文件。</string>
+    <string name="rules_profile">配置文件</string>
+    <string name="rules_no_profile">未选择</string>
+    <string name="rules_pick_profile">选择配置文件</string>
+    <string name="rules_start">开始</string>
+    <string name="rules_end">结束</string>
+</resources>

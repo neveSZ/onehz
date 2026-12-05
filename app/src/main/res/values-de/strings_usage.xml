@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="usage_title">Nutzung</string>
+    <string name="usage_desc">Wie lange OneHZ bei jeder Rate und in Doze verbracht hat. Die Daten bleiben auf diesem Gerät.</string>
+    <string name="usage_today">Heute</string>
+    <string name="usage_week">Letzte 7 Tage</string>
+    <string name="usage_rate">%1$d Hz</string>
+    <string name="usage_aod">Always On Display</string>
+    <string name="usage_uncontrolled">Ungesteuert</string>
+    <string name="usage_empty">Nutze das Gerät einige Minuten mit aktiviertem OneHZ, um erste Daten zu sehen.</string>
+    <string name="usage_duration">%1$d Std. %2$d Min.</string>
+    <string name="usage_duration_min">%1$d Min.</string>
+    <string name="usage_empty_title">Noch keine Daten</string>
+    <string name="usage_empty_activate">OneHZ aktivieren</string>
+    <string name="usage_refresh">Aktualisieren</string>
+    <string name="usage_duration_h">%1$d Std.</string>
+</resources>

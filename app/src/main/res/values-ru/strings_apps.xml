@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_target_title">Режим для приложения</string>
+    <string name="app_target_profile">Профиль</string>
+    <string name="app_target_fixed">Фикс. частота</string>
+    <string name="app_target_ignore">Как в системе</string>
+    <string name="app_target_ignore_desc">OneHZ прекращает управление, пока это приложение открыто.</string>
+    <string name="app_target_fixed_desc">Фиксирует эту частоту, пока приложение на экране.</string>
+    <string name="app_target_fixed_value">%1$d Hz</string>
+</resources>

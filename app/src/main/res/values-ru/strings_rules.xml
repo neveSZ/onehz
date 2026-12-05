@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="rules_title">Правила активации</string>
+    <string name="rules_desc">Временно переключает на сохранённый профиль по заряду, зарядке или времени суток. Правила никогда не копируют профиль.</string>
+    <string name="rules_short">Батарея, зарядка и временное окно</string>
+    <string name="rules_low_battery_title">Защита при низком заряде</string>
+    <string name="rules_low_battery_on">Использует выбранный профиль при заряде не выше порога.</string>
+    <string name="rules_low_battery_off">Уровень заряда не меняет профиль.</string>
+    <string name="rules_threshold">Порог</string>
+    <string name="rules_charging_title">Во время зарядки</string>
+    <string name="rules_charging_on">Использует выбранный профиль при подключённой зарядке.</string>
+    <string name="rules_charging_off">Зарядка не меняет профиль.</string>
+    <string name="rules_window_title">Временное окно</string>
+    <string name="rules_window_on">Использует выбранный профиль внутри окна, включая переход через полночь.</string>
+    <string name="rules_window_off">Время суток не меняет профиль.</string>
+    <string name="rules_profile">Профиль</string>
+    <string name="rules_no_profile">Не выбран</string>
+    <string name="rules_pick_profile">Выбрать профиль</string>
+    <string name="rules_start">Начало</string>
+    <string name="rules_end">Конец</string>
+</resources>

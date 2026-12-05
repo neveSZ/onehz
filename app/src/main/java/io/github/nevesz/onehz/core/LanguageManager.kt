@@ -9,8 +9,11 @@ object LanguageManager {
     const val EN = "en"
     const val PT = "pt-BR"
     const val ES = "es"
+    const val DE = "de"
+    const val RU = "ru"
+    const val ZH = "zh-CN"
 
-    val options = listOf(SYSTEM, PT, EN, ES)
+    val options = listOf(SYSTEM, PT, EN, ES, DE, RU, ZH)
 
     fun current(): String {
         val locales = AppCompatDelegate.getApplicationLocales()
@@ -19,6 +22,9 @@ object LanguageManager {
         return when {
             tag.startsWith("pt") -> PT
             tag.startsWith("es") -> ES
+            tag.startsWith("de") -> DE
+            tag.startsWith("ru") -> RU
+            tag.startsWith("zh") -> ZH
             tag.startsWith("en") -> EN
             else -> SYSTEM
         }

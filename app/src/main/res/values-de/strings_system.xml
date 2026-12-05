@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="system_changes_title">Systemänderungen</string>
+    <string name="system_changes_short">Von OneHZ geschriebene Werte mit Wiederherstellung</string>
+    <string name="system_changes_desc">Werte, die OneHZ über Shizuku schreiben kann, inklusive Originalwert, sofern gespeichert. Wiederherstellen schaltet zuerst den Hauptschalter aus.</string>
+    <string name="system_changes_unavailable">Verbinde Shizuku, um die aktuellen Werte zu lesen.</string>
+    <string name="system_changes_empty">OneHZ überschreibt derzeit keinen Wert.</string>
+    <string name="system_changes_external">Eine andere App hat seit der letzten Prüfung eine Rateneinstellung geändert. OneHZ hat seine Werte erneut angewendet.</string>
+    <string name="system_changes_current">Aktuell</string>
+    <string name="system_changes_original">Original</string>
+    <string name="system_changes_unknown">unbekannt</string>
+    <string name="system_changes_doze">OneHZ in der Doze-Ausnahmeliste</string>
+    <string name="system_changes_doze_included">Enthalten</string>
+    <string name="system_changes_doze_not_included">Nicht enthalten</string>
+    <string name="system_changes_export">Panel-Bericht exportieren</string>
+    <string name="system_changes_export_failed">Bericht konnte nicht gespeichert werden.</string>
+    <string name="system_changes_restore">Alles wiederherstellen</string>
+    <string name="system_changes_restore_title">Systemwerte wiederherstellen?</string>
+    <string name="system_changes_restore_body">Dies schaltet OneHZ aus, stellt die gesicherten Raten- und Energiesparwerte wieder her und löscht die AOD-Helligkeitsüberschreibung. Schlafmodus, Profile und App-Zuweisungen bleiben erhalten.</string>
+    <string name="system_changes_restore_confirm">Wiederherstellen</string>
+    <string name="system_changes_restored">Systemwerte wiederhergestellt. OneHZ ist aus.</string>
+</resources>

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="system_changes_title">Системные изменения</string>
+    <string name="system_changes_short">Записанные OneHZ значения и сброс</string>
+    <string name="system_changes_desc">Значения, которые OneHZ может записывать через Shizuku, и исходные значения, если сохранена копия. Восстановление сначала выключает главный переключатель.</string>
+    <string name="system_changes_unavailable">Подключите Shizuku, чтобы прочитать текущие значения.</string>
+    <string name="system_changes_empty">OneHZ сейчас не переопределяет никакие значения.</string>
+    <string name="system_changes_external">Другое приложение изменило настройку частоты с прошлой проверки. OneHZ применил свои значения заново.</string>
+    <string name="system_changes_current">Текущее</string>
+    <string name="system_changes_original">Исходное</string>
+    <string name="system_changes_unknown">неизвестно</string>
+    <string name="system_changes_doze">OneHZ в списке исключений Doze</string>
+    <string name="system_changes_doze_included">В списке</string>
+    <string name="system_changes_doze_not_included">Не в списке</string>
+    <string name="system_changes_export">Экспорт отчёта панели</string>
+    <string name="system_changes_export_failed">Не удалось сохранить отчёт.</string>
+    <string name="system_changes_restore">Восстановить всё</string>
+    <string name="system_changes_restore_title">Восстановить системные значения?</string>
+    <string name="system_changes_restore_body">Это выключит OneHZ, восстановит сохранённые значения частоты и энергосбережения и сбросит яркость AOD. Сон, профили и назначения приложений сохранятся.</string>
+    <string name="system_changes_restore_confirm">Восстановить</string>
+    <string name="system_changes_restored">Системные значения восстановлены. OneHZ выключен.</string>
+</resources>

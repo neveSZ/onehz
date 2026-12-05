@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_target_title">此应用的控制方式</string>
+    <string name="app_target_profile">配置文件</string>
+    <string name="app_target_fixed">固定刷新率</string>
+    <string name="app_target_ignore">系统默认</string>
+    <string name="app_target_ignore_desc">此应用位于前台时，OneHZ 暂停接管刷新率。</string>
+    <string name="app_target_fixed_desc">此应用位于前台时锁定为此刷新率。</string>
+    <string name="app_target_fixed_value">%1$d Hz</string>
+</resources>

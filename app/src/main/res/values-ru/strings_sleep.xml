@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sleep_title">Сон</string>
+    <string name="sleep_state_active">В Doze уже %1$s</string>
+    <string name="sleep_state_paused_until">Пауза до %1$s</string>
+    <string name="sleep_state_charging">Doze на паузе: зарядка</string>
+    <string name="sleep_state_music">Doze на паузе: играет музыка</string>
+    <string name="sleep_state_outside_window">Вне разрешённых часов</string>
+    <string name="sleep_state_waiting_service">Ожидание Shizuku</string>
+    <string name="sleep_state_failed">Устройство не перешло в Doze</string>
+    <string name="sleep_requires_master">Сначала включите OneHZ.</string>
+    <string name="sleep_delay_warning">Уведомления и интернет-звонки из WhatsApp, Telegram и других приложений могут приходить с задержкой. Обычные звонки и будильники работают как обычно.</string>
+
+    <string name="sleep_deep_title">Глубокий Doze</string>
+    <string name="sleep_deep_desc_on">Использует самый глубокий режим простоя. Выключите, если AOD зависает.</string>
+    <string name="sleep_deep_desc_off">Использует лёгкий Doze с более частыми окнами обслуживания.</string>
+    <string name="sleep_doze_charging_title">Doze во время зарядки</string>
+    <string name="sleep_doze_charging_desc_on">Doze продолжается при подключённом зарядном устройстве.</string>
+    <string name="sleep_doze_charging_desc_off">Doze приостанавливается во время зарядки.</string>
+    <string name="sleep_state_charging_hint">Включите «Doze во время зарядки», чтобы не прерывать Doze на зарядке.</string>
+    <string name="sleep_state_music_hint">Включите «Doze при музыке», чтобы не прерывать Doze при воспроизведении аудио.</string>
+    <string name="sleep_doze_music_title">Doze при музыке</string>
+    <string name="sleep_doze_music_on">Doze продолжается при музыке. На некоторых устройствах звук может прерываться.</string>
+    <string name="sleep_doze_music_off">Doze приостанавливается во время воспроизведения музыки.</string>
+    <string name="sleep_window_title">Временное окно</string>
+    <string name="sleep_window_desc_on">Doze используется только с %1$s до %2$s.</string>
+    <string name="sleep_window_desc_off">Без окна: Doze активен в любое время.</string>
+    <string name="sleep_window_start">Начало</string>
+    <string name="sleep_window_end">Конец</string>
+
+    <string name="sleep_pause">Пауза на 1 час</string>
+    <string name="sleep_resume">Возобновить</string>
+    <string name="sleep_whitelist_title">Исключения пробуждения</string>
+    <string name="sleep_whitelist_desc">Исключает эти приложения из Doze.</string>
+
+    <string name="sleep_usage_title">Последние 24 часа</string>
+    <string name="sleep_doze_title">Сон и Doze</string>
+    <string name="sleep_row_screen_off">Экран выключен</string>
+    <string name="sleep_row_doze">В Doze</string>
+    <string name="sleep_row_duration">Длительность</string>
+    <string name="sleep_row_last_session">Последний сеанс</string>
+    <string name="sleep_row_consumption">Расход</string>
+    <string name="sleep_row_battery">Батарея</string>
+    <string name="sleep_value_rate">%1$s%%/ч</string>
+    <string name="sleep_value_battery">%1$d%% → %2$d%%</string>
+    <string name="sleep_rest_title">Последний сеанс (от 30 мин)</string>
+    <string name="sleep_rest_rate">Расход: %1$s%%/ч</string>
+    <string name="sleep_rest_battery">Батарея: %1$d%% → %2$d%%</string>
+    <string name="sleep_rest_none">Нет сеансов от 30 минут за последние 24 часа.</string>
+    <string name="sleep_details">Подробности</string>
+    <string name="sleep_history_in_usage">История в Использование</string>
+
+    <string name="sleep_details_title">Сеансы сна</string>
+    <string name="sleep_details_empty">Сеансы ещё не записаны.</string>
+    <string name="sleep_whitelist_search">Поиск приложений</string>
+    <string name="sleep_whitelist_empty">Приложения не найдены.</string>
+    <string name="sleep_whitelist_waiting">Ожидание Shizuku…</string>
+    <string name="sleep_whitelist_failed">Не удалось обновить исключения Doze.</string>
+    <string name="sleep_whitelist_note">Эти приложения добавляются в системные исключения Doze через Shizuku.</string>
+    <plurals name="sleep_maintenance_count">
+        <item quantity="one">%1$d окно обслуживания</item>
+        <item quantity="few">%1$d окна обслуживания</item>
+        <item quantity="many">%1$d окон обслуживания</item>
+        <item quantity="other">%1$d окон обслуживания</item>
+    </plurals>
+    <string name="sleep_session_light">лёгкий</string>
+    <string name="sleep_session_deep">глубокий</string>
+    <string name="sleep_diagnostics_title">Doze не работает?</string>
+    <string name="sleep_diagnostics_desc">Открыть диагностику и проверить Doze.</string>
+    <string name="sleep_partial_hint">OneHZ был активен не весь период.</string>
+</resources>

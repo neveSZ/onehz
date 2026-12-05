@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sleep_title">休眠</string>
+    <string name="sleep_state_active">已处于 Doze %1$s</string>
+    <string name="sleep_state_paused_until">已暂停至 %1$s</string>
+    <string name="sleep_state_charging">Doze 已暂停：充电中</string>
+    <string name="sleep_state_music">Doze 已暂停：正在播放音乐</string>
+    <string name="sleep_state_outside_window">不在允许时间段内</string>
+    <string name="sleep_state_waiting_service">正在等待 Shizuku</string>
+    <string name="sleep_state_failed">设备未进入 Doze</string>
+    <string name="sleep_requires_master">请先启用 OneHZ。</string>
+    <string name="sleep_delay_warning">WhatsApp、Telegram 等应用的通知和网络通话可能会延迟。普通电话和闹钟不受影响。</string>
+
+    <string name="sleep_deep_title">深度 Doze</string>
+    <string name="sleep_deep_desc_on">使用最深的待机状态。如 AOD 卡死请关闭此项。</string>
+    <string name="sleep_deep_desc_off">使用轻度 Doze，维护窗口更频繁。</string>
+    <string name="sleep_doze_charging_title">充电时保持 Doze</string>
+    <string name="sleep_doze_charging_desc_on">接通电源时继续保持 Doze。</string>
+    <string name="sleep_doze_charging_desc_off">接通电源时暂停 Doze。</string>
+    <string name="sleep_state_charging_hint">开启“充电时保持 Doze”即可在充电期间维持 Doze。</string>
+    <string name="sleep_state_music_hint">开启“播放音乐时保持 Doze”即可在音频播放期间维持 Doze。</string>
+    <string name="sleep_doze_music_title">播放音乐时保持 Doze</string>
+    <string name="sleep_doze_music_on">播放音乐时继续保持 Doze。部分设备可能出现音频卡顿。</string>
+    <string name="sleep_doze_music_off">播放音乐时暂停 Doze。</string>
+    <string name="sleep_window_title">时间段</string>
+    <string name="sleep_window_desc_on">仅在 %1$s 至 %2$s 期间使用 Doze。</string>
+    <string name="sleep_window_desc_off">无时间段限制：Doze 全天生效。</string>
+    <string name="sleep_window_start">开始</string>
+    <string name="sleep_window_end">结束</string>
+
+    <string name="sleep_pause">暂停 1 小时</string>
+    <string name="sleep_resume">恢复</string>
+    <string name="sleep_whitelist_title">允许唤醒的应用</string>
+    <string name="sleep_whitelist_desc">将这些应用排除在 Doze 之外。</string>
+
+    <string name="sleep_usage_title">过去 24 小时</string>
+    <string name="sleep_doze_title">休眠与 Doze</string>
+    <string name="sleep_row_screen_off">息屏时长</string>
+    <string name="sleep_row_doze">Doze 时长</string>
+    <string name="sleep_row_duration">时长</string>
+    <string name="sleep_row_last_session">上次会话</string>
+    <string name="sleep_row_consumption">耗电速率</string>
+    <string name="sleep_row_battery">电量</string>
+    <string name="sleep_value_rate">%1$s%%/小时</string>
+    <string name="sleep_value_battery">%1$d%% → %2$d%%</string>
+    <string name="sleep_rest_title">上次休眠（30 分钟以上）</string>
+    <string name="sleep_rest_rate">耗电：%1$s%%/小时</string>
+    <string name="sleep_rest_battery">电量：%1$d%% → %2$d%%</string>
+    <string name="sleep_rest_none">过去 24 小时内没有 30 分钟及以上的休眠记录。</string>
+    <string name="sleep_details">详情</string>
+    <string name="sleep_history_in_usage">在“用量”中查看历史</string>
+
+    <string name="sleep_details_title">休眠记录</string>
+    <string name="sleep_details_empty">暂无记录。</string>
+    <string name="sleep_whitelist_search">搜索应用</string>
+    <string name="sleep_whitelist_empty">未找到应用。</string>
+    <string name="sleep_whitelist_waiting">正在等待 Shizuku…</string>
+    <string name="sleep_whitelist_failed">无法更新 Doze 白名单。</string>
+    <string name="sleep_whitelist_note">这些应用通过 Shizuku 添加至系统 Doze 白名单。</string>
+    <plurals name="sleep_maintenance_count">
+        <item quantity="other">%1$d 次维护窗口</item>
+    </plurals>
+    <string name="sleep_session_light">轻度</string>
+    <string name="sleep_session_deep">深度</string>
+    <string name="sleep_diagnostics_title">Doze 未生效？</string>
+    <string name="sleep_diagnostics_desc">打开诊断页面并测试 Doze。</string>
+    <string name="sleep_partial_hint">OneHZ 未在整个统计周期内保持活跃。</string>
+</resources>

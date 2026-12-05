@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="rules_title">Aktivierungsregeln</string>
+    <string name="rules_desc">Wechselt je nach Akkustand, Ladegerät oder Uhrzeit vorübergehend zu einem gespeicherten Profil. Regeln kopieren niemals ein Profil.</string>
+    <string name="rules_short">Akku, Laden und Zeitfenster</string>
+    <string name="rules_low_battery_title">Schutz bei niedrigem Akku</string>
+    <string name="rules_low_battery_on">Nutzt das gewählte Profil, wenn der Akku den Schwellenwert erreicht oder unterschreitet.</string>
+    <string name="rules_low_battery_off">Der Akkustand ändert das Profil nicht.</string>
+    <string name="rules_threshold">Schwellenwert</string>
+    <string name="rules_charging_title">Beim Laden</string>
+    <string name="rules_charging_on">Nutzt das gewählte Profil, solange das Ladegerät verbunden ist.</string>
+    <string name="rules_charging_off">Laden ändert das Profil nicht.</string>
+    <string name="rules_window_title">Zeitfenster</string>
+    <string name="rules_window_on">Nutzt das gewählte Profil im Zeitfenster, auch über Mitternacht hinweg.</string>
+    <string name="rules_window_off">Die Uhrzeit ändert das Profil nicht.</string>
+    <string name="rules_profile">Profil</string>
+    <string name="rules_no_profile">Keines ausgewählt</string>
+    <string name="rules_pick_profile">Profil wählen</string>
+    <string name="rules_start">Start</string>
+    <string name="rules_end">Ende</string>
+</resources>

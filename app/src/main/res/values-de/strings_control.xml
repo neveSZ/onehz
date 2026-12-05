@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="home_status_paused">Pausiert</string>
+    <string name="home_control_paused">Pausiert</string>
+    <string name="home_paused_until">Pausiert bis %1$s. Systemwerte sind vorübergehend wiederhergestellt.</string>
+    <string name="home_pause_action">1 Stunde pausieren</string>
+    <string name="home_resume_action">Jetzt fortsetzen</string>
+    <string name="tile_on">Aktiv</string>
+    <string name="tile_off">Aus</string>
+    <string name="tile_paused">Pausiert</string>
+    <string name="tile_unavailable">Shizuku nicht verfügbar</string>
+    <string name="notification_active">%1$s · %2$d Hz</string>
+    <string name="notification_paused">Pausiert bis %1$s</string>
+    <string name="notification_idle">Inaktiv</string>
+    <string name="notification_active_simple">Aktiv</string>
+    <string name="notification_aod">AOD · %1$d Hz</string>
+    <string name="notification_aod_simple">AOD</string>
+    <string name="shortcut_pause_short">1 Std. Pause</string>
+    <string name="shortcut_pause_long">OneHZ für eine Stunde pausieren</string>
+    <string name="shortcut_economy_short">Sparsam</string>
+    <string name="shortcut_economy_long">Zum Profil Sparsam wechseln</string>
+    <string name="shortcut_diagnostics_short">Diagnose</string>
+    <string name="shortcut_diagnostics_long">OneHZ-Diagnose öffnen</string>
+    <string name="shortcut_pause_done">Für eine Stunde pausiert</string>
+    <string name="shortcut_economy_done">Profil Sparsam ausgewählt</string>
+    <string name="settings_add_tile">Kachel hinzufügen</string>
+    <string name="settings_add_tile_desc">Fügt OneHZ zu den Schnelleinstellungen hinzu.</string>
+    <string name="tile_add_requested">Kachel-Anfrage gesendet</string>
+    <string name="tile_add_unsupported">Öffne die Schnelleinstellungen, bearbeite die Kacheln und füge OneHZ hinzu.</string>
+    <string name="settings_pin_notification">Benachrichtigung anheften</string>
+    <string name="settings_pin_notification_desc_off">Kann weggewischt werden. OneHZ läuft weiter.</string>
+    <string name="settings_pin_notification_desc_on">Bleibt sichtbar und kehrt nach dem Wegwischen zurück.</string>
+    <string name="settings_pin_notification_dialog_title">Benachrichtigung anheften?</string>
+    <string name="settings_pin_notification_dialog_body">Die Benachrichtigung bleibt sichtbar, solange OneHZ aktiv ist. Ab Android 14 erlaubt das System weiterhin das Wegwischen; OneHZ stellt sie sofort wieder her. Dies hält den Dienst nicht am Leben und ändert den Akkuverbrauch nicht. Du kannst dies jederzeit hier ausschalten.</string>
+    <string name="settings_pin_notification_confirm">Anheften</string>
+    <string name="settings_notifications">Benachrichtigungen</string>
+    <string name="settings_notifications_desc_on">Ein. Tippen, um sie in den Systemeinstellungen zu prüfen.</string>
+    <string name="settings_notifications_desc_off">Aus. Tippen, um sie zu erlauben.</string>
+    <string name="settings_notification_details">Bildwiederholrate anzeigen</string>
+    <string name="settings_notification_details_desc_on">Zeigt die aktive Rate neben dem Profil, z. B. Ausgewogen · 60 Hz.</string>
+    <string name="settings_notification_details_desc_off">Zeigt nur das Profil, z. B. Ausgewogen.</string>
+    <string name="settings_notification_details_desc_disabled">Aktiviere OneHZ-Benachrichtigungen für diese Option.</string>
+    <string name="settings_pin_notification_desc_disabled">Aktiviere OneHZ-Benachrichtigungen zum Anheften.</string>
+    <!-- Battery optimization warning (F-02) -->
+    <string name="settings_battery_warning_title">Akkuoptimierung ist aktiv</string>
+    <string name="settings_battery_warning_body">Das System könnte Aktualisierungen der OneHZ-Benachrichtigung verzögern. Erlaube der App die Ausführung ohne Einschränkungen.</string>
+    <string name="settings_battery_warning_hyperos">Prüfe unter HyperOS auch „Keine Einschränkungen“ und Autostart in den App-Einstellungen.</string>
+    <string name="settings_battery_warning_action">Erlauben</string>
+    <string name="settings_battery_warning_later">Nicht jetzt</string>
+    <string name="settings_battery_dialog_title">OneHZ ohne Einschränkungen ausführen?</string>
+</resources>

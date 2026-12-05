@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Главная: статус и сводка при выключенном экране. -->
+    <string name="home_status_on">Включено</string>
+    <string name="home_control_on">Управляет</string>
+    <string name="home_control_none">Неактивно</string>
+    <string name="home_source_profile">Профиль: %1$s</string>
+    <string name="home_source_app">Приложение: %1$s · %2$s</string>
+    <string name="home_last_app">Последнее назначение: %1$s · %2$s</string>
+    <string name="home_source_video_suffix"> · видео</string>
+    <string name="home_source_economy">Автоэкономия</string>
+    <string name="home_source_aod">AOD · %1$d Hz</string>
+    <string name="home_source_video">Видео · от %1$d Hz</string>
+    <string name="home_section_screen_off">Выключенный экран</string>
+    <string name="home_aod_summary_off">Выкл.</string>
+    <string name="home_aod_summary_on">Частота %1$d Hz · яркость %2$d%%</string>
+    <string name="home_aod_summary_rate">Частота %1$d Hz</string>
+    <string name="home_aod_summary_brightness">Яркость %1$d%%</string>
+    <string name="home_sleep_summary_off">Выкл.</string>
+
+    <!-- Профили: выбор, ссылки и миграция. -->
+    <string name="profile_in_use">Применён: %1$s</string>
+    <string name="profile_in_use_auto">Применён: %1$s (авто)</string>
+    <string name="profile_low_rate_home">30 Hz может делать экран темнее на этом устройстве.</string>
+    <string name="profile_auto_economy_title">Автоэкономия</string>
+    <string name="profile_auto_economy_desc_on">Включает Экономию при активации системного энергосбережения.</string>
+    <string name="profile_auto_economy_desc_off">Сохраняет выбранный профиль при энергосбережении.</string>
+    <string name="profile_auto_economy_footer">Приложения могут сохранять свой профиль с помощью опции ниже.</string>
+    <string name="profile_reference_hint">Это приложение использует профиль «%1$s». Изменение профиля затронет все приложения с ним.</string>
+    <string name="profile_video_link">Видео профиля: от %1$d Hz</string>
+    <string name="profile_video_link_match">Видео профиля: подстройка · от %1$d Hz</string>
+    <string name="profile_video_link_off">Видео профиля: выкл.</string>
+    <string name="profile_video_summary_off">Видео: выкл.</string>
+    <string name="profile_times_label">Задержки: %1$s</string>
+    <string name="profile_delete_active_note">Это выбранный профиль. Вместо него будет выбран %1$s.</string>
+    <string name="profile_reset_editor_body">Поля вернутся к стандартным значениям устройства. Проверьте и нажмите Сохранить.</string>
+    <string name="profile_reset_editor_confirm">Сбросить поля</string>
+    <string name="profile_reset_editor_title">Сбросить поля?</string>
+    <string name="profile_limit_reached">Достигнут лимит профилей. Сначала удалите неиспользуемый профиль.</string>
+    <string name="profile_used_by_apps_edit_note">Изменения затронут все приложения с этим профилем.</string>
+    <string name="profile_migration_title">Профили обновлены</string>
+    <string name="profile_migration_body">Normal стал Балансом, ECO — Экономией, добавлен профиль Производительность. Назначения теперь ссылаются на сохранённые профили.</string>
+    <string name="profile_migration_more">Подробнее</string>
+    <string name="profile_migration_dismiss">Понятно</string>
+    <string name="profile_assign">Назначить профиль</string>
+    <string name="profile_switch_hint">Нажмите на профиль, чтобы выбрать его.</string>
+    <string name="empty_configured_title">Нет настроенных приложений</string>
+    <string name="empty_suggested_title">Нет рекомендаций</string>
+    <string name="empty_suggested_body">Игры, плееры и камеры появятся здесь, если им ещё не назначен профиль.</string>
+    <string name="empty_configured_body">Откройте вкладку Все и нажмите на приложение, чтобы назначить профиль.</string>
+    <string name="empty_system_title">Системные приложения не найдены</string>
+    <string name="empty_system_body">Попробуйте другой поиск.</string>
+    <string name="system_count">Системные (%1$d)</string>
+    <string name="clear_search">Очистить поиск</string>
+
+    <!-- Сон: подтверждение, состояния и измерения. -->
+    <string name="sleep_confirm_title">Включить Сон?</string>
+    <string name="sleep_confirm_body">Сон принудительно включает Doze сразу после выключения экрана. Уведомления и интернет-звонки из WhatsApp, Telegram и подобных приложений могут приходить с задержкой. Обычные звонки и будильники работают. Вы можете поставить паузу на час в любой момент.</string>
+    <string name="sleep_confirm_enable">Включить</string>
+    <string name="sleep_confirm_cancel">Не сейчас</string>
+    <string name="sleep_state_ready_desc">Переходит в Doze при выключении экрана.</string>
+    <string name="sleep_state_off">Сон выключен. Включите его на главном экране.</string>
+    <string name="sleep_how_title">Как работает Сон</string>
+    <string name="sleep_how_body">Doze — это режим глубокого сна Android. Сон включает его сразу при выключении экрана и выходит при включении. Обычные звонки и будильники по-прежнему будят устройство. Интернет-звонки и уведомления могут задерживаться до окна обслуживания Android.</string>
+    <string name="sleep_options_title">Поведение</string>
+    <string name="sleep_paused_note">Параметры ниже приостановлены; ваши настройки сохранены.</string>
+    <string name="sleep_usage_empty_enabled">Измерений пока нет. Оставьте экран выключенным на некоторое время.</string>
+    <string name="sleep_partial_badge">Частичные данные</string>
+    <string name="sleep_measure_note">Измерено OneHZ. Включает Always On Display. Расход зависит от устройства и сценариев.</string>
+    <string name="sleep_whitelist_effect">Меняет системные исключения Doze и может увеличить расход заряда.</string>
+    <string name="sleep_failure_hint">Это бывает на некоторых прошивках. Проверьте диагностику или попробуйте лёгкий Doze.</string>
+    <string name="sleep_details_hint">Последние 5 сеансов сна. Короткие сеансы тоже отображаются.</string>
+    <string name="sleep_warning_dismiss">Понятно</string>
+
+    <!-- AOD: подробности. -->
+    <string name="aod_master_title">Управление AOD</string>
+    <string name="aod_control_off">Управление AOD выключено. Включите его на главном экране.</string>
+    <string name="aod_requires_master">Включите OneHZ для управления AOD.</string>
+    <string name="aod_brightness_unsupported">Недоступно на этом устройстве. Панель регулирует яркость AOD автоматически.</string>
+    <string name="aod_rate_title">Частота AOD</string>
+    <string name="aod_brightness_restore_confirm">Восстановить яркость</string>
+    <string name="aod_brightness_restore_confirm_title">Восстановить системную яркость?</string>
+    <string name="aod_brightness_restore_body">Удаляет сохранённое значение и возвращает управление яркостью AOD системе.</string>
+    <string name="aod_brightness_failed">Не удалось применить яркость AOD. Проверьте Shizuku.</string>
+
+    <!-- Настройка: пояснения. -->
+    <string name="setup_shizuku_help">Как настроить Shizuku</string>
+    <string name="setup_shizuku_reboot">После перезагрузки может потребоваться снова запустить Shizuku.</string>
+    <string name="setup_finish_note">OneHZ начнёт управлять экраном сразу.</string>
+    <string name="setup_sleep_note">Сон необязателен и включается позже на главном экране.</string>
+
+    <!-- Резервная копия: подробности. -->
+    <string name="backup_intro">Экспорт и импорт конфигурации поведения OneHZ. Файл сохраняется в версионированном JSON.</string>
+    <string name="backup_includes_title">Включает</string>
+    <string name="backup_includes_body">Профили, назначения приложений, видео, AOD, настройки Сна, правила активации и главный переключатель.</string>
+    <string name="backup_excludes_title">Не включает</string>
+    <string name="backup_excludes_body">Тему, язык, закрепление уведомления, диагностику, кэш, измерения Сна, состояние паузы и системные исключения Doze.</string>
+    <string name="backup_export_hint">Сделайте экспорт перед изменениями, чтобы можно было вернуться назад.</string>
+    <string name="backup_import_hint">Импорт заменяет текущую конфигурацию поведения.</string>
+    <string name="backup_import_success_title">Импорт завершён</string>
+    <string name="backup_import_error_title">Ошибка импорта</string>
+    <string name="backup_error_invalid">Это недействительная резервная копия OneHZ.</string>
+    <string name="backup_error_unreadable">Не удалось прочитать файл (или он слишком большой).</string>
+    <string name="backup_import_sleep_not_included">Эта копия не содержит настроек Сна; текущие настройки сохранены.</string>
+    <string name="backup_import_master_note">Главный переключатель примет значение из файла.</string>
+</resources>

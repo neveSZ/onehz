@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_target_title">Verhalten dieser App</string>
+    <string name="app_target_profile">Profil</string>
+    <string name="app_target_fixed">Feste Rate</string>
+    <string name="app_target_ignore">Systemstandard</string>
+    <string name="app_target_ignore_desc">OneHZ pausiert die Steuerung, solange diese App im Vordergrund ist.</string>
+    <string name="app_target_fixed_desc">Sperrt diese Rate, solange die App im Vordergrund ist.</string>
+    <string name="app_target_fixed_value">%1$d Hz</string>
+</resources>

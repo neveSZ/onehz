@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Start: Status und Übersicht bei ausgeschaltetem Display. -->
+    <string name="home_status_on">Ein</string>
+    <string name="home_control_on">Steuert</string>
+    <string name="home_control_none">Inaktiv</string>
+    <string name="home_source_profile">Profil: %1$s</string>
+    <string name="home_source_app">App: %1$s · %2$s</string>
+    <string name="home_last_app">Letzte Zuweisung: %1$s · %2$s</string>
+    <string name="home_source_video_suffix"> · Video</string>
+    <string name="home_source_economy">Automatisches Sparen</string>
+    <string name="home_source_aod">AOD · %1$d Hz</string>
+    <string name="home_source_video">Video · mind. %1$d Hz</string>
+    <string name="home_section_screen_off">Display aus</string>
+    <string name="home_aod_summary_off">Aus</string>
+    <string name="home_aod_summary_on">Rate %1$d Hz · Helligkeit %2$d%%</string>
+    <string name="home_aod_summary_rate">Rate %1$d Hz</string>
+    <string name="home_aod_summary_brightness">Helligkeit %1$d%%</string>
+    <string name="home_sleep_summary_off">Aus</string>
+
+    <!-- Profile: Auswahl, Referenz und Migration. -->
+    <string name="profile_in_use">Aktiv: %1$s</string>
+    <string name="profile_in_use_auto">Aktiv: %1$s (automatisch)</string>
+    <string name="profile_low_rate_home">30 Hz kann das Display auf diesem Gerät abdunkeln.</string>
+    <string name="profile_auto_economy_title">Automatisches Sparen</string>
+    <string name="profile_auto_economy_desc_on">Aktiviert Sparsam, sobald der Energiesparmodus eingeschaltet wird.</string>
+    <string name="profile_auto_economy_desc_off">Behält das gewählte Profil im Energiesparmodus bei.</string>
+    <string name="profile_auto_economy_footer">Apps können mit der Option unten ihr eigenes Profil behalten.</string>
+    <string name="profile_reference_hint">Diese App nutzt das Profil %1$s. Änderungen wirken sich auf alle Apps aus, die es nutzen.</string>
+    <string name="profile_video_link">Profil-Video: mind. %1$d Hz</string>
+    <string name="profile_video_link_match">Profil-Video: Rate anpassen · mind. %1$d Hz</string>
+    <string name="profile_video_link_off">Profil-Video: aus</string>
+    <string name="profile_video_summary_off">Video: aus</string>
+    <string name="profile_times_label">Haltezeiten: %1$s</string>
+    <string name="profile_delete_active_note">Dies ist das ausgewählte Profil. %1$s wird stattdessen gewählt.</string>
+    <string name="profile_reset_editor_body">Die Felder kehren auf die Gerätestandards zurück. Prüfe sie und tippe auf Speichern.</string>
+    <string name="profile_reset_editor_confirm">Felder zurücksetzen</string>
+    <string name="profile_reset_editor_title">Felder zurücksetzen?</string>
+    <string name="profile_limit_reached">Profillimit erreicht. Lösche zuerst ein ungenutztes Profil.</string>
+    <string name="profile_used_by_apps_edit_note">Änderungen gelten für alle Apps, die dieses Profil nutzen.</string>
+    <string name="profile_migration_title">Profile aktualisiert</string>
+    <string name="profile_migration_body">Normal wurde zu Ausgewogen, ECO zu Sparsam und das Profil Leistung wurde neu erstellt. App-Profile verweisen nun auf gespeicherte Profile.</string>
+    <string name="profile_migration_more">Mehr erfahren</string>
+    <string name="profile_migration_dismiss">Verstanden</string>
+    <string name="profile_assign">Profil zuweisen</string>
+    <string name="profile_switch_hint">Tippe auf ein Profil, um es zu nutzen.</string>
+    <string name="empty_configured_title">Keine Apps konfiguriert</string>
+    <string name="empty_suggested_title">Keine Vorschläge</string>
+    <string name="empty_suggested_body">Spiele, Mediaplayer und Kamera-Apps erscheinen hier, wenn sie noch nicht zugewiesen sind.</string>
+    <string name="empty_configured_body">Öffne den Tab Alle und tippe auf eine App, um ein Profil zuzuweisen.</string>
+    <string name="empty_system_title">Keine System-Apps gefunden</string>
+    <string name="empty_system_body">Versuche eine andere Suche.</string>
+    <string name="system_count">System-Apps (%1$d)</string>
+    <string name="clear_search">Suche leeren</string>
+
+    <!-- Schlafmodus: Bestätigung, Status und Messwerte. -->
+    <string name="sleep_confirm_title">Schlafmodus aktivieren?</string>
+    <string name="sleep_confirm_body">Der Schlafmodus erzwingt Doze sofort beim Ausschalten des Displays. Benachrichtigungen und Internetanrufe von Apps wie WhatsApp und Telegram können sich verzögern. Normale Anrufe und Wecker funktionieren weiter. Du kannst jederzeit für eine Stunde pausieren.</string>
+    <string name="sleep_confirm_enable">Aktivieren</string>
+    <string name="sleep_confirm_cancel">Nicht jetzt</string>
+    <string name="sleep_state_ready_desc">Wechselt in Doze, sobald das Display ausgeht.</string>
+    <string name="sleep_state_off">Schlafmodus ist aus. Aktiviere ihn auf dem Startbildschirm.</string>
+    <string name="sleep_how_title">So funktioniert der Schlafmodus</string>
+    <string name="sleep_how_body">Doze ist der Tiefschlafzustand von Android. Der Schlafmodus wechselt sofort beim Ausschalten hinein und verlässt ihn beim Einschalten. Normale Anrufe und Wecker wecken das Gerät weiterhin. Internetanrufe und Benachrichtigungen können sich bis zum nächsten Wartungsfenster verzögern.</string>
+    <string name="sleep_options_title">Verhalten</string>
+    <string name="sleep_paused_note">Die Optionen unten sind pausiert; deine Einstellungen bleiben erhalten.</string>
+    <string name="sleep_usage_empty_enabled">Noch keine Messwerte. Lass das Display eine Weile ausgeschaltet.</string>
+    <string name="sleep_partial_badge">Teildaten</string>
+    <string name="sleep_measure_note">Gemessen von OneHZ. Enthält Always On Display. Der Verbrauch hängt von Gerät und Nutzung ab.</string>
+    <string name="sleep_whitelist_effect">Dies ändert die Doze-Ausnahmen des Systems und kann den Akkuverbrauch erhöhen.</string>
+    <string name="sleep_failure_hint">Dies kann bei manchen Systemversionen auftreten. Prüfe die Diagnose oder probiere leichtes Doze.</string>
+    <string name="sleep_details_hint">Letzte 5 Schlafmodus-Sitzungen. Kurze Sitzungen werden ebenfalls aufgeführt.</string>
+    <string name="sleep_warning_dismiss">Verstanden</string>
+
+    <!-- AOD-Details. -->
+    <string name="aod_master_title">AOD-Steuerung</string>
+    <string name="aod_control_off">AOD-Steuerung ist aus. Aktiviere sie auf dem Startbildschirm.</string>
+    <string name="aod_requires_master">Aktiviere OneHZ, um das AOD zu steuern.</string>
+    <string name="aod_brightness_unsupported">Auf diesem Gerät nicht anpassbar. Das Panel regelt die AOD-Helligkeit automatisch.</string>
+    <string name="aod_rate_title">AOD-Rate</string>
+    <string name="aod_brightness_restore_confirm">Helligkeit wiederherstellen</string>
+    <string name="aod_brightness_restore_confirm_title">Systemhelligkeit wiederherstellen?</string>
+    <string name="aod_brightness_restore_body">Entfernt den gespeicherten Wert und gibt die AOD-Helligkeit an das System zurück.</string>
+    <string name="aod_brightness_failed">AOD-Helligkeit konnte nicht angewendet werden. Prüfe Shizuku.</string>
+
+    <!-- Einrichtung: Hinweise. -->
+    <string name="setup_shizuku_help">So richtest du Shizuku ein</string>
+    <string name="setup_shizuku_reboot">Nach einem Neustart muss Shizuku eventuell erneut gestartet werden.</string>
+    <string name="setup_finish_note">OneHZ beginnt jetzt mit der Steuerung des Displays.</string>
+    <string name="setup_sleep_note">Der Schlafmodus ist optional und kann später auf dem Startbildschirm aktiviert werden.</string>
+
+    <!-- Sicherung: Details. -->
+    <string name="backup_intro">Exportiere oder importiere die Verhaltenskonfiguration von OneHZ. Die Datei ist ein versioniertes JSON.</string>
+    <string name="backup_includes_title">Enthalten</string>
+    <string name="backup_includes_body">Profile, App-Zuweisungen, Video, AOD, Schlafmodus-Einstellungen, Aktivierungsregeln und der Hauptschalter.</string>
+    <string name="backup_excludes_title">Nicht enthalten</string>
+    <string name="backup_excludes_body">Design, Sprache, angeheftete Benachrichtigung, Diagnose, Cache, Schlafmodus-Messwerte, Pausen-/Erzwingungsstatus und Doze-Ausnahmen des Systems.</string>
+    <string name="backup_export_hint">Exportiere vor Änderungen, falls du eine Sicherung behalten möchtest.</string>
+    <string name="backup_import_hint">Der Import ersetzt die aktuelle Verhaltenskonfiguration.</string>
+    <string name="backup_import_success_title">Import abgeschlossen</string>
+    <string name="backup_import_error_title">Import fehlgeschlagen</string>
+    <string name="backup_error_invalid">Dies ist keine gültige OneHZ-Sicherung.</string>
+    <string name="backup_error_unreadable">Datei konnte nicht gelesen werden (oder ist zu groß).</string>
+    <string name="backup_import_sleep_not_included">Diese Sicherung enthält keine Schlafmodus-Einstellungen; die aktuellen Einstellungen wurden beibehalten.</string>
+    <string name="backup_import_master_note">Der Hauptschalter übernimmt den Zustand aus der Datei.</string>
+</resources>

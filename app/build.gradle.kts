@@ -102,7 +102,7 @@ android {
     }
 
     androidResources {
-        localeFilters += listOf("en", "pt-rBR", "es")
+        localeFilters += listOf("en", "pt-rBR", "es", "de", "ru", "zh-rCN")
     }
 
     packaging {

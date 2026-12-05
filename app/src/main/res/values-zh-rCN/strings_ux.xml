@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 首页：状态与息屏摘要 -->
+    <string name="home_status_on">已开启</string>
+    <string name="home_control_on">控制中</string>
+    <string name="home_control_none">未生效</string>
+    <string name="home_source_profile">配置：%1$s</string>
+    <string name="home_source_app">应用：%1$s · %2$s</string>
+    <string name="home_last_app">上次应用配置：%1$s · %2$s</string>
+    <string name="home_source_video_suffix"> · 视频</string>
+    <string name="home_source_economy">自动省电</string>
+    <string name="home_source_aod">AOD · %1$d Hz</string>
+    <string name="home_source_video">视频 · 最低 %1$d Hz</string>
+    <string name="home_section_screen_off">息屏状态</string>
+    <string name="home_aod_summary_off">关闭</string>
+    <string name="home_aod_summary_on">刷新率 %1$d Hz · 亮度 %2$d%%</string>
+    <string name="home_aod_summary_rate">刷新率 %1$d Hz</string>
+    <string name="home_aod_summary_brightness">亮度 %1$d%%</string>
+    <string name="home_sleep_summary_off">关闭</string>
+
+    <!-- 配置文件：选择、引用与迁移 -->
+    <string name="profile_in_use">当前生效：%1$s</string>
+    <string name="profile_in_use_auto">当前生效：%1$s（自动）</string>
+    <string name="profile_low_rate_home">在此设备上，30 Hz 可能会使屏幕变暗。</string>
+    <string name="profile_auto_economy_title">自动省电</string>
+    <string name="profile_auto_economy_desc_on">系统省电模式开启时自动切换为“省电”配置。</string>
+    <string name="profile_auto_economy_desc_off">系统省电模式开启时保持当前所选配置。</string>
+    <string name="profile_auto_economy_footer">应用可通过下方选项保留其独立配置。</string>
+    <string name="profile_reference_hint">此应用使用“%1$s”配置。编辑该配置会影响所有使用它的应用。</string>
+    <string name="profile_video_link">配置视频：最低 %1$d Hz</string>
+    <string name="profile_video_link_match">配置视频：匹配帧率 · 最低 %1$d Hz</string>
+    <string name="profile_video_link_off">配置视频：关闭</string>
+    <string name="profile_video_summary_off">视频：关闭</string>
+    <string name="profile_times_label">停留时间：%1$s</string>
+    <string name="profile_delete_active_note">这是当前选中的配置，删除后将切换为 %1$s。</string>
+    <string name="profile_reset_editor_body">各项将恢复为设备默认值。检查后请点按“保存配置”。</string>
+    <string name="profile_reset_editor_confirm">重置选项</string>
+    <string name="profile_reset_editor_title">重置选项？</string>
+    <string name="profile_limit_reached">已达到配置数量上限，请先删除未使用的配置。</string>
+    <string name="profile_used_by_apps_edit_note">修改将应用于所有使用此配置的应用。</string>
+    <string name="profile_migration_title">配置文件已更新</string>
+    <string name="profile_migration_body">Normal 已更名为“均衡”，ECO 已更名为“省电”，并新增了“性能”配置。分应用配置现已改为引用已保存的配置文件。</string>
+    <string name="profile_migration_more">了解更多</string>
+    <string name="profile_migration_dismiss">知道了</string>
+    <string name="profile_assign">应用配置</string>
+    <string name="profile_switch_hint">点按配置文件即可启用。</string>
+    <string name="empty_configured_title">暂无已配置应用</string>
+    <string name="empty_suggested_title">暂无推荐应用</string>
+    <string name="empty_suggested_body">尚未配置的游戏、视频播放器和相机应用会显示在这里。</string>
+    <string name="empty_configured_body">切换到“全部”标签并点按应用以分配配置文件。</string>
+    <string name="empty_system_title">未找到系统应用</string>
+    <string name="empty_system_body">尝试其他搜索词。</string>
+    <string name="system_count">系统应用 (%1$d)</string>
+    <string name="clear_search">清除搜索</string>
+
+    <!-- 休眠：确认、状态与统计 -->
+    <string name="sleep_confirm_title">启用休眠？</string>
+    <string name="sleep_confirm_body">休眠会在息屏后立即强制进入 Doze。WhatsApp、Telegram 等应用的通知和网络通话可能会延迟，普通电话和闹钟不受影响。您随时可以暂停一小时。</string>
+    <string name="sleep_confirm_enable">启用</string>
+    <string name="sleep_confirm_cancel">暂不</string>
+    <string name="sleep_state_ready_desc">息屏时自动进入 Doze。</string>
+    <string name="sleep_state_off">休眠已关闭，请在首页开启。</string>
+    <string name="sleep_how_title">休眠工作原理</string>
+    <string name="sleep_how_body">Doze 是 Android 的深度待机状态。休眠会在息屏时立即进入 Doze，亮屏时退出。普通电话和闹钟仍可正常唤醒设备；网络通话和通知可能会延迟至 Android 打开维护窗口。</string>
+    <string name="sleep_options_title">行为</string>
+    <string name="sleep_paused_note">以下选项当前已暂停，您的设置会保留。</string>
+    <string name="sleep_usage_empty_enabled">暂无统计数据，请让设备息屏一段时间。</string>
+    <string name="sleep_partial_badge">部分数据</string>
+    <string name="sleep_measure_note">由 OneHZ 测量，包含息屏显示时长。具体耗电因设备和使用情况而异。</string>
+    <string name="sleep_whitelist_effect">此操作会修改系统 Doze 白名单，可能会增加耗电。</string>
+    <string name="sleep_failure_hint">部分系统版本可能出现此情况，请查看诊断或尝试轻度 Doze。</string>
+    <string name="sleep_details_hint">最近 5 次休眠记录，也会包含较短的会话。</string>
+    <string name="sleep_warning_dismiss">知道了</string>
+
+    <!-- AOD 详情 -->
+    <string name="aod_master_title">AOD 控制</string>
+    <string name="aod_control_off">AOD 控制已关闭，请在首页开启。</string>
+    <string name="aod_requires_master">请先开启 OneHZ 以控制 AOD。</string>
+    <string name="aod_brightness_unsupported">此设备不支持调节。屏幕面板会自动管理 AOD 亮度。</string>
+    <string name="aod_rate_title">AOD 刷新率</string>
+    <string name="aod_brightness_restore_confirm">恢复亮度</string>
+    <string name="aod_brightness_restore_confirm_title">恢复系统亮度？</string>
+    <string name="aod_brightness_restore_body">删除已保存的覆盖值，将 AOD 亮度交还系统控制。</string>
+    <string name="aod_brightness_failed">无法应用 AOD 亮度，请检查 Shizuku。</string>
+
+    <!-- 初始设置说明 -->
+    <string name="setup_shizuku_help">如何配置 Shizuku</string>
+    <string name="setup_shizuku_reboot">重启设备后可能需要重新启动 Shizuku。</string>
+    <string name="setup_finish_note">OneHZ 将立即开始控制屏幕刷新率。</string>
+    <string name="setup_sleep_note">休眠为可选项，之后可随时在首页开启。</string>
+
+    <!-- 备份详情 -->
+    <string name="backup_intro">导出或导入 OneHZ 的行为配置，文件为带版本号的 JSON 格式。</string>
+    <string name="backup_includes_title">包含</string>
+    <string name="backup_includes_body">配置文件、应用配置、视频、AOD、休眠设置、激活规则以及总开关。</string>
+    <string name="backup_excludes_title">不包含</string>
+    <string name="backup_excludes_body">主题、语言、固定通知、诊断信息、缓存、休眠统计、暂停/强制状态及系统 Doze 白名单。</string>
+    <string name="backup_export_hint">更改配置前建议先导出备份，以便随时还原。</string>
+    <string name="backup_import_hint">导入将替换当前的行为配置。</string>
+    <string name="backup_import_success_title">导入完成</string>
+    <string name="backup_import_error_title">导入失败</string>
+    <string name="backup_error_invalid">这不是有效的 OneHZ 备份文件。</string>
+    <string name="backup_error_unreadable">无法读取该文件（或文件过大）。</string>
+    <string name="backup_import_sleep_not_included">此备份不包含休眠设置，已保留当前休眠配置。</string>
+    <string name="backup_import_master_note">总开关将按备份文件中的状态设置。</string>
+</resources>

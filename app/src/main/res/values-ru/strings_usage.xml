@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="usage_title">Использование</string>
+    <string name="usage_desc">Сколько времени OneHZ провёл на каждой частоте и в Doze. Данные хранятся только на устройстве.</string>
+    <string name="usage_today">Сегодня</string>
+    <string name="usage_week">Последние 7 дней</string>
+    <string name="usage_rate">%1$d Hz</string>
+    <string name="usage_aod">Always On Display</string>
+    <string name="usage_uncontrolled">Без управления</string>
+    <string name="usage_empty">Попользуйтесь устройством несколько минут с включённым OneHZ, чтобы увидеть первые данные.</string>
+    <string name="usage_duration">%1$d ч %2$d мин</string>
+    <string name="usage_duration_min">%1$d мин</string>
+    <string name="usage_empty_title">Данных пока нет</string>
+    <string name="usage_empty_activate">Включить OneHZ</string>
+    <string name="usage_refresh">Обновить</string>
+    <string name="usage_duration_h">%1$d ч</string>
+</resources>

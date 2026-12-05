@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="system_changes_title">系统更改</string>
+    <string name="system_changes_short">OneHZ 写入的系统值与恢复</string>
+    <string name="system_changes_desc">OneHZ 通过 Shizuku 可能写入的系统值及已备份的原始值。执行恢复会先关闭总开关。</string>
+    <string name="system_changes_unavailable">连接 Shizuku 以读取当前值。</string>
+    <string name="system_changes_empty">OneHZ 当前未覆盖任何系统值。</string>
+    <string name="system_changes_external">自上次检查以来，其他应用修改了刷新率设置。OneHZ 已重新应用自身设置。</string>
+    <string name="system_changes_current">当前值</string>
+    <string name="system_changes_original">原始值</string>
+    <string name="system_changes_unknown">未知</string>
+    <string name="system_changes_doze">OneHZ 位于 Doze 白名单中</string>
+    <string name="system_changes_doze_included">已加入</string>
+    <string name="system_changes_doze_not_included">未加入</string>
+    <string name="system_changes_export">导出面板报告</string>
+    <string name="system_changes_export_failed">无法写入报告。</string>
+    <string name="system_changes_restore">全部恢复</string>
+    <string name="system_changes_restore_title">恢复系统值？</string>
+    <string name="system_changes_restore_body">此操作将关闭 OneHZ，恢复已记录的刷新率和省电模式设置，并清除 AOD 亮度覆盖。休眠、配置文件和应用配置将保留。</string>
+    <string name="system_changes_restore_confirm">恢复</string>
+    <string name="system_changes_restored">已恢复系统值，OneHZ 已关闭。</string>
+</resources>

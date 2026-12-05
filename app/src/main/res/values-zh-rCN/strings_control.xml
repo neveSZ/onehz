@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="home_status_paused">已暂停</string>
+    <string name="home_control_paused">已暂停</string>
+    <string name="home_paused_until">已暂停至 %1$s，期间已恢复系统默认设置。</string>
+    <string name="home_pause_action">暂停 1 小时</string>
+    <string name="home_resume_action">立即恢复</string>
+    <string name="tile_on">控制中</string>
+    <string name="tile_off">已关闭</string>
+    <string name="tile_paused">已暂停</string>
+    <string name="tile_unavailable">Shizuku 不可用</string>
+    <string name="notification_active">%1$s · %2$d Hz</string>
+    <string name="notification_paused">已暂停至 %1$s</string>
+    <string name="notification_idle">未生效</string>
+    <string name="notification_active_simple">运行中</string>
+    <string name="notification_aod">AOD · %1$d Hz</string>
+    <string name="notification_aod_simple">AOD</string>
+    <string name="shortcut_pause_short">暂停 1 小时</string>
+    <string name="shortcut_pause_long">暂停 OneHZ 一小时</string>
+    <string name="shortcut_economy_short">省电</string>
+    <string name="shortcut_economy_long">切换到省电配置</string>
+    <string name="shortcut_diagnostics_short">诊断</string>
+    <string name="shortcut_diagnostics_long">打开 OneHZ 诊断</string>
+    <string name="shortcut_pause_done">已暂停一小时</string>
+    <string name="shortcut_economy_done">已选择省电配置</string>
+    <string name="settings_add_tile">添加磁贴</string>
+    <string name="settings_add_tile_desc">将 OneHZ 添加到快捷设置面板。</string>
+    <string name="tile_add_requested">已发送添加磁贴请求</string>
+    <string name="tile_add_unsupported">请打开快捷设置，编辑磁贴并添加 OneHZ。</string>
+    <string name="settings_pin_notification">固定通知</string>
+    <string name="settings_pin_notification_desc_off">允许滑掉通知，OneHZ 仍会继续运行。</string>
+    <string name="settings_pin_notification_desc_on">保持常驻显示，被滑掉后会自动恢复。</string>
+    <string name="settings_pin_notification_dialog_title">固定通知？</string>
+    <string name="settings_pin_notification_dialog_body">OneHZ 运行期间通知会留在通知栏。Android 14 及以上版本仍允许手动滑掉，但 OneHZ 会立即重新显示。此选项不会增强保活，也不会改变耗电，随时可在此关闭。</string>
+    <string name="settings_pin_notification_confirm">固定</string>
+    <string name="settings_notifications">通知</string>
+    <string name="settings_notifications_desc_on">已开启。点按可在系统设置中查看。</string>
+    <string name="settings_notifications_desc_off">已关闭。点按以授予权限。</string>
+    <string name="settings_notification_details">显示刷新率</string>
+    <string name="settings_notification_details_desc_on">在配置旁显示当前刷新率，如“均衡 · 60 Hz”。</string>
+    <string name="settings_notification_details_desc_off">仅显示配置名称，如“均衡”。</string>
+    <string name="settings_notification_details_desc_disabled">请先开启 OneHZ 通知以使用此选项。</string>
+    <string name="settings_pin_notification_desc_disabled">请先开启 OneHZ 通知以固定。</string>
+    <!-- Battery optimization warning (F-02) -->
+    <string name="settings_battery_warning_title">已启用电池优化</string>
+    <string name="settings_battery_warning_body">系统可能会延迟 OneHZ 通知更新。建议允许应用无限制运行。</string>
+    <string name="settings_battery_warning_hyperos">在 HyperOS 上，也请在应用信息中检查“无限制”和“自启动”。</string>
+    <string name="settings_battery_warning_action">允许</string>
+    <string name="settings_battery_warning_later">暂不</string>
+    <string name="settings_battery_dialog_title">允许 OneHZ 无限制运行？</string>
+</resources>
