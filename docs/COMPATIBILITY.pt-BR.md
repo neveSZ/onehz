@@ -52,12 +52,13 @@ adb shell settings get secure user_refresh_rate
 - Samsung com pelo menos duas taxas de atualização.
 - Xiaomi/Redmi/POCO com HyperOS/MIUI e pelo menos duas taxas de atualização.
 - ROMs AOSP/LineageOS Android 12+ com `DisplayModeDirector`, desde que o Shizuku confirme a rota e a tela exponha pelo menos duas taxas.
-- Testado somente no S25+ e no POCO X7 Pro acima; a rota AOSP ainda depende de validação em dispositivo.
+- Testado somente no S25+ e no POCO X7 Pro acima.
+- **A rota AOSP/LineageOS não foi validada em aparelho nesta beta**; use-a por sua conta e risco e envie relatórios de compatibilidade.
 
 ### Rota AOSP/LineageOS
 
 Quando a rota do fabricante não existe, o OneHZ pode usar `system/peak_refresh_rate` e
-`system/min_refresh_rate`, as mesmas chaves usadas pelo Android e pelo LineageOS parapolar
+`system/min_refresh_rate`, as mesmas chaves usadas pelo Android e pelo LineageOS para definir
 a faixa de taxa. A detecção é por capacidade, não pelo nome do fabricante: um aparelho
 Samsung ou Xiaomi com AOSP também pode usar essa rota.
 
@@ -92,8 +93,9 @@ deixaria a tela inteira mais escura.
 
 ## Limitações conhecidas
 
-- **Somente Samsung, Xiaomi, Redmi e POCO.** Outros fabricantes são rejeitados pela
-  verificação de compatibilidade.
+- **Samsung, Xiaomi/Redmi/POCO e AOSP/LineageOS com capacidade confirmada.** Outros caminhos
+  são rejeitados pela verificação de compatibilidade. A rota AOSP/LineageOS não foi testada
+  em aparelho nesta beta.
 - **Tela multi-taxa obrigatória.** A verificação exige pelo menos duas taxas de
   atualização; LTPO não é obrigatório.
 - **Telas com duas taxas.** Economia, Equilibrado e Desempenho usam as mesmas duas faixas

@@ -4,19 +4,42 @@ All notable changes to OneHZ are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project adheres to
 [Semantic Versioning](https://semver.org/).
 
-## [Unreleased]
+## [1.3.2-beta.1] - 2026-12-05
 
 ### Added
 
 - Profile video settings now offer **Try to match the video**. When enabled, the configured
   minimum becomes the fallback and Android may choose a compatible rate reported by the app.
+- A capability-based AOSP/LineageOS refresh-rate route using `Settings.System` peak/min keys.
+  It is gated by a privileged capability check and is **not validated on a physical
+  AOSP/LineageOS device in this beta**.
+- A dedicated foreground resolver through ActivityTaskManager, with the activity dump kept as
+  fallback, plus foreground source in diagnostics.
+- Per-app time attribution from foreground transitions already delivered to the engine, without
+  Usage Access or polling.
 
 ### Changed
 
-- Foreground changes are resolved through the privileged task manager, with the activity dump
-  kept as fallback.
-- Video probes now retry briefly when playback audio starts and reassert the floor on stable
-  positive verdicts.
+- Requested, applied and observed refresh rates are reported separately in diagnostics.
+- Settings restoration is confirmed by read-back before pending markers are cleared.
+- Physical display mode changes are observed through `DisplayManager.DisplayListener`, without
+  `dumpsys` polling.
+- Deep and light Doze requests are verified against their own idle state; Sleep pause expires
+  through one scheduled callback.
+- Battery, charger and time-window rules are re-evaluated from events without polling.
+- The Samsung AOD night schedule is included in versioned backups, and imports roll back on
+  failure.
+- The UserService restores settings it captured before the first privileged write when its
+  client dies.
+
+### Fixed
+
+- Video probing retries briefly when a new active media player starts, instead of relying on a
+  global `isMusicActive` transition that could never occur.
+- Large privileged dumps on One UI are no longer treated as truncation/failure.
+- The video floor survives playback starting without a touch and stable positive verdicts are
+  reasserted.
+- Foreground attribution is seeded when the engine starts with the screen already on.
 
 ## [1.3.1] - 2026-11-24
 
@@ -446,6 +469,8 @@ First public stable release.
 - PiP video is not detected yet.
 - Other devices, brands, and WQHD+ are untested.
 
+[1.3.2-beta.1]: https://github.com/neveSZ/onehz/releases/tag/v1.3.2-beta.1
+[1.3.1]: https://github.com/neveSZ/onehz/releases/tag/v1.3.1
 [1.3.0]: https://github.com/neveSZ/onehz/releases/tag/v1.3.0
 [1.2.2-beta.2]: https://github.com/neveSZ/onehz/releases/tag/v1.2.2-beta.2
 [1.2.2-beta.1]: https://github.com/neveSZ/onehz/releases/tag/v1.2.2-beta.1

@@ -48,14 +48,16 @@ direto pelo app, sem `WRITE_SECURE_SETTINGS` e **sem AccessibilityService**.
 
 | | |
 |---|---|
-| Versão mais recente | **1.3.0** (estável) |
-| Estável anterior | **1.2.1** |
+| Versão estável | **1.3.1** |
+| Beta em preparação | **1.3.2-beta.1** (não publicada) |
+| Estável anterior | **1.3.0** |
 | Aparelhos testados | Samsung Galaxy S25+ (`SM-S936B`), POCO X7 Pro (`2412DPC0AG`) |
-| Fabricantes | Samsung, Xiaomi/Redmi/POCO |
+| Fabricantes | Samsung, Xiaomi/Redmi/POCO e AOSP/LineageOS com capacidade confirmada |
 | Veredito | Tela multi-taxa obrigatória; LTPO **não** é obrigatório |
 
 Builds beta são publicadas como pré-releases e são opcionais; quem está no canal estável
-continua no estável.
+continua no estável. A rota AOSP/LineageOS incluída nesta beta ainda não foi validada em
+aparelho com essa ROM.
 
 ## Requisitos
 

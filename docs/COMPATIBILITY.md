@@ -51,7 +51,27 @@ adb shell settings get secure user_refresh_rate
 
 - Samsung phones with at least two refresh rates.
 - Xiaomi/Redmi/POCO phones on HyperOS/MIUI with at least two refresh rates.
+- AOSP/LineageOS ROMs on Android 12+ with `DisplayModeDirector`, when Shizuku confirms the
+  route and the panel exposes at least two refresh rates.
 - Tested only on the S25+ and the POCO X7 Pro above.
+
+### AOSP / LineageOS route
+
+When no vendor route exists, OneHZ can use `Settings.System` `peak_refresh_rate` and
+`min_refresh_rate`, the keys used by Android and LineageOS to define the rate range. Detection
+is capability-based, not manufacturer-based: a Samsung or Xiaomi device running AOSP can also
+use this route.
+
+The route is confirmed once per Shizuku connection from a filtered `dumpsys display` probe. If
+confirmation fails, OneHZ stays blocked and writes nothing. OneHZ does not use
+`refresh_rate_mode`, `miui_refresh_rate` or `user_refresh_rate` on this route.
+
+The AOSP route defines a policy range, not an absolute physical lock. Apps, power saving,
+thermal state, AOD and the HAL can limit the observed rate. Diagnostics reports requested and
+observed rates separately; a mismatch does not trigger a write loop.
+
+**This route was not validated on a physical AOSP/LineageOS device before this beta.** Use it at
+your own risk and send compatibility reports.
 
 ## Panel limitations
 
@@ -76,8 +96,9 @@ brightness there is no headroom to compensate upward, and dimming 60/120 Hz to m
 
 ## Known limitations
 
-- **Samsung, Xiaomi, Redmi and POCO only.** Other manufacturers are rejected by the
-  compatibility gate.
+- **Samsung, Xiaomi/Redmi/POCO and capability-confirmed AOSP/LineageOS.** Other routes are
+  rejected by the compatibility gate. The AOSP/LineageOS route is untested on physical devices
+  in this beta.
 - **Multi-rate display required.** The gate requires at least two refresh rates; LTPO
   is not required.
 - **Two-rate panels.** Economy, Balanced and Performance use the same two bands and

@@ -1,0 +1,1 @@
+Video rate matching, faster foreground detection and reliability fixes. The AOSP/LineageOS route is untested in this beta.

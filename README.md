@@ -47,14 +47,16 @@ from the app, no `WRITE_SECURE_SETTINGS`, and **no AccessibilityService**.
 
 | | |
 |---|---|
-| Latest release | **1.3.0** (stable) |
-| Previous stable | **1.2.1** |
+| Stable release | **1.3.1** |
+| Beta prepared | **1.3.2-beta.1** (not published) |
+| Previous stable | **1.3.0** |
 | Tested devices | Samsung Galaxy S25+ (`SM-S936B`), POCO X7 Pro (`2412DPC0AG`) |
-| Vendors | Samsung, Xiaomi/Redmi/POCO |
+| Vendors | Samsung, Xiaomi/Redmi/POCO and capability-confirmed AOSP/LineageOS |
 | Verdict | Multi-rate display required, LTPO **not** required |
 
 Beta builds are published as pre-releases and are opt-in; stable users stay on the stable
-channel.
+channel. The AOSP/LineageOS route included in this beta has not been validated on a physical
+device running those ROMs yet.
 
 ## Requirements
 

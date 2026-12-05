@@ -1,0 +1,1 @@
+Correspondência de taxa de vídeo, foreground mais rápido e correções de confiabilidade. A rota AOSP/LineageOS não foi testada nesta beta.
