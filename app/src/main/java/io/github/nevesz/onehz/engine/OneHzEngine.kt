@@ -212,6 +212,7 @@ object OneHzEngine {
             Diagnostics.observedHz.value = hz
             Diagnostics.log("display", "physical mode observed at $hz Hz")
         }
+        refreshForegroundPackage()
         handler.post { applyCurrent("start") }
     }
 
