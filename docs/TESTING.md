@@ -459,3 +459,27 @@ is validated first; the Galaxy S25+ is left untouched until explicitly authorize
     time, marked partial when the listener is inactive.
 12. Repeat CPU, wake lock, alarm, cold start and process-count checks; no new wake lock,
     recurring alarm or hot-path process is accepted.
+
+## 1.3.2-beta.1 local validation
+
+The integrated beta was built and installed locally from this working tree. No build was
+published. The following checks passed:
+
+- Local gate: `validate-version.py`, `validate-fastlane.py`, `testDebugUnitTest`, `lintDebug`,
+  `assembleDebug` and `assembleRelease`.
+- Video: a YouTube playback that started without a touch raised the floor from the idle rate to
+  60 Hz on both devices and kept it there for 15 s. Media-key pause returned to the idle rate;
+  media-key play restored 60 Hz without touching the app or switching apps.
+- PiP: with the launcher in the foreground and the video in PiP, both devices kept the 60 Hz
+  video floor.
+- Backup: an exported schema-v2 JSON contained the AOD night schedule and the new
+  `matchContent` option; importing it succeeded. A schema-v1 backup without those fields
+  imported with the existing Sleep settings preserved. An invalid JSON was rejected with a
+  clear error.
+- Usage: rate and profile totals were populated, with no Usage Access permission requested.
+- Cold start (five `am start -W` runs): Samsung median ~128 ms, POCO median ~315 ms.
+- Temporary test settings (screen timeout, stay-on, battery saver) were restored on both
+  devices after the checks.
+
+The AOSP/LineageOS route remains untested on physical hardware and must stay marked as such in
+beta notes.
