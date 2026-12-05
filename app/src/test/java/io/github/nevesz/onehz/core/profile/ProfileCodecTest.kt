@@ -30,6 +30,43 @@ class ProfileCodecTest {
     }
 
     @Test
+    fun `round trip preserves match content`() {
+        val modified = state.copy(
+            profiles = state.profiles.map { profile ->
+                if (profile.id == "balanced") {
+                    profile.copy(video = profile.video.copy(matchContent = true))
+                } else {
+                    profile
+                }
+            }
+        )
+        val decoded = ProfileCodec.decode(ProfileCodec.encode(modified))
+        assertEquals(true, decoded?.profile("balanced")?.video?.matchContent)
+    }
+
+    @Test
+    fun `old video block defaults match content to false`() {
+        val raw = ProfileCodec.encode(state).replace("\"matchContent\":false,", "")
+        val decoded = ProfileCodec.decode(raw)
+        assertEquals(false, decoded?.profile("balanced")?.video?.matchContent)
+    }
+
+    @Test
+    fun `match content is normalized when video is disabled`() {
+        val modified = state.copy(
+            profiles = state.profiles.map { profile ->
+                if (profile.id == "balanced") {
+                    profile.copy(video = profile.video.copy(enabled = false, matchContent = true))
+                } else {
+                    profile
+                }
+            }
+        )
+        val decoded = ProfileCodec.decode(ProfileCodec.encode(modified))
+        assertEquals(false, decoded?.profile("balanced")?.video?.matchContent)
+    }
+
+    @Test
     fun `missing active profile falls back to balanced`() {
         val raw = ProfileCodec.encode(state)
             .replace("\"activeProfileId\":\"balanced\"", "\"activeProfileId\":\"missing\"")

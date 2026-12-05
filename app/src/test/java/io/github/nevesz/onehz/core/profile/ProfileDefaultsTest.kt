@@ -32,6 +32,9 @@ class ProfileDefaultsTest {
         assertEquals(30, profiles[0].video.minHz)
         assertEquals(60, profiles[1].video.minHz)
         assertEquals(60, profiles[2].video.minHz)
+        assertEquals(false, profiles[0].video.matchContent)
+        assertEquals(false, profiles[1].video.matchContent)
+        assertEquals(false, profiles[2].video.matchContent)
     }
 
     @Test

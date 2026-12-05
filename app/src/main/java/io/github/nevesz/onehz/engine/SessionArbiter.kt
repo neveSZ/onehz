@@ -92,18 +92,20 @@ object SessionArbiter {
             DisplayVendor.UNSUPPORTED -> "blocked"
         }
         Diagnostics.controlMethod.value = route
+        val peakLabel = if (request.peakHz != null) " peak=${request.peakHz}" else ""
+        val observedLabel = if (observed > 0) "$observed Hz" else "?"
         Diagnostics.lastWrite.value = when (outcome) {
             WriteOutcome.APPLIED ->
-                "$route · ${request.hz} Hz applied · observed ${if (observed > 0) "$observed Hz" else "?"} · ${request.source}"
+                "$route · ${request.hz} Hz applied$peakLabel · observed $observedLabel · ${request.source}"
             WriteOutcome.UNCHANGED ->
-                "unchanged · ${request.hz} Hz already set · ${request.source}"
+                "unchanged · ${request.hz} Hz$peakLabel already set · ${request.source}"
             WriteOutcome.FAILED ->
-                "failed · ${request.hz} Hz not applied · ${request.source}"
+                "failed · ${request.hz} Hz$peakLabel not applied · ${request.source}"
         }
         if (outcome != WriteOutcome.UNCHANGED) {
             Diagnostics.log(
                 "arbiter",
-                "${outcome.name.lowercase()} ${request.source} -> ${request.hz} Hz · " +
+                "${outcome.name.lowercase()} ${request.source} -> ${request.hz} Hz$peakLabel · " +
                     "screen ${if (screenOff) "off/AOD" else "on"} · obs $observed · $route"
             )
         }
@@ -115,7 +117,7 @@ object SessionArbiter {
         screenOff: Boolean,
         ecoActive: Boolean
     ): WriteOutcome {
-        val peak = request.hz.toFloat()
+        val peak = (request.peakHz ?: request.hz).toFloat()
         var wrote = false
         var failed = false
 
@@ -167,7 +169,7 @@ object SessionArbiter {
     }
 
     private fun applyAosp(request: TierRequest): WriteOutcome {
-        val peak = request.hz.toFloat()
+        val peak = (request.peakHz ?: request.hz).toFloat()
         var wrote = false
         var failed = false
         if (appliedPeak != peak) {

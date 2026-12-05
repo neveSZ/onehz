@@ -91,6 +91,9 @@ class OneHzUserService : IOneHzService.Stub() {
     @Volatile
     private var cachedActivityAt = 0L
 
+    @Volatile
+    private var lastActivityDumpOk = true
+
     /**
      * One activity dump serves both the foreground package and the pinned/PiP task. The
      * output is parsed in-process, which avoids the two extra shell/grep processes the
@@ -103,16 +106,17 @@ class OneHzUserService : IOneHzService.Stub() {
                 if (now - cachedActivityAt < FOREGROUND_CACHE_MS) return cached
             }
         }
-        val dump = exec(
+        val result = exec(
             "/system/bin/dumpsys",
             "activity",
             "activities",
-            maxBytes = 262_144,
+            maxBytes = 1_048_576,
             timeoutMs = 2_500
-        ).output
-        cachedActivityDump = dump
+        )
+        lastActivityDumpOk = result.success && !result.truncated
+        cachedActivityDump = result.output
         cachedActivityAt = now
-        return dump
+        return result.output
     }
 
     @Volatile
@@ -124,6 +128,11 @@ class OneHzUserService : IOneHzService.Stub() {
     @Volatile
     private var lastForegroundNotified: String? = null
 
+    @Volatile
+    private var foregroundFromTaskManager = false
+
+    private val taskResolver = TaskManagerForegroundResolver()
+
     private val foregroundDeath = IBinder.DeathRecipient {
         stopForegroundMonitoring()
     }
@@ -133,56 +142,13 @@ class OneHzUserService : IOneHzService.Stub() {
     override fun foregroundPackageFresh(): String = queryForeground(force = true)
 
     private fun queryForeground(force: Boolean): String {
-        topPackageFromTaskManager()?.let { return it }
-        return parseForeground(activityDump(force)) ?: ""
-    }
-
-    /**
-     * Reads the top task through the ActivityTaskManager binder. The shell has
-     * REAL_GET_TASKS/MANAGE_ACTIVITY_TASKS, so this avoids a `dumpsys` process per foreground
-     * change. ABI differences are handled by trying the known getTasks signatures; any failure
-     * falls back to the existing dump parser.
-     */
-    private fun topPackageFromTaskManager(): String? {
-        val manager = runCatching {
-            Class.forName("android.app.ActivityTaskManager")
-                .getMethod("getService")
-                .invoke(null)
-        }.getOrNull() ?: return null
-        val methods = runCatching {
-            manager.javaClass.methods.filter { it.name == "getTasks" }
-        }.getOrDefault(emptyList())
-        for (method in methods.sortedByDescending { it.parameterCount }) {
-            val args = when (method.parameterCount) {
-                4 -> arrayOf<Any?>(1, false, false, 0)
-                3 -> arrayOf<Any?>(1, false, 0)
-                else -> continue
-            }
-            val result = runCatching { method.invoke(manager, *args) }.getOrNull() ?: continue
-            val tasks = runCatching {
-                val getList = result.javaClass.methods.firstOrNull {
-                    it.name == "getList" && it.parameterCount == 0
-                }
-                (getList?.invoke(result) as? List<*>) ?: (result as? List<*>)
-            }.getOrNull() ?: continue
-            val task = tasks.firstOrNull() ?: continue
-            val component = runCatching {
-                val accessor = task.javaClass.methods.firstOrNull {
-                    it.name == "getTopActivity" && it.parameterCount == 0
-                } ?: task.javaClass.getField("topActivity")
-                when (accessor) {
-                    is java.lang.reflect.Method -> accessor.invoke(task)
-                    is java.lang.reflect.Field -> accessor.get(task)
-                    else -> null
-                }
-            }.getOrNull()
-            val pkg = component?.let {
-                runCatching { it.javaClass.getMethod("getPackageName").invoke(it) as? String }
-                    .getOrNull()
-            }
-            if (!pkg.isNullOrBlank() && PACKAGE_NAME.matches(pkg)) return pkg
+        val structured = taskResolver.topPackage()
+        if (!structured.isNullOrBlank()) {
+            foregroundFromTaskManager = true
+            return structured
         }
-        return null
+        foregroundFromTaskManager = false
+        return parseForeground(activityDump(force)) ?: ""
     }
 
     /**
@@ -308,6 +274,13 @@ class OneHzUserService : IOneHzService.Stub() {
     override fun videoPlaybackWithConfig(config: String?): String {
         val cfg = VideoConfig.decode(config)
         val activity = activityDump()
+        if (!lastActivityDumpOk) {
+            return cacheVideo(
+                "",
+                cfg,
+                VideoSignals.Verdict(VideoSignals.Source.UNKNOWN, null, "probe-error")
+            )
+        }
         val pkg = parseForeground(activity) ?: ""
         if (pkg.isBlank()) {
             return cacheVideo(
@@ -334,15 +307,22 @@ class OneHzUserService : IOneHzService.Stub() {
         }
 
         // The session dump is needed by more than one branch; keep one call per probe.
+        var probeFailed = false
+        fun readDump(vararg command: String, maxBytes: Int = 1_048_576): String {
+            val result = exec(*command, maxBytes = maxBytes, timeoutMs = 2_500)
+            if (!result.success || result.truncated) probeFailed = true
+            return result.output
+        }
+        fun unknown(packageName: String?): String = cacheVideo(
+            packageName.orEmpty(),
+            cfg,
+            VideoSignals.Verdict(VideoSignals.Source.UNKNOWN, packageName, "probe-error")
+        )
+
         var sessionsDump: String? = null
         fun sessions(): String {
             sessionsDump?.let { return it }
-            val dump = exec(
-                "/system/bin/dumpsys",
-                "media_session",
-                maxBytes = 131_072,
-                timeoutMs = 2_500
-            ).output
+            val dump = readDump("/system/bin/dumpsys", "media_session")
             sessionsDump = dump
             return dump
         }
@@ -354,6 +334,7 @@ class OneHzUserService : IOneHzService.Stub() {
             cfg.pausedSessionBlocks
         ) {
             val pipSession = VideoSignals.sessionState(sessions(), pipPackage)
+            if (probeFailed) return unknown(pkg)
             if (pipSession != null && !VideoSignals.isActive(pipSession)) {
                 return cacheVideo(
                     pkg,
@@ -375,6 +356,7 @@ class OneHzUserService : IOneHzService.Stub() {
         }
 
         val sessions = if (cfg.useMediaSession) sessions() else ""
+        if (probeFailed) return unknown(pkg)
         val session = if (cfg.useMediaSession) VideoSignals.sessionState(sessions, pkg) else null
 
         // A session that exists but is not playing is authoritative when the rule is on. A
@@ -392,14 +374,7 @@ class OneHzUserService : IOneHzService.Stub() {
 
         val pids = if (cfg.requireVideoCodec || cfg.requireStartedAudio) {
             VideoSignals.processPids(
-                exec(
-                    "/system/bin/ps",
-                    "-A",
-                    "-o",
-                    "PID,NAME",
-                    maxBytes = 131_072,
-                    timeoutMs = 2_500
-                ).output,
+                readDump("/system/bin/ps", "-A", "-o", "PID,NAME"),
                 pkg
             )
         } else {
@@ -408,12 +383,7 @@ class OneHzUserService : IOneHzService.Stub() {
 
         val codecs = if (cfg.requireVideoCodec) {
             VideoSignals.videoCodecPids(
-                exec(
-                    "/system/bin/dumpsys",
-                    "media.resource_manager",
-                    maxBytes = 131_072,
-                    timeoutMs = 2_500
-                ).output
+                readDump("/system/bin/dumpsys", "media.resource_manager")
             )
         } else {
             emptyMap()
@@ -423,17 +393,13 @@ class OneHzUserService : IOneHzService.Stub() {
         val sessionPlaying = cfg.useMediaSession && session != null && VideoSignals.isActive(session)
         val audioStarted = if (cfg.requireStartedAudio && !sessionPlaying) {
             VideoSignals.mediaAudioStarted(
-                exec(
-                    "/system/bin/dumpsys",
-                    "audio",
-                    maxBytes = 131_072,
-                    timeoutMs = 2_500
-                ).output,
+                readDump("/system/bin/dumpsys", "audio"),
                 pids
             )
         } else {
             false
         }
+        if (probeFailed) return unknown(pkg)
 
         val decision = VideoSignals.decide(cfg, pkg, session, pids, codecs, audioStarted)
         val effective = if (decision.source == VideoSignals.Source.PLAYING) {
@@ -836,9 +802,14 @@ class OneHzUserService : IOneHzService.Stub() {
         return "mode=$mode · peak=$peak · min=$min"
     }
 
-    override fun serviceStats(): String =
-        "commands=${commandCount.get()} · monitors=${monitors.size} · " +
-            "foreground=${if (foregroundCallback != null) "listener" else "off"}"
+    override fun serviceStats(): String {
+        val source = when {
+            foregroundCallback == null -> "off"
+            foregroundFromTaskManager -> "task-manager"
+            else -> "dump-fallback"
+        }
+        return "commands=${commandCount.get()} · monitors=${monitors.size} · foreground=$source"
+    }
 
     override fun registerClient(client: IBinder?) {
         if (client == null || client === clientBinder) return
@@ -868,6 +839,7 @@ class OneHzUserService : IOneHzService.Stub() {
         var process: Process? = null
         var timeoutTask: java.util.concurrent.ScheduledFuture<*>? = null
         val timedOut = java.util.concurrent.atomic.AtomicBoolean(false)
+        val startedAt = SystemClock.elapsedRealtime()
         return try {
             commandCount.incrementAndGet()
             val started = ProcessBuilder(*command).redirectErrorStream(true).start()
@@ -894,12 +866,34 @@ class OneHzUserService : IOneHzService.Stub() {
                     total += read
                 }
             }
-            if (total >= maxBytes && started.isAlive) started.destroyForcibly()
+            val truncated = total >= maxBytes && started.isAlive
+            if (truncated) started.destroyForcibly()
             val done = started.waitFor(2, TimeUnit.SECONDS)
             val success = done && !timedOut.get() && started.exitValue() == 0
-            CommandResult(success, output.toString(Charsets.UTF_8.name()))
+            val result = CommandResult(
+                success = success,
+                output = output.toString(Charsets.UTF_8.name()),
+                elapsedMs = SystemClock.elapsedRealtime() - startedAt,
+                timedOut = timedOut.get(),
+                truncated = truncated
+            )
+            if (!success || truncated) {
+                Log.w(
+                    TAG,
+                    "command failed binary=${command.firstOrNull()} " +
+                        "success=$success timeout=${result.timedOut} truncated=$truncated " +
+                        "bytes=$total in=${result.elapsedMs}ms"
+                )
+            }
+            result
         } catch (t: Throwable) {
-            CommandResult(false, "")
+            Log.w(TAG, "command exception binary=${command.firstOrNull()}: ${t.message}")
+            CommandResult(
+                success = false,
+                output = "",
+                elapsedMs = SystemClock.elapsedRealtime() - startedAt,
+                timedOut = timedOut.get()
+            )
         } finally {
             timeoutTask?.cancel(false)
             process?.destroySafely()
@@ -935,7 +929,13 @@ class OneHzUserService : IOneHzService.Stub() {
         val parser = MtTouchParser()
     }
 
-    private data class CommandResult(val success: Boolean, val output: String)
+    private data class CommandResult(
+        val success: Boolean,
+        val output: String,
+        val elapsedMs: Long = 0L,
+        val timedOut: Boolean = false,
+        val truncated: Boolean = false
+    )
 
     private companion object {
         const val TAG = "OneHzForeground"

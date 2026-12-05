@@ -2,15 +2,6 @@
 
 OneHZ is a personal project. Items here are intentions, not commitments.
 
-## Planned
-
-### Lighter foreground lookup
-
-- The task-stack listener currently runs one `dumpsys activity activities` per foreground
-  change.
-- A future version can read the top task through the privileged task manager instead of
-  spawning a shell dump.
-
 ## Unlikely
 
 These are documented as known limitations rather than promises.

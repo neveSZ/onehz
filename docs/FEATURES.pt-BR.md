@@ -148,7 +148,8 @@ um vídeo está tocando.
 - uma sondagem roda ~1,8 s depois de soltar o dedo e uma rechecagem lenta roda a cada 12 s
   enquanto um vídeo está ativo;
 - o mínimo de vídeo tem prioridade sobre o perfil enquanto a reprodução durar;
-- a lista de apps forçados é global e vale para todos os perfis, mas as regras e o mínimo ficam em cada perfil.
+- **Tentar combinar com o vídeo:** quando ativada, a taxa mínima configurada passa a ser o fallback. Se o app informar a taxa do vídeo, o Android ajusta a tela para uma taxa compatível. Apps que não informam a taxa continuam usando o mínimo fixo;
+- a lista de apps forçados é global e vale para todos os perfis, mas as regras, o mínimo e a opção de combinar ficam em cada perfil.
 
 Os padrões ligam MediaSession, o veto de sessão pausada e a regra de decodificador; a
 regra de áudio de mídia fica desligada. Cada regra pode ser alterada por perfil em uma

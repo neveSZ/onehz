@@ -4,6 +4,8 @@ import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
+import android.media.AudioManager
+import android.media.AudioPlaybackConfiguration
 import android.os.BatteryManager
 import android.os.Handler
 import android.os.HandlerThread
@@ -18,8 +20,11 @@ import io.github.nevesz.onehz.core.AppUsage
 import io.github.nevesz.onehz.core.ActivationSchedule
 import io.github.nevesz.onehz.core.ActivationRulesStore
 import io.github.nevesz.onehz.core.BatteryGuard
+import io.github.nevesz.onehz.core.DisplayRates
+import io.github.nevesz.onehz.core.VideoContentFloor
 import java.util.Calendar
 import io.github.nevesz.onehz.core.TierStep
+import io.github.nevesz.onehz.core.VideoRetryPolicy
 import io.github.nevesz.onehz.core.VideoSignals
 import io.github.nevesz.onehz.core.profile.ProfileStore
 import io.github.nevesz.onehz.core.profile.VideoSettings
@@ -40,6 +45,8 @@ object OneHzEngine {
     private const val VIDEO_RECHECK_MS = 12_000L
     private const val VIDEO_PROBE_MS = 1_800L
     private const val VIDEO_UNKNOWN_LIMIT = 2
+    private const val VIDEO_NEGATIVE_RETRY_MS = 1_000L
+    private const val AUDIO_TRIGGER_COOLDOWN_MS = 1_500L
     private val thread = HandlerThread("OneHzEngine").apply { start() }
     private val handler = Handler(thread.looper)
 
@@ -91,8 +98,41 @@ object OneHzEngine {
     private var videoFailures = 0
     @Volatile
     private var videoSettings = VideoSettings(enabled = false, minHz = 60)
+    @Volatile
+    private var mediaAudioActive = false
+    private var lastAudioTriggerAt = 0L
+    private var negativeRetryAttempts = 0
+    private var audioManager: AudioManager? = null
 
     private var videoToken = 0
+
+    private val audioCallback = object : AudioManager.AudioPlaybackCallback() {
+        override fun onPlaybackConfigChanged(configs: MutableList<AudioPlaybackConfiguration>) {
+            handler.post {
+                val ctx = appContext ?: return@post
+                // isMusicActive is global: another app playing keeps it true, so a video that
+                // resumes without a foreground change produces no false->true transition. React
+                // to every playback-config change instead, debounced because the callback also
+                // fires for unrelated audio players. The probe decides whether video is active.
+                mediaAudioActive = (ctx.getSystemService(Context.AUDIO_SERVICE) as? AudioManager)
+                    ?.isMusicActive == true
+                if (!mediaAudioActive || !started || screenOff || !videoEligible()) return@post
+                val now = SystemClock.elapsedRealtime()
+                if (now - lastAudioTriggerAt < AUDIO_TRIGGER_COOLDOWN_MS) return@post
+                lastAudioTriggerAt = now
+                Diagnostics.log("video", "trigger audio-start")
+                requestVideoCheck(ctx, "audio-start")
+            }
+        }
+    }
+
+    private val negativeRetry = Runnable {
+        val ctx = appContext ?: return@Runnable
+        if (!started || screenOff || !videoEligible() || videoActive) return@Runnable
+        if (negativeRetryAttempts >= VideoRetryPolicy.MAX_ATTEMPTS) return@Runnable
+        Diagnostics.log("video", "retry negative attempt=${negativeRetryAttempts + 1}")
+        requestVideoCheck(ctx, "negative-retry")
+    }
 
     private val stepRunnable: Runnable = Runnable {        if (!started) {
             timersPending = false
@@ -176,6 +216,7 @@ object OneHzEngine {
         if (!started || screenOff || !videoActive) return@Runnable
         val ctx = appContext ?: return@Runnable
         if (isDown || timersPending) {
+            Diagnostics.log("video", "recheck skipped (interaction pending)")
             scheduleVideoRecheck()
             return@Runnable
         }
@@ -186,13 +227,15 @@ object OneHzEngine {
     }
 
     fun start(context: Context) {
-        appContext = context.applicationContext
+        val ctx = context.applicationContext
+        appContext = ctx
         if (started) return
         started = true
         lastResumeAt = 0L
         videoToken++
-        hasAppAssignments = ProfileStore.configuredPackages(context).isNotEmpty()
-        val pm = context.getSystemService(Context.POWER_SERVICE) as? PowerManager
+        negativeRetryAttempts = 0
+        hasAppAssignments = ProfileStore.configuredPackages(ctx).isNotEmpty()
+        val pm = ctx.getSystemService(Context.POWER_SERVICE) as? PowerManager
         ecoActive = pm?.isPowerSaveMode == true
         screenOff = pm?.isInteractive == false
         val receiver = object : BroadcastReceiver() {
@@ -202,17 +245,19 @@ object OneHzEngine {
             }
         }
         runCatching {
-            context.applicationContext.registerReceiver(
-                receiver,
-                IntentFilter(Intent.ACTION_BATTERY_CHANGED)
-            )
+            ctx.registerReceiver(receiver, IntentFilter(Intent.ACTION_BATTERY_CHANGED))
         }
         batteryReceiver = receiver
-        RateObserver.start(context, handler) { hz ->
+        RateObserver.start(ctx, handler) { hz ->
             Diagnostics.observedHz.value = hz
             Diagnostics.log("display", "physical mode observed at $hz Hz")
         }
         refreshForegroundPackage()
+        audioManager = ctx.getSystemService(Context.AUDIO_SERVICE) as? AudioManager
+        audioManager?.let { manager ->
+            runCatching { manager.registerAudioPlaybackCallback(audioCallback, handler) }
+            mediaAudioActive = manager.isMusicActive
+        }
         handler.post { applyCurrent("start") }
     }
 
@@ -243,6 +288,13 @@ object OneHzEngine {
         batteryReceiver = null
         appContext?.let { AppUsage.flush(it) }
         appContext?.let { RateObserver.stop(it) }
+        negativeRetryAttempts = 0
+        mediaAudioActive = false
+        lastAudioTriggerAt = 0L
+        audioManager?.let { manager ->
+            runCatching { manager.unregisterAudioPlaybackCallback(audioCallback) }
+        }
+        audioManager = null
         SessionArbiter.release(appContext)
         ShizukuGateway.stopForegroundMonitoring()
         ShizukuGateway.stopTouchMonitoring()
@@ -388,6 +440,7 @@ object OneHzEngine {
                 clearVideoState("screen-off")
                 handler.removeCallbacks(stepRunnable)
                 handler.removeCallbacks(foregroundProbe)
+                handler.removeCallbacks(negativeRetry)
                 timersPending = false
                 isDown = false
                 lowRechecks = 0
@@ -480,6 +533,8 @@ object OneHzEngine {
     fun onVideoConfigChanged() = handler.post {
         val ctx = appContext ?: return@post
         if (!started) return@post
+        negativeRetryAttempts = 0
+        handler.removeCallbacks(negativeRetry)
         if (!screenOff && videoEligible()) requestVideoCheck(ctx, "video-config")
         applyCurrent("video-config")
     }
@@ -653,11 +708,18 @@ object OneHzEngine {
                     return
                 }
                 val videoApplied = videoActive && !screenOff && videoSettings.enabled
+                val matchContent = videoApplied && videoSettings.matchContent
+                val effectiveFloor = if (matchContent) {
+                    VideoContentFloor.choose(videoSettings.minHz, DisplayRates.main(ctx))
+                } else {
+                    videoSettings.minHz
+                }
                 val hz = if (videoApplied) {
-                    VideoSignals.floorHz(baseHz, videoSettings.minHz)
+                    VideoSignals.floorHz(baseHz, effectiveFloor)
                 } else {
                     baseHz
                 }
+                val peakHz = if (matchContent) policy.profile.steps.first().hz else null
                 if (screenOff) timersPending = false
 
                 Diagnostics.idleReason.value = null
@@ -672,7 +734,11 @@ object OneHzEngine {
                     index == policy.profile.steps.lastIndex -> "LOW"
                     else -> "MID"
                 }
-                val layer = if (videoApplied) "${policy.layer}·video" else policy.layer
+                val layer = when {
+                    !videoApplied -> policy.layer
+                    matchContent -> "${policy.layer}·video-match"
+                    else -> "${policy.layer}·video"
+                }
                 Diagnostics.activeTier.value = if (screenOff) {
                     "AOD (${hz} Hz)"
                 } else {
@@ -696,7 +762,7 @@ object OneHzEngine {
                 )
                 SessionArbiter.apply(
                     ctx,
-                    TierRequest(hz, index, policy.profile.steps.size, layer),
+                    TierRequest(hz, index, policy.profile.steps.size, layer, peakHz),
                     screenOff,
                     ecoActive
                 )
@@ -801,6 +867,8 @@ object OneHzEngine {
         Diagnostics.foregroundPackage.value = packageName
         if (started && !screenOff) appContext?.let { AppUsage.noteForeground(it, packageName) }
         if (!changed) return
+        negativeRetryAttempts = 0
+        handler.removeCallbacks(negativeRetry)
         if (videoActive && packageName != videoPackage) {
             clearVideoState("foreground:$source")
         }
@@ -828,10 +896,12 @@ object OneHzEngine {
         videoPackage = null
         videoSource = VideoSignals.Source.NONE
         videoFailures = 0
+        negativeRetryAttempts = 0
         Diagnostics.videoSource.value = VideoSignals.Source.NONE
         Diagnostics.videoDetail.value = reason
         handler.removeCallbacks(videoRecheck)
         handler.removeCallbacks(videoProbe)
+        handler.removeCallbacks(negativeRetry)
         if (was) Diagnostics.log("video", "stopped ($reason)")
     }
 
@@ -851,6 +921,8 @@ object OneHzEngine {
             OneHzPreferences.forcedVideoPackages(ctx)
         )
         val expected = foregroundPackage
+        val expectedLabel = expected ?: "-"
+        Diagnostics.log("video", "request reason=$reason token=$token expected=$expectedLabel")
         VideoDetector.request(
             VideoDetector.Request(config, reason, token, expected) { verdict, request ->
                 handler.post { applyVideoVerdict(verdict, request) }
@@ -859,10 +931,18 @@ object OneHzEngine {
     }
 
     private fun applyVideoVerdict(verdict: VideoSignals.Verdict, request: VideoDetector.Request) {
-        if (!started || screenOff) return
-        if (request.token != videoToken) return
+        if (!started || screenOff) {
+            val reason = if (screenOff) "screen-off" else "stopped"
+            Diagnostics.log("video", "discard reason=$reason token=${request.token}")
+            return
+        }
+        if (request.token != videoToken) {
+            Diagnostics.log("video", "discard reason=token token=${request.token}")
+            return
+        }
         if (request.expectedPackage != null && foregroundPackage != request.expectedPackage) {
             // The user changed apps while the probe was running; a newer request covers it.
+            Diagnostics.log("video", "discard reason=foreground token=${request.token}")
             return
         }
 
@@ -888,6 +968,13 @@ object OneHzEngine {
         }
         val active = verdict.source == VideoSignals.Source.PLAYING ||
             verdict.source == VideoSignals.Source.PIP
+        if (active) {
+            negativeRetryAttempts = 0
+            handler.removeCallbacks(negativeRetry)
+        } else if (VideoRetryPolicy.shouldSchedule(mediaAudioActive, negativeRetryAttempts)) {
+            negativeRetryAttempts++
+            handler.postDelayed(negativeRetry, VIDEO_NEGATIVE_RETRY_MS)
+        }
         val wasActive = videoActive
         val changed = active != wasActive ||
             (active && (pkg != videoPackage || verdict.source != videoSource))
@@ -916,6 +1003,11 @@ object OneHzEngine {
         if (changed) {
             SessionArbiter.bumpEpoch()
             applyCurrent("video:${request.reason}")
+        } else if (active) {
+            // A stable positive verdict must still reassert the floor if another component
+            // changed the display route between two slow rechecks.
+            SessionArbiter.audit()
+            applyCurrent("video:recheck")
         }
         if (videoActive) scheduleVideoRecheck() else handler.removeCallbacks(videoRecheck)
     }

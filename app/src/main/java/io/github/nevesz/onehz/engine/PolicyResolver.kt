@@ -8,7 +8,13 @@ import io.github.nevesz.onehz.core.profile.ProfileStore
 import io.github.nevesz.onehz.core.profile.VideoSettings
 
 /** A resolved frequency request for the current step of [ResolvedPolicy.profile]. */
-data class TierRequest(val hz: Int, val index: Int, val count: Int, val source: String)
+data class TierRequest(
+    val hz: Int,
+    val index: Int,
+    val count: Int,
+    val source: String,
+    val peakHz: Int? = null
+)
 
 enum class IdleReason {
     PAUSED,

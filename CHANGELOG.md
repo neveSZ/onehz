@@ -4,6 +4,20 @@ All notable changes to OneHZ are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project adheres to
 [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Added
+
+- Profile video settings now offer **Try to match the video**. When enabled, the configured
+  minimum becomes the fallback and Android may choose a compatible rate reported by the app.
+
+### Changed
+
+- Foreground changes are resolved through the privileged task manager, with the activity dump
+  kept as fallback.
+- Video probes now retry briefly when playback audio starts and reassert the floor on stable
+  positive verdicts.
+
 ## [1.3.1] - 2026-11-24
 
 ### Added

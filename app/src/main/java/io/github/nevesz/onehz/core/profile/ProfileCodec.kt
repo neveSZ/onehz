@@ -61,6 +61,7 @@ object ProfileCodec {
         put("video", JSONObject().apply {
             put("enabled", profile.video.enabled)
             put("minHz", profile.video.minHz)
+            put("matchContent", profile.video.enabled && profile.video.matchContent)
             put("rules", JSONObject().apply {
                 put("useMediaSession", profile.video.rules.useMediaSession)
                 put("pausedSessionBlocks", profile.video.rules.pausedSessionBlocks)
@@ -185,8 +186,9 @@ object ProfileCodec {
         if (json == null) return VideoSettings()
         val rulesJson = json.optJSONObject("rules")
         val defaults = VideoRules()
+        val enabled = json.optBoolean("enabled", true)
         return VideoSettings(
-            enabled = json.optBoolean("enabled", true),
+            enabled = enabled,
             minHz = json.optInt("minHz", 60).takeIf { it > 0 } ?: 60,
             rules = VideoRules(
                 useMediaSession = rulesJson?.optBoolean(
@@ -205,7 +207,8 @@ object ProfileCodec {
                     "requireStartedAudio",
                     defaults.requireStartedAudio
                 ) ?: defaults.requireStartedAudio
-            )
+            ),
+            matchContent = enabled && json.optBoolean("matchContent", false)
         )
     }
 
