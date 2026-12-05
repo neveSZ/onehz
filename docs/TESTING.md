@@ -460,10 +460,10 @@ is validated first; the Galaxy S25+ is left untouched until explicitly authorize
 12. Repeat CPU, wake lock, alarm, cold start and process-count checks; no new wake lock,
     recurring alarm or hot-path process is accepted.
 
-## 1.3.2-beta.1 local validation
+## 1.3.2-beta.1 validation
 
-The integrated beta was built and installed locally from this working tree. No build was
-published. The following checks passed:
+The integrated beta was built and verified before any publication. The following checks
+passed:
 
 - Local gate: `validate-version.py`, `validate-fastlane.py`, `testDebugUnitTest`, `lintDebug`,
   `assembleDebug` and `assembleRelease`.
