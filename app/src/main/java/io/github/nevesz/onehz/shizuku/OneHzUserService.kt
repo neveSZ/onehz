@@ -736,7 +736,11 @@ class OneHzUserService : IOneHzService.Stub() {
         if (key == null || key !in RATE_KEYS || value == null) return false
         val safe = value.toFloatOrNull()?.takeIf { it.isFinite() && it >= 0f }?.toString() ?: return false
         rememberSetting("system", key)
-        return exec("/system/bin/settings", "put", "system", key, safe).success
+        val result = exec("/system/bin/settings", "put", "system", key, safe)
+        if (!result.success) {
+            Log.w(TAG, "settings put failed table=system key=$key output=${result.output.take(200)}")
+        }
+        return result.success
     }
 
     override fun deleteRefreshRateSetting(key: String?): Boolean {
@@ -905,8 +909,13 @@ class OneHzUserService : IOneHzService.Stub() {
     private fun readMode(key: String): Int =
         exec("/system/bin/settings", "get", "secure", key).output.trim().toIntOrNull() ?: -1
 
-    private fun writeMode(key: String, value: Int): Boolean =
-        exec("/system/bin/settings", "put", "secure", key, value.toString()).success
+    private fun writeMode(key: String, value: Int): Boolean {
+        val result = exec("/system/bin/settings", "put", "secure", key, value.toString())
+        if (!result.success) {
+            Log.w(TAG, "settings put failed table=secure key=$key output=${result.output.take(200)}")
+        }
+        return result.success
+    }
 
     private fun Process.destroySafely() {
         runCatching { outputStream?.close() }
