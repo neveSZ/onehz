@@ -41,6 +41,7 @@ object OneHzEngine {
     private const val VIDEO_PROBE_MS = 1_800L
     private const val VIDEO_UNKNOWN_LIMIT = 2
     private const val VIDEO_NEGATIVE_RETRY_MS = 1_000L
+    private const val AUDIO_TRIGGER_COOLDOWN_MS = 1_500L
     private val thread = HandlerThread("OneHzEngine").apply { start() }
     private val handler = Handler(thread.looper)
 
@@ -94,6 +95,7 @@ object OneHzEngine {
     private var videoSettings = VideoSettings(enabled = false, minHz = 60)
     @Volatile
     private var mediaAudioActive = false
+    private var lastAudioTriggerAt = 0L
     private var negativeRetryAttempts = 0
     private var audioManager: AudioManager? = null
 
@@ -103,11 +105,16 @@ object OneHzEngine {
         override fun onPlaybackConfigChanged(configs: MutableList<AudioPlaybackConfiguration>) {
             handler.post {
                 val ctx = appContext ?: return@post
-                val active = (ctx.getSystemService(Context.AUDIO_SERVICE) as? AudioManager)
+                // isMusicActive is global: another app playing keeps it true, so a video that
+                // resumes without a foreground change produces no false->true transition. React
+                // to every playback-config change instead, debounced because the callback also
+                // fires for unrelated audio players. The probe decides whether video is active.
+                mediaAudioActive = (ctx.getSystemService(Context.AUDIO_SERVICE) as? AudioManager)
                     ?.isMusicActive == true
-                if (active == mediaAudioActive) return@post
-                mediaAudioActive = active
-                if (!active || !started || screenOff || !videoEligible()) return@post
+                if (!mediaAudioActive || !started || screenOff || !videoEligible()) return@post
+                val now = SystemClock.elapsedRealtime()
+                if (now - lastAudioTriggerAt < AUDIO_TRIGGER_COOLDOWN_MS) return@post
+                lastAudioTriggerAt = now
                 Diagnostics.log("video", "trigger audio-start")
                 requestVideoCheck(ctx, "audio-start")
             }
@@ -250,6 +257,7 @@ object OneHzEngine {
         videoToken++
         negativeRetryAttempts = 0
         mediaAudioActive = false
+        lastAudioTriggerAt = 0L
         audioManager?.let { manager ->
             runCatching { manager.unregisterAudioPlaybackCallback(audioCallback) }
         }
