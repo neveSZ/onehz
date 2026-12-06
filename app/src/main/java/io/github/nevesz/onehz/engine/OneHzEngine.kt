@@ -42,11 +42,11 @@ object OneHzEngine {
     private const val MAX_RECHECKS = 20
     private const val WAKE_DEBOUNCE_MS = 1_200L
     private const val RESUME_WINDOW_MS = 5_000L
-    private const val VIDEO_RECHECK_MS = 12_000L
     private const val VIDEO_PROBE_MS = 1_800L
     private const val VIDEO_UNKNOWN_LIMIT = 2
     private const val VIDEO_NEGATIVE_RETRY_MS = 1_000L
     private const val AUDIO_TRIGGER_COOLDOWN_MS = 1_500L
+    private const val AUDIO_STOP_DEBOUNCE_MS = 350L
     private val thread = HandlerThread("OneHzEngine").apply { start() }
     private val handler = Handler(thread.looper)
 
@@ -103,8 +103,23 @@ object OneHzEngine {
     private var lastAudioTriggerAt = 0L
     private var negativeRetryAttempts = 0
     private var audioManager: AudioManager? = null
+    private var powerManager: PowerManager? = null
+    private var batteryManager: BatteryManager? = null
+
+    @Volatile
+    private var cachedBatteryLevel = -1
+    @Volatile
+    private var cachedCharging = false
+    private var lastScheduledWindowRules: io.github.nevesz.onehz.core.ActivationRules? = null
 
     private var videoToken = 0
+
+    private val audioStopProbe = Runnable {
+        val ctx = appContext ?: return@Runnable
+        if (!started || screenOff || !videoActive || mediaAudioActive || !videoEligible()) return@Runnable
+        Diagnostics.log("video", "trigger audio-stop")
+        requestVideoCheck(ctx, "audio-stop")
+    }
 
     private val audioCallback = object : AudioManager.AudioPlaybackCallback() {
         override fun onPlaybackConfigChanged(configs: MutableList<AudioPlaybackConfiguration>) {
@@ -112,11 +127,19 @@ object OneHzEngine {
                 val ctx = appContext ?: return@post
                 // isMusicActive is global: another app playing keeps it true, so a video that
                 // resumes without a foreground change produces no false->true transition. React
-                // to every playback-config change instead, debounced because the callback also
-                // fires for unrelated audio players. The probe decides whether video is active.
-                mediaAudioActive = (ctx.getSystemService(Context.AUDIO_SERVICE) as? AudioManager)
+                // to both playback start and stop events so no periodic recheck timer is needed.
+                val active = (audioManager ?: (ctx.getSystemService(Context.AUDIO_SERVICE) as? AudioManager))
                     ?.isMusicActive == true
-                if (!mediaAudioActive || !started || screenOff || !videoEligible()) return@post
+                mediaAudioActive = active
+                if (!started || screenOff || !videoEligible()) return@post
+                if (!active) {
+                    if (videoActive) {
+                        handler.removeCallbacks(audioStopProbe)
+                        handler.postDelayed(audioStopProbe, AUDIO_STOP_DEBOUNCE_MS)
+                    }
+                    return@post
+                }
+                handler.removeCallbacks(audioStopProbe)
                 val now = SystemClock.elapsedRealtime()
                 if (now - lastAudioTriggerAt < AUDIO_TRIGGER_COOLDOWN_MS) return@post
                 lastAudioTriggerAt = now
@@ -177,13 +200,14 @@ object OneHzEngine {
 
     /** Single one-shot callback for the next activation window boundary. */
     private val windowBoundary = Runnable {
+        lastScheduledWindowRules = null
         if (started) applyCurrent("window")
     }
 
     /**
      * One check shortly after the finger lifts. It catches the common "tap play" flow even
      * when the app profile is fixed (no staircase timer would fire later) and also detects a
-     * pause without waiting for the 12 s recheck.
+     * pause right after the interaction.
      */
     private val videoProbe: Runnable = Runnable {
         if (!started || screenOff) return@Runnable
@@ -211,21 +235,6 @@ object OneHzEngine {
         updateForeground(pkg, "probe")
     }
 
-    /** Slow recheck only while a video is actually active. */
-    private val videoRecheck: Runnable = Runnable {
-        if (!started || screenOff || !videoActive) return@Runnable
-        val ctx = appContext ?: return@Runnable
-        if (isDown || timersPending) {
-            Diagnostics.log("video", "recheck skipped (interaction pending)")
-            scheduleVideoRecheck()
-            return@Runnable
-        }
-        requestVideoCheck(ctx, "recheck")
-        // Keep the loop while the verdict says a video is active; the result removes it
-        // when playback ends.
-        scheduleVideoRecheck()
-    }
-
     fun start(context: Context) {
         val ctx = context.applicationContext
         appContext = ctx
@@ -234,20 +243,18 @@ object OneHzEngine {
         lastResumeAt = 0L
         videoToken++
         negativeRetryAttempts = 0
+        lastScheduledWindowRules = null
         hasAppAssignments = ProfileStore.configuredPackages(ctx).isNotEmpty()
         val pm = ctx.getSystemService(Context.POWER_SERVICE) as? PowerManager
+        powerManager = pm
+        val bm = ctx.getSystemService(Context.BATTERY_SERVICE) as? BatteryManager
+        batteryManager = bm
         ecoActive = pm?.isPowerSaveMode == true
         screenOff = pm?.isInteractive == false
-        val receiver = object : BroadcastReceiver() {
-            override fun onReceive(context: Context, intent: Intent) {
-                if (!started) return
-                handler.post { applyCurrent("battery") }
-            }
-        }
-        runCatching {
-            ctx.registerReceiver(receiver, IntentFilter(Intent.ACTION_BATTERY_CHANGED))
-        }
-        batteryReceiver = receiver
+        cachedCharging = bm?.isCharging == true
+        cachedBatteryLevel = bm?.getIntProperty(BatteryManager.BATTERY_PROPERTY_CAPACITY)
+            ?.takeIf { it in 0..100 } ?: -1
+        syncBatteryReceiver(ctx, ActivationRulesStore.get(ctx).lowBatteryEnabled)
         RateObserver.start(ctx, handler) { hz ->
             Diagnostics.observedHz.value = hz
             Diagnostics.log("display", "physical mode observed at $hz Hz")
@@ -282,10 +289,12 @@ object OneHzEngine {
         videoSource = VideoSignals.Source.NONE
         videoFailures = 0
         videoToken++
-        batteryReceiver?.let { receiver ->
-            appContext?.let { ctx -> runCatching { ctx.unregisterReceiver(receiver) } }
-        }
-        batteryReceiver = null
+        lastScheduledWindowRules = null
+        cachedBatteryLevel = -1
+        cachedCharging = false
+        powerManager = null
+        batteryManager = null
+        appContext?.let { syncBatteryReceiver(it, needed = false) }
         appContext?.let { AppUsage.flush(it) }
         appContext?.let { RateObserver.stop(it) }
         negativeRetryAttempts = 0
@@ -500,6 +509,62 @@ object OneHzEngine {
         }
     }
 
+    fun setCharging(charging: Boolean) = handler.post {
+        if (charging == cachedCharging) return@post
+        cachedCharging = charging
+        val ctx = appContext ?: return@post
+        if (started && ActivationRulesStore.get(ctx).chargingEnabled) {
+            applyCurrent("charging")
+        }
+    }
+
+    private fun syncBatteryReceiver(ctx: Context, needed: Boolean) {
+        if (needed && batteryReceiver == null) {
+            val receiver = object : BroadcastReceiver() {
+                override fun onReceive(context: Context, intent: Intent) {
+                    if (!started) return
+                    val level = intent.getIntExtra(BatteryManager.EXTRA_LEVEL, -1)
+                    val scale = intent.getIntExtra(BatteryManager.EXTRA_SCALE, 100).coerceAtLeast(1)
+                    val percent = if (level >= 0) (level * 100) / scale else -1
+                    val plugged = intent.getIntExtra(BatteryManager.EXTRA_PLUGGED, 0)
+                    val status = intent.getIntExtra(BatteryManager.EXTRA_STATUS, -1)
+                    val charging = plugged != 0 ||
+                        status == BatteryManager.BATTERY_STATUS_CHARGING ||
+                        status == BatteryManager.BATTERY_STATUS_FULL
+                    // Drop temperature/voltage/current ticks that do not change level or charging.
+                    if (percent == cachedBatteryLevel && charging == cachedCharging) return
+                    cachedBatteryLevel = percent
+                    cachedCharging = charging
+                    handler.post {
+                        if (!started) return@post
+                        val rules = ActivationRulesStore.get(ctx)
+                        if (rules.lowBatteryEnabled || rules.chargingEnabled) {
+                            applyCurrent("battery")
+                        }
+                    }
+                }
+            }
+            val sticky = runCatching {
+                ctx.registerReceiver(receiver, IntentFilter(Intent.ACTION_BATTERY_CHANGED))
+            }.getOrNull()
+            batteryReceiver = receiver
+            sticky?.let { intent ->
+                val level = intent.getIntExtra(BatteryManager.EXTRA_LEVEL, -1)
+                val scale = intent.getIntExtra(BatteryManager.EXTRA_SCALE, 100).coerceAtLeast(1)
+                if (level >= 0) cachedBatteryLevel = (level * 100) / scale
+                val plugged = intent.getIntExtra(BatteryManager.EXTRA_PLUGGED, 0)
+                val status = intent.getIntExtra(BatteryManager.EXTRA_STATUS, -1)
+                cachedCharging = plugged != 0 ||
+                    status == BatteryManager.BATTERY_STATUS_CHARGING ||
+                    status == BatteryManager.BATTERY_STATUS_FULL
+            }
+        } else if (!needed && batteryReceiver != null) {
+            val existing = batteryReceiver
+            batteryReceiver = null
+            existing?.let { runCatching { ctx.unregisterReceiver(it) } }
+        }
+    }
+
     fun reapply() = handler.post {
         appContext?.let { hasAppAssignments = ProfileStore.configuredPackages(it).isNotEmpty() }
         lastForegroundMonitorAttempt = 0L
@@ -632,30 +697,68 @@ object OneHzEngine {
         }
         handler.removeCallbacks(pauseResume)
         Diagnostics.log("engine", "apply reason=$reason")
-        // Always trust the live system state over a cached broadcast.
-        val power = ctx.getSystemService(Context.POWER_SERVICE) as? PowerManager
-        ecoActive = power?.isPowerSaveMode == true
-        val battery = ctx.getSystemService(Context.BATTERY_SERVICE) as? BatteryManager
-        val batteryLevel = battery?.getIntProperty(BatteryManager.BATTERY_PROPERTY_CAPACITY) ?: -1
-        val charging = battery?.isCharging == true
+        val refreshSystem = reason == "start" || reason == "manual" || reason == "service-ready"
+        if (refreshSystem) {
+            val pm = powerManager ?: (ctx.getSystemService(Context.POWER_SERVICE) as? PowerManager)
+            powerManager = pm
+            ecoActive = pm?.isPowerSaveMode == true
+        }
         val rules = ActivationRulesStore.get(ctx)
-        handler.removeCallbacks(windowBoundary)
+        syncBatteryReceiver(ctx, started && rules.lowBatteryEnabled)
         if (started) {
-            ActivationSchedule.nextBoundaryMs(rules, System.currentTimeMillis())?.let { delay ->
-                handler.postDelayed(windowBoundary, delay)
+            if (!rules.windowEnabled || rules.windowProfileId == null) {
+                if (lastScheduledWindowRules != null) {
+                    handler.removeCallbacks(windowBoundary)
+                    lastScheduledWindowRules = null
+                }
+            } else if (lastScheduledWindowRules != rules || reason == "window" || refreshSystem) {
+                handler.removeCallbacks(windowBoundary)
+                ActivationSchedule.nextBoundaryMs(rules, System.currentTimeMillis())?.let { delay ->
+                    handler.postDelayed(windowBoundary, delay)
+                }
+                lastScheduledWindowRules = rules
             }
         }
-        if (batteryLevel in 0..100) {
-            lowBatteryActive = BatteryGuard.update(
+
+        val batteryLevel = if (rules.lowBatteryEnabled) {
+            if (cachedBatteryLevel in 0..100 && !refreshSystem) {
+                cachedBatteryLevel
+            } else {
+                val bm = batteryManager ?: (ctx.getSystemService(Context.BATTERY_SERVICE) as? BatteryManager)
+                batteryManager = bm
+                (bm?.getIntProperty(BatteryManager.BATTERY_PROPERTY_CAPACITY) ?: -1).also {
+                    if (it in 0..100) cachedBatteryLevel = it
+                }
+            }
+        } else {
+            -1
+        }
+        val charging = if (rules.chargingEnabled) {
+            if (!refreshSystem) {
+                cachedCharging
+            } else {
+                val bm = batteryManager ?: (ctx.getSystemService(Context.BATTERY_SERVICE) as? BatteryManager)
+                batteryManager = bm
+                (bm?.isCharging == true).also { cachedCharging = it }
+            }
+        } else {
+            false
+        }
+        lowBatteryActive = if (rules.lowBatteryEnabled && batteryLevel in 0..100) {
+            BatteryGuard.update(
                 batteryLevel,
                 rules.lowBatteryPercent,
                 lowBatteryActive
             )
         } else {
-            lowBatteryActive = false
+            false
         }
-        val minuteOfDay = Calendar.getInstance().let {
-            it.get(Calendar.HOUR_OF_DAY) * 60 + it.get(Calendar.MINUTE)
+        val minuteOfDay = if (rules.windowEnabled && rules.windowProfileId != null) {
+            Calendar.getInstance().let {
+                it.get(Calendar.HOUR_OF_DAY) * 60 + it.get(Calendar.MINUTE)
+            }
+        } else {
+            0
         }
         val activation = ActivationRulesLogic.evaluate(
             rules = rules,
@@ -684,6 +787,7 @@ object OneHzEngine {
                 if (videoActive && (!videoSettings.enabled || screenOff)) {
                     clearVideoState("profile-video-off")
                 }
+                val previousIndex = index
                 steps = policy.profile.steps
                 // A new situation while idle starts at the resting step. During a touch
                 // sequence the current position is kept; a touch always starts at the first step.
@@ -695,11 +799,16 @@ object OneHzEngine {
                 }
                 index = policy.profile.clampedIndex(target)
 
-                // Video is a floor on top of the selected/app profile. Check it right
-                // before the resting step so a video is never left at the minimum.
-                if (!screenOff && !videoActive && index >= policy.profile.lastIndex &&
-                    videoSettings.enabled
-                ) {
+                // Video is a floor on top of the selected/app profile. Check it when actually
+                // entering the resting step (never on unrelated battery/window/video-verdict ticks).
+                val atRest = index >= policy.profile.lastIndex
+                val enteredRest = atRest && (
+                    reason == "timer" ||
+                        reason == "start" ||
+                        reason.startsWith("foreground:") ||
+                        (previousIndex < policy.profile.lastIndex && !reason.startsWith("video:"))
+                    )
+                if (!screenOff && !videoActive && enteredRest && videoSettings.enabled) {
                     requestVideoCheck(ctx, "rest")
                 }
 
@@ -772,7 +881,6 @@ object OneHzEngine {
                     policy.profileId,
                     if (screenOff) RateMode.AOD else RateMode.ON
                 )
-                if (videoApplied) scheduleVideoRecheck() else handler.removeCallbacks(videoRecheck)
             }
         }
     }
@@ -882,13 +990,6 @@ object OneHzEngine {
 
     private fun videoEligible(): Boolean = videoSettings.enabled
 
-    private fun scheduleVideoRecheck() {
-        handler.removeCallbacks(videoRecheck)
-        if (started && !screenOff && videoActive) {
-            handler.postDelayed(videoRecheck, VIDEO_RECHECK_MS)
-        }
-    }
-
     private fun clearVideoState(reason: String) {
         val was = videoActive
         videoToken++
@@ -899,7 +1000,7 @@ object OneHzEngine {
         negativeRetryAttempts = 0
         Diagnostics.videoSource.value = VideoSignals.Source.NONE
         Diagnostics.videoDetail.value = reason
-        handler.removeCallbacks(videoRecheck)
+        handler.removeCallbacks(audioStopProbe)
         handler.removeCallbacks(videoProbe)
         handler.removeCallbacks(negativeRetry)
         if (was) Diagnostics.log("video", "stopped ($reason)")
@@ -1003,12 +1104,6 @@ object OneHzEngine {
         if (changed) {
             SessionArbiter.bumpEpoch()
             applyCurrent("video:${request.reason}")
-        } else if (active) {
-            // A stable positive verdict must still reassert the floor if another component
-            // changed the display route between two slow rechecks.
-            SessionArbiter.audit()
-            applyCurrent("video:recheck")
         }
-        if (videoActive) scheduleVideoRecheck() else handler.removeCallbacks(videoRecheck)
     }
 }

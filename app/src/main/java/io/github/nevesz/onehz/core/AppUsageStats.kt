@@ -3,11 +3,10 @@ package io.github.nevesz.onehz.core
 import android.content.Context
 import androidx.core.content.edit
 import io.github.nevesz.onehz.core.prefs.PreferencesStore
+import java.time.Instant
+import java.time.LocalDate
+import java.time.ZoneId
 import org.json.JSONObject
-import java.text.SimpleDateFormat
-import java.util.Calendar
-import java.util.Date
-import java.util.Locale
 
 /** Local, event-driven foreground time attribution. No Usage Access permission is used. */
 data class AppUsageBucket(val packageName: String, val durationMs: Long)
@@ -16,8 +15,12 @@ class AppUsageAccumulator {
     private val days = sortedMapOf<String, MutableMap<String, Long>>()
     private var lastPackage: String? = null
     private var lastAt = 0L
+    private var cachedDayStart = Long.MIN_VALUE
+    private var cachedDayEnd = Long.MIN_VALUE
+    private var cachedDayKey = ""
 
     fun note(now: Long, packageName: String?) {
+        if (lastPackage == packageName && lastAt > 0 && now >= lastAt) return
         if (lastPackage != null && lastAt > 0 && now > lastAt) {
             addSpan(lastAt, now, lastPackage!!)
         }
@@ -74,28 +77,35 @@ class AppUsageAccumulator {
     private fun addSpan(start: Long, end: Long, packageName: String) {
         var cursor = start
         while (cursor < end) {
-            val chunkEnd = minOf(end, startOfDay(cursor) + DAY_MS)
-            val bucket = days.getOrPut(dayKey(cursor)) { mutableMapOf() }
+            ensureDayCache(cursor)
+            val chunkEnd = minOf(end, cachedDayEnd)
+            val bucket = days.getOrPut(cachedDayKey) { mutableMapOf() }
             bucket[packageName] = (bucket[packageName] ?: 0L) + (chunkEnd - cursor)
             cursor = chunkEnd
         }
     }
 
+    private fun ensureDayCache(at: Long) {
+        if (at in cachedDayStart until cachedDayEnd) return
+        val zone = ZoneId.systemDefault()
+        val date = Instant.ofEpochMilli(at).atZone(zone).toLocalDate()
+        cachedDayStart = date.atStartOfDay(zone).toInstant().toEpochMilli()
+        cachedDayEnd = date.plusDays(1).atStartOfDay(zone).toInstant().toEpochMilli()
+        cachedDayKey = date.toString()
+    }
+
     companion object {
         private const val DAY_MS = 24L * 60L * 60L * 1000L
-        private val DAY_FORMAT = SimpleDateFormat("yyyy-MM-dd", Locale.US)
 
-        fun startOfDay(at: Long): Long = Calendar.getInstance().apply {
-            timeInMillis = at
-            set(Calendar.HOUR_OF_DAY, 0)
-            set(Calendar.MINUTE, 0)
-            set(Calendar.SECOND, 0)
-            set(Calendar.MILLISECOND, 0)
-        }.timeInMillis
+        fun startOfDay(at: Long): Long {
+            val zone = ZoneId.systemDefault()
+            return Instant.ofEpochMilli(at).atZone(zone).toLocalDate()
+                .atStartOfDay(zone).toInstant().toEpochMilli()
+        }
 
-        private fun dayKey(at: Long): String = DAY_FORMAT.format(Date(at))
-        private fun parseDay(key: String): Long? =
-            runCatching { DAY_FORMAT.parse(key)?.time }.getOrNull()
+        private fun parseDay(key: String): Long? = runCatching {
+            LocalDate.parse(key).atStartOfDay(ZoneId.systemDefault()).toInstant().toEpochMilli()
+        }.getOrNull()
     }
 }
 
@@ -113,19 +123,23 @@ object AppUsage {
         accumulator.decode(PreferencesStore.get(context).getString(KEY, null))
     }
 
+    @Synchronized
     fun noteForeground(context: Context, packageName: String) {
         load(context)
-        accumulator.note(System.currentTimeMillis(), packageName)
         val now = System.currentTimeMillis()
+        accumulator.note(now, packageName)
         if (now - lastSavedAt >= SAVE_INTERVAL_MS) save(context, now)
     }
 
+    @Synchronized
     fun flush(context: Context) {
         load(context)
-        accumulator.flushTo(System.currentTimeMillis())
-        save(context, System.currentTimeMillis())
+        val now = System.currentTimeMillis()
+        accumulator.flushTo(now)
+        save(context, now)
     }
 
+    @Synchronized
     fun summary(context: Context, days: Int): List<AppUsageBucket> {
         load(context)
         val now = System.currentTimeMillis()

@@ -30,8 +30,14 @@ object AodBrightnessController {
     private const val DEBOUNCE_MS = 600L
     private const val TARGET_DEADBAND = 2
 
-    private val thread = HandlerThread("OneHzAodBrightness").apply { start() }
-    private val handler = Handler(thread.looper)
+    @Volatile
+    private var threadStarted = false
+
+    private val handler: Handler by lazy {
+        threadStarted = true
+        val thread = HandlerThread("OneHzAodBrightness").apply { start() }
+        Handler(thread.looper)
+    }
 
     @Volatile
     private var running = false
@@ -49,23 +55,32 @@ object AodBrightnessController {
         syncNow("brightness")
     }
 
-    private val observerCallback = object : ContentObserver(handler) {
-        override fun onChange(selfChange: Boolean, uri: Uri?) {
-            if (!running) return
-            val context = appContext ?: return
-            // During the AOD the setting may still change; the final value was already written
-            // on SCREEN_OFF and the AOD cached it until the next lock.
-            if (!isInteractive(context)) return
-            pendingSync = true
-            handler.removeCallbacks(debounceRunnable)
-            handler.postDelayed(debounceRunnable, DEBOUNCE_MS)
+    private val observerCallback: ContentObserver by lazy {
+        object : ContentObserver(handler) {
+            override fun onChange(selfChange: Boolean, uri: Uri?) {
+                if (!running) return
+                val context = appContext ?: return
+                // During the AOD the setting may still change; the final value was already written
+                // on SCREEN_OFF and the AOD cached it until the next lock.
+                if (!isInteractive(context)) return
+                pendingSync = true
+                handler.removeCallbacks(debounceRunnable)
+                handler.postDelayed(debounceRunnable, DEBOUNCE_MS)
+            }
         }
     }
 
     fun start(context: Context) {
         val ctx = context.applicationContext
+        appContext = ctx
+        if (!DisplayProfileResolver.detect(ctx).supportsAodBrightness) {
+            if (!threadStarted) {
+                running = false
+                Diagnostics.log(TAG, "AOD brightness is Samsung-only; skipped")
+                return
+            }
+        }
         handler.post {
-            appContext = ctx
             if (!DisplayProfileResolver.detect(ctx).supportsAodBrightness) {
                 running = false
                 unregisterObserver()
@@ -82,15 +97,23 @@ object AodBrightnessController {
                 clearKey(ctx, "master-off")
                 return@post
             }
+            val enabled = OneHzPreferences.aodBrightnessEnabled(ctx)
             if (running) {
-                syncNow("restart")
+                if (enabled) {
+                    registerObserver(ctx)
+                    syncNow("restart")
+                } else {
+                    unregisterObserver()
+                    clearKey(ctx, "restart")
+                }
                 return@post
             }
             running = true
-            registerObserver(ctx)
-            if (OneHzPreferences.aodBrightnessEnabled(ctx)) {
+            if (enabled) {
+                registerObserver(ctx)
                 syncNow("start")
             } else {
+                unregisterObserver()
                 clearKey(ctx, "start")
             }
         }
@@ -98,6 +121,10 @@ object AodBrightnessController {
 
     /** Clears the key when the service/master goes away. */
     fun stop() {
+        if (!threadStarted) {
+            running = false
+            return
+        }
         val ctx = appContext
         handler.post {
             running = false
@@ -109,33 +136,54 @@ object AodBrightnessController {
     }
 
     /** Shizuku went away: keep the key (the AOD keeps working) and wait for reconnection. */
-    fun onServiceUnavailable() = handler.post {
-        running = false
-        unregisterObserver()
-        pendingSync = false
-        handler.removeCallbacks(debounceRunnable)
-        Diagnostics.log(TAG, "Shizuku unavailable; AOD brightness control paused")
-    }
-
-    fun onScreenOff() = handler.post {
-        if (!running) return@post
-        pendingSync = false
-        handler.removeCallbacks(debounceRunnable)
-        syncNow("screen-off")
-    }
-
-    fun onScreenOn() = handler.post {
-        if (!running) return@post
-        syncNow("screen-on")
-    }
-
-    fun onPrefsChanged() = handler.post {
-        val ctx = appContext ?: return@post
-        if (!running) {
-            start(ctx)
-            return@post
+    fun onServiceUnavailable() {
+        if (!threadStarted) {
+            running = false
+            return
         }
-        if (isEnabled(ctx)) syncNow("prefs") else clearKey(ctx, "prefs")
+        handler.post {
+            running = false
+            unregisterObserver()
+            pendingSync = false
+            handler.removeCallbacks(debounceRunnable)
+            Diagnostics.log(TAG, "Shizuku unavailable; AOD brightness control paused")
+        }
+    }
+
+    fun onScreenOff() {
+        if (!running) return
+        handler.post {
+            if (!running) return@post
+            pendingSync = false
+            handler.removeCallbacks(debounceRunnable)
+            syncNow("screen-off")
+        }
+    }
+
+    fun onScreenOn() {
+        if (!running) return
+        handler.post {
+            if (!running) return@post
+            syncNow("screen-on")
+        }
+    }
+
+    fun onPrefsChanged() {
+        val ctx = appContext ?: return
+        if (!DisplayProfileResolver.detect(ctx).supportsAodBrightness) return
+        handler.post {
+            if (!running) {
+                start(ctx)
+                return@post
+            }
+            if (isEnabled(ctx)) {
+                registerObserver(ctx)
+                syncNow("prefs")
+            } else {
+                unregisterObserver()
+                clearKey(ctx, "prefs")
+            }
+        }
     }
 
     /** Diagnostics safety net: disables the feature and removes the key. */

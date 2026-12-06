@@ -16,6 +16,11 @@ class PipSignalsTest {
     }
 
     @Test
+    fun `accepts a direct package name from structured Binder lookup`() {
+        assertEquals("com.google.android.youtube", PipSignals.packageName("com.google.android.youtube"))
+    }
+
+    @Test
     fun `ignores a fullscreen task`() {
         val fullscreen = dump.replace("mode=pinned", "mode=fullscreen")
         assertNull(PipSignals.packageName(fullscreen))

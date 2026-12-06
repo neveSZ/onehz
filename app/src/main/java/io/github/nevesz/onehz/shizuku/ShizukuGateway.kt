@@ -34,7 +34,7 @@ object ShizukuGateway {
     private const val TAG = "Shizuku"
     private const val SERVICE_TAG = "onehz_privileged_service"
     private const val PROCESS_SUFFIX = "onehz_core"
-    private const val API_REVISION = 18
+    private const val API_REVISION = 19
     private const val TOUCH_ACTION_DOWN = 0
     private const val TOUCH_ACTION_UP = 1
     private const val TOUCH_ACTION_STOPPED = 2
@@ -520,9 +520,11 @@ object ShizukuGateway {
         }, delay)
     }
 
-    private fun timeNow(): String =
+    private val timeFormat = ThreadLocal.withInitial {
         java.text.SimpleDateFormat("HH:mm:ss.SSS", java.util.Locale.getDefault())
-            .format(java.util.Date())
+    }
+
+    private fun timeNow(): String = timeFormat.get()!!.format(java.util.Date())
 
     private fun publishState(newState: ShizukuState) {
         if (state.value != newState) {

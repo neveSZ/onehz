@@ -76,6 +76,8 @@ object Diagnostics {
     val displayRoute = MutableStateFlow("-")
     val externalChange = MutableStateFlow(false)
 
+    private val buffer = ArrayDeque<LogEntry>(MAX_ENTRIES)
+
     private val timeFormat = ThreadLocal.withInitial {
         SimpleDateFormat("HH:mm:ss.SSS", Locale.getDefault())
     }
@@ -86,15 +88,26 @@ object Diagnostics {
     fun log(tag: String, message: String) {
         if (paused.value) return
         val entry = LogEntry(timeNow(), tag, message)
-        val previous = entries.value
-        val keep = minOf(previous.size, MAX_ENTRIES - 1)
-        val next = ArrayList<LogEntry>(keep + 1)
-        next.add(entry)
-        next.addAll(previous.subList(0, keep))
-        entries.value = next
+        if (buffer.size >= MAX_ENTRIES) buffer.removeLast()
+        buffer.addFirst(entry)
+        // Avoid allocating and copying up to 500 entries on every touch when nobody is
+        // observing the diagnostics screen.
+        if (entries.subscriptionCount.value > 0) {
+            entries.value = ArrayList(buffer)
+        }
     }
 
+    @Synchronized
+    fun syncEntries() {
+        entries.value = ArrayList(buffer)
+    }
+
+    @Synchronized
+    internal fun snapshotEntries(): List<LogEntry> = ArrayList(buffer)
+
+    @Synchronized
     fun clear() {
+        buffer.clear()
         entries.value = emptyList()
         lastWrite.value = "-"
     }
@@ -126,6 +139,7 @@ object Diagnostics {
             DisplayVendor.AOSP -> "system/peak_refresh_rate + system/min_refresh_rate"
             DisplayVendor.UNSUPPORTED -> "unsupported"
         }
+        syncEntries()
     }
 
     fun setPaused(value: Boolean) {
@@ -166,9 +180,10 @@ object Diagnostics {
         if (inputCandidates.value.isNotEmpty()) {
             appendLine("Input candidates: " + inputCandidates.value.joinToString(" | "))
         }
+        val snapshot = snapshotEntries()
         appendLine()
-        appendLine("Log (${entries.value.size} entries)")
-        entries.value.forEach { entry ->
+        appendLine("Log (${snapshot.size} entries)")
+        snapshot.forEach { entry ->
             appendLine("${entry.time} [${entry.tag}] ${entry.message}")
         }
     }

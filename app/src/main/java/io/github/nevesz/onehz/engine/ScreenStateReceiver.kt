@@ -31,9 +31,11 @@ class ScreenStateReceiver : BroadcastReceiver() {
             }
             Intent.ACTION_POWER_CONNECTED -> {
                 DozeController.onPowerChanged(true)
+                OneHzEngine.setCharging(true)
             }
             Intent.ACTION_POWER_DISCONNECTED -> {
                 DozeController.onPowerChanged(false)
+                OneHzEngine.setCharging(false)
             }
             PowerManager.ACTION_POWER_SAVE_MODE_CHANGED -> {
                 val active = (context.getSystemService(Context.POWER_SERVICE) as? PowerManager)?.isPowerSaveMode == true

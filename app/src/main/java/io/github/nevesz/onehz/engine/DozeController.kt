@@ -42,8 +42,14 @@ object DozeController {
     private const val TEST_DURATION_MS = 10_000L
     private const val MUSIC_CHECK_MS = 200L
 
-    private val thread = HandlerThread("OneHzDoze").apply { start() }
-    private val handler = Handler(thread.looper)
+    @Volatile
+    private var threadStarted = false
+
+    private val handler: Handler by lazy {
+        threadStarted = true
+        val thread = HandlerThread("OneHzDoze").apply { start() }
+        Handler(thread.looper)
+    }
 
     @Volatile
     private var started = false
@@ -112,18 +118,37 @@ object DozeController {
         }
     }
 
+    private fun syncAudioCallback(ctx: Context, needed: Boolean) {
+        if (needed && audioManager == null) {
+            (ctx.getSystemService(Context.AUDIO_SERVICE) as? AudioManager)?.let { manager ->
+                runCatching { manager.registerAudioPlaybackCallback(audioCallback, handler) }
+                audioManager = manager
+            }
+        } else if (!needed && audioManager != null) {
+            val manager = audioManager
+            audioManager = null
+            handler.removeCallbacks(musicCheck)
+            manager?.let { runCatching { it.unregisterAudioPlaybackCallback(audioCallback) } }
+        }
+    }
+
     fun start(context: Context) {
         val ctx = context.applicationContext
         appContext = ctx
         if (started) return
         started = true
+        val needsWork = isActive(ctx) ||
+            SleepPreferences.forced(ctx) ||
+            SleepPreferences.openRecord(ctx) != null
+        if (!needsWork) {
+            Diagnostics.dozeActiveSince.value = 0L
+            Diagnostics.dozePhase.value = DozePhase.OFF
+            return
+        }
         handler.post {
             charging = isCharging(ctx)
             musicActive = isMusicActive(ctx)
-            (ctx.getSystemService(Context.AUDIO_SERVICE) as? AudioManager)?.let { manager ->
-                manager.registerAudioPlaybackCallback(audioCallback, handler)
-                audioManager = manager
-            }
+            syncAudioCallback(ctx, isActive(ctx))
             open = SleepPreferences.openRecord(ctx)
             if (open != null && isInteractive(ctx)) {
                 closeSession(ctx, System.currentTimeMillis(), "restart while awake")
@@ -144,12 +169,14 @@ object DozeController {
     /** Fail-safe: never leave the device forced after the engine is disabled. */
     fun stop() {
         started = false
+        if (!threadStarted) {
+            Diagnostics.dozeActiveSince.value = 0L
+            Diagnostics.dozePhase.value = DozePhase.OFF
+            return
+        }
         handler.post {
             handler.removeCallbacksAndMessages(null)
-            audioManager?.let { manager ->
-                runCatching { manager.unregisterAudioPlaybackCallback(audioCallback) }
-            }
-            audioManager = null
+            appContext?.let { syncAudioCallback(it, needed = false) }
             pendingDeep = null
             val ctx = appContext
             if (ctx != null) {
@@ -165,117 +192,152 @@ object DozeController {
         }
     }
 
-    fun onScreenOff() = handler.post {
-        if (!started) return@post
-        val ctx = appContext ?: return@post
-        if (!isActive(ctx)) {
-            Diagnostics.dozePhase.value = DozePhase.OFF
-            return@post
-        }
-        val now = System.currentTimeMillis()
-        screenOffAt = SystemClock.elapsedRealtime()
-        verifyGeneration++
-        // A missed screen-on must not leave two sessions open.
-        if (open != null) closeSession(ctx, now, "stale session")
-        open = SleepLedger.start(now, batteryLevel(ctx), SleepPreferences.deep(ctx))
-        saveOpen(ctx)
-        charging = isCharging(ctx)
-        musicActive = isMusicActive(ctx)
+    private fun skipWhenDormant(): Boolean {
+        if (threadStarted) return false
+        val ctx = appContext ?: return true
+        return !isActive(ctx) && !SleepPreferences.forced(ctx) && !testing
+    }
 
-        when (val decision = decide(ctx)) {
-            is DozeDecision.Skip -> {
-                pendingDeep = null
-                Diagnostics.dozePhase.value = phaseOf(decision.reason)
-                Diagnostics.dozeDetail.value = decision.reason.name
-                Diagnostics.log(TAG, "skip: ${decision.reason}")
+    fun onScreenOff() {
+        if (skipWhenDormant()) return
+        handler.post {
+            if (!started) return@post
+            val ctx = appContext ?: return@post
+            if (!isActive(ctx)) {
+                syncAudioCallback(ctx, needed = false)
+                Diagnostics.dozePhase.value = DozePhase.OFF
+                return@post
             }
-            is DozeDecision.Force -> {
-                pendingDeep = decision.deep
-                Diagnostics.dozePhase.value = DozePhase.READY
-                handler.removeCallbacks(forceRunnable)
-                handler.postDelayed(forceRunnable, FORCE_DELAY_MS)
-                Diagnostics.log(TAG, "force scheduled (deep=${decision.deep})")
+            syncAudioCallback(ctx, needed = true)
+            val now = System.currentTimeMillis()
+            screenOffAt = SystemClock.elapsedRealtime()
+            verifyGeneration++
+            // A missed screen-on must not leave two sessions open.
+            if (open != null) closeSession(ctx, now, "stale session")
+            open = SleepLedger.start(now, batteryLevel(ctx), SleepPreferences.deep(ctx))
+            saveOpen(ctx)
+            charging = isCharging(ctx)
+            musicActive = isMusicActive(ctx)
+
+            when (val decision = decide(ctx)) {
+                is DozeDecision.Skip -> {
+                    pendingDeep = null
+                    Diagnostics.dozePhase.value = phaseOf(decision.reason)
+                    Diagnostics.dozeDetail.value = decision.reason.name
+                    Diagnostics.log(TAG, "skip: ${decision.reason}")
+                }
+                is DozeDecision.Force -> {
+                    pendingDeep = decision.deep
+                    Diagnostics.dozePhase.value = DozePhase.READY
+                    handler.removeCallbacks(forceRunnable)
+                    handler.postDelayed(forceRunnable, FORCE_DELAY_MS)
+                    Diagnostics.log(TAG, "force scheduled (deep=${decision.deep})")
+                }
             }
         }
     }
 
-    fun onScreenOn() = handler.post {
-        val ctx = appContext ?: return@post
-        pendingDeep = null
-        verifyGeneration++
-        handler.removeCallbacks(forceRunnable)
-        charging = isCharging(ctx)
-        musicActive = isMusicActive(ctx)
-        closeSession(ctx, System.currentTimeMillis(), "screen on")
-        if (SleepPreferences.forced(ctx) || testing) {
-            unforce(ctx, "screen on")
-        }
-        testing = false
-        Diagnostics.dozeActiveSince.value = 0L
-        refreshPhase(ctx, "screen on")
-    }
-
-    fun onIdleChanged() = handler.post {
-        val ctx = appContext ?: return@post
-        if (!started || !isActive(ctx) || isInteractive(ctx)) return@post
-        val idle = isIdle(ctx)
-        val now = System.currentTimeMillis()
-        open = if (idle) SleepLedger.enterIdle(open, now) else SleepLedger.leaveIdle(open, now)
-        saveOpen(ctx)
-        Diagnostics.log(TAG, if (idle) "idle entered" else "idle left (maintenance)")
-        if (!idle) OneHzEngine.reapply()
-        refreshPhase(ctx, "idle")
-    }
-
-    fun onPowerChanged(pluggedIn: Boolean) = handler.post {
-        val ctx = appContext ?: return@post
-        if (!started) return@post
-        charging = pluggedIn
-        Diagnostics.log(TAG, "power ${if (pluggedIn) "connected" else "disconnected"}")
-        onGuardChanged(ctx, "power")
-    }
-
-    fun onServiceUnavailable() = handler.post {
-        val ctx = appContext ?: return@post
-        if (!started || !isActive(ctx)) return@post
-        Diagnostics.dozePhase.value = DozePhase.WAITING_SERVICE
-        Diagnostics.log(TAG, "privileged service unavailable")
-    }
-
-    fun onServiceAvailable() = handler.post {
-        val ctx = appContext ?: return@post
-        if (!started) return@post
-        // The service returned while the screen is on: clear a state we cannot confirm,
-        // even if the feature was disabled while the service was away.
-        if (SleepPreferences.forced(ctx) && isInteractive(ctx)) {
-            unforce(ctx, "service available")
-        }
-        if (!isActive(ctx)) {
-            Diagnostics.dozePhase.value = DozePhase.OFF
-            return@post
-        }
-        // Events may have been missed while the service was away.
-        charging = isCharging(ctx)
-        musicActive = isMusicActive(ctx)
-        onGuardChanged(ctx, "service available")
-    }
-
-    fun onPrefsChanged() = handler.post {
-        val ctx = appContext ?: return@post
-        if (!isActive(ctx)) {
+    fun onScreenOn() {
+        if (skipWhenDormant()) return
+        handler.post {
+            val ctx = appContext ?: return@post
             pendingDeep = null
+            verifyGeneration++
             handler.removeCallbacks(forceRunnable)
+            charging = isCharging(ctx)
+            musicActive = isMusicActive(ctx)
+            closeSession(ctx, System.currentTimeMillis(), "screen on")
             if (SleepPreferences.forced(ctx) || testing) {
-                unforce(ctx, "feature disabled")
+                unforce(ctx, "screen on")
             }
             testing = false
-            closeSession(ctx, System.currentTimeMillis(), "feature disabled")
             Diagnostics.dozeActiveSince.value = 0L
-            Diagnostics.dozePhase.value = DozePhase.OFF
-            Diagnostics.log(TAG, "feature off")
-            return@post
+            refreshPhase(ctx, "screen on")
         }
-        onGuardChanged(ctx, "preferences")
+    }
+
+    fun onIdleChanged() {
+        if (skipWhenDormant()) return
+        handler.post {
+            val ctx = appContext ?: return@post
+            if (!started || !isActive(ctx) || isInteractive(ctx)) return@post
+            val idle = isIdle(ctx)
+            val now = System.currentTimeMillis()
+            open = if (idle) SleepLedger.enterIdle(open, now) else SleepLedger.leaveIdle(open, now)
+            saveOpen(ctx)
+            Diagnostics.log(TAG, if (idle) "idle entered" else "idle left (maintenance)")
+            if (!idle) OneHzEngine.reapply()
+            refreshPhase(ctx, "idle")
+        }
+    }
+
+    fun onPowerChanged(pluggedIn: Boolean) {
+        if (skipWhenDormant()) return
+        handler.post {
+            val ctx = appContext ?: return@post
+            if (!started) return@post
+            charging = pluggedIn
+            Diagnostics.log(TAG, "power ${if (pluggedIn) "connected" else "disconnected"}")
+            onGuardChanged(ctx, "power")
+        }
+    }
+
+    fun onServiceUnavailable() {
+        if (skipWhenDormant()) return
+        handler.post {
+            val ctx = appContext ?: return@post
+            if (!started || !isActive(ctx)) return@post
+            Diagnostics.dozePhase.value = DozePhase.WAITING_SERVICE
+            Diagnostics.log(TAG, "privileged service unavailable")
+        }
+    }
+
+    fun onServiceAvailable() {
+        if (skipWhenDormant()) return
+        handler.post {
+            val ctx = appContext ?: return@post
+            if (!started) return@post
+            // The service returned while the screen is on: clear a state we cannot confirm,
+            // even if the feature was disabled while the service was away.
+            if (SleepPreferences.forced(ctx) && isInteractive(ctx)) {
+                unforce(ctx, "service available")
+            }
+            if (!isActive(ctx)) {
+                syncAudioCallback(ctx, needed = false)
+                Diagnostics.dozePhase.value = DozePhase.OFF
+                return@post
+            }
+            syncAudioCallback(ctx, needed = true)
+            // Events may have been missed while the service was away.
+            charging = isCharging(ctx)
+            musicActive = isMusicActive(ctx)
+            onGuardChanged(ctx, "service available")
+        }
+    }
+
+    fun onPrefsChanged() {
+        if (skipWhenDormant()) return
+        handler.post {
+            val ctx = appContext ?: return@post
+            if (!isActive(ctx)) {
+                syncAudioCallback(ctx, needed = false)
+                pendingDeep = null
+                handler.removeCallbacks(forceRunnable)
+                if (SleepPreferences.forced(ctx) || testing) {
+                    unforce(ctx, "feature disabled")
+                }
+                testing = false
+                closeSession(ctx, System.currentTimeMillis(), "feature disabled")
+                Diagnostics.dozeActiveSince.value = 0L
+                Diagnostics.dozePhase.value = DozePhase.OFF
+                Diagnostics.log(TAG, "feature off")
+                return@post
+            }
+            syncAudioCallback(ctx, needed = true)
+            charging = isCharging(ctx)
+            musicActive = isMusicActive(ctx)
+            onGuardChanged(ctx, "preferences")
+        }
     }
 
     /**

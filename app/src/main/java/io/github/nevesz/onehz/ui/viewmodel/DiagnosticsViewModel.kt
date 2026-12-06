@@ -5,6 +5,10 @@ import io.github.nevesz.onehz.diagnostic.Diagnostics
 
 /** UI state for the diagnostics screen. */
 class DiagnosticsViewModel : ViewModel() {
+    init {
+        Diagnostics.syncEntries()
+    }
+
     val entries = Diagnostics.entries
     val paused = Diagnostics.paused
     val shizukuState = Diagnostics.shizukuState

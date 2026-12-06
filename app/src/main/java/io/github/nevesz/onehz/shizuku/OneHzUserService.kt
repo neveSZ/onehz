@@ -7,12 +7,17 @@ import android.os.IBinder
 import android.os.Parcel
 import android.os.RemoteException
 import android.os.SystemClock
+import android.system.ErrnoException
+import android.system.Os
+import android.system.OsConstants
+import android.system.StructPollfd
 import android.util.Log
 import io.github.nevesz.onehz.core.DozeState
 import io.github.nevesz.onehz.core.PipSignals
 import io.github.nevesz.onehz.core.VideoConfig
 import io.github.nevesz.onehz.core.VideoSignals
 import java.io.BufferedReader
+import java.io.FileDescriptor
 import java.io.InputStreamReader
 import java.lang.reflect.Proxy
 import java.util.concurrent.ConcurrentHashMap
@@ -45,6 +50,7 @@ class OneHzUserService : IOneHzService.Stub() {
 
     private val writtenSettings = ConcurrentHashMap<SettingsKey, String?>()
     private val cleaned = AtomicBoolean(false)
+    private val settingsClient = DirectSettingsClient()
 
     private val monitors = ConcurrentHashMap<String, Monitor>()
     private val restarts = ConcurrentHashMap<String, Int>()
@@ -61,10 +67,22 @@ class OneHzUserService : IOneHzService.Stub() {
     private val clientDeath = IBinder.DeathRecipient {
         // The app process is gone: release everything and end this process. Keeping it alive
         // leaves orphaned UserServices behind on every app update/restart.
-        stopForegroundMonitoring()
-        stopTouchMonitoring()
-        restoreOwnWrites()
-        exitProcess(0)
+        shutdownAndExit()
+    }
+
+    init {
+        // Guard against orphaned instances if the app process dies or upgrades before calling
+        // registerClient().
+        watchdog.schedule(
+            {
+                if (clientBinder == null) {
+                    Log.w(TAG, "no client registered within startup window; exiting")
+                    shutdownAndExit()
+                }
+            },
+            ORPHAN_STARTUP_TIMEOUT_MS,
+            TimeUnit.MILLISECONDS
+        )
     }
 
     override fun listInputDevices(): String =
@@ -260,6 +278,9 @@ class OneHzUserService : IOneHzService.Stub() {
     @Volatile
     private var cachedVideoConfig: String? = null
 
+    @Volatile
+    private var cachedVideoPip: String? = null
+
     /**
      * Video detection for the app currently in the foreground, without an app whitelist.
      *
@@ -273,26 +294,41 @@ class OneHzUserService : IOneHzService.Stub() {
      */
     override fun videoPlaybackWithConfig(config: String?): String {
         val cfg = VideoConfig.decode(config)
-        val activity = activityDump()
-        if (!lastActivityDumpOk) {
-            return cacheVideo(
-                "",
-                cfg,
-                VideoSignals.Verdict(VideoSignals.Source.UNKNOWN, null, "probe-error")
-            )
+        val structured = taskResolver.snapshot()
+        val pkg: String
+        val pipPackage: String?
+        if (structured != null) {
+            foregroundFromTaskManager = true
+            pkg = structured.topPackage.orEmpty()
+            pipPackage = structured.pipPackage
+        } else {
+            foregroundFromTaskManager = false
+            val activity = activityDump()
+            if (!lastActivityDumpOk) {
+                return cacheVideo(
+                    "",
+                    null,
+                    cfg,
+                    VideoSignals.Verdict(VideoSignals.Source.UNKNOWN, null, "probe-error")
+                )
+            }
+            pkg = parseForeground(activity) ?: ""
+            pipPackage = PipSignals.packageName(activity)
         }
-        val pkg = parseForeground(activity) ?: ""
+
         if (pkg.isBlank()) {
             return cacheVideo(
                 pkg,
+                pipPackage,
                 cfg,
-                pipVerdict(activity)
+                pipVerdict(pipPackage)
                     ?: VideoSignals.Verdict(VideoSignals.Source.NONE, null, "no-foreground")
             )
         }
         if (pkg in cfg.forcedPackages) {
             return cacheVideo(
                 pkg,
+                pipPackage,
                 cfg,
                 VideoSignals.Verdict(VideoSignals.Source.PLAYING, pkg, "forced")
             )
@@ -300,10 +336,26 @@ class OneHzUserService : IOneHzService.Stub() {
         if (!cfg.hasPositiveSignal) {
             return cacheVideo(
                 pkg,
+                pipPackage,
                 cfg,
-                pipVerdict(activity)
+                pipVerdict(pipPackage)
                     ?: VideoSignals.Verdict(VideoSignals.Source.NONE, pkg, "no-signal")
             )
+        }
+
+        val encodedCfg = cfg.encode()
+        val now = SystemClock.elapsedRealtime()
+        cachedVideoResult?.let { cached ->
+            if (cachedVideoPackage == pkg &&
+                cachedVideoPip == pipPackage &&
+                cachedVideoConfig == encodedCfg
+            ) {
+                // A positive verdict is stable enough to reuse; a negative one must expire
+                // quickly so the touch-up probe can catch a video that just started.
+                val positive = cached.startsWith("playing") || cached.startsWith("pip")
+                val ttl = if (positive) VIDEO_CACHE_MS else VIDEO_CACHE_NEGATIVE_MS
+                if (now - cachedVideoAt < ttl) return cached
+            }
         }
 
         // The session dump is needed by more than one branch; keep one call per probe.
@@ -315,6 +367,7 @@ class OneHzUserService : IOneHzService.Stub() {
         }
         fun unknown(packageName: String?): String = cacheVideo(
             packageName.orEmpty(),
+            pipPackage,
             cfg,
             VideoSignals.Verdict(VideoSignals.Source.UNKNOWN, packageName, "probe-error")
         )
@@ -329,7 +382,6 @@ class OneHzUserService : IOneHzService.Stub() {
 
         // A PiP window owned by another app is the video signal. Read its own session so a
         // paused window releases the floor; a playing one falls through to the PiP verdict.
-        val pipPackage = PipSignals.packageName(activity)
         if (pipPackage != null && pipPackage != pkg && cfg.useMediaSession &&
             cfg.pausedSessionBlocks
         ) {
@@ -338,20 +390,10 @@ class OneHzUserService : IOneHzService.Stub() {
             if (pipSession != null && !VideoSignals.isActive(pipSession)) {
                 return cacheVideo(
                     pkg,
+                    pipPackage,
                     cfg,
                     VideoSignals.Verdict(VideoSignals.Source.NONE, pipPackage, "pip:$pipSession")
                 )
-            }
-        }
-
-        val now = SystemClock.elapsedRealtime()
-        cachedVideoResult?.let { cached ->
-            if (cachedVideoPackage == pkg && cachedVideoConfig == cfg.encode()) {
-                // A positive verdict is stable enough to reuse; a negative one must expire
-                // quickly so the touch-up probe can catch a video that just started.
-                val positive = cached.startsWith("playing") || cached.startsWith("pip")
-                val ttl = if (positive) VIDEO_CACHE_MS else VIDEO_CACHE_NEGATIVE_MS
-                if (now - cachedVideoAt < ttl) return cached
             }
         }
 
@@ -367,18 +409,10 @@ class OneHzUserService : IOneHzService.Stub() {
         ) {
             return cacheVideo(
                 pkg,
+                pipPackage,
                 cfg,
                 VideoSignals.Verdict(VideoSignals.Source.NONE, pkg, "session:$session")
             )
-        }
-
-        val pids = if (cfg.requireVideoCodec || cfg.requireStartedAudio) {
-            VideoSignals.processPids(
-                readDump("/system/bin/ps", "-A", "-o", "PID,NAME"),
-                pkg
-            )
-        } else {
-            emptySet()
         }
 
         val codecs = if (cfg.requireVideoCodec) {
@@ -388,31 +422,99 @@ class OneHzUserService : IOneHzService.Stub() {
         } else {
             emptyMap()
         }
+        if (probeFailed) return unknown(pkg)
 
-        // Audio only confirms playback when there is no playing session to confirm it.
+        // Resolve only the candidate PIDs instead of spawning `ps -A` (~60 ms) for the whole system.
+        val matchingPids = mutableSetOf<Int>()
+        var psFallbackDump: String? = null
+        fun resolveMatchingPids(candidates: Set<Int>): Set<Int> {
+            if (candidates.isEmpty()) return emptySet()
+            val direct = readMatchingPidsFromProc(candidates, pkg)
+            if (direct != null) {
+                matchingPids.addAll(direct)
+                return direct
+            }
+            val ps = psFallbackDump ?: readDump("/system/bin/ps", "-A", "-o", "PID,NAME").also {
+                psFallbackDump = it
+            }
+            val fromPs = VideoSignals.processPids(ps, pkg)
+            matchingPids.addAll(fromPs)
+            return fromPs.intersect(candidates)
+        }
+
+        val hasForegroundCodec = if (cfg.requireVideoCodec) {
+            if (codecs.isEmpty()) {
+                false
+            } else {
+                resolveMatchingPids(codecs.keys).isNotEmpty()
+            }
+        } else {
+            true
+        }
+        if (probeFailed) return unknown(pkg)
+
+        // Audio only confirms playback when there is no playing session to confirm it, and only
+        // when the codec gate (if enabled) already passed.
         val sessionPlaying = cfg.useMediaSession && session != null && VideoSignals.isActive(session)
-        val audioStarted = if (cfg.requireStartedAudio && !sessionPlaying) {
-            VideoSignals.mediaAudioStarted(
-                readDump("/system/bin/dumpsys", "audio"),
-                pids
+        val audioStarted = if (cfg.requireStartedAudio && !sessionPlaying && hasForegroundCodec) {
+            val startedPids = VideoSignals.mediaAudioStartedPids(
+                readDump("/system/bin/dumpsys", "audio")
             )
+            if (probeFailed) {
+                false
+            } else {
+                resolveMatchingPids(startedPids).isNotEmpty()
+            }
         } else {
             false
         }
         if (probeFailed) return unknown(pkg)
 
-        val decision = VideoSignals.decide(cfg, pkg, session, pids, codecs, audioStarted)
+        val decision = VideoSignals.decide(cfg, pkg, session, matchingPids, codecs, audioStarted)
         val effective = if (decision.source == VideoSignals.Source.PLAYING) {
             decision
         } else {
-            pipVerdict(activity) ?: decision
+            pipVerdict(pipPackage) ?: decision
         }
-        return cacheVideo(pkg, cfg, effective)
+        return cacheVideo(pkg, pipPackage, cfg, effective)
     }
 
-    /** A pinned/PiP task comes from the same activity dump as the foreground lookup. */
-    private fun pipVerdict(activity: String): VideoSignals.Verdict? =
-        PipSignals.packageName(activity)?.let { pip ->
+    /**
+     * Reads `/proc/<pid>/cmdline` directly for the handful of candidate PIDs (typically 0-3).
+     * Returns null if procfs is unreadable so the caller can fall back to `ps -A`.
+     */
+    private fun readMatchingPidsFromProc(candidates: Set<Int>, packageName: String): Set<Int>? {
+        val matched = mutableSetOf<Int>()
+        var readableCount = 0
+        for (pid in candidates) {
+            val file = java.io.File("/proc/$pid/cmdline")
+            val raw = try {
+                if (!file.exists()) continue
+                file.readBytes()
+            } catch (_: SecurityException) {
+                return null
+            } catch (_: Throwable) {
+                continue
+            }
+            readableCount++
+            if (raw.isEmpty()) continue
+            val nul = raw.indexOf(0)
+            val len = if (nul >= 0) nul else raw.size
+            val name = String(raw, 0, len, Charsets.UTF_8).trim()
+            if (name.isNotEmpty() && VideoSignals.matchesPackage(name, packageName)) {
+                matched += pid
+            }
+        }
+        if (readableCount == 0 && candidates.isNotEmpty()) {
+            // Confirm procfs itself is readable (PIDs may simply have exited).
+            if (!java.io.File("/proc/self/cmdline").canRead()) return null
+        }
+        return matched
+    }
+
+    /** A pinned/PiP task comes from the same snapshot as the foreground lookup. */
+    private fun pipVerdict(pipPackage: String?): VideoSignals.Verdict? =
+        pipPackage?.takeIf { it.isNotBlank() }?.let { pip ->
             VideoSignals.Verdict(VideoSignals.Source.PIP, pip, "pip")
         }
 
@@ -421,11 +523,13 @@ class OneHzUserService : IOneHzService.Stub() {
 
     private fun cacheVideo(
         pkg: String,
+        pipPackage: String?,
         config: VideoConfig,
         verdict: VideoSignals.Verdict
     ): String {
         val encoded = verdict.encode()
         cachedVideoPackage = pkg
+        cachedVideoPip = pipPackage
         cachedVideoResult = encoded
         cachedVideoConfig = config.encode()
         cachedVideoAt = SystemClock.elapsedRealtime()
@@ -502,7 +606,13 @@ class OneHzUserService : IOneHzService.Stub() {
         return DozeState.encode(dump)
     }
 
-    override fun pipPackage(): String = activityDump()
+    override fun pipPackage(): String {
+        val structured = taskResolver.snapshot()
+        if (structured != null) {
+            return structured.pipPackage.orEmpty()
+        }
+        return activityDump()
+    }
 
     private fun parseForeground(text: String): String? {
         if (text.isBlank()) return null
@@ -549,28 +659,20 @@ class OneHzUserService : IOneHzService.Stub() {
     private fun spawn(monitor: Monitor) {
         monitor.stopping = false
         monitor.thread = Thread({
-            var process: Process? = null
             try {
-                process = ProcessBuilder(
-                    "/system/bin/sh",
-                    "-c",
-                    "exec /system/bin/getevent -lt ${monitor.path}"
-                ).redirectErrorStream(true).start()
-                monitor.process = process
-                BufferedReader(InputStreamReader(process.inputStream, Charsets.UTF_8)).use { reader ->
-                    while (!monitor.stopping && requestedPaths.contains(monitor.path)) {
-                        val line = reader.readLine() ?: break
-                        handleInputLine(line.trimEnd(), monitor)
-                    }
+                if (!runBinaryEvdev(monitor)) {
+                    runGeteventFallback(monitor)
                 }
             } catch (_: Throwable) {
                 // Best effort: restarted below while the device is still requested.
             } finally {
-                process?.destroySafely()
+                monitor.process?.destroySafely()
                 monitor.process = null
+                monitor.closeWakePipe()
                 if (monitor.down) {
                     monitor.down = false
                     monitor.parser.reset()
+                    monitor.binaryParser.reset()
                     monitor.pointers = 0
                     emit(monitor, down = false)
                 }
@@ -586,9 +688,115 @@ class OneHzUserService : IOneHzService.Stub() {
         }
     }
 
+    /**
+     * Reads `/dev/input/eventX` directly via `Os.poll` + `Os.read` with zero child processes and
+     * zero per-event allocations. Returns false only if opening the device failed so the caller
+     * can transparently fall back to `getevent -lt`.
+     */
+    private fun runBinaryEvdev(monitor: Monitor): Boolean {
+        val eventFd = try {
+            Os.open(monitor.path, OsConstants.O_RDONLY or OsConstants.O_NONBLOCK, 0)
+        } catch (t: Throwable) {
+            Log.w(TAG, "direct evdev open failed for ${monitor.path}: ${t.message}")
+            return false
+        }
+        val pipeFds = try {
+            Os.pipe()
+        } catch (t: Throwable) {
+            runCatching { Os.close(eventFd) }
+            return false
+        }
+        val wakeReadFd = pipeFds[0]
+        val wakeWriteFd = pipeFds[1]
+        monitor.setWakePipe(wakeReadFd, wakeWriteFd)
+        monitor.usingEvdev = true
+
+        val eventSize = monitor.binaryParser.eventSize
+        val buffer = ByteArray(eventSize * EVDEV_BATCH_EVENTS)
+        val pollFds = arrayOf(
+            StructPollfd().apply {
+                fd = eventFd
+                events = OsConstants.POLLIN.toShort()
+            },
+            StructPollfd().apply {
+                fd = wakeReadFd
+                events = OsConstants.POLLIN.toShort()
+            }
+        )
+        try {
+            var carry = 0
+            while (!monitor.stopping && requestedPaths.contains(monitor.path)) {
+                val ready = try {
+                    Os.poll(pollFds, -1)
+                } catch (e: ErrnoException) {
+                    if (e.errno == OsConstants.EINTR) continue
+                    break
+                }
+                if (ready <= 0) continue
+                if (pollFds[1].revents.toInt() != 0) break
+                val revents = pollFds[0].revents.toInt()
+                if ((revents and (OsConstants.POLLERR or OsConstants.POLLHUP or OsConstants.POLLNVAL)) != 0) {
+                    break
+                }
+                if ((revents and OsConstants.POLLIN) == 0) continue
+
+                while (!monitor.stopping && requestedPaths.contains(monitor.path)) {
+                    val read = try {
+                        Os.read(eventFd, buffer, carry, buffer.size - carry)
+                    } catch (e: ErrnoException) {
+                        if (e.errno == OsConstants.EAGAIN || e.errno == OsConstants.EINTR) break
+                        throw e
+                    }
+                    if (read <= 0) break
+                    val total = carry + read
+                    val usable = total - (total % eventSize)
+                    if (usable > 0) {
+                        try {
+                            monitor.binaryParser.feedBuffer(buffer, usable) { down, pointers ->
+                                monitor.pointers = pointers
+                                monitor.down = down
+                                emit(monitor, down)
+                            }
+                            monitor.pointers = monitor.binaryParser.activePointers
+                        } catch (_: RemoteException) {
+                            stopTouchMonitoring()
+                            return true
+                        }
+                    }
+                    carry = total - usable
+                    if (carry > 0) {
+                        System.arraycopy(buffer, usable, buffer, 0, carry)
+                    }
+                }
+            }
+        } finally {
+            runCatching { Os.close(eventFd) }
+            monitor.closeWakePipe()
+        }
+        return true
+    }
+
+    /** Fallback when direct `/dev/input/eventX` open is denied: invokes `getevent` directly without `sh`. */
+    private fun runGeteventFallback(monitor: Monitor) {
+        monitor.usingEvdev = false
+        val process = ProcessBuilder(
+            "/system/bin/getevent",
+            "-lt",
+            monitor.path
+        ).redirectErrorStream(true).start()
+        monitor.process = process
+        BufferedReader(InputStreamReader(process.inputStream, Charsets.UTF_8)).use { reader ->
+            while (!monitor.stopping && requestedPaths.contains(monitor.path)) {
+                val line = reader.readLine() ?: break
+                handleInputLine(line.trimEnd(), monitor)
+            }
+        }
+    }
+
     private fun stopMonitor(path: String, notify: Boolean) {
         val monitor = monitors.remove(path) ?: return
         monitor.stopping = true
+        monitor.signalWake()
         val process = monitor.process
         monitor.process = null
         process?.destroySafely()
@@ -602,6 +810,7 @@ class OneHzUserService : IOneHzService.Stub() {
         if (monitor.down) {
             monitor.down = false
             monitor.parser.reset()
+            monitor.binaryParser.reset()
             monitor.pointers = 0
             if (notify) emit(monitor, down = false)
         }
@@ -658,7 +867,7 @@ class OneHzUserService : IOneHzService.Stub() {
     private fun rememberSetting(namespace: String, key: String) {
         val id = SettingsKey(namespace, key)
         if (writtenSettings.containsKey(id)) return
-        val raw = exec("/system/bin/settings", "get", namespace, key).output.trim()
+        val raw = settingGet(namespace, key)
         writtenSettings.putIfAbsent(id, raw.takeIf { it.isNotEmpty() && it != "null" })
     }
 
@@ -668,11 +877,11 @@ class OneHzUserService : IOneHzService.Stub() {
         var restored = true
         for ((id, value) in writtenSettings) {
             val ok = if (value == null) {
-                exec("/system/bin/settings", "delete", id.namespace, id.key)
+                settingDelete(id.namespace, id.key)
             } else {
-                exec("/system/bin/settings", "put", id.namespace, id.key, value)
+                settingPut(id.namespace, id.key, value)
             }
-            if (!ok.success) restored = false
+            if (!ok) restored = false
         }
         writtenSettings.clear()
         cleaned.set(false)
@@ -694,7 +903,7 @@ class OneHzUserService : IOneHzService.Stub() {
 
     override fun readRefreshRateSetting(key: String?): String {
         if (key == null || key !in RATE_KEYS) return ""
-        val raw = exec("/system/bin/settings", "get", "system", key).output.trim()
+        val raw = settingGet("system", key)
         return if (raw == "null") "" else raw
     }
 
@@ -702,17 +911,13 @@ class OneHzUserService : IOneHzService.Stub() {
         if (key == null || key !in RATE_KEYS || value == null) return false
         val safe = value.toFloatOrNull()?.takeIf { it.isFinite() && it >= 0f }?.toString() ?: return false
         rememberSetting("system", key)
-        val result = exec("/system/bin/settings", "put", "system", key, safe)
-        if (!result.success) {
-            Log.w(TAG, "settings put failed table=system key=$key output=${result.output.take(200)}")
-        }
-        return result.success
+        return settingPut("system", key, safe)
     }
 
     override fun deleteRefreshRateSetting(key: String?): Boolean {
         if (key == null || key !in RATE_KEYS) return false
         rememberSetting("system", key)
-        return exec("/system/bin/settings", "delete", "system", key).success
+        return settingDelete("system", key)
     }
 
     /**
@@ -722,7 +927,7 @@ class OneHzUserService : IOneHzService.Stub() {
      */
     override fun readSecureSetting(key: String?): String {
         if (key == null || key !in SECURE_RATE_KEYS) return ""
-        val raw = exec("/system/bin/settings", "get", "secure", key).output.trim()
+        val raw = settingGet("secure", key)
         return if (raw == "null") "" else raw
     }
 
@@ -730,28 +935,24 @@ class OneHzUserService : IOneHzService.Stub() {
         if (key == null || key !in SECURE_RATE_KEYS || value == null) return false
         val safe = value.toIntOrNull()?.takeIf { it in 1..240 }?.toString() ?: return false
         rememberSetting("secure", key)
-        val result = exec("/system/bin/settings", "put", "secure", key, safe)
-        if (!result.success) return false
-        return exec("/system/bin/settings", "get", "secure", key).output.trim() == safe
+        return settingPut("secure", key, safe)
     }
 
     override fun deleteSecureSetting(key: String?): Boolean {
         if (key == null || key !in SECURE_RATE_KEYS) return false
         rememberSetting("secure", key)
-        return exec("/system/bin/settings", "delete", "secure", key).success
+        return settingDelete("secure", key)
     }
 
     override fun writeGlobalString(key: String?, value: String?): Boolean {
         if (key == null || value == null || key !in GLOBAL_KEYS) return false
         rememberSetting("global", key)
-        val result = exec("/system/bin/settings", "put", "global", key, value)
-        if (!result.success) return false
-        return exec("/system/bin/settings", "get", "global", key).output.trim() == value
+        return settingPut("global", key, value)
     }
 
     override fun readGlobalString(key: String?): String {
         if (key == null || key !in GLOBAL_KEYS) return ""
-        val raw = exec("/system/bin/settings", "get", "global", key).output.trim()
+        val raw = settingGet("global", key)
         return if (raw == "null") "" else raw
     }
 
@@ -762,19 +963,17 @@ class OneHzUserService : IOneHzService.Stub() {
      */
     override fun writeAodBrightness(value: Int): Boolean {
         if (value !in 0..255) return false
-        // The caller deduplicates by target and keeps the key for cleanup. A read-back would
-        // double the process cost of every write on a hot path (auto brightness changes).
         rememberSetting("system", AOD_BRIGHTNESS_KEY)
-        return exec("/system/bin/settings", "put", "system", AOD_BRIGHTNESS_KEY, value.toString()).success
+        return settingPut("system", AOD_BRIGHTNESS_KEY, value.toString())
     }
 
     override fun clearAodBrightness(): Boolean {
         rememberSetting("system", AOD_BRIGHTNESS_KEY)
-        return exec("/system/bin/settings", "delete", "system", AOD_BRIGHTNESS_KEY).success
+        return settingDelete("system", AOD_BRIGHTNESS_KEY)
     }
 
     override fun readAodBrightness(): Int =
-        exec("/system/bin/settings", "get", "system", AOD_BRIGHTNESS_KEY).output.trim().toIntOrNull() ?: -1
+        settingGet("system", AOD_BRIGHTNESS_KEY).toIntOrNull() ?: -1
 
     /** Filtered dump used only to verify that the AOSP refresh-rate route is present. */
     override fun displayCapabilities(): String {
@@ -797,8 +996,8 @@ class OneHzUserService : IOneHzService.Stub() {
     /** On-demand read-back so the hot path can trust the exit code. */
     override fun verifySettings(): String {
         val mode = readMode(MODE_KEY)
-        val peak = exec("/system/bin/settings", "get", "system", "peak_refresh_rate").output.trim()
-        val min = exec("/system/bin/settings", "get", "system", "min_refresh_rate").output.trim()
+        val peak = settingGet("system", "peak_refresh_rate")
+        val min = settingGet("system", "min_refresh_rate")
         return "mode=$mode · peak=$peak · min=$min"
     }
 
@@ -808,7 +1007,17 @@ class OneHzUserService : IOneHzService.Stub() {
             foregroundFromTaskManager -> "task-manager"
             else -> "dump-fallback"
         }
-        return "commands=${commandCount.get()} · monitors=${monitors.size} · foreground=$source"
+        val settingsMode = if (settingsClient.isActive) {
+            "binder(${settingsClient.directCount})"
+        } else {
+            "cmd"
+        }
+        val touchMode = when {
+            monitors.isEmpty() -> "off"
+            monitors.values.all { it.usingEvdev } -> "evdev"
+            else -> "getevent"
+        }
+        return "commands=${commandCount.get()} · settings=$settingsMode · touch=$touchMode(${monitors.size}) · foreground=$source"
     }
 
     override fun registerClient(client: IBinder?) {
@@ -824,9 +1033,26 @@ class OneHzUserService : IOneHzService.Stub() {
     }
 
     override fun destroy() {
-        stopForegroundMonitoring()
-        stopTouchMonitoring()
-        restoreOwnWrites()
+        shutdownAndExit()
+    }
+
+    private fun shutdownAndExit() {
+        try {
+            stopForegroundMonitoring()
+        } catch (_: Throwable) {
+        }
+        try {
+            stopTouchMonitoring()
+        } catch (_: Throwable) {
+        }
+        try {
+            restoreOwnWrites()
+        } catch (_: Throwable) {
+        }
+        try {
+            settingsClient.release()
+        } catch (_: Throwable) {
+        }
         exitProcess(0)
     }
 
@@ -900,16 +1126,40 @@ class OneHzUserService : IOneHzService.Stub() {
         }
     }
 
-    private fun readMode(key: String): Int =
-        exec("/system/bin/settings", "get", "secure", key).output.trim().toIntOrNull() ?: -1
-
-    private fun writeMode(key: String, value: Int): Boolean {
-        val result = exec("/system/bin/settings", "put", "secure", key, value.toString())
-        if (!result.success) {
-            Log.w(TAG, "settings put failed table=secure key=$key output=${result.output.take(200)}")
+    private fun settingGet(namespace: String, key: String): String {
+        return when (val direct = settingsClient.get(namespace, key)) {
+            is DirectSettingsClient.CallResult.Ok -> direct.value?.trim().orEmpty()
+            DirectSettingsClient.CallResult.Unavailable ->
+                exec("/system/bin/cmd", "settings", "get", namespace, key).output.trim()
         }
-        return result.success
     }
+
+    private fun settingPut(namespace: String, key: String, value: String): Boolean {
+        return when (settingsClient.put(namespace, key, value)) {
+            is DirectSettingsClient.CallResult.Ok -> true
+            DirectSettingsClient.CallResult.Unavailable -> {
+                val result = exec("/system/bin/cmd", "settings", "put", namespace, key, value)
+                if (!result.success) {
+                    Log.w(TAG, "settings put failed table=$namespace key=$key output=${result.output.take(200)}")
+                }
+                result.success
+            }
+        }
+    }
+
+    private fun settingDelete(namespace: String, key: String): Boolean {
+        return when (settingsClient.delete(namespace, key)) {
+            is DirectSettingsClient.CallResult.Ok -> true
+            DirectSettingsClient.CallResult.Unavailable ->
+                exec("/system/bin/cmd", "settings", "delete", namespace, key).success
+        }
+    }
+
+    private fun readMode(key: String): Int =
+        settingGet("secure", key).toIntOrNull() ?: -1
+
+    private fun writeMode(key: String, value: Int): Boolean =
+        settingPut("secure", key, value.toString())
 
     private fun Process.destroySafely() {
         runCatching { outputStream?.close() }
@@ -921,12 +1171,41 @@ class OneHzUserService : IOneHzService.Stub() {
     private data class SettingsKey(val namespace: String, val key: String)
 
     private class Monitor(val path: String) {
+        private val pipeLock = Any()
+        private var wakeReadFd: FileDescriptor? = null
+        private var wakeWriteFd: FileDescriptor? = null
+
         @Volatile var process: Process? = null
         @Volatile var thread: Thread? = null
         @Volatile var stopping = false
         @Volatile var down = false
         @Volatile var pointers = 0
+        @Volatile var usingEvdev = false
         val parser = MtTouchParser()
+        val binaryParser = BinaryEvdevParser(EVDEV_EVENT_SIZE)
+
+        fun setWakePipe(readFd: FileDescriptor, writeFd: FileDescriptor) {
+            synchronized(pipeLock) {
+                wakeReadFd = readFd
+                wakeWriteFd = writeFd
+            }
+        }
+
+        fun signalWake() {
+            synchronized(pipeLock) {
+                val fd = wakeWriteFd ?: return
+                runCatching { Os.write(fd, byteArrayOf(1), 0, 1) }
+            }
+        }
+
+        fun closeWakePipe() {
+            synchronized(pipeLock) {
+                wakeReadFd?.let { runCatching { Os.close(it) } }
+                wakeWriteFd?.let { runCatching { Os.close(it) } }
+                wakeReadFd = null
+                wakeWriteFd = null
+            }
+        }
     }
 
     private data class CommandResult(
@@ -947,12 +1226,18 @@ class OneHzUserService : IOneHzService.Stub() {
         const val ACTION_STOPPED = 2
         const val MAX_MONITORS = 4
         const val THREAD_JOIN_MS = 250L
+        const val EVDEV_BATCH_EVENTS = 64
+        const val ORPHAN_STARTUP_TIMEOUT_MS = 30_000L
 
         const val FOREGROUND_CACHE_MS = 250L
-        const val FOREGROUND_DEBOUNCE_MS = 250L
-        const val VIDEO_CACHE_MS = 10_000L
+        const val FOREGROUND_DEBOUNCE_MS = 80L
+        const val VIDEO_CACHE_MS = 800L
         const val VIDEO_CACHE_NEGATIVE_MS = 800L
         const val TASK_STACK_CHANGED_TRANSACTION = 1
+
+        val EVDEV_EVENT_SIZE: Int = runCatching {
+            BinaryEvdevParser.eventSizeForArch(Os.uname().machine)
+        }.getOrDefault(BinaryEvdevParser.EVENT_SIZE_64)
 
         val DEVICE_PATH = Regex("/dev/input/event[0-9]+")
         val PACKAGE_NAME = Regex("[A-Za-z][A-Za-z0-9_]*(\\.[A-Za-z0-9_]+)+")

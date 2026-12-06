@@ -156,6 +156,10 @@ object VideoSignals {
         return result
     }
 
+    /** True when [processName] belongs to [packageName] (main or `:remote` process). */
+    fun matchesPackage(processName: String, packageName: String): Boolean =
+        processName == packageName || processName.startsWith("$packageName:")
+
     /** PIDs of [packageName], including its private processes (`package:remote`). */
     fun processPids(psDump: String, packageName: String): Set<Int> {
         val result = mutableSetOf<Int>()
@@ -166,7 +170,20 @@ object VideoSignals {
             if (space <= 0) continue
             val pid = line.substring(0, space).toIntOrNull() ?: continue
             val name = line.substring(space).trimStart()
-            if (name == packageName || name.startsWith("$packageName:")) result += pid
+            if (matchesPackage(name, packageName)) result += pid
+        }
+        return result
+    }
+
+    /** PIDs that currently have a started USAGE_MEDIA player. */
+    fun mediaAudioStartedPids(audioDump: String): Set<Int> {
+        val result = mutableSetOf<Int>()
+        for (line in audioDump.lineSequence()) {
+            if (!line.contains("AudioPlaybackConfiguration")) continue
+            if (!line.contains("usage=USAGE_MEDIA")) continue
+            if (!line.contains("state:started")) continue
+            val pid = AUDIO_UID_PID.find(line)?.groupValues?.get(1)?.toIntOrNull() ?: continue
+            result += pid
         }
         return result
     }
@@ -174,14 +191,7 @@ object VideoSignals {
     /** True when one of [pids] has a started USAGE_MEDIA player. */
     fun mediaAudioStarted(audioDump: String, pids: Set<Int>): Boolean {
         if (pids.isEmpty()) return false
-        for (line in audioDump.lineSequence()) {
-            if (!line.contains("AudioPlaybackConfiguration")) continue
-            if (!line.contains("usage=USAGE_MEDIA")) continue
-            if (!line.contains("state:started")) continue
-            val pid = AUDIO_UID_PID.find(line)?.groupValues?.get(1)?.toIntOrNull() ?: continue
-            if (pid in pids) return true
-        }
-        return false
+        return mediaAudioStartedPids(audioDump).any { it in pids }
     }
 
     /**

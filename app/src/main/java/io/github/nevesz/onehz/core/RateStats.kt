@@ -3,10 +3,9 @@ package io.github.nevesz.onehz.core
 import android.content.Context
 import androidx.core.content.edit
 import io.github.nevesz.onehz.core.prefs.PreferencesStore
-import java.text.SimpleDateFormat
-import java.util.Calendar
-import java.util.Date
-import java.util.Locale
+import java.time.Instant
+import java.time.LocalDate
+import java.time.ZoneId
 import org.json.JSONObject
 
 enum class RateMode { ON, AOD, OFF }
@@ -41,8 +40,12 @@ class RateStatsAccumulator {
     private val days = sortedMapOf<String, DayBucket>()
     private var lastAt = 0L
     private var last: RateSample? = null
+    private var cachedDayStart = Long.MIN_VALUE
+    private var cachedDayEnd = Long.MIN_VALUE
+    private var cachedDayKey = ""
 
     fun note(now: Long, sample: RateSample) {
+        if (last == sample && lastAt > 0 && now >= lastAt) return
         if (last != null && lastAt > 0 && now > lastAt) {
             addSpan(lastAt, now, last!!)
         }
@@ -141,16 +144,25 @@ class RateStatsAccumulator {
     private fun addSpan(start: Long, end: Long, sample: RateSample) {
         var cursor = start
         while (cursor < end) {
-            val dayEnd = startOfDay(cursor) + DAY_MS
-            val chunkEnd = minOf(end, dayEnd)
-            add(cursor, chunkEnd - cursor, sample)
+            ensureDayCache(cursor)
+            val chunkEnd = minOf(end, cachedDayEnd)
+            add(cachedDayKey, chunkEnd - cursor, sample)
             cursor = chunkEnd
         }
     }
 
-    private fun add(at: Long, durationMs: Long, sample: RateSample) {
+    private fun ensureDayCache(at: Long) {
+        if (at in cachedDayStart until cachedDayEnd) return
+        val zone = ZoneId.systemDefault()
+        val date = Instant.ofEpochMilli(at).atZone(zone).toLocalDate()
+        cachedDayStart = date.atStartOfDay(zone).toInstant().toEpochMilli()
+        cachedDayEnd = date.plusDays(1).atStartOfDay(zone).toInstant().toEpochMilli()
+        cachedDayKey = date.toString()
+    }
+
+    private fun add(dayKey: String, durationMs: Long, sample: RateSample) {
         if (durationMs <= 0) return
-        val bucket = days.getOrPut(dayKey(at)) { DayBucket() }
+        val bucket = days.getOrPut(dayKey) { DayBucket() }
         when (sample.mode) {
             RateMode.ON -> bucket.on[sample.hz] = (bucket.on[sample.hz] ?: 0L) + durationMs
             RateMode.AOD -> bucket.aod[sample.hz] = (bucket.aod[sample.hz] ?: 0L) + durationMs
@@ -164,20 +176,16 @@ class RateStatsAccumulator {
 
     companion object {
         private const val DAY_MS = 24L * 60L * 60L * 1_000L
-        private val DAY_FORMAT = SimpleDateFormat("yyyy-MM-dd", Locale.US)
 
-        fun startOfDay(at: Long): Long = Calendar.getInstance().apply {
-            timeInMillis = at
-            set(Calendar.HOUR_OF_DAY, 0)
-            set(Calendar.MINUTE, 0)
-            set(Calendar.SECOND, 0)
-            set(Calendar.MILLISECOND, 0)
-        }.timeInMillis
+        fun startOfDay(at: Long): Long {
+            val zone = ZoneId.systemDefault()
+            return Instant.ofEpochMilli(at).atZone(zone).toLocalDate()
+                .atStartOfDay(zone).toInstant().toEpochMilli()
+        }
 
-        private fun dayKey(at: Long): String = DAY_FORMAT.format(Date(at))
-
-        private fun parseDay(key: String): Long? =
-            runCatching { DAY_FORMAT.parse(key)?.time }.getOrNull()
+        private fun parseDay(key: String): Long? = runCatching {
+            LocalDate.parse(key).atStartOfDay(ZoneId.systemDefault()).toInstant().toEpochMilli()
+        }.getOrNull()
     }
 }
 
@@ -198,13 +206,15 @@ object RateStats {
         )
     }
 
+    @Synchronized
     fun note(context: Context, hz: Int, profileId: String?, mode: RateMode) {
         load(context)
-        accumulator.note(System.currentTimeMillis(), RateSample(mode, hz, profileId))
         val now = System.currentTimeMillis()
+        accumulator.note(now, RateSample(mode, hz, profileId))
         if (now - lastSavedAt >= SAVE_INTERVAL_MS) save(context, now)
     }
 
+    @Synchronized
     fun summary(context: Context, days: Int): RateStatsSummary {
         load(context)
         val now = System.currentTimeMillis()
@@ -212,6 +222,7 @@ object RateStats {
         return accumulator.summary(now, days)
     }
 
+    @Synchronized
     fun saveNow(context: Context) {
         load(context)
         save(context, System.currentTimeMillis())

@@ -26,4 +26,25 @@ class DiagnosticsReportTest {
             Diagnostics.writeStatus.value = "—"
         }
     }
+
+    @Test
+    fun `ring buffer keeps logs for report and syncEntries without copying when unobserved`() {
+        try {
+            Diagnostics.clear()
+            Diagnostics.log("perf", "first event")
+            Diagnostics.log("perf", "second event")
+
+            // Without subscribers, entries stays empty until synced, while report reads the ring buffer.
+            assertTrue(Diagnostics.entries.value.isEmpty())
+            val report = Diagnostics.report()
+            assertTrue(report.contains("[perf] second event"))
+            assertTrue(report.contains("[perf] first event"))
+
+            Diagnostics.syncEntries()
+            assertTrue(Diagnostics.entries.value.size == 2)
+            assertTrue(Diagnostics.entries.value.first().message == "second event")
+        } finally {
+            Diagnostics.clear()
+        }
+    }
 }

@@ -83,8 +83,14 @@ object SessionArbiter {
         Diagnostics.requestedHz.value = request.hz
         Diagnostics.writeStatus.value = outcome.name.lowercase()
         if (outcome == WriteOutcome.APPLIED) Diagnostics.appliedHz.value = request.hz
-        val observed = observedHz(context)
-        if (observed > 0) Diagnostics.observedHz.value = observed
+        // RateObserver already pushes physical mode transitions via DisplayListener; avoid an
+        // extra DisplayManager Binder IPC on every touch once an observed rate is known.
+        val cachedObserved = Diagnostics.observedHz.value
+        val observed = if (cachedObserved > 0) {
+            cachedObserved
+        } else {
+            observedHz(context).also { if (it > 0) Diagnostics.observedHz.value = it }
+        }
         val route = when (activeProfile.vendor) {
             DisplayVendor.SAMSUNG -> "secure/$KEY_MODE=2 + system peak/min"
             DisplayVendor.XIAOMI -> "secure/${activeProfile.hyperOsKey}"
