@@ -64,6 +64,21 @@ android {
         buildConfig = true
     }
 
+    flavorDimensions += "distribution"
+    productFlavors {
+        create("github") {
+            dimension = "distribution"
+            isDefault = true
+            buildConfigField("boolean", "ENABLE_UPDATE_CHECKER", "true")
+            buildConfigField("String", "DISTRIBUTION_FLAVOR", "\"github\"")
+        }
+        create("fdroid") {
+            dimension = "distribution"
+            buildConfigField("boolean", "ENABLE_UPDATE_CHECKER", "false")
+            buildConfigField("String", "DISTRIBUTION_FLAVOR", "\"fdroid\"")
+        }
+    }
+
     signingConfigs {
         if (signingReady) {
             create("release") {
@@ -86,6 +101,9 @@ android {
         release {
             isMinifyEnabled = true
             isShrinkResources = true
+            vcsInfo {
+                include = false
+            }
             signingConfigs.findByName("release")?.let { signingConfig = it }
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
         }

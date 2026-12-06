@@ -98,13 +98,15 @@ fun AboutScreen() {
                     subtitle = stringResource(R.string.about_repo_subtitle),
                     url = REPO_URL
                 )
-                HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
-                LinkRow(
-                    icon = AppIcons.newReleases(),
-                    title = stringResource(R.string.about_releases_title),
-                    subtitle = stringResource(R.string.about_releases_subtitle),
-                    url = ReleaseSelector.RELEASES_PAGE
-                )
+                if (BuildConfig.ENABLE_UPDATE_CHECKER) {
+                    HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+                    LinkRow(
+                        icon = AppIcons.newReleases(),
+                        title = stringResource(R.string.about_releases_title),
+                        subtitle = stringResource(R.string.about_releases_subtitle),
+                        url = ReleaseSelector.RELEASES_PAGE
+                    )
+                }
                 HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
                 LinkRow(
                     icon = AppIcons.description(),

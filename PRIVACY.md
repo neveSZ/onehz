@@ -7,8 +7,10 @@ data.
 
 ## Summary
 
-- OneHZ requests the `INTERNET` permission **only for the optional update checker**,
-  which is **off by default**.
+- The `github` flavor requests the `INTERNET` permission **only for the optional update
+  checker**, which is **off by default**.
+- The `fdroid` flavor removes the update checker at compile time and **does not request the
+  `INTERNET` permission at all** (100% offline).
 - There is **no analytics, advertising, telemetry, crash reporting, or account system**.
 - Configuration, Sleep measurements, and diagnostics stay on your device.
 
@@ -85,7 +87,7 @@ less stable and are clearly marked in the app.
 | `FOREGROUND_SERVICE`, `FOREGROUND_SERVICE_SPECIAL_USE` | Keep the optional engine service alive. |
 | `POST_NOTIFICATIONS` | Show the persistent service notification. |
 | `REQUEST_IGNORE_BATTERY_OPTIMIZATIONS` | Optional battery exemption requested by you. |
-| `INTERNET` | Optional GitHub update check, off by default. |
+| `INTERNET` | Optional GitHub update check (`github` flavor only, off by default; omitted in `fdroid`). |
 | Shizuku permission | Perform privileged display and settings operations. |
 
 OneHZ does not use AccessibilityService, overlay, broad storage access, contacts,

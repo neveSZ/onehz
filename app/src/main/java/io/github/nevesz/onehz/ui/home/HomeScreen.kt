@@ -339,7 +339,7 @@ fun HomeScreen(
             )
         }
 
-        if (update.showBanner) {
+        if (io.github.nevesz.onehz.BuildConfig.ENABLE_UPDATE_CHECKER && update.showBanner) {
             item {
                 UpdateBanner(
                     state = update,

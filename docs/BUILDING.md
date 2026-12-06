@@ -5,11 +5,11 @@
 | Tool | Version |
 |---|---|
 | JDK | **25** (the Gradle daemon toolchain is set to 25) |
-| Android SDK platform | **37** |
+| Android SDK platform | **37.1** |
 | Build tools | **36.0.0** |
-| Gradle | wrapper included (9.7.1) |
+| Gradle | wrapper included (9.9.3) |
 
-The project uses AGP 9.4.0, Kotlin 2.4.20, Compose, and `compileSdk`/`targetSdk` 37.
+The project uses AGP 9.5.3, Kotlin 2.4.21, Compose, and `compileSdk` 37.1 / `targetSdk` 37.
 `minSdk` is 31.
 
 ## Android SDK
@@ -17,7 +17,7 @@ The project uses AGP 9.4.0, Kotlin 2.4.20, Compose, and `compileSdk`/`targetSdk`
 Install the required packages with `sdkmanager`:
 
 ```powershell
-sdkmanager "platforms;android-37" "build-tools;36.0.0" "platform-tools"
+sdkmanager "platforms;android-37.1" "build-tools;36.0.0" "platform-tools"
 ```
 
 Create `local.properties` with your SDK path (never commit it):
@@ -28,21 +28,28 @@ sdk.dir=C\:\\Users\\you\\AppData\\Local\\Android\\Sdk
 
 ## Build and test
 
-```powershell
-.\gradlew.bat testDebugUnitTest
-.\gradlew.bat lintDebug
-.\gradlew.bat assembleDebug
-```
+The app has two `distribution` product flavors:
 
-The debug APK is written to `app/build/outputs/apk/debug/`.
-
-Release build, with R8 and resource shrinking:
+- `github` (default): includes the opt-in GitHub update checker and `INTERNET` permission.
+- `fdroid`: removes the update checker and `INTERNET` permission for F-Droid distribution.
 
 ```powershell
-.\gradlew.bat assembleRelease
+.\gradlew.bat testGithubDebugUnitTest testFdroidDebugUnitTest
+.\gradlew.bat lintGithubDebug lintFdroidDebug
+.\gradlew.bat assembleGithubDebug assembleFdroidDebug
 ```
 
-The release APK is written to `app/build/outputs/apk/release/`.
+Debug APKs are written to `app/build/outputs/apk/<flavor>/debug/`.
+
+Release builds, with R8 and resource shrinking:
+
+```powershell
+.\gradlew.bat assembleGithubRelease assembleFdroidRelease
+```
+
+Release APKs are written to `app/build/outputs/apk/github/release/` and
+`app/build/outputs/apk/fdroid/release/`. See [FDROID](FDROID.md) for F-Droid submission and
+reproducible builds.
 
 ## Signing
 

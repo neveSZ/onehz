@@ -336,19 +336,21 @@ fun SettingsScreen(
             }
         }
 
-        item {
-            Spacer(Modifier.height(24.dp))
-            SettingsSectionTitle(stringResource(R.string.update_section_title))
-        }
-        item {
-            UpdateSettingsCard(
-                state = updateState,
-                onEnabledChange = { UpdateCenter.setEnabled(context, it) },
-                onIntervalChange = { UpdateCenter.setInterval(context, it) },
-                onChannelChange = { UpdateCenter.setChannel(context, it) },
-                onCheckNow = { UpdateCenter.checkNow(context) },
-                onDismiss = { UpdateCenter.dismiss(context, it) }
-            )
+        if (io.github.nevesz.onehz.BuildConfig.ENABLE_UPDATE_CHECKER) {
+            item {
+                Spacer(Modifier.height(24.dp))
+                SettingsSectionTitle(stringResource(R.string.update_section_title))
+            }
+            item {
+                UpdateSettingsCard(
+                    state = updateState,
+                    onEnabledChange = { UpdateCenter.setEnabled(context, it) },
+                    onIntervalChange = { UpdateCenter.setInterval(context, it) },
+                    onChannelChange = { UpdateCenter.setChannel(context, it) },
+                    onCheckNow = { UpdateCenter.checkNow(context) },
+                    onDismiss = { UpdateCenter.dismiss(context, it) }
+                )
+            }
         }
 
         item {

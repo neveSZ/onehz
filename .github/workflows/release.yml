@@ -72,7 +72,7 @@ jobs:
           echo "OneHZ $VERSION ($CODE)"
 
       - name: Unit tests and lint
-        run: ./gradlew --no-daemon testDebugUnitTest lintDebug
+        run: ./gradlew --no-daemon testGithubDebugUnitTest testFdroidDebugUnitTest lintGithubDebug lintFdroidDebug
 
       - name: Decode keystore
         env:
@@ -101,38 +101,50 @@ jobs:
           fi
           echo "ONEHZ_KEYSTORE_FILE=$RUNNER_TEMP/onehz-release.jks" >> "$GITHUB_ENV"
 
-      - name: Build release
+      - name: Build release (github + fdroid)
         env:
           ONEHZ_KEYSTORE_PASSWORD: ${{ secrets.ONEHZ_KEYSTORE_PASSWORD }}
           ONEHZ_KEY_ALIAS: ${{ secrets.ONEHZ_KEY_ALIAS }}
           ONEHZ_KEY_PASSWORD: ${{ secrets.ONEHZ_KEY_PASSWORD }}
-        run: ./gradlew --no-daemon assembleRelease
+        run: ./gradlew --no-daemon assembleGithubRelease assembleFdroidRelease
 
-      - name: Verify APK
+      - name: Verify APKs
         run: |
           set -euo pipefail
-          APK=app/build/outputs/apk/release/app-release.apk
+          GITHUB_APK=app/build/outputs/apk/github/release/app-github-release.apk
+          FDROID_APK=app/build/outputs/apk/fdroid/release/app-fdroid-release.apk
           APKSIGNER=$(find "$ANDROID_HOME/build-tools" -type f -name apksigner | sort -V | tail -1)
           AAPT2=$(find "$ANDROID_HOME/build-tools" -type f -name aapt2 | sort -V | tail -1)
-
-          "$APKSIGNER" verify --print-certs "$APK" | tee "$RUNNER_TEMP/signature.txt"
-          "$AAPT2" dump badging "$APK" | grep '^package:'
-
-          ACTUAL=$(sed -n -E 's/^.*Signer.*certificate SHA-256 digest: //p' "$RUNNER_TEMP/signature.txt" | head -1 | tr -d ':' | tr 'A-F' 'a-f')
           EXPECTED=$(printf '%s' "${{ secrets.ONEHZ_CERT_SHA256 }}" | tr -d ':' | tr 'A-F' 'a-f')
-          if [ -z "$ACTUAL" ]; then
-            echo "::error::Could not parse the signing certificate fingerprint"
-            exit 1
-          fi
-          if [ -n "$EXPECTED" ] && [ "$ACTUAL" != "$EXPECTED" ]; then
-            echo "::error::Signing certificate mismatch"
-            exit 1
-          fi
 
-          cp "$APK" "OneHZ-${VERSION}.apk"
-          sha256sum "OneHZ-${VERSION}.apk" > "OneHZ-${VERSION}.apk.sha256"
-          ls -lh "OneHZ-${VERSION}.apk"
-          cat "OneHZ-${VERSION}.apk.sha256"
+          verify_apk() {
+            local src="$1"
+            local out="$2"
+            "$APKSIGNER" verify --print-certs "$src" | tee "$RUNNER_TEMP/signature.txt"
+            "$AAPT2" dump badging "$src" | grep '^package:'
+            local actual
+            actual=$(sed -n -E 's/^.*Signer.*certificate SHA-256 digest: //p' "$RUNNER_TEMP/signature.txt" | head -1 | tr -d ':' | tr 'A-F' 'a-f')
+            if [ -z "$actual" ]; then
+              echo "::error::Could not parse the signing certificate fingerprint for $src"
+              exit 1
+            fi
+            if [ -n "$EXPECTED" ] && [ "$actual" != "$EXPECTED" ]; then
+              echo "::error::Signing certificate mismatch for $src"
+              exit 1
+            fi
+            cp "$src" "$out"
+            sha256sum "$out" > "${out}.sha256"
+            ls -lh "$out"
+            cat "${out}.sha256"
+          }
+
+          verify_apk "$GITHUB_APK" "OneHZ-${VERSION}.apk"
+          verify_apk "$FDROID_APK" "OneHZ-${VERSION}-fdroid.apk"
+
+          if "$AAPT2" dump permissions "OneHZ-${VERSION}-fdroid.apk" | grep -q "android.permission.INTERNET"; then
+            echo "::error::fdroid release APK must not declare android.permission.INTERNET"
+            exit 1
+          fi
 
       - name: Prepare release notes
         run: |
@@ -143,13 +155,15 @@ jobs:
           fi
           echo "RELEASE_NOTES=$NOTES" >> "$GITHUB_ENV"
 
-      - name: Upload APK artifact
+      - name: Upload APK artifacts
         uses: actions/upload-artifact@v7
         with:
           name: OneHZ-${{ env.VERSION }}
           path: |
             OneHZ-${{ env.VERSION }}.apk
             OneHZ-${{ env.VERSION }}.apk.sha256
+            OneHZ-${{ env.VERSION }}-fdroid.apk
+            OneHZ-${{ env.VERSION }}-fdroid.apk.sha256
           if-no-files-found: error
           retention-days: 30
 
@@ -158,7 +172,9 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
           name: mapping-${{ env.VERSION }}
-          path: app/build/outputs/mapping/release/mapping.txt
+          path: |
+            app/build/outputs/mapping/githubRelease/mapping.txt
+            app/build/outputs/mapping/fdroidRelease/mapping.txt
           if-no-files-found: ignore
           retention-days: 30
 
@@ -173,6 +189,8 @@ jobs:
           files: |
             OneHZ-${{ env.VERSION }}.apk
             OneHZ-${{ env.VERSION }}.apk.sha256
+            OneHZ-${{ env.VERSION }}-fdroid.apk
+            OneHZ-${{ env.VERSION }}-fdroid.apk.sha256
 
       - name: Clean up keystore
         if: always()

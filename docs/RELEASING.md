@@ -92,8 +92,8 @@ Beta and stable cannot be installed side by side.
      screenshot set under `docs/assets/`.
 6. Regenerate the Baseline Profile after startup or main-screen changes
    (`docs/BASELINE_PROFILE.md`).
-7. Run `scripts/validate-fastlane.py`, `testDebugUnitTest`, `lintDebug`,
-   `assembleDebug` and `assembleRelease`.
+7. Run `scripts/validate-fastlane.py`, `testGithubDebugUnitTest`, `testFdroidDebugUnitTest`,
+   `lintGithubDebug`, `lintFdroidDebug`, `assembleGithubRelease` and `assembleFdroidRelease`.
 8. Test the signed release on the target devices; check the Shizu Store listing after the
    release is published.
 9. Merge, tag `v<version>` and let the release workflow publish the signed APK and
@@ -185,8 +185,9 @@ Paste the clipboard into the GitHub secret. Do not paste it into issues, chat, o
    ```
 
 4. The workflow builds and publishes the GitHub Release with:
-   - `OneHZ-<version>.apk`;
-   - `OneHZ-<version>.apk.sha256`;
+   - `OneHZ-<version>.apk` (`github` flavor) and `OneHZ-<version>.apk.sha256`;
+   - `OneHZ-<version>-fdroid.apk` (`fdroid` flavor, for F-Droid Reproducible Builds) and
+     `OneHZ-<version>-fdroid.apk.sha256`;
    - release notes (if `docs/releases/<version>.md` exists);
    - pre-release flag for tags containing `-`.
 5. Download the published APK, verify the SHA-256 and signature, and install it.

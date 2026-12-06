@@ -59,8 +59,19 @@ jobs:
             "platform-tools"
           sdkmanager --list_installed
 
-      - name: Unit tests and lint
-        run: ./gradlew --no-daemon testDebugUnitTest lintDebug assembleDebug
+      - name: Unit tests, lint, and debug APKs (github + fdroid)
+        run: ./gradlew --no-daemon testGithubDebugUnitTest testFdroidDebugUnitTest lintGithubDebug lintFdroidDebug assembleGithubDebug assembleFdroidDebug
+
+      - name: Verify fdroid flavor has no INTERNET permission
+        run: |
+          set -euo pipefail
+          AAPT2=$(find "$ANDROID_HOME/build-tools" -type f -name aapt2 | sort -V | tail -1)
+          FDROID_APK=app/build/outputs/apk/fdroid/debug/app-fdroid-debug.apk
+          "$AAPT2" dump permissions "$FDROID_APK"
+          if "$AAPT2" dump permissions "$FDROID_APK" | grep -q "android.permission.INTERNET"; then
+            echo "::error::fdroid flavor must not declare android.permission.INTERNET"
+            exit 1
+          fi
 
       - name: Upload test reports
         if: always()
@@ -78,7 +89,7 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
           name: lint-report
-          path: app/build/reports/lint-results-debug.*
+          path: app/build/reports/lint-results-*
           if-no-files-found: ignore
           retention-days: 7
 
