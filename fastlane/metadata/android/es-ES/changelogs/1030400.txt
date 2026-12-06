@@ -1,0 +1,1 @@
+Se añadió un flavor dedicado para F-Droid sin comprobador de actualizaciones de GitHub ni permiso INTERNET (APK 100% sin conexión y sin Anti-Features), además de configuración para Reproducible Builds (vcsInfo y dependenciesInfo desactivados). El flavor GitHub mantiene el comprobador opcional sin cambios.

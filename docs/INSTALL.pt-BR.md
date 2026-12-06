@@ -53,7 +53,7 @@ permissão do Shizuku que já existe.
 ## Builds beta
 
 Builds beta são publicadas como **pré-releases** na mesma página de releases e usam o
-mesmo nome de pacote e a mesma chave. **A 1.3.2 é a estável atual.**
+mesmo nome de pacote e a mesma chave. **A 1.3.3 é a estável atual.**
 
 - Estável e beta não podem ser instaladas lado a lado.
 - O `versionCode` da beta é maior que o da estável atual, então ela instala por cima da

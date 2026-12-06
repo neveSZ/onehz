@@ -1,0 +1,1 @@
+Eigener F-Droid-Flavor ohne GitHub-Updateprüfung und ohne INTERNET-Berechtigung (100 % Offline-APK ohne Anti-Features) sowie Konfiguration für Reproducible Builds (vcsInfo und dependenciesInfo deaktiviert). Der GitHub-Flavor behält die optionale Updateprüfung unverändert bei.

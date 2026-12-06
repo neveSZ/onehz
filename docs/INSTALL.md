@@ -51,7 +51,7 @@ existing Shizuku permission.
 ## Beta builds
 
 Beta builds are published as **pre-releases** on the same releases page and use the same
-package name and signing key. **1.3.2 is the current stable.**
+package name and signing key. **1.3.3 is the current stable.**
 
 - Stable and beta cannot be installed side by side.
 - A beta `versionCode` is higher than the current stable, so you can install it over the

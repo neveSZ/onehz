@@ -15,7 +15,7 @@
 | Panel rates | 120, 80, 60, 48, 40, 30, 26.67, 24, 20, 10 Hz | 120, 90, 60, 30 Hz |
 | Control route | `refresh_rate_mode` + `peak/min` | `secure/miui_refresh_rate` |
 | Shizuku | thedjchi fork `v13.7.0-thedjchi` | thedjchi fork `v13.7.0-thedjchi` |
-| OneHZ | 1.3.2 | 1.3.2 |
+| OneHZ | 1.3.3 | 1.3.3 |
 
 Everything else is **untested**.
 

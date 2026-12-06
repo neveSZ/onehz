@@ -1,0 +1,1 @@
+新增专用 F-Droid 发行版本：移除 GitHub 更新检查器与 INTERNET 权限（100% 离线 APK，无任何 Anti-Features），并关闭 vcsInfo 与 dependenciesInfo 以支持可复现构建（Reproducible Builds）。GitHub 版本的可选更新检查保持不变。

@@ -1,0 +1,1 @@
+Added a dedicated F-Droid product flavor that removes the GitHub update checker and the INTERNET permission (100% offline APK with zero Anti-Features), plus Reproducible Build configuration (vcsInfo and dependenciesInfo disabled). The GitHub flavor keeps the optional opt-in update checker unchanged.

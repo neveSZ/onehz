@@ -4,6 +4,33 @@ All notable changes to OneHZ are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project adheres to
 [Semantic Versioning](https://semver.org/).
 
+## [1.3.3] - 2026-12-06
+
+Patch release preparing OneHZ for official F-Droid distribution with a dedicated offline
+flavor and Reproducible Build support.
+
+### Added
+
+- Dedicated `distribution` product flavors (`github` default and `fdroid`) sharing the same
+  application ID (`io.github.nevesz.onehz`).
+- `fdroid` flavor ships a no-op `UpdateCenter`, omits `UpdateChecker` (`api.github.com`) from
+  the compiled bytecode, hides the **Updates** section in Settings and the GitHub Releases link
+  in About, and removes `android.permission.INTERNET` from the merged manifest (100% offline
+  APK with zero Anti-Features).
+- `docs/FDROID.md` documenting the flavor split, Reproducible Builds and the `fdroiddata`
+  submission recipe.
+
+### Changed
+
+- Disabled `vcsInfo` in release builds alongside `dependenciesInfo` for Reproducible Builds.
+- CI now builds, tests and lints both `github` and `fdroid` flavors and asserts via `aapt2`
+  that the `fdroid` APK does not declare `android.permission.INTERNET`.
+- Release workflow publishes both `OneHZ-<version>.apk` (`github` flavor) and
+  `OneHZ-<version>-fdroid.apk` (`fdroid` flavor, signed with the same release key for F-Droid
+  Reproducible Builds).
+- Refreshed Fastlane and README screenshots (`1170×2340`) across all six locales (`en-US`,
+  `pt-BR`, `es-ES`, `de-DE`, `ru-RU` and `zh-CN`), replacing the temporary English fallbacks.
+
 ## [1.3.2] - 2026-12-05
 
 Stable release combining all features and fixes prepared in `1.3.2-beta.1` with a major
@@ -531,6 +558,7 @@ First public stable release.
 - PiP video is not detected yet.
 - Other devices, brands, and WQHD+ are untested.
 
+[1.3.3]: https://github.com/neveSZ/onehz/releases/tag/v1.3.3
 [1.3.2]: https://github.com/neveSZ/onehz/releases/tag/v1.3.2
 [1.3.2-beta.1]: https://github.com/neveSZ/onehz/releases/tag/v1.3.2-beta.1
 [1.3.1]: https://github.com/neveSZ/onehz/releases/tag/v1.3.1

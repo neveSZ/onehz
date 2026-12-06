@@ -1,0 +1,1 @@
+Добавлен отдельный вариант для F-Droid без проверки обновлений GitHub и без разрешения INTERNET (100% офлайн APK без Anti-Features), а также настройки Reproducible Builds (отключены vcsInfo и dependenciesInfo). Вариант GitHub остался без изменений.
