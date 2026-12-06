@@ -40,8 +40,16 @@ These are documented as known limitations rather than promises.
 
 ## Ideas
 
-- Per-app usage attribution. It would require reading the foreground app continuously, so
-  it stays out until the foreground lookup is cheaper.
+- Thermal activation rule (`PowerManager.OnThermalStatusChangedListener`, event-driven, no
+  polling) to switch to a cooler/economy profile when the device heats up.
+- Automation Intent helper in Settings → Automation to copy ready-to-use broadcast actions and
+  extras (including custom `profileId` values) for Tasker/MacroDroid.
+- Optional low-brightness activation rule (secondary, off by default, with hysteresis) to
+  mitigate OLED flicker or low-Hz panel dimming at night.
+- Optional Quick Settings tile (`TileService` with a native `showDialog` picker) to switch the
+  active profile without opening the app.
+- Global game rule (`ApplicationInfo.category == CATEGORY_GAME`) to apply a chosen profile or
+  yield control to the system across all games without adding them one by one.
 - Side-by-side profile comparison.
 - Sleep: compare percent-per-hour in Doze with screen-off time without Doze.
 - More granular per-app rules (for example per-orientation).
