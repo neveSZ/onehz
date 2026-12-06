@@ -32,7 +32,8 @@ Unit tests cover the pure logic:
   (including a missing Sleep block);
 - `VideoSignals` parsers and rule decisions (captured real-device fixtures);
 - `VideoConfig` encoding, validation, and defaults;
-- `MtTouchParser` MT-B edges;
+- `MtTouchParser` and `BinaryEvdevParser` (64-bit/32-bit raw `evdev`) MT-B edges;
+- `TaskManagerForegroundResolver` foreground + PiP task snapshot selection;
 - `TouchDeviceSelector` device filtering;
 - `AodBrightnessMath`;
 - `PolicyResolver` precedence, automatic Economy and profile video;
@@ -98,9 +99,9 @@ five runs.
 Test on the target device with a clean install of the signed release APK.
 
 > `adb shell input tap` injects events at the InputManager level, not at the kernel
-> `evdev` level. OneHZ reads raw events with `getevent`, so injected taps do **not**
-> exercise the touch monitor. Use a physical touch (or `sendevent` with the correct input
-> device) for touch tests.
+> `evdev` level. OneHZ reads raw events directly from `/dev/input/eventX` (or `getevent`
+> fallback), so injected taps do **not** exercise the touch monitor. Use a physical touch (or
+> `sendevent` with the correct input device) for touch tests.
 
 ### Install and setup
 
@@ -482,4 +483,21 @@ passed:
   devices after the checks.
 
 The AOSP/LineageOS route remains untested on physical hardware and must stay marked as such in
-beta notes.
+release notes.
+
+## 1.3.2 validation
+
+Validated with the signed release build (R8 minified, installed over existing data) on both the
+POCO X7 Pro (Android 16 / HyperOS 3.0) and Samsung Galaxy S25+ (Android 17 / One UI 9.0):
+
+- Automated gates: `scripts/validate-version.py`, `scripts/validate-fastlane.py`,
+  `testDebugUnitTest`, `lintDebug`, `assembleDebug` and `assembleRelease` (`lintVitalRelease`).
+- Touch pipeline: direct `/dev/input/eventX` reading active via `Os.poll` + wakeup pipe on both
+  devices (`event3` on POCO, `event7` on S25+), 0 `getevent` child processes, and immediate
+  descriptor closure on screen-off (`INPUT_CLOSED_ON_SLEEP`).
+- Privileged Binder paths: `DirectSettingsClient` wrote refresh-rate changes (`120 → 60 → 30 Hz`
+  on HyperOS, `60.0 → 10.0 Hz` on One UI) and `TaskManagerForegroundResolver` resolved app
+  transitions with zero fallback warnings.
+- Threads & memory: `OneHzAodBrightness` thread is not created on Xiaomi; `onehz:onehz_core`
+  PSS dropped from ~95.5 MB to ~53.2 MB on POCO X7 Pro (`io.github.nevesz.onehz` PSS ~48.3 MB
+  on POCO, ~35.9 MB on S25+).

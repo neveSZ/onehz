@@ -15,7 +15,7 @@
 | Taxas do painel | 120, 80, 60, 48, 40, 30, 26,67, 24, 20, 10 Hz | 120, 90, 60, 30 Hz |
 | Rota de controle | `refresh_rate_mode` + `peak/min` | `secure/miui_refresh_rate` |
 | Shizuku | fork thedjchi `v13.7.0-thedjchi` | fork thedjchi `v13.7.0-thedjchi` |
-| OneHZ | 1.3.0 | 1.3.0 |
+| OneHZ | 1.3.2 | 1.3.2 |
 
 Todo o resto é **não testado**.
 
@@ -27,7 +27,7 @@ Todo o resto é **não testado**.
    - Samsung: `Settings.Secure.refresh_rate_mode`;
    - Xiaomi/Redmi/POCO: `Settings.Secure.miui_refresh_rate` ou `user_refresh_rate`;
    - AOSP/LineageOS: rota `DisplayModeDirector` confirmada por capacidade via Shizuku (não
-     testada em aparelho físico nesta beta);
+     testada em aparelho físico);
 2. a tela expõe **pelo menos duas taxas de atualização distintas**.
 
 **LTPO não é obrigatório.** Uma tela 120/90/60/30 é aceita. Se qualquer verificação
@@ -54,7 +54,7 @@ adb shell settings get secure user_refresh_rate
 - Xiaomi/Redmi/POCO com HyperOS/MIUI e pelo menos duas taxas de atualização.
 - ROMs AOSP/LineageOS Android 12+ com `DisplayModeDirector`, desde que o Shizuku confirme a rota e a tela exponha pelo menos duas taxas.
 - Testado somente no S25+ e no POCO X7 Pro acima.
-- **A rota AOSP/LineageOS não foi validada em aparelho nesta beta**; use-a por sua conta e risco e envie relatórios de compatibilidade.
+- **A rota AOSP/LineageOS ainda não foi validada em aparelho físico**; use-a por sua conta e risco e envie relatórios de compatibilidade.
 
 ### Rota AOSP/LineageOS
 

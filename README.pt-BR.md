@@ -48,22 +48,21 @@ direto pelo app, sem `WRITE_SECURE_SETTINGS` e **sem AccessibilityService**.
 
 | | |
 |---|---|
-| Versão estável | **1.3.1** |
-| Beta em preparação | **1.3.2-beta.1** (não publicada) |
-| Estável anterior | **1.3.0** |
+| Versão estável | **1.3.2** |
+| Estável anterior | **1.3.1** |
 | Aparelhos testados | Samsung Galaxy S25+ (`SM-S936B`), POCO X7 Pro (`2412DPC0AG`) |
 | Fabricantes | Samsung, Xiaomi/Redmi/POCO e AOSP/LineageOS com capacidade confirmada |
 | Veredito | Tela multi-taxa obrigatória; LTPO **não** é obrigatório |
 
 Builds beta são publicadas como pré-releases e são opcionais; quem está no canal estável
-continua no estável. A rota AOSP/LineageOS incluída nesta beta ainda não foi validada em
-aparelho com essa ROM.
+continua no estável. A rota AOSP/LineageOS por capacidade ainda não foi validada em aparelho
+físico com essa ROM.
 
 ## Requisitos
 
 | Requisito | Detalhe |
 |---|---|
-| Aparelho | Celular Samsung, Xiaomi/Redmi/POCO (HyperOS/MIUI) ou ROM AOSP/LineageOS com capacidade confirmada (beta, não testada) |
+| Aparelho | Celular Samsung, Xiaomi/Redmi/POCO (HyperOS/MIUI) ou ROM AOSP/LineageOS com capacidade confirmada (experimental, não testada) |
 | Tela | Pelo menos **duas taxas de atualização** (por exemplo 120/90/60/30) |
 | Android | **12 (API 31) ou superior** (`minSdk 31`; Android 16 e 17 testados) |
 | Shizuku | Instalado e em execução |
@@ -154,7 +153,7 @@ Cada release inclui um arquivo `.sha256`. O SHA-256 do certificado de assinatura
 `D8:E8:24:B2:5F:6B:1D:29:75:BD:72:D6:89:5F:C4:7F:7B:EB:C2:05:78:41:F7:83:3C:25:67:0A:C2:04:F8:0A`
 
 ```powershell
-apksigner verify --print-certs OneHZ-1.3.1.apk
+apksigner verify --print-certs OneHZ-1.3.2.apk
 ```
 
 Veja [docs/INSTALL.pt-BR.md#verificar-o-apk](docs/INSTALL.pt-BR.md#verificar-o-apk).

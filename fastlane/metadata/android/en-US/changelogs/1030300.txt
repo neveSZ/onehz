@@ -1,0 +1,1 @@
+Event-driven performance overhaul: direct Binder settings writes and binary evdev touch reading (no getevent/settings forks), fixed Binder foreground/PiP detection, zero periodic video polling, plus video rate matching, per-app Usage, reliability fixes, and German, Russian and Simplified Chinese UI. The AOSP/LineageOS route remains untested on physical hardware.

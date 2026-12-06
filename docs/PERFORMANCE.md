@@ -6,30 +6,63 @@ measure them.
 
 ## Hot paths
 
-1. **Touch → policy → settings write.** A touch edge posts to the `OneHzEngine` thread, which
-   resolves the policy and asks `SessionArbiter` to write the rate. The profile state and the
-   panel capabilities are cached (see below), so this path no longer decodes JSON or queries
-   the vendor on every touch.
+1. **Touch → policy → settings write.**
+   - Inside the privileged Shizuku UserService, touch edges are read directly from
+     `/dev/input/eventX` using `Os.poll` + `Os.read` into a reused fixed buffer
+     (`BinaryEvdevParser`), with zero child `getevent` processes and zero per-event String or
+     Regex allocations during scrolling. Direct `getevent -lt` remains an automatic fallback if
+     direct device open is denied.
+   - A touch edge posts to the `OneHzEngine` thread, which resolves the policy using cached
+     `ProfileStore`, `ActivationRulesStore`, `DisplayRates`, `ecoActive` and battery state (no
+     per-touch `PowerManager`, `BatteryManager`, `DisplayManager` or `Calendar` work on the hot
+     path).
+   - `SessionArbiter` writes refresh-rate settings through `DirectSettingsClient`, which invokes
+     Android's `SettingsProvider` (`IContentProvider.call`) directly over Binder inside the
+     privileged process — zero subprocess forks per touch (with `/system/bin/cmd settings` as
+     automatic fallback). On HyperOS, hot-path writes trust the Binder/exit result instead of
+     performing a synchronous read-back on every touch; on-demand verification stays in
+     `verifySettings()` / `audit()`.
 2. **OneHZ app resume.** Reopening the app reconciles the system state and refreshes the
    foreground/video at most once every five seconds. Screen-on keeps the immediate path.
-3. **Foreground changes.** The task-stack listener triggers a structured read through the
-   privileged ActivityTaskManager binder. No shell dump is spawned while that route works;
-   `dumpsys activity activities` remains the fallback for builds where the hidden API fails.
-4. **Video detection.** A privileged probe runs on touch-up (1.8 s later), when the staircase
-   reaches its resting step, on playback-audio transitions and on a bounded retry while audio
-   is active. `media_session`, `ps`, the codec list and audio are read directly and parsed
-   in-process. Failed dumps return `UNKNOWN` instead of a false negative. The privileged
-   service caches a positive verdict for 10 s and a negative one for 800 ms.
-   **Try to match the video** keeps the configured minimum as fallback and lets Android choose
-   a compatible rate from the reported video rate; it does not add polling or MediaCodec probes.
-5. **Notification.** The service coalesces rate changes to one post per second, skips
-   identical content and bypasses the window for state changes (pause, idle, AOD, profile).
-   The pin/active check ignores posts from the last three seconds so our own update is never
-   mistaken for a dismissal.
-6. **UI lists.** App icons live in a 96-entry LRU; the diagnostics log reuses one formatter
-   per thread, copies the list once and remembers the filtered result. Privileged reads for
-   the System changes screen and the diagnostics actions run on `Dispatchers.IO`, with a
-   loading state instead of a frozen frame.
+3. **Foreground and PiP changes.** The `ITaskStackListener` callback triggers a structured read
+   through `TaskManagerForegroundResolver` (`ActivityTaskManager` Binder, debounced at 80 ms),
+   returning both the focused package and any pinned (PiP) task in a single Binder call without
+   spawning `dumpsys activity activities`. `dumpsys activity activities` (with its 1 MB cap for
+   large One UI dumps) remains the automatic fallback if the Binder route fails.
+4. **Video detection (zero periodic timer).** A privileged probe runs only on discrete events:
+   touch-up (1.8 s later), entering the resting step, `AudioPlaybackCallback` start and stop
+   transitions (`audio-start` / `audio-stop`), foreground changes and a bounded retry while
+   media audio is active. There is no periodic video recheck timer while playing.
+   - The privileged service checks its short TTL cache (800 ms) using the Binder task snapshot
+     before running any dump.
+   - Process PIDs for active video codecs or media players are resolved by reading
+     `/proc/<pid>/cmdline` in-process for only the candidate PIDs instead of spawning `ps -A`
+     (kept only as a fallback if procfs is unreadable).
+   - Failed dumps return `UNKNOWN` instead of a false negative.
+   - **Try to match the video** keeps the configured minimum as fallback and lets Android choose
+     a compatible rate from the reported video rate; it does not add polling or MediaCodec probes.
+5. **Battery and idle controllers.**
+   - `ACTION_BATTERY_CHANGED` is registered only when the low-battery guard is enabled, and
+     temperature/voltage/current ticks that do not change percentage or charging state are
+     dropped before posting to the engine thread. Charging-only rules rely on
+     `ACTION_POWER_CONNECTED` / `ACTION_POWER_DISCONNECTED`.
+   - `AodBrightnessController` and `DozeController` start their `HandlerThread` lazily and only
+     register their `ContentObserver` / `AudioPlaybackCallback` when the feature is supported
+     and enabled, so non-Samsung devices never spawn `OneHzAodBrightness` and disabled Sleep
+     never wakes on audio events.
+6. **Notification and diagnostics.**
+   - The keep-alive service coalesces rate changes to one notification post per second, skips
+     identical content and bypasses the window for state changes (pause, idle, AOD, profile).
+     The pin/active check ignores posts from the last three seconds so our own update is never
+     mistaken for a dismissal.
+   - `Diagnostics.log` appends to an O(1) bounded `ArrayDeque` ring buffer and only allocates a
+     snapshot list for `Diagnostics.entries` when an observer is actively collecting the flow
+     (or when `syncEntries()` / `report()` is called).
+   - `RateStats` and `AppUsage` use thread-safe `java.time` day-boundary caching and skip
+     redundant span accounting when the active `(mode, hz, profileId)` or foreground package is
+     unchanged.
+   - App icons live in a 96-entry LRU; privileged reads for the System changes screen and the
+     diagnostics actions run on `Dispatchers.IO`.
 
 ## Caches and invalidation
 
@@ -39,45 +72,33 @@ measure them.
 | `ActivationRulesStore` | stored JSON | `set`, blob change |
 | `DisplayProfileResolver` | process | configuration change, unsupported results are not cached |
 | `DisplayRates` | profile | configuration change |
-| video verdict | package + config | 10 s positive / 800 ms negative |
-| foreground package | time | 250 ms in the privileged service |
+| `DirectSettingsClient` | `IContentProvider` handle | `DeadObjectException` / `destroy()` |
+| video verdict | package + PiP + config | 800 ms |
+| foreground package | time | 250 ms in the privileged service (fallback path) |
 | icon bitmaps | package | LRU eviction (96 entries) |
 
 The display caches are cleared from `OneHzApp.onConfigurationChanged`, which covers folding
 and unfolding as well as a panel mode change. The profile cache is refreshed by `save`, so
 editing a profile, importing a backup or restoring defaults is visible immediately.
 
-## Remaining work (tracked in the 1.3.1 plan)
+## Lifecycle and safety
 
-- **P-09**: the Samsung peak/min pair is written with two `settings` processes; wrapping both
-  in a shell would add a third process, so the pair is left as is. The arbiter lock is kept
-  because `release`/`restorePending` can run from another thread while an apply is in flight.
-
-Reviewed and intentionally left as is:
-
-- **P-12/P-29**: Usage and Home summaries operate on at most 20 sleep records and a few rate
-  buckets; the 30 s refresh is a UX requirement. The per-row profile lookup is O(1) since
-  the profile cache.
-- **P-14**: the one-time DataStore read is part of the 216 ms cold start; moving it would add
-  a loading gate to every synchronous preference read.
-- **P-15**: the profile and display caches make the first decode on a screen the only one.
-- **P-17/P-21/P-27/P-30**: binder reads at screen transitions, the touch parser (already
-  edge-only), DataStore writes at human rates and the remaining correctness nits have no
-  measurable impact this release.
-- **P-23**: grouping the engine flows is a UI refactor with no measurable cost in the current
-  screens.
-- **P-26**: no native or Java leak was found; the two-process footprint is the Shizuku
-  design plus Compose.
+- `OneHzUserService` wraps `clientDeath` and `destroy()` cleanup in `try`/`finally` before
+  `exitProcess(0)` and runs a one-shot 30 s startup watchdog so an instance that never receives
+  `registerClient()` cannot remain alive as an orphaned background process.
+- On screen-off or stop, each `evdev` monitor is woken immediately via an internal `Os.pipe()`
+  descriptor in `Os.poll()` so `/dev/input/eventX` is closed without blocking.
 
 ## Measuring
 
-Use the protocol in the 1.3.1 plan (`onehz-1.3.1-performance-plan.md`): five runs per
-scenario, median, both test devices. Useful commands:
+Useful commands for live inspection and verification on Android 12+ devices:
 
 ```powershell
 adb shell dumpsys meminfo io.github.nevesz.onehz
-adb shell dumpsys notification --noredact | grep -m1 'android.text=String'
-adb shell "settings get system peak_refresh_rate; settings get secure miui_refresh_rate"
+adb shell dumpsys meminfo io.github.nevesz.onehz:onehz_core
+adb shell ps -A -o PID,UID,RSS,NAME | Select-String "onehz|getevent"
+adb shell dumpsys notification --noredact | Select-String -Pattern "android\.text=String" | Select-Object -First 1
+adb shell "content call --uri content://settings/system --method GET_system --arg peak_refresh_rate; content call --uri content://settings/secure --method GET_secure --arg miui_refresh_rate"
 adb shell dumpsys batterystats --charged > bstats.txt
 Select-String bstats.txt 'NotificationManagerService:post:io.github.nevesz'
 ```

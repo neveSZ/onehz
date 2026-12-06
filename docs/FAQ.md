@@ -22,7 +22,7 @@ OneHZ deliberately avoids it. Shizuku provides a narrower, explicit privileged c
 
 The validated display control uses vendor-specific settings: Samsung's `refresh_rate_mode`
 plus `peak/min`, and HyperOS's `miui_refresh_rate` (or `user_refresh_rate`). Starting in
-`1.3.2-beta.1`, OneHZ also includes a capability-based AOSP/LineageOS route confirmed
+`1.3.2`, OneHZ also includes a capability-based AOSP/LineageOS route confirmed
 through Shizuku, though it has not yet been validated on a physical device. Devices without
 a confirmed route remain blocked instead of pretending to work.
 
@@ -372,7 +372,7 @@ personal data.
 
 ### Does Usage collect per-app data?
 
-Starting in `1.3.2-beta.1`, Usage records local per-app time from the foreground
+Starting in `1.3.2`, Usage records local per-app time from the foreground
 transitions the engine already receives — without polling and without `Usage Access`
 (`PACKAGE_USAGE_STATS`). Everything stays on the device and is pruned after 30 days. When
 continuous foreground tracking is inactive, the card marks per-app data as partial.

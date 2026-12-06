@@ -4,6 +4,63 @@ All notable changes to OneHZ are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project adheres to
 [Semantic Versioning](https://semver.org/).
 
+## [1.3.2] - 2026-12-05
+
+Stable release combining all features and fixes prepared in `1.3.2-beta.1` with a major
+event-driven performance and latency overhaul across the privileged Shizuku service and the
+engine.
+
+### Performance
+
+- **Direct Binder settings (`DirectSettingsClient`):** the privileged Shizuku service now reads,
+  writes and deletes refresh-rate settings directly through Android's `SettingsProvider`
+  (`IContentProvider.call`) over Binder instead of forking `/system/bin/settings` (`sh` + `cmd`)
+  on every touch, keeping `/system/bin/cmd settings` as an automatic fallback. Hot-path HyperOS
+  writes (`writeSecureSetting`) no longer perform a synchronous read-back on every touch.
+- **Direct binary `evdev` touch reader (`BinaryEvdevParser`):** touchscreen events are read
+  directly from `/dev/input/eventX` via `Os.poll` + `Os.read` into a reused fixed buffer with an
+  `Os.pipe()` wake-up descriptor for instant shutdown on screen-off, eliminating the child
+  `getevent` process and per-line String/Regex allocations during scrolling. Direct
+  `getevent -lt` (without `sh -c`) remains an automatic fallback.
+- **Structured Binder foreground and PiP snapshot:** fixed `TaskManagerForegroundResolver`
+  calling `ActivityTaskManager.getService() as? IBinder` (which previously always failed and
+  fell back to `dumpsys activity activities`), and extended it to resolve both the focused app
+  and any pinned (PiP) task in a single Binder call. Foreground debounce lowered from 250 ms to
+  80 ms; the 1 MB `activityDump` cap is preserved on the fallback path.
+- **Zero-timer event-driven video detection:** removed the periodic 12 s `videoRecheck` loop.
+  `AudioPlaybackCallback` now reacts to `audio-stop` (350 ms debounce) in addition to
+  `audio-start`, touch-up and foreground transitions. The privileged video probe checks its
+  short TTL cache (800 ms) before running any dump and resolves candidate codec/audio PIDs via
+  `/proc/<pid>/cmdline` instead of spawning `ps -A` (kept as fallback).
+- **Filtered battery observer & lean hot path:** `ACTION_BATTERY_CHANGED` is registered only
+  when the low-battery guard is enabled and drops temperature/voltage/current ticks that do not
+  change percentage or charging state; charging-only rules use `ACTION_POWER_CONNECTED` /
+  `ACTION_POWER_DISCONNECTED`. Hot-path `applyCurrent()` reuses cached power-save, battery,
+  time-window and observed-rate state instead of running per-touch Binder IPCs or `Calendar`
+  allocations.
+- **Lazy threads, ring-buffer diagnostics and thread-safe stats:** `AodBrightnessController`
+  and `DozeController` start their `HandlerThread` lazily and only register their
+  `ContentObserver` / `AudioPlaybackCallback` when supported and enabled. `Diagnostics.log` uses
+  an O(1) `ArrayDeque` ring buffer and emits list snapshots only when observed. `RateStats` and
+  `AppUsage` use thread-safe `java.time` day caching and skip redundant accounting when the
+  current sample or foreground app has not changed.
+
+### Fixed
+
+- Guarded `OneHzUserService` `clientDeath` and `destroy()` cleanup in `try`/`finally` before
+  `exitProcess(0)` and added a 30 s startup registration watchdog so stale `onehz_core`
+  instances cannot remain orphaned in the background.
+- Prevented battery ticks or video verdicts from re-triggering rest-step video checks when
+  already idle.
+
+### Included from `1.3.2-beta.1`
+
+- **Try to match video rate** per profile, per-app Usage attribution without Usage Access,
+  separate requested/applied/observed rates via `DisplayManager.DisplayListener`, durable
+  restore read-back, complete backup including Samsung AOD night schedule, capability-gated
+  AOSP/LineageOS route (untested on physical hardware), and German (`de`), Russian (`ru`) and
+  Simplified Chinese (`zh-CN`) UI translations alongside copy refinements across all locales.
+
 ## [1.3.2-beta.1] - 2026-12-05
 
 ### Added
@@ -474,6 +531,7 @@ First public stable release.
 - PiP video is not detected yet.
 - Other devices, brands, and WQHD+ are untested.
 
+[1.3.2]: https://github.com/neveSZ/onehz/releases/tag/v1.3.2
 [1.3.2-beta.1]: https://github.com/neveSZ/onehz/releases/tag/v1.3.2-beta.1
 [1.3.1]: https://github.com/neveSZ/onehz/releases/tag/v1.3.1
 [1.3.0]: https://github.com/neveSZ/onehz/releases/tag/v1.3.0

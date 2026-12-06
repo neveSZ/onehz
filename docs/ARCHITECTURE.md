@@ -26,11 +26,11 @@ want to understand, audit, or modify the app.
 │             Shizuku UserService process "onehz_core"                         │
 │             (shell UID, or root if Shizuku runs as root)                     │
 │                 │                                                            │
-│                 ├── settings get/put/delete                                  │
-│                 ├── getevent -lt (one process per touchscreen)               │
-│                 ├── task manager / dumpsys fallback / media / audio          │
-│                 ├── dumpsys media.resource_manager                           │
-│                 └── dumpsys deviceidle (whitelist, force-idle, unforce)      │
+│                 ├── DirectSettingsClient (SettingsProvider Binder / cmd fb)  │
+│                 ├── /dev/input/eventX via Os.poll (getevent -lt fallback)    │
+│                 ├── ActivityTaskManager Binder (foreground + PiP / dumpsys)  │
+│                 ├── dumpsys media_session / media.resource_manager / /proc   │
+│                 └── cmd/dumpsys deviceidle (whitelist, force-idle, unforce)  │
 └──────────────────────────────────────────────────────────────────────────────┘
 ```
 
@@ -42,19 +42,24 @@ want to understand, audit, or modify the app.
   Releases API, respects the stored interval, caches the newest release in preferences,
   and exposes a `StateFlow` to Settings and Home.
 - **`onehz_core` process:** Shizuku UserService. It exits when the app process dies
-  through a binder death recipient, so updates/restarts do not leave orphans.
+  through a binder death recipient (`try`/`finally` before `exitProcess(0)`), and runs a
+  one-shot 30 s startup watchdog so an unregistered instance cannot remain orphaned.
 - **`OneHzEngine` thread:** all engine state, timers, policy evaluation, and video
   probes. Touch callbacks are posted to this thread.
-- **`OneHzAodBrightness` thread:** content observer, debounce, AOD brightness writes.
-- **`OneHzDoze` thread:** sleep decisions, forced-idle commands, verification, ledger.
+- **`OneHzAodBrightness` thread:** created lazily on Samsung devices only; content observer
+  is registered only while AOD brightness is enabled.
+- **`OneHzDoze` thread:** created lazily when Sleep is enabled (or has persisted state to
+  clean up); audio callback is registered only while Sleep is active.
 - **Shizuku executor:** a single-thread executor in `ShizukuGateway` serializes binder
   setup, discovery, and monitor start/stop.
-- **OneHz watchdog:** one daemon scheduler in the privileged service owns command deadlines
-  and input-monitor restart delays, instead of one transient thread per command.
-- **Per-device `getevent` threads:** one monitor per accepted touchscreen, owned by the
-  UserService.
+- **OneHz watchdog:** one daemon scheduler in the privileged service owns command deadlines,
+  startup orphan guard and input-monitor restart delays, instead of one transient thread per
+  command.
+- **Per-device `evdev` threads:** one monitor thread per accepted touchscreen inside the
+  UserService, blocking in kernel `Os.poll()` on `/dev/input/eventX` plus a wakeup `Os.pipe()`
+  (falling back to direct `getevent -lt` only if direct open is denied).
 - **`OneHzForeground` thread:** task-stack foreground queries in the UserService, debounced
-  so an app transition produces one `dumpsys` instead of one per touch.
+  at 80 ms and served through `TaskManagerForegroundResolver` (Binder).
 
 ## UI state and preferences
 - **Preferences:** `OneHzPreferences` and `SleepPreferences` keep their synchronous
@@ -83,10 +88,10 @@ inputs are cached:
 - `SessionArbiter.audit` runs at most once every 15 seconds; the engine reconciles the
   activity resume (state + foreground/video) at most once every 5 seconds. Screen-on keeps
   the immediate path.
-- Video verdicts are cached in the privileged service: 10 seconds for a positive result,
-  800 ms for a negative one, so repeated checks reuse a confirmed playback without hiding a
-  video that just started. The touch-down probe was removed; the touch-up probe covers the
-  app change.
+- Video verdicts are cached in the privileged service for 800 ms keyed by foreground package,
+  PiP package and config, checked before any dump runs. There is no periodic video recheck
+  timer; the engine reacts to touch-up, entering the resting step, foreground changes and both
+  `audio-start` and `audio-stop` events from `AudioPlaybackCallback`.
 
 See `docs/PERFORMANCE.md` for the baseline, the remaining work and the measurement protocol.
 
@@ -205,8 +210,11 @@ is kept for the next connection.
 - `TouchDeviceSelector` accepts only devices with `BTN_TOUCH`,
   `ABS_MT_POSITION_X/Y`, and `INPUT_PROP_DIRECT`, rejecting pointers, touchpads,
   proximity nodes, and known non-touch names.
-- `getevent -lt <path>` is started per accepted device with one thread.
-- `MtTouchParser` tracks MT-B slots and `ABS_MT_TRACKING_ID`; `BTN_TOUCH` is a fallback
+- `/dev/input/eventX` is opened directly per accepted touchscreen with `Os.poll()` + `Os.read()`
+  into a fixed reusable buffer (`BinaryEvdevParser`) and a wakeup pipe (`Os.pipe()`) for
+  instant teardown on screen-off. Direct `getevent -lt <path>` + `MtTouchParser` remains an
+  automatic fallback if direct open is denied.
+- Both parsers track MT-B slots and `ABS_MT_TRACKING_ID`; `BTN_TOUCH` is a fallback
   for drivers without tracking ids.
 - The UserService emits only DOWN/UP edges; MOVE events are not forwarded.
 - `ShizukuGateway` aggregates all devices and calls the engine only when the whole set
@@ -225,11 +233,12 @@ after touch-up. There is no periodic foreground polling.
 
 ## Video detection
 
-The UserService resolves the foreground package through the task manager and gathers the
-signals selected by `VideoConfig` from `dumpsys media_session`, `ps` and the codec list, parsed
-in-process. The activity dump remains the source for the pinned/PiP task and the foreground
-fallback. Failed dumps return `UNKNOWN` instead of a false negative, and the engine retries a
-bounded number of times while playback audio is active.
+The UserService resolves both the foreground package and any pinned/PiP task in a single
+`ActivityTaskManager` Binder call (`TaskManagerForegroundResolver.snapshot()`), keeping
+`dumpsys activity activities` (capped at 1 MB for large One UI dumps) as fallback. Candidate
+codec or audio PIDs are matched by reading `/proc/<pid>/cmdline` in-process instead of spawning
+`ps -A` (kept as fallback). Failed dumps return `UNKNOWN` instead of a false negative, and the
+engine retries a bounded number of times while playback audio is active.
 
 1. `dumpsys media_session` — the app's session state (when MediaSession is enabled);
 2. `dumpsys media.resource_manager` — processes holding a video codec (when the codec
@@ -262,12 +271,12 @@ excluded, along with internal system-restore snapshots, update caches, logs and
 diagnostics. On import, unsupported rates are adapted to the current panel and missing
 profile references fall back to Balanced.
 
-The result is cached for a short time in the UserService, keyed by package and config.
+The result is cached for 800 ms in the UserService, keyed by package, PiP package and config.
 When the configuration changes the engine re-probes immediately instead of waiting for
-a touch; otherwise it probes after a touch, on playback-audio transitions and on bounded
-retries. It rechecks while a video is active and reasserts the floor when a positive verdict
-stays unchanged. With **Try to match the video**, the configured minimum becomes the fallback
-and Android may select a compatible rate reported by the app; the engine does not read
+a touch; otherwise it probes on touch-up, entering the resting step, foreground changes,
+`audio-start` / `audio-stop` transitions and bounded retries while media audio is active, with
+no periodic polling timer. With **Try to match the video**, the configured minimum becomes the
+fallback and Android may select a compatible rate reported by the app; the engine does not read
 `MediaCodec` or poll SurfaceFlinger.
 
 ## AOD rate

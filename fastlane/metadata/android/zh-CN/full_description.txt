@@ -18,7 +18,7 @@ OneHZ 让 Samsung 与 Xiaomi/Redmi/POCO 设备的屏幕刷新率尽在掌控：�
 * 内置诊断工具，提供浅色/深色/AMOLED 主题，以及英语、葡萄牙语（巴西）、西班牙语、德语、俄语和简体中文界面。
 
 系统要求
-* 屏幕提供至少两档刷新率的 Samsung 或 Xiaomi/Redmi/POCO（HyperOS/MIUI）手机，或经能力确认的 AOSP/LineageOS 系统（Beta，未在真机测试）。（不要求 LTPO）
+* 屏幕提供至少两档刷新率的 Samsung 或 Xiaomi/Redmi/POCO（HyperOS/MIUI）手机，或经能力确认的 AOSP/LineageOS 系统（实验性，未在真机测试）。（不要求 LTPO）
 * Android 12 (API 31) 及以上版本。
 * 已安装并正在运行 Shizuku。
 

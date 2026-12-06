@@ -15,7 +15,7 @@
 | Panel rates | 120, 80, 60, 48, 40, 30, 26.67, 24, 20, 10 Hz | 120, 90, 60, 30 Hz |
 | Control route | `refresh_rate_mode` + `peak/min` | `secure/miui_refresh_rate` |
 | Shizuku | thedjchi fork `v13.7.0-thedjchi` | thedjchi fork `v13.7.0-thedjchi` |
-| OneHZ | 1.3.0 | 1.3.0 |
+| OneHZ | 1.3.2 | 1.3.2 |
 
 Everything else is **untested**.
 
@@ -27,7 +27,7 @@ Everything else is **untested**.
    - Samsung: `Settings.Secure.refresh_rate_mode`;
    - Xiaomi/Redmi/POCO: `Settings.Secure.miui_refresh_rate` or `user_refresh_rate`;
    - AOSP/LineageOS: capability-confirmed `DisplayModeDirector` route via Shizuku (untested
-     on physical hardware in this beta);
+     on physical hardware);
 2. the display exposes **at least two distinct refresh rates**.
 
 **LTPO is not required.** A 120/90/60/30 panel is accepted. If any check fails,
@@ -71,7 +71,7 @@ The AOSP route defines a policy range, not an absolute physical lock. Apps, powe
 thermal state, AOD and the HAL can limit the observed rate. Diagnostics reports requested and
 observed rates separately; a mismatch does not trigger a write loop.
 
-**This route was not validated on a physical AOSP/LineageOS device before this beta.** Use it at
+**This route has not been validated on a physical AOSP/LineageOS device yet.** Use it at
 your own risk and send compatibility reports.
 
 ## Panel limitations

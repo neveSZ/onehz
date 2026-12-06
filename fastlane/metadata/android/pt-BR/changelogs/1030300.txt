@@ -1,0 +1,1 @@
+Grande melhoria de desempenho orientada a eventos: escrita via Binder direto e leitura evdev sem subprocessos, detecção de app/PiP via Binder, modo vídeo sem polling periódico, ajuste à taxa do vídeo, tempo por app no Uso, correções de confiabilidade e idiomas alemão, russo e chinês simplificado. A rota AOSP/LineageOS segue não testada em hardware físico.

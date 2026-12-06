@@ -18,7 +18,7 @@ Features
 * Diagnostics, light/dark/AMOLED themes, and English, Portuguese (Brazil), Spanish, German, Russian, and Simplified Chinese UI.
 
 Requirements
-* A Samsung phone, a Xiaomi/Redmi/POCO phone (HyperOS/MIUI), or a capability-confirmed AOSP/LineageOS ROM (beta, untested) whose display exposes at least two refresh rates. LTPO is not required.
+* A Samsung phone, a Xiaomi/Redmi/POCO phone (HyperOS/MIUI), or a capability-confirmed AOSP/LineageOS ROM (experimental, untested) whose display exposes at least two refresh rates. LTPO is not required.
 * Android 12 (API 31) or newer.
 * Shizuku installed and running.
 

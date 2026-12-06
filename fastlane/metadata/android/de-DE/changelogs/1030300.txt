@@ -1,0 +1,1 @@
+Ereignisgesteuertes Leistungsupdate: direkte Binder-Einstellungen und binäres evdev-Touch-Auslesen ohne Subprozesse, Binder-Vordergrund-/PiP-Erkennung, Videomodus ohne periodisches Polling sowie Videoraten-Anpassung, App-Nutzungszeit, Zuverlässigkeitsfixes und Deutsch, Russisch und vereinfachtes Chinesisch. AOSP/LineageOS bleibt auf echter Hardware ungetestet.

@@ -23,7 +23,7 @@ explícito.
 
 O controle de tela validado usa ajustes específicos de cada fabricante: `refresh_rate_mode`
 e `peak/min` na Samsung, e `miui_refresh_rate` (ou `user_refresh_rate`) no HyperOS. A
-partir da `1.3.2-beta.1`, o OneHZ inclui também uma rota AOSP/LineageOS por capacidade
+partir da `1.3.2`, o OneHZ inclui também uma rota AOSP/LineageOS por capacidade
 confirmada pelo Shizuku, ainda não validada em aparelho físico. Aparelhos sem rota
 confirmada continuam bloqueados em vez de fingir que funcionam.
 
@@ -379,7 +379,7 @@ bateria e brilho do AOD. O relatório do painel não inclui lista de apps nem da
 
 ### O Uso coleta dados por app?
 
-A partir da `1.3.2-beta.1`, o Uso registra localmente o tempo por app a partir das
+A partir da `1.3.2`, o Uso registra localmente o tempo por app a partir das
 transições de primeiro plano que o motor já recebe — sem polling e sem acesso de uso
 (`PACKAGE_USAGE_STATS`). Tudo fica no aparelho e é apagado após 30 dias. Quando o
 acompanhamento contínuo não está ativo, o card marca os dados por app como parciais.
