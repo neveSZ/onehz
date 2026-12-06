@@ -1,0 +1,12 @@
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Public OneHZ release signing certificate SHA-256 fingerprint documented for F-Droid"
+condition = "AND"
+paths = [
+    '''^docs/FDROID\.md$''',
+]
+regexes = [
+    '''^d8e824b25f6b1d2975bd72d6895fc47f7bebc2057841f7833c25670ac204f80a$''',
+]
