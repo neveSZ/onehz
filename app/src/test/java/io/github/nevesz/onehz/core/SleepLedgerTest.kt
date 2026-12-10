@@ -44,6 +44,44 @@ class SleepLedgerTest {
     }
 
     @Test
+    fun roundTripsChargingRecord() {
+        val record = SleepRecord(
+            startAt = base,
+            endAt = base + 8 * h,
+            levelStart = 40,
+            levelEnd = 92,
+            deep = true,
+            idle = emptyList(),
+            maintenance = 0,
+            charging = true,
+        )
+        assertEquals(listOf(record), SleepLedger.decode(SleepLedger.encode(listOf(record))))
+    }
+
+    @Test
+    fun decodeLegacyRecordWithoutChargingField() {
+        val raw = "$base|${base + 8 * h}|100|92|1|1|${base + m}-${base + 4 * h}"
+        val decoded = SleepLedger.decode(raw)
+        assertEquals(1, decoded.size)
+        assertFalse(decoded.single().charging)
+        assertTrue(decoded.single().deep)
+    }
+
+    @Test
+    fun chargingPropagatesToRestSessionsAndMerges() {
+        val records = listOf(
+            SleepRecord(base - 10 * h, base - 6 * h, 40, 70, true, emptyList(), 0, charging = true),
+            SleepRecord(base - 6 * h + m, base - 2 * h, 70, 60, true, emptyList(), 0),
+        )
+
+        val sessions = SleepLedger.restSessions(records, base)
+
+        assertEquals(1, sessions.size)
+        assertTrue(sessions.single().charging)
+        assertNull(sessions.single().perHour)
+    }
+
+    @Test
     fun usageClipsEverySpanToTheWindow() {
         val now = base
         val records = listOf(

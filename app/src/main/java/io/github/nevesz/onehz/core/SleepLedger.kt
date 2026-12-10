@@ -14,7 +14,7 @@ object SleepLedger {
     const val MIN_RATE_MS = 15 * 60 * 1000L
     const val MAX_RECORDS = 20
 
-    fun start(now: Long, level: Int, deep: Boolean): SleepRecord =
+    fun start(now: Long, level: Int, deep: Boolean, charging: Boolean = false): SleepRecord =
         SleepRecord(
             startAt = now,
             endAt = 0L,
@@ -23,6 +23,7 @@ object SleepLedger {
             deep = deep,
             idle = emptyList(),
             maintenance = 0,
+            charging = charging,
         )
 
     fun close(record: SleepRecord?, now: Long, level: Int): SleepRecord? =
@@ -100,6 +101,7 @@ object SleepLedger {
                     idleMs = idleWithin(record, start, end),
                     maintenance = record.maintenance,
                     open = record.open,
+                    charging = record.charging,
                 )
             }
         }
@@ -125,6 +127,7 @@ object SleepLedger {
                 if (record.deep) 1 else 0,
                 record.maintenance,
                 spans,
+                if (record.charging) 1 else 0,
             ).joinToString("|")
         }
 
@@ -157,6 +160,7 @@ object SleepLedger {
             deep = parts[4] == "1",
             idle = spans,
             maintenance = maintenance,
+            charging = parts.getOrNull(7) == "1",
         )
     }
 
@@ -181,6 +185,7 @@ object SleepLedger {
             idleMs = last.idleMs + idleWithin(record, record.startAt, end),
             maintenance = last.maintenance + record.maintenance,
             open = record.open,
+            charging = last.charging || record.charging,
         )
     }
 
@@ -212,6 +217,7 @@ data class SleepRecord(
     val deep: Boolean,
     val idle: List<IdleSpan>,
     val maintenance: Int,
+    val charging: Boolean = false,
 ) {
     val open: Boolean get() = endAt == 0L
 
@@ -235,6 +241,7 @@ data class RestSession(
     val idleMs: Long,
     val maintenance: Int,
     val open: Boolean,
+    val charging: Boolean = false,
 ) {
     val durationMs: Long get() = (endAt - startAt).coerceAtLeast(0L)
 

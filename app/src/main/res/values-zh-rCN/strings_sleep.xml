@@ -62,6 +62,8 @@
     </plurals>
     <string name="sleep_session_light">轻度</string>
     <string name="sleep_session_deep">深度</string>
+    <string name="sleep_session_charging">充电中</string>
+    <string name="sleep_rest_charging">充电会话 — 未测量耗电。</string>
     <string name="sleep_diagnostics_title">Doze 未生效？</string>
     <string name="sleep_diagnostics_desc">打开诊断页面并测试 Doze。</string>
     <string name="sleep_partial_hint">OneHZ 未在整个统计周期内保持活跃。</string>

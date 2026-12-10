@@ -64,6 +64,8 @@
     </plurals>
     <string name="sleep_session_light">leve</string>
     <string name="sleep_session_deep">profundo</string>
+    <string name="sleep_session_charging">carregando</string>
+    <string name="sleep_rest_charging">Sessão carregando — consumo não medido.</string>
     <string name="sleep_diagnostics_title">Problemas com Doze?</string>
     <string name="sleep_diagnostics_desc">Abrir o diagnóstico e testar o Doze.</string>
     <string name="sleep_partial_hint">O OneHZ não ficou ativo o período inteiro.</string>

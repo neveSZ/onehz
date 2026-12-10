@@ -65,6 +65,8 @@
     </plurals>
     <string name="sleep_session_light">лёгкий</string>
     <string name="sleep_session_deep">глубокий</string>
+    <string name="sleep_session_charging">зарядка</string>
+    <string name="sleep_rest_charging">Сессия зарядки — расход не измерен.</string>
     <string name="sleep_diagnostics_title">Doze не работает?</string>
     <string name="sleep_diagnostics_desc">Открыть диагностику и проверить Doze.</string>
     <string name="sleep_partial_hint">OneHZ был активен не весь период.</string>

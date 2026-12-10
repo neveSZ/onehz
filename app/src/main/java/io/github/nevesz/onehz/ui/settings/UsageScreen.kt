@@ -287,6 +287,13 @@ private fun SleepUsageCard(
                 label = stringResource(R.string.sleep_row_duration),
                 value = formatSleepDuration(rest.durationMs)
             )
+            if (rest.charging) {
+                Text(
+                    text = stringResource(R.string.sleep_rest_charging),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+            }
             rest.perHour?.let {
                 MetricRow(
                     label = stringResource(R.string.sleep_row_consumption),

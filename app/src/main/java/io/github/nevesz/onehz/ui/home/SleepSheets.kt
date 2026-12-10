@@ -119,6 +119,9 @@ private fun SleepSessionRow(session: RestSession, now: Long) {
     parts += stringResource(
         if (session.deep) R.string.sleep_session_deep else R.string.sleep_session_light,
     )
+    if (session.charging) {
+        parts += stringResource(R.string.sleep_session_charging)
+    }
     if (session.maintenance > 0) {
         parts += pluralStringResource(
             R.plurals.sleep_maintenance_count,

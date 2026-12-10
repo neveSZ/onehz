@@ -214,10 +214,10 @@ object DozeController {
             verifyGeneration++
             // A missed screen-on must not leave two sessions open.
             if (open != null) closeSession(ctx, now, "stale session")
-            open = SleepLedger.start(now, batteryLevel(ctx), SleepPreferences.deep(ctx))
-            saveOpen(ctx)
             charging = isCharging(ctx)
             musicActive = isMusicActive(ctx)
+            open = SleepLedger.start(now, batteryLevel(ctx), SleepPreferences.deep(ctx), charging)
+            saveOpen(ctx)
 
             when (val decision = decide(ctx)) {
                 is DozeDecision.Skip -> {
@@ -277,6 +277,12 @@ object DozeController {
             val ctx = appContext ?: return@post
             if (!started) return@post
             charging = pluggedIn
+            open?.let { record ->
+                if (record.charging != pluggedIn) {
+                    open = record.copy(charging = pluggedIn)
+                    saveOpen(ctx)
+                }
+            }
             Diagnostics.log(TAG, "power ${if (pluggedIn) "connected" else "disconnected"}")
             onGuardChanged(ctx, "power")
         }

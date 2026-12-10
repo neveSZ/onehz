@@ -63,6 +63,8 @@
     </plurals>
     <string name="sleep_session_light">light</string>
     <string name="sleep_session_deep">deep</string>
+    <string name="sleep_session_charging">charging</string>
+    <string name="sleep_rest_charging">Session was charging — consumption not measured.</string>
     <string name="sleep_diagnostics_title">Doze not working?</string>
     <string name="sleep_diagnostics_desc">Open diagnostics and test Doze.</string>
     <string name="sleep_partial_hint">OneHZ was not active for the whole period.</string>
