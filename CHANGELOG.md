@@ -4,6 +4,30 @@ All notable changes to OneHZ are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project adheres to
 [Semantic Versioning](https://semver.org/).
 
+## [1.3.4] - 2026-12-10
+
+Patch release fixing silent refresh-rate write failures, the permanent Sleep
+"Partial data" badge, and charging-session labeling in Usage.
+
+### Fixed
+
+- **Refresh-rate settings writes no longer fail when a key is absent:** the privileged
+  service crashed with a `NullPointerException` while remembering the original value of a
+  missing setting (`ConcurrentHashMap` rejects null values), so refresh-rate writes — and
+  their restores — failed silently until the keys happened to exist again. Absent settings
+  are now remembered as an empty sentinel and deleted again on restore
+  (`RememberedSetting`, `OneHzUserService`), and privileged write failures are logged by
+  `ShizukuGateway` instead of being swallowed.
+- **Sleep "Partial data" badge now clears after 24h of coverage:** the badge was derived
+  from the oldest *retained* record, but the ledger keeps only the last 20 sessions, so it
+  never cleared for anyone with frequent screen-off events. The ledger now persists its
+  start epoch (`SleepPreferences.recordsEpochAt`) and `SleepLedger.usage` compares the
+  window against it.
+- **Charging sessions are labeled in Usage:** sleep records now store whether the device
+  was charging (`SleepRecord.charging`, backward-compatible encoding). The Usage card and
+  the session details show a charging note instead of silently omitting consumption,
+  which cannot be measured while energy is flowing in.
+
 ## [1.3.3] - 2026-12-06
 
 Patch release preparing OneHZ for official F-Droid distribution with a dedicated offline

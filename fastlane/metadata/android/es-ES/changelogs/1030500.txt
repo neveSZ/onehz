@@ -1,0 +1,1 @@
+Corregidas las escrituras de tasa de refresco que fallaban en silencio cuando faltaban peak/min del sistema, corregida la etiqueta «Datos parciales» del Sueño que nunca desaparecía tras 24 h de uso y añadida la etiqueta de sesiones cargando en Uso para explicar el consumo no medido durante la carga.

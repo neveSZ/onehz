@@ -9,13 +9,13 @@
 | Aparelho | `SM-S936B` (`pa2q`) | `2412DPC0AG` (`rodin`) |
 | Android | 17 (API 37) | 16 (API 36) |
 | Software | One UI 9.0 (`ro.build.version.oneui=90000`) | HyperOS 3.0 (`OS3.0.304.0.WOJMIXM`) |
-| Build | `S936BXXUDDZJB` | `BP2A.250605.031.A3` |
-| Patch de segurança | 2026-10-05 | 2026-10-01 |
+| Build | `S936BXXSEDZK4` | `BP2A.250605.031.A3` |
+| Patch de segurança | 2026-11-05 | 2026-10-01 |
 | Resolução testada | 1080 × 2340 (FHD+) | 1220 × 2712 |
 | Taxas do painel | 120, 80, 60, 48, 40, 30, 26,67, 24, 20, 10 Hz | 120, 90, 60, 30 Hz |
 | Rota de controle | `refresh_rate_mode` + `peak/min` | `secure/miui_refresh_rate` |
 | Shizuku | fork thedjchi `v13.7.0-thedjchi` | fork thedjchi `v13.7.0-thedjchi` |
-| OneHZ | 1.3.3 | 1.3.3 |
+| OneHZ | 1.3.4 | 1.3.4 |
 
 Todo o resto é **não testado**.
 

@@ -1,0 +1,1 @@
+Fixed refresh-rate writes failing silently when the system peak/min settings were absent, fixed the Sleep 'Partial data' badge never clearing after 24h of use, and labeled charging sessions in Usage so consumption during charging is explained instead of missing.

@@ -1,0 +1,1 @@
+Behoben: Schreibvorgänge für die Aktualisierungsrate schlugen still fehl, wenn die systemweiten Peak-/Min-Werte fehlten; behoben: Das Badge „Teildaten“ für den Schlafmodus verschwand nach 24 Stunden Nutzung nie; Ladesitzungen sind in der Nutzung jetzt beschriftet, statt dass der Verbrauch während des Ladens fehlt.

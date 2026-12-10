@@ -1,0 +1,1 @@
+Corrigidas as escritas de taxa de atualização que falhavam silenciosamente quando peak/min do sistema estavam ausentes, corrigida a tag “Dados parciais” do Sono que nunca sumia após 24h de uso e adicionado rótulo para sessões carregando no Uso, explicando o consumo não medido durante a carga.
