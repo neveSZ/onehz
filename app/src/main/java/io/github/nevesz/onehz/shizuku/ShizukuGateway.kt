@@ -8,6 +8,7 @@ import android.os.Handler
 import android.os.IBinder
 import android.os.Looper
 import android.os.SystemClock
+import android.util.Log
 import io.github.nevesz.onehz.BuildConfig
 import io.github.nevesz.onehz.core.AospRoute
 import io.github.nevesz.onehz.core.DisplayProfileResolver
@@ -299,29 +300,49 @@ object ShizukuGateway {
     fun readSystemRate(key: String): String? =
         runCatching { service?.readRefreshRateSetting(key) }.getOrNull()?.takeIf { it.isNotBlank() }
 
+    /** Logs privileged write failures instead of swallowing them. */
+    private fun writeGuard(operation: String, block: () -> Boolean): Boolean =
+        runCatching(block)
+            .onFailure {
+                Log.w(TAG, "$operation failed: ${it.javaClass.simpleName}: ${it.message}")
+            }
+            .getOrDefault(false)
+
     fun writeSystemRate(key: String, value: Float): Boolean =
-        runCatching { service?.writeRefreshRateSetting(key, value.toString()) == true }.getOrDefault(false)
+        writeGuard("writeRefreshRateSetting($key)") {
+            service?.writeRefreshRateSetting(key, value.toString()) == true
+        }
 
     fun deleteSystemRate(key: String): Boolean =
-        runCatching { service?.deleteRefreshRateSetting(key) == true }.getOrDefault(false)
+        writeGuard("deleteRefreshRateSetting($key)") {
+            service?.deleteRefreshRateSetting(key) == true
+        }
 
     fun readSecureSetting(key: String): String? =
         runCatching { service?.readSecureSetting(key) }.getOrNull()?.takeIf { it.isNotBlank() }
 
     fun writeSecureSetting(key: String, value: String): Boolean =
-        runCatching { service?.writeSecureSetting(key, value) == true }.getOrDefault(false)
+        writeGuard("writeSecureSetting($key)") {
+            service?.writeSecureSetting(key, value) == true
+        }
 
     fun deleteSecureSetting(key: String): Boolean =
-        runCatching { service?.deleteSecureSetting(key) == true }.getOrDefault(false)
+        writeGuard("deleteSecureSetting($key)") {
+            service?.deleteSecureSetting(key) == true
+        }
 
     fun writeMode(key: String, mode: Int): Boolean =
-        runCatching { service?.writeSecureMode(key, mode) == true }.getOrDefault(false)
+        writeGuard("writeSecureMode($key)") {
+            service?.writeSecureMode(key, mode) == true
+        }
 
     fun readGlobalString(key: String): String =
         runCatching { service?.readGlobalString(key) }.getOrNull().orEmpty()
 
     fun writeGlobalString(key: String, value: String): Boolean =
-        runCatching { service?.writeGlobalString(key, value) == true }.getOrDefault(false)
+        writeGuard("writeGlobalString($key)") {
+            service?.writeGlobalString(key, value) == true
+        }
 
     fun readMode(key: String): Int =
         runCatching { service?.readSecureMode(key) }.getOrNull() ?: -1
@@ -330,7 +351,9 @@ object ShizukuGateway {
         runCatching { service?.verifySettings() }.getOrNull() ?: "service unavailable"
 
     fun restoreCapturedSettings(): Boolean =
-        runCatching { service?.restoreCapturedSettings() == true }.getOrDefault(false)
+        writeGuard("restoreCapturedSettings") {
+            service?.restoreCapturedSettings() == true
+        }
 
     fun serviceStats(): String =
         runCatching { service?.serviceStats() }.getOrNull() ?: "—"
@@ -347,10 +370,14 @@ object ShizukuGateway {
     }
 
     fun writeAodBrightness(value: Int): Boolean =
-        runCatching { service?.writeAodBrightness(value) == true }.getOrDefault(false)
+        writeGuard("writeAodBrightness") {
+            service?.writeAodBrightness(value) == true
+        }
 
     fun clearAodBrightness(): Boolean =
-        runCatching { service?.clearAodBrightness() == true }.getOrDefault(false)
+        writeGuard("clearAodBrightness") {
+            service?.clearAodBrightness() == true
+        }
 
     fun readAodBrightness(): Int =
         runCatching { service?.readAodBrightness() }.getOrNull() ?: -1

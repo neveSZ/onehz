@@ -48,7 +48,7 @@ class OneHzUserService : IOneHzService.Stub() {
     @Volatile
     private var clientBinder: IBinder? = null
 
-    private val writtenSettings = ConcurrentHashMap<SettingsKey, String?>()
+    private val writtenSettings = ConcurrentHashMap<SettingsKey, String>()
     private val cleaned = AtomicBoolean(false)
     private val settingsClient = DirectSettingsClient()
 
@@ -868,7 +868,7 @@ class OneHzUserService : IOneHzService.Stub() {
         val id = SettingsKey(namespace, key)
         if (writtenSettings.containsKey(id)) return
         val raw = settingGet(namespace, key)
-        writtenSettings.putIfAbsent(id, raw.takeIf { it.isNotEmpty() && it != "null" })
+        writtenSettings.putIfAbsent(id, RememberedSetting.stored(raw))
     }
 
     private fun restoreOwnWrites(): Boolean {
@@ -876,7 +876,7 @@ class OneHzUserService : IOneHzService.Stub() {
         if (!cleaned.compareAndSet(false, true)) return false
         var restored = true
         for ((id, value) in writtenSettings) {
-            val ok = if (value == null) {
+            val ok = if (RememberedSetting.deleteOnRestore(value)) {
                 settingDelete(id.namespace, id.key)
             } else {
                 settingPut(id.namespace, id.key, value)
