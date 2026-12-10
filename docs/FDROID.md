@@ -40,6 +40,7 @@ Categories:
   - System
 License: MIT
 AuthorName: neveSZ
+AuthorEmail: fdroid@neves.business
 WebSite: https://github.com/neveSZ/onehz
 SourceCode: https://github.com/neveSZ/onehz
 IssueTracker: https://github.com/neveSZ/onehz/issues
@@ -55,29 +56,30 @@ Binaries: https://github.com/neveSZ/onehz/releases/download/v%v/OneHZ-%v-fdroid.
 Builds:
   - versionName: 1.3.4
     versionCode: 1030500
-    commit: v1.3.4
+    commit: 64bc1a52a1612cd7dc336c4160301c837543a0ff
     subdir: app
+    sudo:
+      - apt-get update
+      - apt-get install -y openjdk-25-jdk-headless
+      - update-alternatives --auto java
     gradle:
       - fdroid
-    prebuild:
-      # Avoid downloading a foojay JDK toolchain at build time; use the buildserver JDK.
-      - rm -f ../gradle/gradle-daemon-jvm.properties
 
 AllowedAPKSigningKeys: d8e824b25f6b1d2975bd72d6895fc47f7bebc2057841f7833c25670ac204f80a
 
-AutoUpdateMode: Version v%v
-UpdateCheckMode: Tags ^v[0-9]+\.[0-9]+\.[0-9]+$
+AutoUpdateMode: Version
+UpdateCheckMode: Tags ^v[\d.]+$
+UpdateCheckData: version.properties|versionCode=(\d+)|.|versionName=(.+)
 CurrentVersion: 1.3.4
 CurrentVersionCode: 1030500
 ```
 
 > **Buildserver toolchain notes:**
-> - Replace `1.3.3` / `1030400` above with the first tagged release that includes the `fdroid`
->   flavor.
-> - Because `app/build.gradle.kts` currently targets `compileSdk 37.1` with AGP 9.5 / Gradle 9.9,
->   verify in the `fdroidserver:buildserver` container whether `platforms;android-37.1` and a
->   compatible JDK (21 or 25) are available; add a `sudo:` block only if the buildserver image
->   does not pre-install them yet.
+> - This example mirrors the live fdroiddata submission. Keep only the latest version in
+>   `Builds` before merge, and use the full commit hash of the release prepare commit.
+> - The buildserver already provides `platforms;android-37.1` and `build-tools;36.0.0`, so no
+>   `prebuild` sdkmanager step is needed. JDK 25 is installed via `sudo` (Debian OpenJDK)
+>   until the buildserver image preinstalls it.
 > - If you prefer F-Droid to sign with its own key instead of Reproducible Builds, remove the
 >   `Binaries:` and `AllowedAPKSigningKeys:` lines above.
 
