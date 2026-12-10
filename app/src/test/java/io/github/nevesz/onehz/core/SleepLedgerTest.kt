@@ -73,6 +73,27 @@ class SleepLedgerTest {
     }
 
     @Test
+    fun usageIsNotPartialWhenEpochPredatesWindow() {
+        val usage = SleepLedger.usage(
+            listOf(SleepRecord(base - 2 * h, base - h, 90, 89, true, emptyList(), 0)),
+            base,
+            epochAt = base - 72 * h,
+        )
+        assertFalse(usage.partial)
+        assertTrue(usage.hasData)
+    }
+
+    @Test
+    fun usageIsPartialWhenEpochStartsInsideWindow() {
+        val usage = SleepLedger.usage(
+            listOf(SleepRecord(base - 2 * h, base - h, 90, 89, true, emptyList(), 0)),
+            base,
+            epochAt = base - 2 * h,
+        )
+        assertTrue(usage.partial)
+    }
+
+    @Test
     fun emptyLedgerHasNoData() {
         val usage = SleepLedger.usage(emptyList(), base)
         assertEquals(0L, usage.screenOffMs)

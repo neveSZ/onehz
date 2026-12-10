@@ -89,7 +89,9 @@ fun UsageScreen(
     val week = remember(dataVersion, refresh) { RateStats.summary(context, 7) }
     val appUsage = remember(dataVersion, refresh) { AppUsage.summary(context, 7) }
     val records = remember(dataVersion, refresh) { SleepPreferences.records(context) }
-    val sleepUsage = remember(records, now) { SleepLedger.usage(records, now) }
+    val sleepUsage = remember(records, now) {
+        SleepLedger.usage(records, now, epochAt = SleepPreferences.recordsEpochAt(context))
+    }
     val lastRest = remember(records, now) { SleepLedger.lastRest(records, now) }
     val enabled = remember(dataVersion, refresh) { OneHzPreferences.isEnabled(context) }
     var showSleepDetails by remember { mutableStateOf(false) }

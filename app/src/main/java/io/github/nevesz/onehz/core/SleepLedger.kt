@@ -47,7 +47,12 @@ object SleepLedger {
     fun leaveIdle(record: SleepRecord?, now: Long): SleepRecord? =
         record?.let { closeIdle(it, now) }
 
-    fun usage(records: List<SleepRecord>, now: Long, windowMs: Long = WINDOW_MS): SleepUsage {
+    fun usage(
+        records: List<SleepRecord>,
+        now: Long,
+        windowMs: Long = WINDOW_MS,
+        epochAt: Long? = null,
+    ): SleepUsage {
         val since = now - windowMs
         val ordered = records.sortedBy { it.startAt }
         val screenOff = ordered.sumOf { overlap(it.startAt, it.endOr(now), since, now) }
@@ -58,8 +63,8 @@ object SleepLedger {
             screenOffMs = screenOff,
             idleMs = idle,
             sessions = ordered.size,
-            // The ledger cannot describe the part of the window before its first record.
-            partial = ordered.isEmpty() || ordered.first().startAt > since,
+            // Before the epoch the window is unknown; without one, use the first record.
+            partial = ordered.isEmpty() || (epochAt ?: ordered.first().startAt) > since,
             hasData = ordered.isNotEmpty(),
         )
     }

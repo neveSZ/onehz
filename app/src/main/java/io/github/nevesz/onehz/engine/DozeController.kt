@@ -531,10 +531,9 @@ object DozeController {
     private fun closeSession(ctx: Context, now: Long, reason: String) {
         val record = open ?: return
         val closed = SleepLedger.close(record, now, batteryLevel(ctx)) ?: return
-        SleepPreferences.setRecords(
-            ctx,
-            (SleepPreferences.records(ctx) + closed).takeLast(SleepLedger.MAX_RECORDS),
-        )
+        val all = SleepPreferences.records(ctx) + closed
+        SleepPreferences.ensureRecordsEpoch(ctx, all.minOf { it.startAt })
+        SleepPreferences.setRecords(ctx, all.takeLast(SleepLedger.MAX_RECORDS))
         SleepPreferences.setOpenRecord(ctx, null)
         open = null
         val minutes = (closed.endAt - closed.startAt).coerceAtLeast(0L) / 60_000L

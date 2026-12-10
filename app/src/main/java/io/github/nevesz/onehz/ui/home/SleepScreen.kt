@@ -72,6 +72,7 @@ private data class SleepUi(
     val window: SleepWindow,
     val pausedUntil: Long,
     val records: List<SleepRecord>,
+    val recordsEpochAt: Long?,
 )
 
 private fun loadSleep(context: Context): SleepUi = SleepUi(
@@ -83,6 +84,7 @@ private fun loadSleep(context: Context): SleepUi = SleepUi(
     window = SleepPreferences.window(context),
     pausedUntil = SleepPreferences.pausedUntil(context),
     records = SleepPreferences.records(context),
+    recordsEpochAt = SleepPreferences.recordsEpochAt(context),
 )
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -424,7 +426,7 @@ private fun MeasurementsCard(
     onPauseResume: () -> Unit,
 ) {
     val now = System.currentTimeMillis()
-    val usage = SleepLedger.usage(ui.records, now)
+    val usage = SleepLedger.usage(ui.records, now, epochAt = ui.recordsEpochAt)
     val rest = SleepLedger.lastRest(ui.records, now)
     OneHzCard {
         Text(

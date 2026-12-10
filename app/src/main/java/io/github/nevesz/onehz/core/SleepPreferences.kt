@@ -25,6 +25,7 @@ object SleepPreferences {
     private const val KEY_FORCED = "sleep_forced"
     private const val KEY_FORCED_AT = "sleep_forced_at"
     private const val KEY_RECORDS = "sleep_records"
+    private const val KEY_RECORDS_EPOCH_AT = "sleep_records_epoch_at"
     private const val KEY_OPEN = "sleep_open"
     private const val KEY_WARNING_SEEN = "sleep_warning_seen"
 
@@ -125,6 +126,14 @@ object SleepPreferences {
 
     fun setRecords(context: Context, records: List<SleepRecord>) =
         prefs(context).edit { putString(KEY_RECORDS, SleepLedger.encode(records)) }
+
+    fun recordsEpochAt(context: Context): Long? =
+        prefs(context).getLong(KEY_RECORDS_EPOCH_AT, 0L).takeIf { it > 0L }
+
+    fun ensureRecordsEpoch(context: Context, at: Long) {
+        if (prefs(context).contains(KEY_RECORDS_EPOCH_AT)) return
+        prefs(context).edit { putLong(KEY_RECORDS_EPOCH_AT, at) }
+    }
 
     fun openRecord(context: Context): SleepRecord? =
         SleepLedger.decode(prefs(context).getString(KEY_OPEN, null)).lastOrNull()
