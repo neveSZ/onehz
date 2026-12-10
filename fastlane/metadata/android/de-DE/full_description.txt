@@ -39,7 +39,7 @@ Berechtigungen
 * FOREGROUND_SERVICE / FOREGROUND_SERVICE_SPECIAL_USE: Optionalen Steuerungsdienst aktiv halten.
 * POST_NOTIFICATIONS: Benachrichtigung des Vordergrunddienstes anzeigen.
 * REQUEST_IGNORE_BATTERY_OPTIMIZATIONS: Optional, damit das System den Dienst nicht beendet.
-* INTERNET: Nur für die optionale GitHub-Update-Prüfung.
+* INTERNET: nur im GitHub-Build; F-Droid-Build ohne INTERNET.
 * Shizuku-Berechtigung: Privilegierte Display- und Einstellungsoperationen ausführen.
 
 OneHZ ist freie Software unter der MIT-Lizenz. Quellcode und Releases: https://github.com/neveSZ/onehz

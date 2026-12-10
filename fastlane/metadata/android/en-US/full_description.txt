@@ -39,7 +39,7 @@ Permissions
 * FOREGROUND_SERVICE / FOREGROUND_SERVICE_SPECIAL_USE: keep the optional engine service alive.
 * POST_NOTIFICATIONS: show the foreground-service notification.
 * REQUEST_IGNORE_BATTERY_OPTIMIZATIONS: optional, so the system does not kill the engine.
-* INTERNET: only for the optional GitHub update check.
+* INTERNET: only in the GitHub build, for the optional update check. The F-Droid build declares no INTERNET permission and includes no update checker.
 * Shizuku permission: perform the privileged display and settings operations.
 
 OneHZ is free software under the MIT license. Source code and releases: https://github.com/neveSZ/onehz

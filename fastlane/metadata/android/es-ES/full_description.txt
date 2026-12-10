@@ -39,7 +39,7 @@ Permisos
 * FOREGROUND_SERVICE / FOREGROUND_SERVICE_SPECIAL_USE: mantener vivo el servicio opcional del motor.
 * POST_NOTIFICATIONS: mostrar la notificación del servicio en primer plano.
 * REQUEST_IGNORE_BATTERY_OPTIMIZATIONS: opcional, para que el sistema no detenga el motor.
-* INTERNET: solo para la comprobación opcional de actualizaciones en GitHub.
+* INTERNET: solo en la compilación GitHub; F-Droid no lo declara.
 * Permiso de Shizuku: realizar las operaciones privilegiadas de pantalla y ajustes.
 
 OneHZ es software libre bajo la licencia MIT. Código fuente y releases: https://github.com/neveSZ/onehz

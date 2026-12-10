@@ -39,7 +39,7 @@ Shizuku 应用需单独安装，未内置于 OneHZ 中。OneHZ 仅包含 MIT 许
 * FOREGROUND_SERVICE / FOREGROUND_SERVICE_SPECIAL_USE：保持可选控制服务运行。
 * POST_NOTIFICATIONS：显示前台服务通知。
 * REQUEST_IGNORE_BATTERY_OPTIMIZATIONS：可选，避免系统终止服务。
-* INTERNET：仅用于可选的 GitHub 更新检查。
+* INTERNET：仅 GitHub 构建包含，用于可选更新检查。F-Droid 构建不声明 INTERNET 权限。
 * Shizuku 权限：执行特权屏幕与系统设置操作。
 
 OneHZ 基于 MIT 许可证开源。源代码与发布页：https://github.com/neveSZ/onehz

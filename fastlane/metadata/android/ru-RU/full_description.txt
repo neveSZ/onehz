@@ -39,7 +39,7 @@ OneHZ держит частоту обновления экранов Samsung и
 * FOREGROUND_SERVICE / FOREGROUND_SERVICE_SPECIAL_USE: поддержание работы службы.
 * POST_NOTIFICATIONS: показ уведомления службы.
 * REQUEST_IGNORE_BATTERY_OPTIMIZATIONS: опционально, чтобы система не завершала службу.
-* INTERNET: только для опциональной проверки обновлений на GitHub.
+* INTERNET: только в сборке GitHub, для необязательной проверки обновлений. В сборке F-Droid разрешения INTERNET нет.
 * Разрешение Shizuku: привилегированные операции с экраном и системными настройками.
 
 OneHZ — свободное ПО под лицензией MIT. Исходный код и релизы: https://github.com/neveSZ/onehz
