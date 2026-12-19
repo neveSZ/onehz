@@ -688,7 +688,8 @@ private fun LanguageDialog(onDismiss: () -> Unit) {
                     LanguageManager.ES to stringResource(R.string.language_es),
                     LanguageManager.DE to stringResource(R.string.language_de),
                     LanguageManager.RU to stringResource(R.string.language_ru),
-                    LanguageManager.ZH to stringResource(R.string.language_zh)
+                    LanguageManager.ZH to stringResource(R.string.language_zh),
+                    LanguageManager.ID to stringResource(R.string.language_id)
                 ).forEach { (tag, label) ->
                     TextButton(
                         onClick = {

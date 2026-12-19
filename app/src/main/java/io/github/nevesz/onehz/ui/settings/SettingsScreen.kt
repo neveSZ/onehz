@@ -559,6 +559,7 @@ private fun languageLabel(): String = when (LanguageManager.current()) {
     LanguageManager.DE -> stringResource(R.string.language_de)
     LanguageManager.RU -> stringResource(R.string.language_ru)
     LanguageManager.ZH -> stringResource(R.string.language_zh)
+    LanguageManager.ID -> stringResource(R.string.language_id)
     else -> stringResource(R.string.language_system)
 }
 

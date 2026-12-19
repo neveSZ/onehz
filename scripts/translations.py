@@ -25,7 +25,7 @@ DOCS_START = "<!-- translations-status:start -->"
 DOCS_END = "<!-- translations-status:end -->"
 
 SOURCE_LOCALE = "en"
-TARGET_LOCALES = ("pt-BR", "es", "de", "ru", "zh-CN")
+TARGET_LOCALES = ("pt-BR", "es", "de", "ru", "zh-CN", "id")
 ALL_LOCALES = (SOURCE_LOCALE, *TARGET_LOCALES)
 
 LOCALE_DIRS = {
@@ -35,6 +35,7 @@ LOCALE_DIRS = {
     "de": "values-de",
     "ru": "values-ru",
     "zh-CN": "values-zh-rCN",
+    "id": "values-in",
 }
 LOCALE_NAMES = {
     "pt-BR": "Português (Brasil)",
@@ -42,6 +43,7 @@ LOCALE_NAMES = {
     "de": "Deutsch",
     "ru": "Русский",
     "zh-CN": "简体中文",
+    "id": "Bahasa Indonesia",
 }
 LOCALE_ALIASES = {
     "en": "en",
@@ -54,6 +56,8 @@ LOCALE_ALIASES = {
     "zh-cn": "zh-CN",
     "zh-rcn": "zh-CN",
     "zh_cn": "zh-CN",
+    "id": "id",
+    "in": "id",
 }
 PLURAL_QUANTITIES = {
     "en": ("one", "other"),
@@ -62,6 +66,7 @@ PLURAL_QUANTITIES = {
     "de": ("one", "other"),
     "ru": ("one", "few", "many", "other"),
     "zh-CN": ("other",),
+    "id": ("other",),
 }
 ORIGINS = ("ai", "human")
 ENTRY_FIELDS = ("origin", "reviewed_by", "source_sha256", "target_sha256")
