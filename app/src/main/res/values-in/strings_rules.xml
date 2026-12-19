@@ -3,7 +3,7 @@
     <string name="rules_title">Aturan aktivasi</string>
     <string name="rules_desc">Beralih sementara ke profil tersimpan berdasarkan baterai, pengisi daya, atau waktu. Aturan tidak pernah menyalin profil.</string>
     <string name="rules_short">Baterai, pengisian daya, dan rentang waktu</string>
-    <string name="rules_low_battery_title">Penjaga baterai lemah</string>
+    <string name="rules_low_battery_title">Perlindungan baterai lemah</string>
     <string name="rules_low_battery_on">Menggunakan profil yang dipilih saat baterai pada atau di bawah ambang batas.</string>
     <string name="rules_low_battery_off">Tingkat baterai tidak mengubah profil.</string>
     <string name="rules_threshold">Ambang batas</string>
@@ -17,5 +17,5 @@
     <string name="rules_no_profile">Belum ada yang dipilih</string>
     <string name="rules_pick_profile">Pilih profil</string>
     <string name="rules_start">Mulai</string>
-    <string name="rules_end">Selesai</string>
+    <string name="rules_end">Akhir</string>
 </resources>

@@ -25,7 +25,7 @@
 
     <string name="master_switch">Aktifkan OneHZ</string>
     <string name="master_switch_desc_on">Mengontrol laju penyegaran layar secara otomatis saat Anda menggunakan perangkat.</string>
-    <string name="master_switch_desc_off">Mengembalikan laju penyegaran layar ke default sistem.</string>
+    <string name="master_switch_desc_off">Mengembalikan laju penyegaran layar ke bawaan sistem.</string>
     <string name="master_off_hint">Aktifkan OneHZ untuk menerapkan frekuensi.</string>
     <string name="home_status_off">Nonaktif</string>
     <string name="home_section_profiles">Profil</string>
@@ -56,7 +56,7 @@
     <string name="aod_schedule_on">Menggunakan %1$d%% di dalam rentang waktu yang ditentukan.</string>
     <string name="aod_schedule_off">Tanpa rentang malam; menggunakan kecerahan dasar.</string>
     <string name="aod_schedule_start">Mulai</string>
-    <string name="aod_schedule_end">Selesai</string>
+    <string name="aod_schedule_end">Akhir</string>
     <string name="aod_schedule_pct">Kecerahan malam: %1$d%%</string>
     <string name="aod_schedule_hint">Nilai dipilih saat layar mati; perubahan rentang berlaku pada penguncian berikutnya.</string>
 
@@ -91,7 +91,7 @@
     <string name="video_rule_paused_desc_on">Sesi yang dijeda dianggap tidak memutar, meskipun dekoder masih ditahan.</string>
     <string name="video_rule_paused_desc_off">Sesi yang dijeda masih dapat dianggap memutar.</string>
     <string name="video_rule_codec_title">Wajibkan dekoder video</string>
-    <string name="video_rule_codec_desc_on">Aplikasi di latar depan harus memegang kodek video.</string>
+    <string name="video_rule_codec_desc_on">Aplikasi di latar depan harus mempertahankan kodek video.</string>
     <string name="video_rule_codec_desc_off">Video diterima tanpa kodek aktif, berguna untuk aplikasi yang terlambat melaporkan dekoder.</string>
     <string name="video_rule_audio_title">Wajibkan audio media diputar tanpa sesi</string>
     <string name="video_rule_audio_desc_on">Tanpa sesi, pemutar media yang dimulai mengonfirmasi pemutaran.</string>
@@ -115,7 +115,7 @@
     <string name="profile_rest">Istirahat (tanpa batas waktu)</string>
     <string name="profile_remove_step">Hapus tahap</string>
     <string name="profile_add_step">Tambahkan tahap</string>
-    <string name="profile_restore_default">Pulihkan default</string>
+    <string name="profile_restore_default">Pulihkan bawaan</string>
     <string name="profile_save">Simpan profil</string>
     <string name="profile_step_number">Tahap %1$d</string>
     <string name="profile_how_title">Cara kerja</string>
@@ -246,7 +246,7 @@
     <string name="diag_state_off">Nonaktif</string>
     <string name="diag_low_rate_note">Pada panel ini, 30 Hz dapat mengurangi kecerahan. Ini adalah keterbatasan perangkat keras; tidak ada aplikasi yang dapat mengompensasinya.</string>
     <string name="log_filter_all">Semua</string>
-    <string name="log_search">Filter log</string>
+    <string name="log_search">Saring log</string>
     <string name="log_tag_touch">Sentuhan</string>
     <string name="log_tag_screen">Layar</string>
     <string name="log_tag_display">Tampilan</string>
@@ -331,7 +331,7 @@
     <string name="about_support_livepix_subtitle">Brasil · Pix (BRL)</string>
     <string name="about_support_note">Kedua opsi bersifat opsional dan tidak pernah membuka fitur.</string>
     <string name="about_project_status">Proyek pribadi, disediakan apa adanya. Tidak ada jaminan pemeliharaan, tetapi laporan bug dan saran sangat diterima.</string>
-    <string name="about_translation_note">Português (Brasil) telah ditinjau oleh penulis. Bahasa lainnya dibuat oleh AI dan belum ditinjau oleh penutur asli.</string>
+    <string name="about_translation_note">Bahasa Portugis (Brasil) telah ditinjau oleh penulis. Bahasa lainnya dibuat oleh AI dan belum ditinjau oleh penutur asli.</string>
     <string name="about_llm_note">Dikembangkan dengan bantuan LLM melalui harness OpenCode, lalu ditinjau dan diuji oleh penulis pada Galaxy S25+ dan POCO X7 Pro.</string>
     <string name="about_not_affiliated">Tidak berafiliasi dengan Samsung atau Xiaomi. Samsung, Galaxy, One UI, Xiaomi, Redmi, POCO, HyperOS, dan MIUI adalah merek dagang dari pemiliknya masing-masing.</string>
 
@@ -347,7 +347,7 @@
     <string name="profile_name_hint">Contoh: Game</string>
     <string name="profile_name_required">Masukkan nama.</string>
     <string name="profile_modified">Disesuaikan</string>
-    <string name="profile_default">Default</string>
+    <string name="profile_default">Bawaan</string>
     <plurals name="profile_used_by_apps">
         <item quantity="other">Digunakan oleh %1$d aplikasi</item>
     </plurals>
@@ -365,8 +365,8 @@
     <string name="profile_create_title">Profil baru</string>
     <string name="profile_create_body">Profil baru dimulai sebagai salinan independen dari %1$s. Anda dapat mengeditnya setelah dibuat.</string>
     <string name="profile_create_confirm">Buat</string>
-    <string name="profile_reset_title">Pulihkan default?</string>
-    <string name="profile_reset_body">Setelan frekuensi dan video akan kembali ke default perangkat.</string>
+    <string name="profile_reset_title">Pulihkan bawaan?</string>
+    <string name="profile_reset_body">Setelan frekuensi dan video akan kembali ke bawaan perangkat.</string>
     <string name="profile_reset_confirm">Pulihkan</string>
     <string name="profile_battery_override_hint">Penghemat baterai sistem aktif. OneHZ sedang menggunakan Hemat.</string>
     <string name="profile_idle_off">Tidak ada profil yang dipilih: frekuensi tidak dikontrol.</string>

@@ -3,7 +3,7 @@
     <string name="app_target_title">Yang digunakan aplikasi ini</string>
     <string name="app_target_profile">Profil</string>
     <string name="app_target_fixed">Laju tetap</string>
-    <string name="app_target_ignore">Default sistem</string>
+    <string name="app_target_ignore">Bawaan sistem</string>
     <string name="app_target_ignore_desc">OneHZ berhenti mengontrol saat aplikasi ini berada di latar depan.</string>
     <string name="app_target_fixed_desc">Mengunci laju ini saat aplikasi berada di latar depan.</string>
 </resources>

@@ -292,7 +292,7 @@
     <string name="update_enable_confirm">Prüfung aktivieren</string>
     <string name="update_enable_cancel">Nicht jetzt</string>
     <string name="update_interval_title">Mindestintervall</string>
-    <string name="update_interval_hint">Die nächste automatische Prüfung erfolgt beim Öffnen nach diesem Zeitraum. Manuelles Prüfen startet das Intervall neu.</string>
+    <string name="update_interval_hint">Die nächste automatische Prüfung erfolgt beim Öffnen von OneHZ nach diesem Zeitraum. Manuelles Prüfen startet das Intervall neu.</string>
     <string name="update_interval_24h">Alle 24 Stunden</string>
     <string name="update_interval_3d">Alle 3 Tage</string>
     <string name="update_interval_7d">Alle 7 Tage</string>

@@ -32,7 +32,7 @@
     <string name="profile_video_summary_off">Video: nonaktif</string>
     <string name="profile_times_label">Tahan: %1$s</string>
     <string name="profile_delete_active_note">Ini adalah profil yang dipilih. %1$s akan dipilih.</string>
-    <string name="profile_reset_editor_body">Kolom kembali ke default perangkat. Tinjau lalu ketuk Simpan.</string>
+    <string name="profile_reset_editor_body">Kolom kembali ke bawaan perangkat. Tinjau lalu ketuk Simpan.</string>
     <string name="profile_reset_editor_confirm">Atur ulang kolom</string>
     <string name="profile_reset_editor_title">Atur ulang kolom?</string>
     <string name="profile_limit_reached">Batas profil tercapai. Hapus profil yang tidak digunakan terlebih dahulu.</string>
@@ -65,7 +65,7 @@
     <string name="sleep_paused_note">Opsi di bawah dijeda; pilihan Anda tetap disimpan.</string>
     <string name="sleep_usage_empty_enabled">Belum ada pengukuran. Biarkan layar mati beberapa saat.</string>
     <string name="sleep_partial_badge">Data sebagian</string>
-    <string name="sleep_measure_note">Diukur oleh OneHZ. Termasuk Always On Display. Konsumsi bervariasi tergantung perangkat dan penggunaan.</string>
+    <string name="sleep_measure_note">Diukur oleh OneHZ. Termasuk AOD. Konsumsi bervariasi tergantung perangkat dan penggunaan.</string>
     <string name="sleep_whitelist_effect">Ini mengubah pengecualian Doze sistem dan dapat meningkatkan konsumsi baterai.</string>
     <string name="sleep_failure_hint">Ini dapat terjadi pada beberapa build sistem. Periksa diagnostik atau coba Doze ringan.</string>
     <string name="sleep_details_hint">5 sesi tidur terakhir. Sesi singkat juga dicantumkan.</string>

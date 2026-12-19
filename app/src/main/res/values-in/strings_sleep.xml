@@ -12,7 +12,7 @@
     <string name="sleep_delay_warning">Notifikasi dan panggilan internet dari aplikasi seperti WhatsApp dan Telegram mungkin tertunda. Panggilan biasa dan alarm tetap berfungsi.</string>
 
     <string name="sleep_deep_title">Doze mendalam</string>
-    <string name="sleep_deep_desc_on">Menggunakan status siaga terdalam. Nonaktifkan jika Always On Display membeku.</string>
+    <string name="sleep_deep_desc_on">Menggunakan status siaga terdalam. Nonaktifkan jika AOD membeku.</string>
     <string name="sleep_deep_desc_off">Menggunakan Doze ringan, dengan jendela pemeliharaan yang lebih sering.</string>
     <string name="sleep_doze_charging_title">Doze saat mengisi daya</string>
     <string name="sleep_doze_charging_desc_on">Doze tetap berjalan saat perangkat terhubung ke pengisi daya.</string>
@@ -26,7 +26,7 @@
     <string name="sleep_window_desc_on">Doze hanya digunakan antara %1$s dan %2$s.</string>
     <string name="sleep_window_desc_off">Tanpa rentang waktu: Doze tetap aktif kapan saja.</string>
     <string name="sleep_window_start">Mulai</string>
-    <string name="sleep_window_end">Selesai</string>
+    <string name="sleep_window_end">Akhir</string>
 
     <string name="sleep_pause">Jeda selama 1 jam</string>
     <string name="sleep_resume">Lanjutkan</string>
