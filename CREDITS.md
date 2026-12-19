@@ -156,6 +156,8 @@ neste repositório. O ícone do app e as marcas em `branding/` são trabalho ori
   revisado por falante nativo.
 - **简体中文:** AI-generated, not reviewed by a native speaker / gerado por IA, não
   revisado por falante nativo.
+- **Bahasa Indonesia:** AI-generated, not reviewed by a native speaker / gerado por IA,
+  não revisado por falante nativo.
 
 See [docs/TRANSLATIONS.md](docs/TRANSLATIONS.md) for per-string status and how to
 contribute.

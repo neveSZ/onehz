@@ -315,9 +315,9 @@ você testar.
 
 ### Por que os outros idiomas são marcados como gerados por IA?
 
-Porque são. O autor revisou o português (Brasil). Inglês, espanhol, alemão, russo e chinês
-simplificado foram gerados com IA e não foram revisados por falantes nativos. Correções são
-bem-vindas.
+Porque são. O autor revisou o português (Brasil). Inglês, espanhol, alemão, russo, chinês
+simplificado e indonésio foram gerados com IA e não foram revisados por falantes nativos.
+Correções são bem-vindas.
 
 ### O Sono força o Doze? Vou perder notificações?
 

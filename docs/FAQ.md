@@ -308,8 +308,8 @@ on other models. Report your model, build, panel rates, and diagnostics if you t
 ### Why are other languages marked as AI-generated?
 
 Because they are. The author reviewed Portuguese (Brazil). English, Spanish, German,
-Russian and Simplified Chinese were generated with AI and have not been reviewed by native
-speakers. Corrections are welcome.
+Russian, Simplified Chinese, and Indonesian were generated with AI and have not been
+reviewed by native speakers. Corrections are welcome.
 
 ### Does Sleep force Doze? Will I miss notifications?
 

@@ -254,8 +254,8 @@ System, light, dark, and AMOLED themes. AMOLED uses true black on OLED panels.
 
 ## 15. Languages
 
-Portuguese (Brazil), English, Spanish, German, Russian, and Simplified Chinese. See
-[translation status](TRANSLATIONS.md).
+Portuguese (Brazil), English, Spanish, German, Russian, Simplified Chinese, and
+Indonesian. See [translation status](TRANSLATIONS.md).
 
 ## 16. Sleep (forced Doze)
 

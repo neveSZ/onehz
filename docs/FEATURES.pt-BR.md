@@ -254,8 +254,8 @@ Temas sistema, claro, escuro e AMOLED. O AMOLED usa preto puro em painéis OLED.
 
 ## 15. Idiomas
 
-Português (Brasil), inglês, espanhol, alemão, russo e chinês simplificado. Veja o
-[status das traduções](TRANSLATIONS.md).
+Português (Brasil), inglês, espanhol, alemão, russo, chinês simplificado e indonésio.
+Veja o [status das traduções](TRANSLATIONS.md).
 
 ## 16. Sono (Doze forçado)
 

@@ -110,7 +110,7 @@ Atualizações, desinstalação, canal beta, verificação do APK e comandos de 
 | **Sem wake locks** | O serviço opcional em primeiro plano não mantém o aparelho acordado. |
 | **Diagnóstico** | Log em memória, filtros, ações de teste e relatório copiável. |
 | **Aparência** | Temas sistema, claro, escuro e AMOLED. |
-| **Idiomas** | Português (Brasil), inglês, espanhol, alemão, russo e chinês simplificado. |
+| **Idiomas** | Português (Brasil), inglês, espanhol, alemão, russo, chinês simplificado e indonésio. |
 
 Detalhes, padrões e comportamento: [docs/FEATURES.pt-BR.md](docs/FEATURES.pt-BR.md).
 
@@ -207,6 +207,7 @@ Nenhum código ou asset de aplicativos closed-source está incluído.
 - **Alemão:** gerado por IA, **não revisado por falante nativo**.
 - **Russo:** gerado por IA, **não revisado por falante nativo**.
 - **Chinês Simplificado:** gerado por IA, **não revisado por falante nativo**.
+- **Indonésio:** gerado por IA, **não revisado por falante nativo**.
 
 Correções são bem-vindas. Veja [docs/TRANSLATIONS.md](docs/TRANSLATIONS.md).
 

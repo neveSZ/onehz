@@ -108,7 +108,7 @@ Updates, uninstall, beta channel, APK verification, and recovery commands:
 | **No wake locks** | The optional foreground service does not keep the phone awake. |
 | **Diagnostics** | In-memory log, filters, test actions, and a copyable report. |
 | **Appearance** | System, light, dark, and AMOLED themes. |
-| **Languages** | Portuguese (Brazil), English, Spanish, German, Russian, and Simplified Chinese. |
+| **Languages** | Portuguese (Brazil), English, Spanish, German, Russian, Simplified Chinese, and Indonesian. |
 
 Details, defaults, and behavior: [docs/FEATURES.md](docs/FEATURES.md).
 
@@ -202,6 +202,7 @@ No code or assets from closed-source applications are included.
 - **Deutsch:** AI-generated, **not reviewed by a native speaker**.
 - **Русский:** AI-generated, **not reviewed by a native speaker**.
 - **简体中文:** AI-generated, **not reviewed by a native speaker**.
+- **Bahasa Indonesia:** AI-generated, **not reviewed by a native speaker**.
 
 Corrections are welcome. See [docs/TRANSLATIONS.md](docs/TRANSLATIONS.md).
 
