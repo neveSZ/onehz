@@ -9,7 +9,6 @@
     <string name="home_last_app">Letzte Zuweisung: %1$s · %2$s</string>
     <string name="home_source_video_suffix"> · Video</string>
     <string name="home_source_economy">Automatisches Sparen</string>
-    <string name="home_source_aod">AOD · %1$d Hz</string>
     <string name="home_source_video">Video · mind. %1$d Hz</string>
     <string name="home_section_screen_off">Display aus</string>
     <string name="home_aod_summary_off">Aus</string>

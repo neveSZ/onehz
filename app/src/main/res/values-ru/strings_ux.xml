@@ -9,7 +9,6 @@
     <string name="home_last_app">Последнее назначение: %1$s · %2$s</string>
     <string name="home_source_video_suffix"> · видео</string>
     <string name="home_source_economy">Автоэкономия</string>
-    <string name="home_source_aod">AOD · %1$d Hz</string>
     <string name="home_source_video">Видео · от %1$d Hz</string>
     <string name="home_section_screen_off">Выключенный экран</string>
     <string name="home_aod_summary_off">Выкл.</string>

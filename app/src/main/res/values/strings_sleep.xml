@@ -42,7 +42,7 @@
     <string name="sleep_row_consumption">Consumption</string>
     <string name="sleep_row_battery">Battery</string>
     <string name="sleep_value_rate">%1$s%%/h</string>
-    <string name="sleep_value_battery">%1$d%% → %2$d%%</string>
+    <string name="sleep_value_battery" translatable="false">%1$d%% → %2$d%%</string>
     <string name="sleep_rest_title">Last session (30 min+)</string>
     <string name="sleep_rest_rate">Consumption: %1$s%%/h</string>
     <string name="sleep_rest_battery">Battery: %1$d%% → %2$d%%</string>

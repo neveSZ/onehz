@@ -6,5 +6,4 @@
     <string name="app_target_ignore">Как в системе</string>
     <string name="app_target_ignore_desc">OneHZ прекращает управление, пока это приложение открыто.</string>
     <string name="app_target_fixed_desc">Фиксирует эту частоту, пока приложение на экране.</string>
-    <string name="app_target_fixed_value">%1$d Hz</string>
 </resources>

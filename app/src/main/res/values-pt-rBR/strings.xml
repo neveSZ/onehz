@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- Reviewed by the author. -->
-    <string name="app_name">OneHZ</string>
 
     <string name="tab_home">Início</string>
     <string name="tab_apps">Apps</string>
@@ -9,18 +8,11 @@
 
     <string name="language">Idioma</string>
     <string name="language_system">Sistema</string>
-    <string name="language_pt">Português (Brasil)</string>
-    <string name="language_en">English</string>
-    <string name="language_es">Español</string>
-    <string name="language_de">Deutsch</string>
-    <string name="language_ru">Русский</string>
-    <string name="language_zh">简体中文</string>
 
     <string name="back">Voltar</string>
     <string name="close">Fechar</string>
     <string name="cancel">Cancelar</string>
     <string name="remove">Remover</string>
-    <string name="not_available">—</string>
     <string name="no_control">Inativo</string>
 
     <string name="status_permission">Permissão necessária</string>
@@ -190,7 +182,6 @@
     <string name="theme_light_desc">Fundo claro</string>
     <string name="theme_dark">Escuro</string>
     <string name="theme_dark_desc">Fundo cinza-escuro</string>
-    <string name="theme_amoled">AMOLED</string>
     <string name="theme_amoled_desc">Preto puro, ideal para telas OLED</string>
 
     <string name="about_title">Sobre o OneHZ</string>
@@ -198,21 +189,14 @@
     <string name="about_description">O OneHZ mantém a taxa de atualização da tela sob controle: mais fluida quando você toca, mais tranquila no repouso e mais econômica com a tela desligada.</string>
     <string name="about_links">Links</string>
     <string name="about_repo_title">OneHZ no GitHub</string>
-    <string name="about_repo_subtitle">github.com/neveSZ/onehz</string>
-    <string name="about_dev_subtitle">github.com/neveSZ</string>
     <string name="about_license">Licença do OneHZ (%1$s)</string>
     <string name="credits_inspired">Créditos</string>
-    <string name="credits_adaptive">Adaptive Hz (MIT)</string>
     <string name="credits_adaptive_subtitle">Porções derivadas · © 2025 Mahmut Alperen Ünal</string>
-    <string name="credits_shizuku_api">Shizuku API (MIT)</string>
     <string name="credits_shizuku_api_subtitle">Cliente embutido · © 2021 RikkaW</string>
     <string name="credits_shizuku">App Shizuku (Apache 2.0)</string>
     <string name="credits_shizuku_subtitle">Não incluído · @RikkaApps</string>
     <string name="credits_shizuku_fork">Fork do Shizuku (Apache 2.0)</string>
     <string name="credits_shizuku_fork_subtitle">Não incluído · v13.7.0-thedjchi</string>
-    <string name="credits_androidx">AndroidX, Compose, Kotlin</string>
-    <string name="credits_androidx_subtitle">Apache License 2.0</string>
-    <string name="credits_license_value">MIT</string>
     <string name="about_thanks_body">Projetos e bibliotecas que o OneHZ usa ou dos quais deriva.</string>
     <string name="about_third_party">Licenças de terceiros</string>
     <string name="about_made_by_handle">OneHZ por @neveSZ</string>
@@ -346,13 +330,9 @@
     <string name="update_view_release">Ver release</string>
     <string name="update_dismiss">Agora não</string>
     <string name="update_open_releases">Abrir GitHub Releases</string>
-    <string name="update_open_releases_desc">github.com/neveSZ/onehz/releases</string>
-    <string name="about_releases_title">GitHub Releases</string>
-    <string name="about_releases_subtitle">github.com/neveSZ/onehz/releases</string>
     <!-- Projeto e apoio -->
     <string name="about_support_title">Apoiar o OneHZ</string>
     <string name="about_support_body">O OneHZ é gratuito e de código aberto. Se ele é útil para você, pode apoiar o desenvolvimento:</string>
-    <string name="about_support_github_title">GitHub Sponsors</string>
     <string name="about_support_github_subtitle">Internacional · mensal ou única</string>
     <string name="about_support_livepix_title">LivePix (Brasil)</string>
     <string name="about_support_livepix_subtitle">Brasil · Pix (BRL)</string>
@@ -450,7 +430,6 @@
     <string name="diag_section_report">Relatório</string>
     <string name="diag_test_actions">Testes de tela</string>
     <string name="diag_observed_label">Frequência</string>
-    <string name="diag_hz">%1$d Hz</string>
     <string name="diag_details">Detalhes</string>
     <string name="usage_apps_title">Apps (últimos 7 dias)</string>
     <string name="usage_apps_empty">Ainda não há dados por app.</string>

@@ -9,7 +9,6 @@
     <string name="home_last_app">上次应用配置：%1$s · %2$s</string>
     <string name="home_source_video_suffix"> · 视频</string>
     <string name="home_source_economy">自动省电</string>
-    <string name="home_source_aod">AOD · %1$d Hz</string>
     <string name="home_source_video">视频 · 最低 %1$d Hz</string>
     <string name="home_section_screen_off">息屏状态</string>
     <string name="home_aod_summary_off">关闭</string>

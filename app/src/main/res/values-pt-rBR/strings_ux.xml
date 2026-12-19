@@ -9,7 +9,6 @@
     <string name="home_last_app">Última atribuição: %1$s · %2$s</string>
     <string name="home_source_video_suffix"> · vídeo</string>
     <string name="home_source_economy">Economia automática</string>
-    <string name="home_source_aod">AOD · %1$d Hz</string>
     <string name="home_source_video">Vídeo · mínimo %1$d Hz</string>
     <string name="home_section_screen_off">Tela desligada</string>
     <string name="home_aod_summary_off">Desligado</string>

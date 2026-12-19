@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- AI-generated translation; not reviewed by a native speaker. -->
-    <string name="app_name">OneHZ</string>
 
     <string name="tab_home">Главная</string>
     <string name="tab_apps">Приложения</string>
@@ -9,18 +8,11 @@
 
     <string name="language">Язык</string>
     <string name="language_system">Системный</string>
-    <string name="language_pt">Português (Brasil)</string>
-    <string name="language_en">English</string>
-    <string name="language_es">Español</string>
-    <string name="language_de">Deutsch</string>
-    <string name="language_ru">Русский</string>
-    <string name="language_zh">简体中文</string>
 
     <string name="back">Назад</string>
     <string name="close">Закрыть</string>
     <string name="cancel">Отмена</string>
     <string name="remove">Убрать</string>
-    <string name="not_available">—</string>
     <string name="no_control">Неактивно</string>
 
     <string name="status_permission">Нужно разрешение</string>
@@ -194,7 +186,6 @@
     <string name="theme_light_desc">Светлый фон</string>
     <string name="theme_dark">Тёмная</string>
     <string name="theme_dark_desc">Тёмно-серый фон</string>
-    <string name="theme_amoled">AMOLED</string>
     <string name="theme_amoled_desc">Чистый чёрный, идеально для OLED</string>
 
     <string name="about_title">О OneHZ</string>
@@ -202,21 +193,14 @@
     <string name="about_description">OneHZ держит частоту экрана под контролем: плавнее при касании, спокойнее в покое и экономичнее при выключенном экране.</string>
     <string name="about_links">Ссылки</string>
     <string name="about_repo_title">OneHZ на GitHub</string>
-    <string name="about_repo_subtitle">github.com/neveSZ/onehz</string>
-    <string name="about_dev_subtitle">github.com/neveSZ</string>
     <string name="about_license">Лицензия OneHZ (%1$s)</string>
     <string name="credits_inspired">Благодарности</string>
-    <string name="credits_adaptive">Adaptive Hz (MIT)</string>
     <string name="credits_adaptive_subtitle">Заимствованные части · © 2025 Mahmut Alperen Ünal</string>
-    <string name="credits_shizuku_api">Shizuku API (MIT)</string>
     <string name="credits_shizuku_api_subtitle">Встроенный клиент · © 2021 RikkaW</string>
     <string name="credits_shizuku">Приложение Shizuku (Apache 2.0)</string>
     <string name="credits_shizuku_subtitle">Не входит в комплект · @RikkaApps</string>
     <string name="credits_shizuku_fork">Форк Shizuku (Apache 2.0)</string>
     <string name="credits_shizuku_fork_subtitle">Не входит в комплект · v13.7.0-thedjchi</string>
-    <string name="credits_androidx">AndroidX, Compose, Kotlin</string>
-    <string name="credits_androidx_subtitle">Apache License 2.0</string>
-    <string name="credits_license_value">MIT</string>
     <string name="about_thanks_body">Проекты и библиотеки, которые использует или на которых основан OneHZ.</string>
     <string name="about_third_party">Лицензии стороннего ПО</string>
     <string name="about_made_by_handle">OneHZ от @neveSZ</string>
@@ -350,13 +334,9 @@
     <string name="update_view_release">Открыть релиз</string>
     <string name="update_dismiss">Не сейчас</string>
     <string name="update_open_releases">Открыть GitHub Releases</string>
-    <string name="update_open_releases_desc">github.com/neveSZ/onehz/releases</string>
-    <string name="about_releases_title">GitHub Releases</string>
-    <string name="about_releases_subtitle">github.com/neveSZ/onehz/releases</string>
     <!-- Project and support -->
     <string name="about_support_title">Поддержать OneHZ</string>
     <string name="about_support_body">OneHZ бесплатен и с открытым кодом. Если он вам полезен, вы можете поддержать разработку:</string>
-    <string name="about_support_github_title">GitHub Sponsors</string>
     <string name="about_support_github_subtitle">Международно · ежемесячно или разово</string>
     <string name="about_support_livepix_title">LivePix (Бразилия)</string>
     <string name="about_support_livepix_subtitle">Бразилия · Pix (BRL)</string>
@@ -457,7 +437,6 @@
     <string name="diag_section_report">Отчёт</string>
     <string name="diag_test_actions">Тесты экрана</string>
     <string name="diag_observed_label">Частота</string>
-    <string name="diag_hz">%1$d Hz</string>
     <string name="diag_details">Подробности</string>
     <string name="usage_apps_title">Приложения (7 дней)</string>
     <string name="usage_apps_empty">Данных по приложениям пока нет.</string>

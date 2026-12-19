@@ -4,7 +4,6 @@
     <string name="usage_desc">Сколько времени OneHZ провёл на каждой частоте и в Doze. Данные хранятся только на устройстве.</string>
     <string name="usage_today">Сегодня</string>
     <string name="usage_week">Последние 7 дней</string>
-    <string name="usage_rate">%1$d Hz</string>
     <string name="usage_aod">Always On Display</string>
     <string name="usage_uncontrolled">Без управления</string>
     <string name="usage_empty">Попользуйтесь устройством несколько минут с включённым OneHZ, чтобы увидеть первые данные.</string>

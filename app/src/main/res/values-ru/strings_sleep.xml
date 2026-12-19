@@ -42,7 +42,6 @@
     <string name="sleep_row_consumption">Расход</string>
     <string name="sleep_row_battery">Батарея</string>
     <string name="sleep_value_rate">%1$s%%/ч</string>
-    <string name="sleep_value_battery">%1$d%% → %2$d%%</string>
     <string name="sleep_rest_title">Последний сеанс (от 30 мин)</string>
     <string name="sleep_rest_rate">Расход: %1$s%%/ч</string>
     <string name="sleep_rest_battery">Батарея: %1$d%% → %2$d%%</string>

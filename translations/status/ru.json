@@ -7,12 +7,6 @@
       "source_sha256": "d8f44d3a1396d1f11df522cd1d4f3c08d8a15094cdf9edc657c40ae36c918a2c",
       "target_sha256": "4648258d2da5f1e172052895fa21bb964d532eb72742d58006e12d09dd164516"
     },
-    "about_dev_subtitle": {
-      "origin": "ai",
-      "reviewed_by": null,
-      "source_sha256": "d2a3d157faa686d6951cfd5d1a05b915361823b16164437db963ba3bad2d1cc0",
-      "target_sha256": "d2a3d157faa686d6951cfd5d1a05b915361823b16164437db963ba3bad2d1cc0"
-    },
     "about_license": {
       "origin": "ai",
       "reviewed_by": null,
@@ -49,24 +43,6 @@
       "source_sha256": "0f444fc9232524650bec77ecacef5d3414d5745e2875a1c2434be4ae2fb7ebeb",
       "target_sha256": "6402823645396eb6f7cb3eece008c040bfbdeff21949f54c7b232816734aefa1"
     },
-    "about_releases_subtitle": {
-      "origin": "ai",
-      "reviewed_by": null,
-      "source_sha256": "1fade9635c38ea38ef1b4c89a31c050226dd3097856ff7d8f0ee3f5fbef17471",
-      "target_sha256": "1fade9635c38ea38ef1b4c89a31c050226dd3097856ff7d8f0ee3f5fbef17471"
-    },
-    "about_releases_title": {
-      "origin": "ai",
-      "reviewed_by": null,
-      "source_sha256": "f76079be3248536537427cdcf8bc728b05efc7d6f3f69f75e597dcca2b6652a2",
-      "target_sha256": "f76079be3248536537427cdcf8bc728b05efc7d6f3f69f75e597dcca2b6652a2"
-    },
-    "about_repo_subtitle": {
-      "origin": "ai",
-      "reviewed_by": null,
-      "source_sha256": "9be01341c018369fdee650bef5048e46d8578ecbb422c785c5be5e700ecc530c",
-      "target_sha256": "9be01341c018369fdee650bef5048e46d8578ecbb422c785c5be5e700ecc530c"
-    },
     "about_repo_title": {
       "origin": "ai",
       "reviewed_by": null,
@@ -84,12 +60,6 @@
       "reviewed_by": null,
       "source_sha256": "64d990e4ba0fe9dbfa5076ed47478520245d7bf1a7600b2c959a49c856873c11",
       "target_sha256": "70c582bf571e6cffca5d7105f960a222705807202c870c4926c48b5878cfff54"
-    },
-    "about_support_github_title": {
-      "origin": "ai",
-      "reviewed_by": null,
-      "source_sha256": "db8dcfad63a095762c3addb1a3593434eae4aed2c292a929d1fe0651cc0b2831",
-      "target_sha256": "db8dcfad63a095762c3addb1a3593434eae4aed2c292a929d1fe0651cc0b2831"
     },
     "about_support_livepix_subtitle": {
       "origin": "ai",
@@ -367,12 +337,6 @@
       "source_sha256": "0df50919e66b85b4f54280a6a912cb21f3b4eb954234c0d55b22a28f070361b1",
       "target_sha256": "aa2920e2cb187a0aa76aacf5a58068182543059c3051c3a06474d1468b16dde3"
     },
-    "app_name": {
-      "origin": "ai",
-      "reviewed_by": null,
-      "source_sha256": "0e20aa96663a248d4b16555c22d7893c4ff0370e896aed2c7ef68e544a75b1c1",
-      "target_sha256": "0e20aa96663a248d4b16555c22d7893c4ff0370e896aed2c7ef68e544a75b1c1"
-    },
     "app_removed": {
       "origin": "ai",
       "reviewed_by": null,
@@ -390,12 +354,6 @@
       "reviewed_by": null,
       "source_sha256": "80456da01d9c27512ec9e6b92edb46b76741d1db79b8dbe523442b0badeed0b1",
       "target_sha256": "b91b77a74e0b177c0bd0fe334830defd7f1ffa0a961de6d7af01d9bbfb1ca6c3"
-    },
-    "app_target_fixed_value": {
-      "origin": "ai",
-      "reviewed_by": null,
-      "source_sha256": "a33cc94ab35861a82ed8ede2eee6f32efc11959500684cb2e1155d39bac96b06",
-      "target_sha256": "a33cc94ab35861a82ed8ede2eee6f32efc11959500684cb2e1155d39bac96b06"
     },
     "app_target_ignore": {
       "origin": "ai",
@@ -607,29 +565,11 @@
       "source_sha256": "46fa69e51b74768a08cd5de30f84e6d540d54f7d03efe78a386cc81a3543370e",
       "target_sha256": "b1050bdfd62a0de51da3e528b933e9701c098dc305c48699e541369473629fd8"
     },
-    "credits_adaptive": {
-      "origin": "ai",
-      "reviewed_by": null,
-      "source_sha256": "e4338d642ebf42f42266813cb820eaea7c4be6e4615ff576728a62706cb1297a",
-      "target_sha256": "e4338d642ebf42f42266813cb820eaea7c4be6e4615ff576728a62706cb1297a"
-    },
     "credits_adaptive_subtitle": {
       "origin": "ai",
       "reviewed_by": null,
       "source_sha256": "842eb454dad12d9e2ffb7b2d8d18adb0e22249b18560cc77f6ba1783cb6b748e",
       "target_sha256": "852c483867b382a9b21fb9d7066f4126dfc390de14b8d864ed2daa10d6a9ebcf"
-    },
-    "credits_androidx": {
-      "origin": "ai",
-      "reviewed_by": null,
-      "source_sha256": "d620d185c25f7a5b619025ca250222925035768e19270ad12b5d22ab331e6ff2",
-      "target_sha256": "d620d185c25f7a5b619025ca250222925035768e19270ad12b5d22ab331e6ff2"
-    },
-    "credits_androidx_subtitle": {
-      "origin": "ai",
-      "reviewed_by": null,
-      "source_sha256": "e99dd4b311146507c3d0a887ca12e50387fe644c8aaa86cb500b50c068062543",
-      "target_sha256": "e99dd4b311146507c3d0a887ca12e50387fe644c8aaa86cb500b50c068062543"
     },
     "credits_inspired": {
       "origin": "ai",
@@ -637,23 +577,11 @@
       "source_sha256": "2a6b24ad287220345e96eb8021fe29d42b0785766c8df658827e7251da2d36dc",
       "target_sha256": "0fbb938e627e446b79009f7b9107dc0736e632e07ef2d0b0f1f52bbfd940874a"
     },
-    "credits_license_value": {
-      "origin": "ai",
-      "reviewed_by": null,
-      "source_sha256": "e5dcffe836b6ec8a58e492419b550e65fb8cbdc308503979e5dacb33ac7ea3b7",
-      "target_sha256": "e5dcffe836b6ec8a58e492419b550e65fb8cbdc308503979e5dacb33ac7ea3b7"
-    },
     "credits_shizuku": {
       "origin": "ai",
       "reviewed_by": null,
       "source_sha256": "144e0a468ae8537e0a0856c1ba31d478ac4834f30c9772fd686eb6af7608924a",
       "target_sha256": "5f570b04ae03a080d79a99ddadaaf8edaaec40a2f7424abfe973d11d7baa9fa0"
-    },
-    "credits_shizuku_api": {
-      "origin": "ai",
-      "reviewed_by": null,
-      "source_sha256": "ef23ab036d852b64d7f638dcfe9431d20c91154a3437da2d987a5b69df203d72",
-      "target_sha256": "ef23ab036d852b64d7f638dcfe9431d20c91154a3437da2d987a5b69df203d72"
     },
     "credits_shizuku_api_subtitle": {
       "origin": "ai",
@@ -768,12 +696,6 @@
       "reviewed_by": null,
       "source_sha256": "854cd668ebb59dc518646f05374701e3d3218022e7cd6facfffa87f53909b041",
       "target_sha256": "f0766955b545e052262c4d608b156c5cf2bb52671c6b182b30f1e2e54f78734b"
-    },
-    "diag_hz": {
-      "origin": "ai",
-      "reviewed_by": null,
-      "source_sha256": "a33cc94ab35861a82ed8ede2eee6f32efc11959500684cb2e1155d39bac96b06",
-      "target_sha256": "a33cc94ab35861a82ed8ede2eee6f32efc11959500684cb2e1155d39bac96b06"
     },
     "diag_last_write": {
       "origin": "ai",
@@ -1081,12 +1003,6 @@
       "source_sha256": "ca7981b46ecf2c1787b6d76d81d9fd7fa0ca95842e2fcc2a452869891a9334d1",
       "target_sha256": "3c151fb25ab8d86ac550d383e3224e60020a04b268a2e28ba72815e1028f1d30"
     },
-    "home_source_aod": {
-      "origin": "ai",
-      "reviewed_by": null,
-      "source_sha256": "176337d780bcf37e5e5747ce3951a536070e180fd6cf4ee2e19a173e30dbecf1",
-      "target_sha256": "176337d780bcf37e5e5747ce3951a536070e180fd6cf4ee2e19a173e30dbecf1"
-    },
     "home_source_app": {
       "origin": "ai",
       "reviewed_by": null,
@@ -1231,47 +1147,11 @@
       "source_sha256": "a4fe65264ef7dbb38d104b1e81eb3350f3142f3d16f32bdec39b1d9b42c1b8d1",
       "target_sha256": "5bd57038dbadd6517fcaab9deb791efdc1c05a17fccdb975be51452a6c5326b2"
     },
-    "language_de": {
-      "origin": "ai",
-      "reviewed_by": null,
-      "source_sha256": "801cfe0fa1182664d16f4aaf7856cc73412f79ef508a866eebc2e5ccf125ff0a",
-      "target_sha256": "801cfe0fa1182664d16f4aaf7856cc73412f79ef508a866eebc2e5ccf125ff0a"
-    },
-    "language_en": {
-      "origin": "ai",
-      "reviewed_by": null,
-      "source_sha256": "ba118bf7fc9c1aedc1edb28a0aa86e0b43b681f222af6616e13c43be87815b06",
-      "target_sha256": "ba118bf7fc9c1aedc1edb28a0aa86e0b43b681f222af6616e13c43be87815b06"
-    },
-    "language_es": {
-      "origin": "ai",
-      "reviewed_by": null,
-      "source_sha256": "94b382b61b9dde0ff8d45a44a34b61971d98df5bd810c803a3f33ce5b115eae8",
-      "target_sha256": "94b382b61b9dde0ff8d45a44a34b61971d98df5bd810c803a3f33ce5b115eae8"
-    },
-    "language_pt": {
-      "origin": "ai",
-      "reviewed_by": null,
-      "source_sha256": "25c0623b1a614c445212e0a13bba500c174f794963f593e7f13ee39b8fac5f78",
-      "target_sha256": "25c0623b1a614c445212e0a13bba500c174f794963f593e7f13ee39b8fac5f78"
-    },
-    "language_ru": {
-      "origin": "ai",
-      "reviewed_by": null,
-      "source_sha256": "6da140fdd4be01893bd14afe43ad5d1cc2a4eec98fc37e67e91e0c63fd703094",
-      "target_sha256": "6da140fdd4be01893bd14afe43ad5d1cc2a4eec98fc37e67e91e0c63fd703094"
-    },
     "language_system": {
       "origin": "ai",
       "reviewed_by": null,
       "source_sha256": "6725e7bbcd28f3a8a586fa34bf191fd72dde8b61756932cd3237c17a6f196f1a",
       "target_sha256": "bb86915009ae31565d1b0d3d4a23a308d933ce90531d8b08fa135eb9003a8c6c"
-    },
-    "language_zh": {
-      "origin": "ai",
-      "reviewed_by": null,
-      "source_sha256": "9937e365aaf3a0854053a3179584ad9cd82e1164ea8535b50c1e6ae7102b373c",
-      "target_sha256": "9937e365aaf3a0854053a3179584ad9cd82e1164ea8535b50c1e6ae7102b373c"
     },
     "last_touch": {
       "origin": "ai",
@@ -1399,35 +1279,11 @@
       "source_sha256": "ac7c949f1211b7814bdd28a698e6c04e05e1a83f9f86e7ad43d2086d00e98afd",
       "target_sha256": "893c1f00211666dce67f07f627fd702cd4e38fc1104e5e6c5a5d3032df955ddc"
     },
-    "not_available": {
-      "origin": "ai",
-      "reviewed_by": null,
-      "source_sha256": "bda050585a00f0f6cb502350559d75532ae3b244c9498b996e7c5df2d98dfc8d",
-      "target_sha256": "bda050585a00f0f6cb502350559d75532ae3b244c9498b996e7c5df2d98dfc8d"
-    },
-    "notification_active": {
-      "origin": "ai",
-      "reviewed_by": null,
-      "source_sha256": "b5dcce03b957acbc577de1e6b77111164c141c995273e5c549e309dac44052ed",
-      "target_sha256": "b5dcce03b957acbc577de1e6b77111164c141c995273e5c549e309dac44052ed"
-    },
     "notification_active_simple": {
       "origin": "ai",
       "reviewed_by": null,
       "source_sha256": "92340695899bd2d86223e4a007620e0d6502fc0e08809773634c7e0743764a9c",
       "target_sha256": "68505b6d0475073beb2edda6095a90a294f454f1c3f12f868c27d4f8a6785a16"
-    },
-    "notification_aod": {
-      "origin": "ai",
-      "reviewed_by": null,
-      "source_sha256": "176337d780bcf37e5e5747ce3951a536070e180fd6cf4ee2e19a173e30dbecf1",
-      "target_sha256": "176337d780bcf37e5e5747ce3951a536070e180fd6cf4ee2e19a173e30dbecf1"
-    },
-    "notification_aod_simple": {
-      "origin": "ai",
-      "reviewed_by": null,
-      "source_sha256": "6e61eb82bc5256132e81d8aad590fc8901023088400edd865787252b1f5a569c",
-      "target_sha256": "6e61eb82bc5256132e81d8aad590fc8901023088400edd865787252b1f5a569c"
     },
     "notification_channel_desc": {
       "origin": "ai",
@@ -2983,12 +2839,6 @@
       "source_sha256": "5c37cf8f018b4ac5c8f0ae78adca85f4184f901bb8b4d28327f87d7350357a57",
       "target_sha256": "c92caa909ec794f85c15eb5d5f2d67735dea90b8edcbb200cf81baacc9ad9946"
     },
-    "sleep_value_battery": {
-      "origin": "ai",
-      "reviewed_by": null,
-      "source_sha256": "5638fc7b1ca96aa30138a56e46ca689df4ea532db81504a273de32147ed487c3",
-      "target_sha256": "5638fc7b1ca96aa30138a56e46ca689df4ea532db81504a273de32147ed487c3"
-    },
     "sleep_value_rate": {
       "origin": "ai",
       "reviewed_by": null,
@@ -3294,12 +3144,6 @@
       "reviewed_by": null,
       "source_sha256": "d242b0fb33d6656d5e3c56be0b9e8aa11b9da9ba3fa3172765e639b7e40e36a5",
       "target_sha256": "8143df6ab81a12b442f2d8b138c1f96e26b143bef1461cd09e93250011fe183e"
-    },
-    "theme_amoled": {
-      "origin": "ai",
-      "reviewed_by": null,
-      "source_sha256": "dc4870d66dbcfe0edb965cb3a24ec3bcbc52436f9ac2e1dc184faa7737ec793e",
-      "target_sha256": "dc4870d66dbcfe0edb965cb3a24ec3bcbc52436f9ac2e1dc184faa7737ec793e"
     },
     "theme_amoled_desc": {
       "origin": "ai",
@@ -3643,12 +3487,6 @@
       "source_sha256": "71995f81d8d08ae3c6dca78c587d9b63831d974949e098fc506552a1b99cba12",
       "target_sha256": "065e412bba48e0dad24b77fcb8720023f9a84165cde8b0f3951a9cdb08c329af"
     },
-    "update_open_releases_desc": {
-      "origin": "ai",
-      "reviewed_by": null,
-      "source_sha256": "1fade9635c38ea38ef1b4c89a31c050226dd3097856ff7d8f0ee3f5fbef17471",
-      "target_sha256": "1fade9635c38ea38ef1b4c89a31c050226dd3097856ff7d8f0ee3f5fbef17471"
-    },
     "update_section_title": {
       "origin": "ai",
       "reviewed_by": null,
@@ -3732,12 +3570,6 @@
       "reviewed_by": null,
       "source_sha256": "e2e18a767a2b6db536d136ef65f4a26977247ec8de6753d29245ce4bdcce6271",
       "target_sha256": "df4317751efa738c1823ce1415ee014d52cbdb6aad1200c7538482be5242d2b8"
-    },
-    "usage_rate": {
-      "origin": "ai",
-      "reviewed_by": null,
-      "source_sha256": "a33cc94ab35861a82ed8ede2eee6f32efc11959500684cb2e1155d39bac96b06",
-      "target_sha256": "a33cc94ab35861a82ed8ede2eee6f32efc11959500684cb2e1155d39bac96b06"
     },
     "usage_refresh": {
       "origin": "ai",

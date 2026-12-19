@@ -4,7 +4,6 @@
     <string name="usage_desc">OneHZ 在各刷新率及 Doze 中的停留时长。所有数据仅保存在本机。</string>
     <string name="usage_today">今天</string>
     <string name="usage_week">最近 7 天</string>
-    <string name="usage_rate">%1$d Hz</string>
     <string name="usage_aod">Always On Display</string>
     <string name="usage_uncontrolled">未接管</string>
     <string name="usage_empty">开启 OneHZ 使用设备几分钟后即可看到首批数据。</string>

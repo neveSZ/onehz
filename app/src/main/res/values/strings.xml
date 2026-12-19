@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools" tools:locale="en">
     <!-- AI-generated strings; not reviewed by a native speaker. -->
-    <string name="app_name">OneHZ</string>
+    <string name="app_name" translatable="false">OneHZ</string>
 
     <string name="tab_home">Home</string>
     <string name="tab_apps">Apps</string>
@@ -9,18 +9,18 @@
 
     <string name="language">Language</string>
     <string name="language_system">System</string>
-    <string name="language_pt">Português (Brasil)</string>
-    <string name="language_en">English</string>
-    <string name="language_es">Español</string>
-    <string name="language_de">Deutsch</string>
-    <string name="language_ru">Русский</string>
-    <string name="language_zh">简体中文</string>
+    <string name="language_pt" translatable="false">Português (Brasil)</string>
+    <string name="language_en" translatable="false">English</string>
+    <string name="language_es" translatable="false">Español</string>
+    <string name="language_de" translatable="false">Deutsch</string>
+    <string name="language_ru" translatable="false">Русский</string>
+    <string name="language_zh" translatable="false">简体中文</string>
 
     <string name="back">Back</string>
     <string name="close">Close</string>
     <string name="cancel">Cancel</string>
     <string name="remove">Remove</string>
-    <string name="not_available">—</string>
+    <string name="not_available" translatable="false">—</string>
     <string name="no_control">Inactive</string>
 
     <string name="status_permission">Permission required</string>
@@ -186,7 +186,7 @@
     <string name="theme_light_desc">Light background</string>
     <string name="theme_dark">Dark</string>
     <string name="theme_dark_desc">Dark grey background</string>
-    <string name="theme_amoled">AMOLED</string>
+    <string name="theme_amoled" translatable="false">AMOLED</string>
     <string name="theme_amoled_desc">True black, ideal for OLED panels</string>
 
     <string name="about_title">About OneHZ</string>
@@ -194,21 +194,21 @@
     <string name="about_description">OneHZ keeps the screen refresh rate under control: smoother when you touch it, quieter when you rest, and lighter when the screen is off.</string>
     <string name="about_links">Links</string>
     <string name="about_repo_title">OneHZ on GitHub</string>
-    <string name="about_repo_subtitle">github.com/neveSZ/onehz</string>
-    <string name="about_dev_subtitle">github.com/neveSZ</string>
+    <string name="about_repo_subtitle" translatable="false">github.com/neveSZ/onehz</string>
+    <string name="about_dev_subtitle" translatable="false">github.com/neveSZ</string>
     <string name="about_license">OneHZ license (%1$s)</string>
     <string name="credits_inspired">Credits</string>
-    <string name="credits_adaptive">Adaptive Hz (MIT)</string>
+    <string name="credits_adaptive" translatable="false">Adaptive Hz (MIT)</string>
     <string name="credits_adaptive_subtitle">Derived portions · © 2025 Mahmut Alperen Ünal</string>
-    <string name="credits_shizuku_api">Shizuku API (MIT)</string>
+    <string name="credits_shizuku_api" translatable="false">Shizuku API (MIT)</string>
     <string name="credits_shizuku_api_subtitle">Bundled client · © 2021 RikkaW</string>
     <string name="credits_shizuku">Shizuku app (Apache 2.0)</string>
     <string name="credits_shizuku_subtitle">Not bundled · @RikkaApps</string>
     <string name="credits_shizuku_fork">Shizuku fork (Apache 2.0)</string>
     <string name="credits_shizuku_fork_subtitle">Not bundled · v13.7.0-thedjchi</string>
-    <string name="credits_androidx">AndroidX, Compose, Kotlin</string>
-    <string name="credits_androidx_subtitle">Apache License 2.0</string>
-    <string name="credits_license_value">MIT</string>
+    <string name="credits_androidx" translatable="false">AndroidX, Compose, Kotlin</string>
+    <string name="credits_androidx_subtitle" translatable="false">Apache License 2.0</string>
+    <string name="credits_license_value" translatable="false">MIT</string>
     <string name="about_thanks_body">Projects and libraries OneHZ uses or derives from.</string>
     <string name="about_third_party">Third-party licenses</string>
     <string name="about_made_by_handle">OneHZ by @neveSZ</string>
@@ -342,13 +342,13 @@
     <string name="update_view_release">View release</string>
     <string name="update_dismiss">Not now</string>
     <string name="update_open_releases">Open GitHub Releases</string>
-    <string name="update_open_releases_desc">github.com/neveSZ/onehz/releases</string>
-    <string name="about_releases_title">GitHub Releases</string>
-    <string name="about_releases_subtitle">github.com/neveSZ/onehz/releases</string>
+    <string name="update_open_releases_desc" translatable="false">github.com/neveSZ/onehz/releases</string>
+    <string name="about_releases_title" translatable="false">GitHub Releases</string>
+    <string name="about_releases_subtitle" translatable="false">github.com/neveSZ/onehz/releases</string>
     <!-- Project and support -->
     <string name="about_support_title">Support OneHZ</string>
     <string name="about_support_body">OneHZ is free and open source. If it helps you, you can support development:</string>
-    <string name="about_support_github_title">GitHub Sponsors</string>
+    <string name="about_support_github_title" translatable="false">GitHub Sponsors</string>
     <string name="about_support_github_subtitle">International · monthly or one-time</string>
     <string name="about_support_livepix_title">LivePix (Brazil)</string>
     <string name="about_support_livepix_subtitle">Brazil · Pix (BRL)</string>
@@ -445,7 +445,7 @@
     <string name="diag_section_report">Report</string>
     <string name="diag_test_actions">Screen tests</string>
     <string name="diag_observed_label">Frequency</string>
-    <string name="diag_hz">%1$d Hz</string>
+    <string name="diag_hz" translatable="false">%1$d Hz</string>
     <string name="diag_details">Details</string>
     <string name="usage_apps_title">Apps (last 7 days)</string>
     <string name="usage_apps_empty">No per-app data yet.</string>

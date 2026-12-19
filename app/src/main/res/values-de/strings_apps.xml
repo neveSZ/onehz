@@ -6,5 +6,4 @@
     <string name="app_target_ignore">Systemstandard</string>
     <string name="app_target_ignore_desc">OneHZ pausiert die Steuerung, solange diese App im Vordergrund ist.</string>
     <string name="app_target_fixed_desc">Sperrt diese Rate, solange die App im Vordergrund ist.</string>
-    <string name="app_target_fixed_value">%1$d Hz</string>
 </resources>

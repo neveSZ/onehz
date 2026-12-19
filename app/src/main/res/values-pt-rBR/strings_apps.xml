@@ -6,5 +6,4 @@
     <string name="app_target_ignore">Padrão do sistema</string>
     <string name="app_target_ignore_desc">O OneHZ para de controlar enquanto este app está em primeiro plano.</string>
     <string name="app_target_fixed_desc">Fixa esta taxa enquanto o app está em primeiro plano.</string>
-    <string name="app_target_fixed_value">%1$d Hz</string>
 </resources>

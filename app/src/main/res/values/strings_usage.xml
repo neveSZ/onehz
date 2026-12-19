@@ -4,7 +4,7 @@
     <string name="usage_desc">How long OneHZ spent at each rate and in Doze. The data stays on this device.</string>
     <string name="usage_today">Today</string>
     <string name="usage_week">Last 7 days</string>
-    <string name="usage_rate">%1$d Hz</string>
+    <string name="usage_rate" translatable="false">%1$d Hz</string>
     <string name="usage_aod">Always On Display</string>
     <string name="usage_uncontrolled">Uncontrolled</string>
     <string name="usage_empty">Use the device for a few minutes with OneHZ enabled to see the first data.</string>

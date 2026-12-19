@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- AI-generated translation; not reviewed by a native speaker. -->
-    <string name="app_name">OneHZ</string>
 
     <string name="tab_home">Start</string>
     <string name="tab_apps">Apps</string>
@@ -9,18 +8,11 @@
 
     <string name="language">Sprache</string>
     <string name="language_system">System</string>
-    <string name="language_pt">Português (Brasil)</string>
-    <string name="language_en">English</string>
-    <string name="language_es">Español</string>
-    <string name="language_de">Deutsch</string>
-    <string name="language_ru">Русский</string>
-    <string name="language_zh">简体中文</string>
 
     <string name="back">Zurück</string>
     <string name="close">Schließen</string>
     <string name="cancel">Abbrechen</string>
     <string name="remove">Entfernen</string>
-    <string name="not_available">—</string>
     <string name="no_control">Inaktiv</string>
 
     <string name="status_permission">Berechtigung nötig</string>
@@ -186,7 +178,6 @@
     <string name="theme_light_desc">Heller Hintergrund</string>
     <string name="theme_dark">Dunkel</string>
     <string name="theme_dark_desc">Dunkelgrauer Hintergrund</string>
-    <string name="theme_amoled">AMOLED</string>
     <string name="theme_amoled_desc">Echtes Schwarz, ideal für OLED-Displays</string>
 
     <string name="about_title">Über OneHZ</string>
@@ -194,21 +185,14 @@
     <string name="about_description">OneHZ hält die Bildwiederholrate unter Kontrolle: flüssiger bei Berührung, ruhiger im Ruhezustand und sparsamer bei ausgeschaltetem Display.</string>
     <string name="about_links">Links</string>
     <string name="about_repo_title">OneHZ auf GitHub</string>
-    <string name="about_repo_subtitle">github.com/neveSZ/onehz</string>
-    <string name="about_dev_subtitle">github.com/neveSZ</string>
     <string name="about_license">OneHZ-Lizenz (%1$s)</string>
     <string name="credits_inspired">Danksagungen</string>
-    <string name="credits_adaptive">Adaptive Hz (MIT)</string>
     <string name="credits_adaptive_subtitle">Abgeleitete Teile · © 2025 Mahmut Alperen Ünal</string>
-    <string name="credits_shizuku_api">Shizuku API (MIT)</string>
     <string name="credits_shizuku_api_subtitle">Enthaltener Client · © 2021 RikkaW</string>
     <string name="credits_shizuku">Shizuku-App (Apache 2.0)</string>
     <string name="credits_shizuku_subtitle">Nicht enthalten · @RikkaApps</string>
     <string name="credits_shizuku_fork">Shizuku-Fork (Apache 2.0)</string>
     <string name="credits_shizuku_fork_subtitle">Nicht enthalten · v13.7.0-thedjchi</string>
-    <string name="credits_androidx">AndroidX, Compose, Kotlin</string>
-    <string name="credits_androidx_subtitle">Apache License 2.0</string>
-    <string name="credits_license_value">MIT</string>
     <string name="about_thanks_body">Projekte und Bibliotheken, die OneHZ nutzt oder von denen Teile abgeleitet sind.</string>
     <string name="about_third_party">Lizenzen von Drittanbietern</string>
     <string name="about_made_by_handle">OneHZ von @neveSZ</string>
@@ -342,13 +326,9 @@
     <string name="update_view_release">Release ansehen</string>
     <string name="update_dismiss">Nicht jetzt</string>
     <string name="update_open_releases">GitHub Releases öffnen</string>
-    <string name="update_open_releases_desc">github.com/neveSZ/onehz/releases</string>
-    <string name="about_releases_title">GitHub Releases</string>
-    <string name="about_releases_subtitle">github.com/neveSZ/onehz/releases</string>
     <!-- Project and support -->
     <string name="about_support_title">OneHZ unterstützen</string>
     <string name="about_support_body">OneHZ ist kostenlos und Open Source. Wenn es dir hilft, kannst du die Entwicklung unterstützen:</string>
-    <string name="about_support_github_title">GitHub Sponsors</string>
     <string name="about_support_github_subtitle">International · monatlich oder einmalig</string>
     <string name="about_support_livepix_title">LivePix (Brasilien)</string>
     <string name="about_support_livepix_subtitle">Brasilien · Pix (BRL)</string>
@@ -445,7 +425,6 @@
     <string name="diag_section_report">Bericht</string>
     <string name="diag_test_actions">Display-Tests</string>
     <string name="diag_observed_label">Frequenz</string>
-    <string name="diag_hz">%1$d Hz</string>
     <string name="diag_details">Details</string>
     <string name="usage_apps_title">Apps (letzte 7 Tage)</string>
     <string name="usage_apps_empty">Noch keine App-Daten vorhanden.</string>

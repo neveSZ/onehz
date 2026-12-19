@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- AI-generated translation; not reviewed by a native speaker. -->
-    <string name="app_name">OneHZ</string>
 
     <string name="tab_home">首页</string>
     <string name="tab_apps">应用</string>
@@ -9,18 +8,11 @@
 
     <string name="language">语言</string>
     <string name="language_system">跟随系统</string>
-    <string name="language_pt">Português (Brasil)</string>
-    <string name="language_en">English</string>
-    <string name="language_es">Español</string>
-    <string name="language_de">Deutsch</string>
-    <string name="language_ru">Русский</string>
-    <string name="language_zh">简体中文</string>
 
     <string name="back">返回</string>
     <string name="close">关闭</string>
     <string name="cancel">取消</string>
     <string name="remove">移除</string>
-    <string name="not_available">—</string>
     <string name="no_control">未生效</string>
 
     <string name="status_permission">需要权限</string>
@@ -182,7 +174,6 @@
     <string name="theme_light_desc">浅色背景</string>
     <string name="theme_dark">深色</string>
     <string name="theme_dark_desc">深灰背景</string>
-    <string name="theme_amoled">AMOLED</string>
     <string name="theme_amoled_desc">纯黑背景，适合 OLED 屏幕</string>
 
     <string name="about_title">关于 OneHZ</string>
@@ -190,21 +181,14 @@
     <string name="about_description">OneHZ 让屏幕刷新率尽在掌控：触控时更流畅，静置时更省心，息屏时更省电。</string>
     <string name="about_links">链接</string>
     <string name="about_repo_title">GitHub 上的 OneHZ</string>
-    <string name="about_repo_subtitle">github.com/neveSZ/onehz</string>
-    <string name="about_dev_subtitle">github.com/neveSZ</string>
     <string name="about_license">OneHZ 许可证 (%1$s)</string>
     <string name="credits_inspired">致谢</string>
-    <string name="credits_adaptive">Adaptive Hz (MIT)</string>
     <string name="credits_adaptive_subtitle">衍生部分 · © 2025 Mahmut Alperen Ünal</string>
-    <string name="credits_shizuku_api">Shizuku API (MIT)</string>
     <string name="credits_shizuku_api_subtitle">内置客户端 · © 2021 RikkaW</string>
     <string name="credits_shizuku">Shizuku 应用 (Apache 2.0)</string>
     <string name="credits_shizuku_subtitle">未内置 · @RikkaApps</string>
     <string name="credits_shizuku_fork">Shizuku 分支版 (Apache 2.0)</string>
     <string name="credits_shizuku_fork_subtitle">未内置 · v13.7.0-thedjchi</string>
-    <string name="credits_androidx">AndroidX, Compose, Kotlin</string>
-    <string name="credits_androidx_subtitle">Apache License 2.0</string>
-    <string name="credits_license_value">MIT</string>
     <string name="about_thanks_body">OneHZ 使用或借鉴的项目与开源库。</string>
     <string name="about_third_party">第三方开源许可</string>
     <string name="about_made_by_handle">OneHZ · 作者 @neveSZ</string>
@@ -338,13 +322,9 @@
     <string name="update_view_release">查看发布</string>
     <string name="update_dismiss">暂不</string>
     <string name="update_open_releases">打开 GitHub Releases</string>
-    <string name="update_open_releases_desc">github.com/neveSZ/onehz/releases</string>
-    <string name="about_releases_title">GitHub Releases</string>
-    <string name="about_releases_subtitle">github.com/neveSZ/onehz/releases</string>
     <!-- Project and support -->
     <string name="about_support_title">支持 OneHZ</string>
     <string name="about_support_body">OneHZ 免费且开源。如果它对您有帮助，可以支持项目开发：</string>
-    <string name="about_support_github_title">GitHub Sponsors</string>
     <string name="about_support_github_subtitle">国际 · 按月或单次</string>
     <string name="about_support_livepix_title">LivePix（巴西）</string>
     <string name="about_support_livepix_subtitle">巴西 · Pix (BRL)</string>
@@ -439,7 +419,6 @@
     <string name="diag_section_report">报告</string>
     <string name="diag_test_actions">屏幕测试</string>
     <string name="diag_observed_label">刷新率</string>
-    <string name="diag_hz">%1$d Hz</string>
     <string name="diag_details">详情</string>
     <string name="usage_apps_title">应用（最近 7 天）</string>
     <string name="usage_apps_empty">暂无按应用统计的数据。</string>

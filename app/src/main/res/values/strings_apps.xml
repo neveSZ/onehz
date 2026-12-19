@@ -6,5 +6,5 @@
     <string name="app_target_ignore">System default</string>
     <string name="app_target_ignore_desc">OneHZ stops controlling while this app is in the foreground.</string>
     <string name="app_target_fixed_desc">Locks this rate while the app is in the foreground.</string>
-    <string name="app_target_fixed_value">%1$d Hz</string>
+    <string name="app_target_fixed_value" translatable="false">%1$d Hz</string>
 </resources>
