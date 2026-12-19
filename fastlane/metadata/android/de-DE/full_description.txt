@@ -15,7 +15,7 @@ Funktionen
 * Systemänderungen mit allen Schlüsseln, aktuellen/ursprünglichen Werten, Komplett-Wiederherstellung und Panel-Bericht.
 * Geräteabhängige Standardprofile bei einer Neuinstallation.
 * Geführte Ersteinrichtung für Displaykompatibilität, Shizuku, Akkuoptimierung, Doze und Benachrichtigungen.
-* Diagnose, Hell/Dunkel/AMOLED-Designs sowie Oberfläche auf Englisch, Portugiesisch (Brasilien), Spanisch, Deutsch, Russisch und vereinfachtem Chinesisch.
+* Diagnose, Hell/Dunkel/AMOLED-Designs und Oberfläche: Englisch, Portugiesisch (Brasilien), Spanisch, Deutsch, Russisch, vereinfachtes Chinesisch und Indonesisch.
 
 Voraussetzungen
 * Ein Samsung- oder Xiaomi/Redmi/POCO-Smartphone (HyperOS/MIUI) oder ein AOSP/LineageOS-ROM mit bestätigter Route (ungetestet), dessen Display mindestens zwei Bildwiederholraten bietet. LTPO ist nicht erforderlich.

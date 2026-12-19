@@ -15,7 +15,7 @@ Funciones
 * Pantalla de cambios del sistema con las claves que OneHZ puede escribir, valores actuales y originales, restauración total y un informe del panel.
 * Perfiles predeterminados según el dispositivo en una instalación nueva.
 * Configuración guiada para compatibilidad de pantalla, Shizuku, optimización de batería, Doze y notificaciones.
-* Diagnóstico, temas claro/oscuro/AMOLED e interfaz en PT-BR, inglés, español, alemán, ruso y chino simplificado.
+* Diagnóstico, temas claro/oscuro/AMOLED e interfaz en PT-BR, inglés, español, alemán, ruso, chino simplificado e indonesio.
 
 Requisitos
 * Samsung, Xiaomi/Redmi/POCO o ROM AOSP/LineageOS confirmada (experimental, sin probar) con al menos dos tasas de actualización. Sin LTPO.

@@ -15,7 +15,7 @@ Recursos
 * Tela de alterações no sistema com as chaves que o OneHZ pode gravar, valores atuais e originais, restauração total e um relatório do painel.
 * Perfis padrão de acordo com o aparelho em uma instalação nova.
 * Configuração guiada para compatibilidade da tela, Shizuku, otimização de bateria, Doze e notificações.
-* Diagnóstico, temas claro/escuro/AMOLED e interface em português (Brasil), inglês, espanhol, alemão, russo e chinês simplificado.
+* Diagnóstico, temas claro/escuro/AMOLED e interface em português (Brasil), inglês, espanhol, alemão, russo, chinês simplificado e indonésio.
 
 Requisitos
 * Um celular Samsung, Xiaomi/Redmi/POCO (HyperOS/MIUI) ou uma ROM AOSP/LineageOS com capacidade confirmada (experimental, não testada) cuja tela exponha pelo menos duas taxas de atualização. LTPO não é obrigatório.

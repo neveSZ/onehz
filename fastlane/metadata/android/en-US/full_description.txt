@@ -15,7 +15,7 @@ Features
 * System changes screen with the keys OneHZ may write, current and original values, restore-all and a panel report.
 * Device-aware default profiles on a fresh install.
 * Guided setup for display compatibility, Shizuku, battery optimization, Doze, and notifications.
-* Diagnostics, light/dark/AMOLED themes, and English, Portuguese (Brazil), Spanish, German, Russian, and Simplified Chinese UI.
+* Diagnostics, light/dark/AMOLED themes, and English, Portuguese (Brazil), Spanish, German, Russian, Simplified Chinese, and Indonesian UI.
 
 Requirements
 * A Samsung phone, a Xiaomi/Redmi/POCO phone (HyperOS/MIUI), or a capability-confirmed AOSP/LineageOS ROM (experimental, untested) whose display exposes at least two refresh rates. LTPO is not required.
