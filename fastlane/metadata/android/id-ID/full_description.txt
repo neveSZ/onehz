@@ -1,0 +1,45 @@
+OneHZ menjaga laju penyegaran layar Samsung dan Xiaomi/Redmi/POCO tetap terkendali: lebih mulus saat disentuh, lebih tenang saat istirahat, dan lebih ringan saat layar mati.
+
+Aplikasi ini mengubah laju penyegaran layar hanya melalui Shizuku. Tidak perlu root, tanpa ADB langsung dari aplikasi, tanpa WRITE_SECURE_SETTINGS, dan tanpa AccessibilityService.
+
+Fitur
+* Profil Hemat, Seimbang, dan Performa yang dapat digunakan ulang, plus profil khusus.
+* Pemilihan profil manual dengan Hemat otomatis opsional saat penghemat baterai aktif.
+* Penetapan per aplikasi: ikuti profil tersimpan, kunci laju tetap, atau kembalikan kontrol ke sistem.
+* Aturan aktivasi untuk baterai lemah, pengisian daya, dan rentang waktu, masing-masing mengarah ke profil tersimpan.
+* Minimum video per profil dan aturan deteksi, plus daftar aplikasi video paksa global. Gambar-dalam-gambar dideteksi dari tugas yang disematkan.
+* Kontrol AOD memiliki satu sakelar utama di Beranda; laju dan kecerahan independen. AOD selalu memakai minimum panel; kecerahan AOD hanya untuk Samsung dengan rentang keamanan, jadwal malam, dan tindakan pemulihan sistem.
+* Tidur opsional (Doze paksa) dengan peringatan saat pertama kali diaktifkan, pengaman, dan pengukuran lokal. Penggunaan menampilkan ringkasan Tidur/Doze; detail Tidur tetap ringkas.
+* Pencadangan dan pemulihan profil, penetapan aplikasi dan target, aturan aktivasi, video, AOD, setelan Tidur, dan sakelar utama.
+* Kontrol cepat: jeda satu jam, ubin Sakelar Cepat, notifikasi berbasis status dengan mode sematkan opsional, dan pintasan peluncur.
+* Perubahan sistem: kunci yang mungkin ditulis OneHZ, nilai saat ini dan asli, pulihkan semua, dan laporan panel.
+* Profil bawaan yang menyesuaikan perangkat saat pemasangan baru.
+* Penyiapan terpandu untuk kompatibilitas layar, Shizuku, pengoptimalan baterai, Doze, dan notifikasi.
+* Diagnostik, tema terang/gelap/AMOLED, dan antarmuka bahasa Inggris, Portugis (Brasil), Spanyol, Jerman, Rusia, Tionghoa Sederhana, dan Indonesia.
+
+Persyaratan
+* Ponsel Samsung, Xiaomi/Redmi/POCO (HyperOS/MIUI), atau ROM AOSP/LineageOS terkonfirmasi (eksperimental, belum diuji) dengan layar yang mendukung setidaknya dua laju penyegaran. LTPO tidak diperlukan.
+* Android 12 (API 31) atau lebih baru.
+* Shizuku terpasang dan berjalan.
+
+Aplikasi Shizuku terpisah dan tidak disertakan. OneHZ hanya menyertakan pustaka klien Shizuku API berlisensi MIT. Tanpa Shizuku, OneHZ tidak dapat mengontrol layar. Diuji pada Samsung Galaxy S25+ (SM-S936B) dengan Android 17 / One UI 9.0 dan POCO X7 Pro (2412DPC0AG) dengan Android 16 / HyperOS 3.0; model dan versi Android lain mungkin berfungsi tetapi belum diuji.
+
+Catatan
+* Kecerahan AOD hanya untuk Samsung; di Xiaomi barisnya ditampilkan nonaktif dengan penjelasan.
+* Pada POCO X7 Pro yang diuji, 30 Hz lebih redup di tingkat panel. OneHZ tidak dapat mengompensasinya dan menampilkan peringatan di editor profil.
+
+Privasi
+* Tanpa iklan, analitik, telemetri, atau akun.
+* Profil dan setelan tetap di perangkat.
+* Pemeriksaan pembaruan opsional nonaktif secara default. Saat diaktifkan, aplikasi hanya membaca API GitHub Releases publik saat dibuka; tidak pernah mengunduh atau memasang APK dan tidak berjalan di latar belakang.
+
+Izin
+* QUERY_ALL_PACKAGES: menampilkan daftar aplikasi terpasang agar Anda dapat membuat profil per aplikasi.
+* RECEIVE_BOOT_COMPLETED: menerapkan ulang profil setelah reboot.
+* FOREGROUND_SERVICE / FOREGROUND_SERVICE_SPECIAL_USE: menjaga layanan mesin opsional tetap hidup.
+* POST_NOTIFICATIONS: menampilkan notifikasi layanan latar depan.
+* REQUEST_IGNORE_BATTERY_OPTIMIZATIONS: opsional, agar sistem tidak menghentikan mesin.
+* INTERNET: hanya di build GitHub, untuk pemeriksaan pembaruan opsional. Build F-Droid tidak mendeklarasikan izin INTERNET dan tidak menyertakan pemeriksa pembaruan.
+* Izin Shizuku: melakukan operasi istimewa pada layar dan setelan.
+
+OneHZ adalah perangkat lunak bebas dengan lisensi MIT. Kode sumber dan rilis: https://github.com/neveSZ/onehz

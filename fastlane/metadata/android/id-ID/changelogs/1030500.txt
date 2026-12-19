@@ -1,0 +1,1 @@
+Memperbaiki penulisan laju penyegaran yang gagal secara diam-diam saat setelan puncak/minimum sistem tidak ada, memperbaiki lencana "Data sebagian" pada Tidur yang tidak pernah hilang setelah 24 jam penggunaan, dan memberi label pada sesi pengisian daya di Penggunaan agar konsumsi saat mengisi daya dijelaskan alih-alih hilang.
