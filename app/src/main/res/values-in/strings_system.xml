@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="system_changes_title">Perubahan sistem</string>
+    <string name="system_changes_short">Nilai yang ditulis OneHZ, dengan pemulihan</string>
+    <string name="system_changes_desc">Nilai yang mungkin ditulis OneHZ melalui Shizuku, beserta nilai asli saat sesi menyimpan cadangan. Pemulihan akan mematikan sakelar utama terlebih dahulu.</string>
+    <string name="system_changes_unavailable">Hubungkan Shizuku untuk membaca nilai saat ini.</string>
+    <string name="system_changes_empty">OneHZ tidak menimpa nilai apa pun saat ini.</string>
+    <string name="system_changes_external">Aplikasi lain mengubah setelan laju sejak pemeriksaan terakhir. OneHZ menerapkan kembali nilainya.</string>
+    <string name="system_changes_current">Saat ini</string>
+    <string name="system_changes_original">Asli</string>
+    <string name="system_changes_unknown">tidak diketahui</string>
+    <string name="system_changes_doze">OneHZ di daftar pengecualian Doze</string>
+    <string name="system_changes_doze_included">Disertakan</string>
+    <string name="system_changes_doze_not_included">Tidak disertakan</string>
+    <string name="system_changes_export">Ekspor laporan panel</string>
+    <string name="system_changes_export_failed">Tidak dapat menulis laporan.</string>
+    <string name="system_changes_restore">Pulihkan semua</string>
+    <string name="system_changes_restore_title">Pulihkan nilai sistem?</string>
+    <string name="system_changes_restore_body">Ini akan menonaktifkan OneHZ, memulihkan nilai laju dan penghemat baterai yang tersimpan, serta menghapus penimpaan kecerahan AOD. Tidur, profil, dan penetapan aplikasi tetap tersimpan.</string>
+    <string name="system_changes_restore_confirm">Pulihkan</string>
+    <string name="system_changes_restored">Nilai sistem dipulihkan. OneHZ nonaktif.</string>
+</resources>

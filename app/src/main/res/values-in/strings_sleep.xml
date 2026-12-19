@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sleep_title">Tidur</string>
+    <string name="sleep_state_active">Dalam Doze selama %1$s</string>
+    <string name="sleep_state_paused_until">Dijeda hingga %1$s</string>
+    <string name="sleep_state_charging">Doze dijeda: mengisi daya</string>
+    <string name="sleep_state_music">Doze dijeda: musik diputar</string>
+    <string name="sleep_state_outside_window">Di luar jam yang diizinkan</string>
+    <string name="sleep_state_waiting_service">Menunggu Shizuku</string>
+    <string name="sleep_state_failed">Ponsel tidak masuk ke Doze</string>
+    <string name="sleep_requires_master">Aktifkan OneHZ terlebih dahulu.</string>
+    <string name="sleep_delay_warning">Notifikasi dan panggilan internet dari aplikasi seperti WhatsApp dan Telegram mungkin tertunda. Panggilan biasa dan alarm tetap berfungsi.</string>
+
+    <string name="sleep_deep_title">Doze mendalam</string>
+    <string name="sleep_deep_desc_on">Menggunakan status siaga terdalam. Nonaktifkan jika Always On Display membeku.</string>
+    <string name="sleep_deep_desc_off">Menggunakan Doze ringan, dengan jendela pemeliharaan yang lebih sering.</string>
+    <string name="sleep_doze_charging_title">Doze saat mengisi daya</string>
+    <string name="sleep_doze_charging_desc_on">Doze tetap berjalan saat perangkat terhubung ke pengisi daya.</string>
+    <string name="sleep_doze_charging_desc_off">Doze dijeda saat perangkat terhubung ke pengisi daya.</string>
+    <string name="sleep_state_charging_hint">Aktifkan \"Doze saat mengisi daya\" agar Doze tetap aktif saat mengisi daya.</string>
+    <string name="sleep_state_music_hint">Aktifkan \"Doze saat musik diputar\" agar Doze tetap aktif selama audio.</string>
+    <string name="sleep_doze_music_title">Doze saat musik diputar</string>
+    <string name="sleep_doze_music_on">Doze tetap berjalan saat musik diputar. Audio mungkin tersendat di beberapa perangkat.</string>
+    <string name="sleep_doze_music_off">Doze dijeda saat musik diputar.</string>
+    <string name="sleep_window_title">Rentang waktu</string>
+    <string name="sleep_window_desc_on">Doze hanya digunakan antara %1$s dan %2$s.</string>
+    <string name="sleep_window_desc_off">Tanpa rentang waktu: Doze tetap aktif kapan saja.</string>
+    <string name="sleep_window_start">Mulai</string>
+    <string name="sleep_window_end">Selesai</string>
+
+    <string name="sleep_pause">Jeda selama 1 jam</string>
+    <string name="sleep_resume">Lanjutkan</string>
+    <string name="sleep_whitelist_title">Aplikasi yang dapat membangunkan</string>
+    <string name="sleep_whitelist_desc">Menjaga aplikasi ini di luar Doze.</string>
+
+    <string name="sleep_usage_title">24 jam terakhir</string>
+    <string name="sleep_doze_title">Tidur dan Doze</string>
+    <string name="sleep_row_screen_off">Layar mati</string>
+    <string name="sleep_row_doze">Dalam Doze</string>
+    <string name="sleep_row_duration">Durasi</string>
+    <string name="sleep_row_last_session">Sesi terakhir</string>
+    <string name="sleep_row_consumption">Konsumsi</string>
+    <string name="sleep_row_battery">Baterai</string>
+    <string name="sleep_value_rate">%1$s%%/jam</string>
+    <string name="sleep_rest_title">Sesi terakhir (30 mnt+)</string>
+    <string name="sleep_rest_rate">Konsumsi: %1$s%%/jam</string>
+    <string name="sleep_rest_battery">Baterai: %1$d%% → %2$d%%</string>
+    <string name="sleep_rest_none">Tidak ada sesi 30 menit atau lebih dalam 24 jam terakhir.</string>
+    <string name="sleep_details">Detail</string>
+    <string name="sleep_history_in_usage">Lihat riwayat di Penggunaan</string>
+
+    <string name="sleep_details_title">Sesi Tidur</string>
+    <string name="sleep_details_empty">Belum ada sesi yang tercatat.</string>
+    <string name="sleep_whitelist_search">Cari aplikasi</string>
+    <string name="sleep_whitelist_empty">Aplikasi tidak ditemukan.</string>
+    <string name="sleep_whitelist_waiting">Menunggu Shizuku…</string>
+    <string name="sleep_whitelist_failed">Tidak dapat memperbarui pengecualian Doze.</string>
+    <string name="sleep_whitelist_note">Aplikasi ini ditambahkan ke pengecualian Doze sistem melalui Shizuku.</string>
+    <plurals name="sleep_maintenance_count">
+        <item quantity="other">%1$d jendela pemeliharaan</item>
+    </plurals>
+    <string name="sleep_session_light">ringan</string>
+    <string name="sleep_session_deep">mendalam</string>
+    <string name="sleep_session_charging">mengisi daya</string>
+    <string name="sleep_rest_charging">Sesi sedang mengisi daya — konsumsi tidak diukur.</string>
+    <string name="sleep_diagnostics_title">Doze tidak berfungsi?</string>
+    <string name="sleep_diagnostics_desc">Buka diagnostik dan uji Doze.</string>
+    <string name="sleep_partial_hint">OneHZ tidak aktif sepanjang periode ini.</string>
+</resources>

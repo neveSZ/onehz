@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="home_status_paused">Dijeda</string>
+    <string name="home_control_paused">Dijeda</string>
+    <string name="home_paused_until">Dijeda hingga %1$s. Nilai sistem dipulihkan untuk sementara.</string>
+    <string name="home_pause_action">Jeda selama 1 jam</string>
+    <string name="home_resume_action">Lanjutkan sekarang</string>
+    <string name="tile_on">Mengontrol</string>
+    <string name="tile_off">Nonaktif</string>
+    <string name="tile_paused">Dijeda</string>
+    <string name="tile_unavailable">Shizuku tidak tersedia</string>
+    <string name="notification_paused">Dijeda hingga %1$s</string>
+    <string name="notification_idle">Tidak aktif</string>
+    <string name="notification_active_simple">Aktif</string>
+    <string name="shortcut_pause_short">Jeda 1 jam</string>
+    <string name="shortcut_pause_long">Jeda OneHZ selama satu jam</string>
+    <string name="shortcut_economy_short">Hemat</string>
+    <string name="shortcut_economy_long">Beralih ke profil Hemat</string>
+    <string name="shortcut_diagnostics_short">Diagnostik</string>
+    <string name="shortcut_diagnostics_long">Buka diagnostik OneHZ</string>
+    <string name="shortcut_pause_done">Dijeda selama satu jam</string>
+    <string name="shortcut_economy_done">Profil Hemat dipilih</string>
+    <string name="settings_add_tile">Tambahkan ubin</string>
+    <string name="settings_add_tile_desc">Menempatkan OneHZ di Setelan Cepat.</string>
+    <string name="tile_add_requested">Permintaan ubin terkirim</string>
+    <string name="tile_add_unsupported">Buka Setelan Cepat, edit ubin, lalu tambahkan OneHZ.</string>
+    <string name="settings_pin_notification">Sematkan notifikasi</string>
+    <string name="settings_pin_notification_desc_off">Dapat digeser untuk ditutup. OneHZ tetap berjalan.</string>
+    <string name="settings_pin_notification_desc_on">Tetap terlihat dan muncul kembali jika digeser.</string>
+    <string name="settings_pin_notification_dialog_title">Sematkan notifikasi?</string>
+    <string name="settings_pin_notification_dialog_body">Notifikasi tetap berada di panel saat OneHZ aktif. Di Android 14 dan yang lebih baru, sistem tetap mengizinkan penggeseran; OneHZ langsung memulihkannya. Ini tidak menjaga layanan tetap hidup atau mengubah konsumsi baterai. Anda dapat menonaktifkannya di sini kapan saja.</string>
+    <string name="settings_pin_notification_confirm">Sematkan</string>
+    <string name="settings_notifications">Notifikasi</string>
+    <string name="settings_notifications_desc_on">Aktif. Ketuk untuk meninjau di setelan sistem.</string>
+    <string name="settings_notifications_desc_off">Nonaktif. Ketuk untuk mengizinkannya.</string>
+    <string name="settings_notification_details">Tampilkan laju penyegaran</string>
+    <string name="settings_notification_details_desc_on">Menampilkan laju penyegaran yang diterapkan di samping profil, seperti Seimbang · 60 Hz.</string>
+    <string name="settings_notification_details_desc_off">Hanya menampilkan profil, seperti Seimbang.</string>
+    <string name="settings_notification_details_desc_disabled">Aktifkan notifikasi OneHZ untuk menggunakan opsi ini.</string>
+    <string name="settings_pin_notification_desc_disabled">Aktifkan notifikasi OneHZ untuk menyematkan.</string>
+    <!-- Battery optimization warning (F-02) -->
+    <string name="settings_battery_warning_title">Pengoptimalan baterai aktif</string>
+    <string name="settings_battery_warning_body">Sistem mungkin menunda pembaruan notifikasi OneHZ. Izinkan aplikasi berjalan tanpa batasan.</string>
+    <string name="settings_battery_warning_hyperos">Di HyperOS, periksa juga \"Tanpa batasan\" dan Mulai otomatis di setelan aplikasi.</string>
+    <string name="settings_battery_warning_action">Izinkan</string>
+    <string name="settings_battery_warning_later">Jangan sekarang</string>
+    <string name="settings_battery_dialog_title">Izinkan OneHZ berjalan tanpa batasan?</string>
+</resources>

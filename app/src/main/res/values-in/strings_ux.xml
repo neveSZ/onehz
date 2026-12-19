@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Home status and screen-off summary (1.2.0 UX pass). -->
+    <string name="home_status_on">Aktif</string>
+    <string name="home_control_on">Mengontrol</string>
+    <string name="home_control_none">Tidak aktif</string>
+    <string name="home_source_profile">Profil: %1$s</string>
+    <string name="home_source_app">Aplikasi: %1$s · %2$s</string>
+    <string name="home_last_app">Penetapan terakhir: %1$s · %2$s</string>
+    <string name="home_source_video_suffix"> · video</string>
+    <string name="home_source_economy">Hemat otomatis</string>
+    <string name="home_source_video">Video · minimum %1$d Hz</string>
+    <string name="home_section_screen_off">Layar mati</string>
+    <string name="home_aod_summary_off">Nonaktif</string>
+    <string name="home_aod_summary_on">Laju %1$d Hz · kecerahan %2$d%%</string>
+    <string name="home_aod_summary_rate">Laju %1$d Hz</string>
+    <string name="home_aod_summary_brightness">Kecerahan %1$d%%</string>
+    <string name="home_sleep_summary_off">Nonaktif</string>
+
+    <!-- Profiles: selection, reference and migration. -->
+    <string name="profile_in_use">Digunakan: %1$s</string>
+    <string name="profile_in_use_auto">Digunakan: %1$s (otomatis)</string>
+    <string name="profile_low_rate_home">30 Hz dapat membuat layar lebih redup di perangkat ini.</string>
+    <string name="profile_auto_economy_title">Hemat otomatis</string>
+    <string name="profile_auto_economy_desc_on">Mengaktifkan Hemat saat penghemat baterai sistem aktif.</string>
+    <string name="profile_auto_economy_desc_off">Mempertahankan profil terpilih saat penghemat baterai sistem aktif.</string>
+    <string name="profile_auto_economy_footer">Aplikasi dapat mempertahankan profilnya sendiri dengan opsi di bawah ini.</string>
+    <string name="profile_reference_hint">Aplikasi ini menggunakan profil %1$s. Mengeditnya akan mengubah semua aplikasi yang menggunakannya.</string>
+    <string name="profile_video_link">Video profil: minimum %1$d Hz</string>
+    <string name="profile_video_link_match">Video profil: sesuaikan laju · minimum %1$d Hz</string>
+    <string name="profile_video_link_off">Video profil: nonaktif</string>
+    <string name="profile_video_summary_off">Video: nonaktif</string>
+    <string name="profile_times_label">Tahan: %1$s</string>
+    <string name="profile_delete_active_note">Ini adalah profil yang dipilih. %1$s akan dipilih.</string>
+    <string name="profile_reset_editor_body">Kolom kembali ke default perangkat. Tinjau lalu ketuk Simpan.</string>
+    <string name="profile_reset_editor_confirm">Atur ulang kolom</string>
+    <string name="profile_reset_editor_title">Atur ulang kolom?</string>
+    <string name="profile_limit_reached">Batas profil tercapai. Hapus profil yang tidak digunakan terlebih dahulu.</string>
+    <string name="profile_used_by_apps_edit_note">Perubahan memengaruhi semua aplikasi yang menggunakannya.</string>
+    <string name="profile_migration_title">Profil diperbarui</string>
+    <string name="profile_migration_body">Normal menjadi Seimbang, ECO menjadi Hemat, dan profil Performa baru telah dibuat. Profil per aplikasi kini merujuk ke profil yang disimpan.</string>
+    <string name="profile_migration_more">Baca selengkapnya</string>
+    <string name="profile_migration_dismiss">Mengerti</string>
+    <string name="profile_assign">Tetapkan profil</string>
+    <string name="profile_switch_hint">Ketuk profil untuk menggunakannya.</string>
+    <string name="empty_configured_title">Tidak ada aplikasi terkonfigurasi</string>
+    <string name="empty_suggested_title">Tidak ada saran</string>
+    <string name="empty_suggested_body">Game, pemutar, dan aplikasi kamera muncul di sini saat belum memiliki penetapan.</string>
+    <string name="empty_configured_body">Buka tab Semua dan ketuk aplikasi untuk menetapkan profil.</string>
+    <string name="empty_system_title">Tidak ada aplikasi sistem ditemukan</string>
+    <string name="empty_system_body">Coba pencarian lain.</string>
+    <string name="system_count">Aplikasi sistem (%1$d)</string>
+    <string name="clear_search">Hapus pencarian</string>
+
+    <!-- Sleep: confirmation, states and measurements. -->
+    <string name="sleep_confirm_title">Aktifkan Tidur?</string>
+    <string name="sleep_confirm_body">Tidur memaksa Doze segera setelah layar mati. Notifikasi dan panggilan internet dari aplikasi seperti WhatsApp dan Telegram mungkin tertunda. Panggilan biasa dan alarm tetap berfungsi. Anda dapat menjeda selama satu jam kapan saja.</string>
+    <string name="sleep_confirm_enable">Aktifkan</string>
+    <string name="sleep_confirm_cancel">Jangan sekarang</string>
+    <string name="sleep_state_ready_desc">Masuk ke Doze saat layar mati.</string>
+    <string name="sleep_state_off">Tidur nonaktif. Aktifkan dari layar Beranda.</string>
+    <string name="sleep_how_title">Cara kerja Tidur</string>
+    <string name="sleep_how_body">Doze adalah status tidur mendalam Android. Tidur memasukinya segera setelah layar mati dan keluar saat layar menyala. Panggilan biasa dan alarm tetap membangunkan perangkat. Panggilan internet dan notifikasi mungkin tertunda hingga Android membuka jendela pemeliharaan.</string>
+    <string name="sleep_options_title">Perilaku</string>
+    <string name="sleep_paused_note">Opsi di bawah dijeda; pilihan Anda tetap disimpan.</string>
+    <string name="sleep_usage_empty_enabled">Belum ada pengukuran. Biarkan layar mati beberapa saat.</string>
+    <string name="sleep_partial_badge">Data sebagian</string>
+    <string name="sleep_measure_note">Diukur oleh OneHZ. Termasuk Always On Display. Konsumsi bervariasi tergantung perangkat dan penggunaan.</string>
+    <string name="sleep_whitelist_effect">Ini mengubah pengecualian Doze sistem dan dapat meningkatkan konsumsi baterai.</string>
+    <string name="sleep_failure_hint">Ini dapat terjadi pada beberapa build sistem. Periksa diagnostik atau coba Doze ringan.</string>
+    <string name="sleep_details_hint">5 sesi tidur terakhir. Sesi singkat juga dicantumkan.</string>
+    <string name="sleep_warning_dismiss">Mengerti</string>
+
+    <!-- AOD detail. -->
+    <string name="aod_master_title">Kontrol AOD</string>
+    <string name="aod_control_off">Kontrol AOD nonaktif. Aktifkan dari layar Beranda.</string>
+    <string name="aod_requires_master">Aktifkan OneHZ untuk mengontrol AOD.</string>
+    <string name="aod_brightness_unsupported">Tidak dapat disesuaikan di perangkat ini. Panel mengelola kecerahan AOD secara otomatis.</string>
+    <string name="aod_rate_title">Laju AOD</string>
+    <string name="aod_brightness_restore_confirm">Pulihkan kecerahan</string>
+    <string name="aod_brightness_restore_confirm_title">Pulihkan kecerahan sistem?</string>
+    <string name="aod_brightness_restore_body">Menghapus nilai tersimpan dan mengembalikan kecerahan AOD ke sistem.</string>
+    <string name="aod_brightness_failed">Tidak dapat menerapkan kecerahan AOD. Periksa Shizuku.</string>
+
+    <!-- Setup clarifications. -->
+    <string name="setup_shizuku_help">Cara menyiapkan Shizuku</string>
+    <string name="setup_shizuku_reboot">Shizuku mungkin perlu dimulai ulang setelah ponsel dinyalakan ulang.</string>
+    <string name="setup_finish_note">OneHZ akan mulai mengontrol layar sekarang.</string>
+    <string name="setup_sleep_note">Tidur bersifat opsional dan dapat diaktifkan nanti di Beranda.</string>
+
+    <!-- Backup detail. -->
+    <string name="backup_intro">Ekspor atau impor konfigurasi perilaku OneHZ. File berupa JSON berversi.</string>
+    <string name="backup_includes_title">Mencakup</string>
+    <string name="backup_includes_body">Profil, penetapan aplikasi, video, AOD, setelan Tidur, aturan aktivasi, dan sakelar utama.</string>
+    <string name="backup_excludes_title">Tidak mencakup</string>
+    <string name="backup_excludes_body">Tema, bahasa, sematan notifikasi, diagnostik, cache, pengukuran Tidur, status jeda/paksa, dan pengecualian Doze sistem.</string>
+    <string name="backup_export_hint">Ekspor sebelum mengubah setelan jika Anda ingin cara untuk kembali.</string>
+    <string name="backup_import_hint">Impor menggantikan konfigurasi perilaku saat ini.</string>
+    <string name="backup_import_success_title">Impor selesai</string>
+    <string name="backup_import_error_title">Impor gagal</string>
+    <string name="backup_error_invalid">Ini bukan cadangan OneHZ yang valid.</string>
+    <string name="backup_error_unreadable">Tidak dapat membaca file (atau ukurannya terlalu besar).</string>
+    <string name="backup_import_sleep_not_included">Cadangan ini tidak mencakup setelan Tidur; setelan Tidur saat ini dipertahankan.</string>
+    <string name="backup_import_master_note">Sakelar utama akan mengikuti file.</string>
+</resources>

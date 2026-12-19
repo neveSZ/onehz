@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="usage_title">Penggunaan</string>
+    <string name="usage_desc">Berapa lama OneHZ berada di setiap laju dan di Doze. Data tetap tersimpan di perangkat ini.</string>
+    <string name="usage_today">Hari ini</string>
+    <string name="usage_week">7 hari terakhir</string>
+    <string name="usage_aod">Always On Display</string>
+    <string name="usage_uncontrolled">Tidak terkontrol</string>
+    <string name="usage_empty">Gunakan perangkat selama beberapa menit dengan OneHZ aktif untuk melihat data pertama.</string>
+    <string name="usage_duration">%1$d j %2$d mnt</string>
+    <string name="usage_duration_min">%1$d mnt</string>
+    <string name="usage_empty_title">Belum ada data</string>
+    <string name="usage_empty_activate">Aktifkan OneHZ</string>
+    <string name="usage_refresh">Segarkan</string>
+    <string name="usage_duration_h">%1$d j</string>
+</resources>
