@@ -1,0 +1,80 @@
+locale	key	reason
+pt-BR	about_links	Common UI loanword in Portuguese.
+pt-BR	diag_section_status	Same word in Portuguese.
+pt-BR	home_source_app	Format template; "App" is the usual short form in the UI.
+pt-BR	input_status	Native Portuguese word.
+pt-BR	layer_aod	Android feature name.
+pt-BR	log_tag_display	Common loanword in Portuguese.
+pt-BR	sleep_value_rate	Format-only template.
+pt-BR	status_ok	Universal abbreviation.
+pt-BR	system_changes_original	Same word in Portuguese.
+pt-BR	tab_apps	Common short form in the UI.
+pt-BR	usage_aod	Android feature name.
+pt-BR	usage_duration	Format-only template.
+pt-BR	usage_duration_h	Format-only template.
+pt-BR	usage_duration_min	Format-only template.
+pt-BR	video_state_pip	Android feature name used as-is.
+es	home_source_app	Format template; "App" is the usual short form in the UI.
+es	input_status	Native Spanish word.
+es	layer_aod	Android feature name.
+es	log_tag_display	Common display term in Spanish.
+es	log_tag_engine	Same word in Spanish.
+es	settings_section_general	Same word in Spanish.
+es	sleep_value_rate	Format-only template.
+es	status_ok	Universal abbreviation.
+es	system_changes_original	Native Spanish word.
+es	tab_apps	Common short form in the UI.
+es	usage_aod	Android feature name.
+es	usage_duration	Format-only template.
+es	usage_duration_h	Format-only template.
+es	usage_duration_min	Format-only template.
+es	video_state_pip	Android feature name used as-is.
+de	about_links	German plural of "Link" is standard.
+de	about_version	Same word in German.
+de	aod_schedule_start	Same word in German.
+de	aod_title	Android feature name kept alongside its acronym.
+de	diag_details	Same word in German.
+de	diag_section_screen	Common German display term.
+de	diag_section_status	Same word in German.
+de	diag_section_video	Same word in German.
+de	diag_tests_card_title	German plural of "Test".
+de	filter_system	Same word in German.
+de	home_aod_summary_rate	Format template; "Rate" is the established shorthand for Bildwiederholrate.
+de	home_source_app	Format template; "App" is the usual short form in the UI.
+de	input_status	Native German word.
+de	language_system	Same word in German.
+de	layer_aod	Android feature name.
+de	log_tag_display	Same word in German.
+de	log_tag_video	Same word in German.
+de	profile_video_title	Same word in German.
+de	rules_start	Same word in German.
+de	settings_section_system	Same word in German.
+de	setup_optional	Same word in German.
+de	sleep_details	Same word in German.
+de	sleep_row_doze	Doze is an Android state name; "In Doze" is natural German.
+de	sleep_value_rate	Format-only template.
+de	sleep_window_start	Same word in German.
+de	status_ok	Universal abbreviation.
+de	system_changes_original	Same word in German.
+de	tab_apps	German short form from "App".
+de	update_section_title	German plural of "Update".
+de	usage_aod	Android feature name.
+ru	aod_title	Android feature name kept alongside its acronym.
+ru	layer_aod	Android feature name.
+ru	usage_aod	Android feature name.
+zh-CN	layer_aod	Android feature name.
+zh-CN	usage_aod	Android feature name.
+id	aod_title	Android feature name kept alongside its acronym.
+id	diag_section_input	Standard Indonesian UI loanword.
+id	diag_section_status	Same word in Indonesian.
+id	diag_section_video	Native Indonesian word.
+id	home_source_video_suffix	Format suffix built from the Indonesian word "video".
+id	input_status	Standard Indonesian UI loanword for a touch monitor.
+id	layer_aod	Android feature name.
+id	log_tab	Standard Indonesian UI loanword for a log.
+id	log_tag_video	Native Indonesian word.
+id	profile_edit	Standard Indonesian UI loanword for edit.
+id	profile_video_title	Native Indonesian word.
+id	settings_section_data	Same word in Indonesian.
+id	status_ok	Universal abbreviation.
+id	usage_aod	Android feature name.

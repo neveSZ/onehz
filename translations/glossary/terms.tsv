@@ -1,0 +1,26 @@
+en	pt-BR	es	de	ru	zh-CN	id	notes
+refresh rate	taxa de atualização	frecuencia de actualización	Bildwiederholrate	частота обновления	刷新率	laju penyegaran	UI copy also uses shorter forms such as frequência / frecuencia / Frequenz / частота экрана where the context is clear.
+tier / level	faixa / nível	nivel	Stufe / Ebene	ступень / уровень	档位 / 级别	tahap / level	A step in a profile; use "tahap" for profile steps in Indonesian.
+hold	tempo de espera	tiempo de espera	Haltezeit	задержка	等待时间	waktu tunggu	Time before dropping to the next step; "wait" in validation messages.
+resting rate	taxa de repouso	tasa de reposo	Ruhefrequenz	частота покоя	静息刷新率	laju istirahat	The last profile step, which has no time limit.
+profile	perfil	perfil	Profil	профиль	配置文件	profil	Reusable set of refresh-rate steps.
+selected profile	perfil selecionado	perfil seleccionado	ausgewähltes Profil	выбранный профиль	所选配置	profil terpilih	The profile currently chosen by the user.
+profile in use	perfil em uso	perfil en uso	aktives Profil	применённый профиль	当前生效的配置	profil yang digunakan	The profile currently applied to an app or rule.
+economy profile	perfil Economia	perfil Economía	Profil Sparsam	профиль Экономия	省电配置	profil Hemat	Profile names are capitalized UI labels.
+balanced profile	perfil Equilibrado	perfil Equilibrado	Profil Ausgewogen	профиль Баланс	均衡配置	profil Seimbang	Profile names are capitalized UI labels.
+performance profile	perfil Desempenho	perfil Rendimiento	Profil Leistung	профиль Производительность	性能配置	profil Performa	Profile names are capitalized UI labels.
+automatic Economy	Economia automática	Economía automática	Automatisches Sparen	Автоэкономия	自动省电	Hemat otomatis	Switches to Economy while the system battery saver is on.
+battery saver	economia de bateria	ahorro de batería	Energiesparmodus	энергосбережение	省电模式	penghemat baterai	Always use the platform's own term for the system battery saver.
+video minimum	mínimo de vídeo	mínimo de vídeo	Video-Minimum	минимальная частота в видео	视频最低刷新率	minimum video	Lower bound applied while video is playing.
+Doze exceptions	exceções do Doze	excepciones de Doze	Doze-Ausnahmen	исключения Doze	Doze 白名单	pengecualian Doze	System allowlist that keeps apps out of Doze.
+Sleep session	sessão de sono	sesión de sueño	Schlafmodus-Sitzung	сеанс сна	休眠会话	sesi Tidur	Sleep is the OneHZ feature; Doze is the Android state.
+backup and restore	backup e restauração	copia de seguridad y restauración	Sichern und wiederherstellen	резервное копирование и восстановление	备份与恢复	pencadangan dan pemulihan	Export and import of the behavior configuration.
+AOD brightness	brilho do AOD	brillo del AOD	AOD-Helligkeit	яркость AOD	AOD 亮度	kecerahan AOD	Samsung-only setting for the Always On Display brightness.
+foreground app	app em primeiro plano	aplicación en primer plano	App im Vordergrund	приложение на экране	前台应用	aplikasi di latar depan	App currently visible on screen.
+diagnostics	diagnóstico	diagnóstico	Diagnose	диагностика	诊断	diagnostik	Status, tests, log, and report screens.
+wake pulse	pulso de despertar	pulso de despertar	Aufweckimpuls	импульс пробуждения	唤醒脉冲	pulsa bangun	Short rate boost when the screen wakes.
+Sleep	Sono	Sueño	Schlafmodus	Сон	休眠	Tidur	OneHZ feature that forces Doze (capitalized feature name).
+Doze with music	Doze com música	Doze con música	Doze bei Musik	Doze при музыке	播放音乐时保持 Doze	Doze saat musik diputar	Keep Doze active while audio is playing.
+state-aware description	descrição por estado	descripción por estado	zustandsabhängige Beschreibung	описание с учётом состояния	状态感知描述	deskripsi berbasis status	_on / _off switch copy describes the current state.
+rest period	descanso	descanso	Ruhephase	период покоя	静息阶段	istirahat	Time spent in the resting step.
+maintenance window	janela de manutenção	ventana de mantenimiento	Wartungsfenster	окно обслуживания	维护窗口	jendela pemeliharaan	Short Doze window where Android lets network work through.

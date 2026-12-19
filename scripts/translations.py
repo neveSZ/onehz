@@ -23,6 +23,18 @@ STATUS_DIR = ROOT / "translations" / "status"
 DOCS_FILE = ROOT / "docs" / "TRANSLATIONS.md"
 DOCS_START = "<!-- translations-status:start -->"
 DOCS_END = "<!-- translations-status:end -->"
+DOCS_GLOSSARY_START = "<!-- translations-glossary:start -->"
+DOCS_GLOSSARY_END = "<!-- translations-glossary:end -->"
+GLOSSARY_DIR = ROOT / "translations" / "glossary"
+TERMS_FILE = GLOSSARY_DIR / "terms.tsv"
+KEEP_FILE = GLOSSARY_DIR / "keep.txt"
+IDENTICAL_FILE = GLOSSARY_DIR / "identical.tsv"
+LENGTH_FILE = GLOSSARY_DIR / "length.tsv"
+TERMS_COLUMNS = ("en", *("pt-BR", "es", "de", "ru", "zh-CN", "id"), "notes")
+ENGLISH_STOPWORDS = (
+    "the", "and", "with", "your", "you", "must", "should", "this", "that",
+    "when", "while", "from", "into", "does", "not", "are", "of", "for",
+)
 
 SOURCE_LOCALE = "en"
 TARGET_LOCALES = ("pt-BR", "es", "de", "ru", "zh-CN", "id")
@@ -84,6 +96,14 @@ class Resource:
 
 
 @dataclass
+class Glossary:
+    terms: list[dict[str, str]] = field(default_factory=list)
+    keep_terms: list[str] = field(default_factory=list)
+    identical: dict[tuple[str, str], str] = field(default_factory=dict)
+    lengths: dict[tuple[str, str], str] = field(default_factory=dict)
+
+
+@dataclass
 class Analysis:
     errors: list[str] = field(default_factory=list)
     warnings: list[str] = field(default_factory=list)
@@ -93,6 +113,15 @@ class Analysis:
     stats: dict[str, dict[str, int]] = field(default_factory=dict)
     identical: dict[str, list[str]] = field(default_factory=dict)
     outdated_keys: dict[str, list[str]] = field(default_factory=dict)
+    glossary: Glossary = field(default_factory=Glossary)
+
+
+@dataclass
+class AuditFinding:
+    locale: str
+    check: str
+    key: str
+    detail: str
 
 
 def configure_output() -> None:
@@ -356,6 +385,138 @@ def write_manifest(locale: str, entries: dict[str, dict[str, Any]]) -> None:
     write_text(STATUS_DIR / f"{locale}.json", text)
 
 
+def read_tsv_rows(
+    path: Path, expected_header: list[str], errors: list[str]
+) -> list[list[str]] | None:
+    if not path.is_file():
+        errors.append(f"missing glossary file {display_path(path)}")
+        return None
+    rows: list[list[str]] = []
+    for number, line in enumerate(path.read_text(encoding="utf-8").splitlines(), start=1):
+        if number == 1:
+            header = line.split("\t")
+            if header != expected_header:
+                errors.append(
+                    f"{display_path(path)}: header must be {expected_header}, got {header}"
+                )
+                return None
+            continue
+        if not line.strip():
+            continue
+        cells = line.split("\t")
+        if len(cells) != len(expected_header):
+            errors.append(
+                f"{display_path(path)}:{number}: expected {len(expected_header)} "
+                f"tab-separated columns, got {len(cells)}"
+            )
+            continue
+        rows.append(cells)
+    return rows
+
+
+def load_pair_table(
+    path: Path, errors: list[str]
+) -> dict[tuple[str, str], str]:
+    rows = read_tsv_rows(path, ["locale", "key", "reason"], errors)
+    entries: dict[tuple[str, str], str] = {}
+    if rows is None:
+        return entries
+    for locale, key, reason in rows:
+        if locale not in TARGET_LOCALES:
+            errors.append(
+                f"{display_path(path)}: unknown locale {locale!r} (expected one of: "
+                + ", ".join(TARGET_LOCALES)
+                + ")"
+            )
+            continue
+        if not key.strip() or not reason.strip():
+            errors.append(
+                f"{display_path(path)}: entry for {locale} needs a key and a reason"
+            )
+            continue
+        pair = (locale, key.strip())
+        if pair in entries:
+            errors.append(
+                f"{display_path(path)}: duplicate entry for {locale} '{key}'"
+            )
+            continue
+        entries[pair] = reason.strip()
+    return entries
+
+
+def load_glossary(errors: list[str]) -> Glossary:
+    glossary = Glossary()
+
+    rows = read_tsv_rows(TERMS_FILE, list(TERMS_COLUMNS), errors)
+    if rows is not None:
+        seen: set[str] = set()
+        for cells in rows:
+            term = dict(zip(TERMS_COLUMNS, cells))
+            english = term["en"].strip()
+            if not english:
+                errors.append(f"{display_path(TERMS_FILE)}: empty English term")
+                continue
+            if english in seen:
+                errors.append(
+                    f"{display_path(TERMS_FILE)}: duplicate term {english!r}"
+                )
+                continue
+            seen.add(english)
+            missing = [column for column in TERMS_COLUMNS[:-1] if not term[column].strip()]
+            if missing:
+                errors.append(
+                    f"{display_path(TERMS_FILE)}: term {english!r} is missing "
+                    + ", ".join(missing)
+                )
+                continue
+            for column in TERMS_COLUMNS:
+                term[column] = term[column].strip()
+            glossary.terms.append(term)
+        if not glossary.terms:
+            errors.append(f"{display_path(TERMS_FILE)}: no terms defined")
+
+    if not KEEP_FILE.is_file():
+        errors.append(f"missing glossary file {display_path(KEEP_FILE)}")
+    else:
+        seen_terms: set[str] = set()
+        for line in KEEP_FILE.read_text(encoding="utf-8").splitlines():
+            value = line.strip()
+            if not value or value.startswith("#"):
+                continue
+            if value in seen_terms:
+                errors.append(
+                    f"{display_path(KEEP_FILE)}: duplicate term {value!r}"
+                )
+                continue
+            seen_terms.add(value)
+            glossary.keep_terms.append(value)
+        if not glossary.keep_terms:
+            errors.append(f"{display_path(KEEP_FILE)}: no terms defined")
+
+    glossary.identical = load_pair_table(IDENTICAL_FILE, errors)
+    glossary.lengths = load_pair_table(LENGTH_FILE, errors)
+    return glossary
+
+
+def validate_glossary_keys(analysis: Analysis) -> None:
+    glossary = analysis.glossary
+    for label, table in (
+        ("identical.tsv", glossary.identical),
+        ("length.tsv", glossary.lengths),
+    ):
+        for locale, key in table:
+            base = analysis.base.get(key)
+            path = IDENTICAL_FILE if label == "identical.tsv" else LENGTH_FILE
+            if base is None:
+                analysis.errors.append(
+                    f"{display_path(path)}: {locale} references unknown key '{key}'"
+                )
+            elif not base.translatable:
+                analysis.errors.append(
+                    f"{display_path(path)}: {locale} references untranslatable key '{key}'"
+                )
+
+
 def analyze() -> Analysis:
     analysis = Analysis()
     errors = analysis.errors
@@ -363,6 +524,8 @@ def analyze() -> Analysis:
     analysis.base = load_locale(SOURCE_LOCALE, errors)
     if not analysis.base:
         errors.append("en: no base strings loaded")
+    analysis.glossary = load_glossary(errors)
+    validate_glossary_keys(analysis)
     for key in sorted(analysis.base):
         resource = analysis.base[key]
         if resource.kind == "plurals":
@@ -542,6 +705,143 @@ def render_docs_block(analysis: Analysis) -> str:
     )
 
 
+def render_glossary_table(glossary: Glossary) -> str:
+    header = "| en | " + " | ".join(TARGET_LOCALES) + " |"
+    separator = "|" + "---|" * (1 + len(TARGET_LOCALES))
+    rows = [header, separator]
+    for term in glossary.terms:
+        cells = [term["en"], *(term[locale] for locale in TARGET_LOCALES)]
+        rows.append("| " + " | ".join(cell.replace("|", "\\|") for cell in cells) + " |")
+    return "\n".join(rows)
+
+
+def render_glossary_block(glossary: Glossary) -> str:
+    return "\n".join(
+        [
+            DOCS_GLOSSARY_START,
+            render_glossary_table(glossary),
+            DOCS_GLOSSARY_END,
+        ]
+    )
+
+
+def iter_text_pairs(
+    analysis: Analysis, locale: str, key: str
+) -> list[tuple[str, str]]:
+    base = analysis.base[key]
+    target = analysis.locales[locale][key]
+    if base.kind == "string":
+        return [(base.value, target.value)]
+    pairs: list[tuple[str, str]] = []
+    for quantity in sorted(target.value):
+        base_text = base.value.get(quantity, base.value.get("other"))
+        if base_text is not None:
+            pairs.append((base_text, target.value[quantity]))
+    return pairs
+
+
+def collect_audit(analysis: Analysis, locales: list[str]) -> list[AuditFinding]:
+    findings: list[AuditFinding] = []
+    glossary = analysis.glossary
+    stopwords = frozenset(ENGLISH_STOPWORDS)
+    for locale in locales:
+        resources = analysis.locales.get(locale, {})
+        listed_identical = {
+            key for (entry_locale, key) in glossary.identical if entry_locale == locale
+        }
+        for key in analysis.identical.get(locale, []):
+            if key not in listed_identical:
+                findings.append(
+                    AuditFinding(
+                        locale,
+                        "identical",
+                        key,
+                        "equals English and is not listed in translations/glossary/identical.tsv",
+                    )
+                )
+        for key in sorted(listed_identical):
+            if key not in analysis.identical.get(locale, []):
+                findings.append(
+                    AuditFinding(
+                        locale,
+                        "identical-stale",
+                        key,
+                        "listed in identical.tsv but no longer identical to English",
+                    )
+                )
+        for key in sorted(resources):
+            base = analysis.base.get(key)
+            target = resources[key]
+            if base is None or not base.translatable or base.kind != target.kind:
+                continue
+            pairs = iter_text_pairs(analysis, locale, key)
+            if base.kind == "string":
+                en_length = len(base.value.strip())
+                target_length = len(target.value.strip())
+                if (
+                    4 <= en_length <= 12
+                    and " " not in base.value.strip()
+                    and target_length > max(16, en_length * 2)
+                    and (locale, key) not in glossary.lengths
+                ):
+                    findings.append(
+                        AuditFinding(
+                            locale,
+                            "length",
+                            key,
+                            f"{target_length} chars vs {en_length} in English",
+                        )
+                    )
+            missing_terms = [
+                term
+                for term in glossary.keep_terms
+                if any(term in source and term not in translated for source, translated in pairs)
+            ]
+            if missing_terms:
+                findings.append(
+                    AuditFinding(
+                        locale,
+                        "keep-term",
+                        key,
+                        "missing " + ", ".join(missing_terms),
+                    )
+                )
+            if base.kind == "string" and target.value.strip() != base.value.strip():
+                words = sorted(
+                    {
+                        word.lower()
+                        for word in re.findall(r"\b[A-Za-z]+\b", target.value)
+                    }
+                    & stopwords
+                )
+                if len(words) >= 2:
+                    findings.append(
+                        AuditFinding(
+                            locale,
+                            "english",
+                            key,
+                            "possible English left: " + ", ".join(words),
+                        )
+                    )
+    return findings
+
+
+def render_quality_triage(analysis: Analysis) -> str:
+    findings = collect_audit(analysis, list(TARGET_LOCALES))
+    order = ("length", "keep-term", "identical", "identical-stale", "english")
+    lines = ["Quality triage (advisory; run `python scripts/translations.py audit`):"]
+    for locale in TARGET_LOCALES:
+        counts: dict[str, int] = {}
+        for finding in findings:
+            if finding.locale == locale:
+                counts[finding.check] = counts.get(finding.check, 0) + 1
+        rendered = ", ".join(
+            f"{counts[check]} {check}" for check in order if counts.get(check)
+        )
+        lines.append(f"- {locale}: {rendered or 'none'}")
+    return "\n".join(lines)
+
+
 def print_errors(errors: list[str]) -> None:
     for error in errors:
         print(f"ERROR: {error}")
@@ -592,7 +892,63 @@ def run_report() -> int:
                 continue
             rendered = ", ".join(f"`{key}`" for key in keys)
             print(f"- {locale} ({len(keys)}): {rendered}")
+    print()
+    print(render_quality_triage(analysis))
     return 0
+
+
+def run_audit(locale_args: list[str]) -> int:
+    analysis = analyze()
+    if analysis.errors:
+        print_errors(analysis.errors)
+        print(f"FAILED: {len(analysis.errors)} error(s)")
+        return 1
+    errors: list[str] = []
+    locales = resolve_target_locales(locale_args, errors)
+    if errors:
+        print_errors(errors)
+        return 1
+    findings = collect_audit(analysis, locales)
+    print("Translation quality audit (advisory; findings do not fail the build)")
+    print()
+    if not findings:
+        print("No findings.")
+        return 0
+    for locale in locales:
+        items = [finding for finding in findings if finding.locale == locale]
+        if not items:
+            continue
+        print(f"- {locale} ({len(items)} finding(s))")
+        for finding in items:
+            print(f"  [{finding.check}] {finding.key}: {finding.detail}")
+    counts: dict[str, int] = {}
+    for finding in findings:
+        counts[finding.check] = counts.get(finding.check, 0) + 1
+    print()
+    print(
+        "Summary: "
+        + ", ".join(f"{check}={count}" for check, count in sorted(counts.items()))
+    )
+    return 0
+
+
+def replace_docs_block(
+    text: str, start_marker: str, end_marker: str, content: str
+) -> tuple[str | None, str | None]:
+    start = text.find(start_marker)
+    end = text.find(end_marker)
+    if (
+        start == -1
+        or end == -1
+        or end < start
+        or text.count(start_marker) != 1
+        or text.count(end_marker) != 1
+    ):
+        return None, (
+            f"{display_path(DOCS_FILE)} must contain {start_marker} and "
+            f"{end_marker} exactly once"
+        )
+    return text[:start] + content + text[end + len(end_marker):], None
 
 
 def run_write_docs(check: bool) -> int:
@@ -605,21 +961,21 @@ def run_write_docs(check: bool) -> int:
         print(f"ERROR: missing {display_path(DOCS_FILE)}")
         return 1
     original = DOCS_FILE.read_text(encoding="utf-8")
-    start = original.find(DOCS_START)
-    end = original.find(DOCS_END)
-    if (
-        start == -1
-        or end == -1
-        or end < start
-        or original.count(DOCS_START) != 1
-        or original.count(DOCS_END) != 1
-    ):
-        print(
-            f"ERROR: {display_path(DOCS_FILE)} must contain {DOCS_START} and "
-            f"{DOCS_END} exactly once"
-        )
+    updated, error = replace_docs_block(
+        original, DOCS_START, DOCS_END, render_docs_block(analysis)
+    )
+    if error is not None:
+        print(f"ERROR: {error}")
         return 1
-    updated = original[:start] + render_docs_block(analysis) + original[end + len(DOCS_END):]
+    updated, error = replace_docs_block(
+        updated,
+        DOCS_GLOSSARY_START,
+        DOCS_GLOSSARY_END,
+        render_glossary_block(analysis.glossary),
+    )
+    if error is not None:
+        print(f"ERROR: {error}")
+        return 1
     if updated == original:
         print(f"OK: {display_path(DOCS_FILE)} is up to date")
         return 0
@@ -898,9 +1254,14 @@ def build_parser() -> argparse.ArgumentParser:
     subparsers.add_parser(
         "report", help="print the status table and triage lists"
     )
+    audit_parser = subparsers.add_parser(
+        "audit", help="run advisory translation quality checks"
+    )
+    audit_parser.add_argument("locales", nargs="*", metavar="locale")
 
     docs_parser = subparsers.add_parser(
-        "write-docs", help="regenerate the status block in docs/TRANSLATIONS.md"
+        "write-docs",
+        help="regenerate the status and glossary blocks in docs/TRANSLATIONS.md",
     )
     docs_parser.add_argument(
         "--check", action="store_true", help="fail if the generated block is stale"
@@ -960,6 +1321,8 @@ def main(argv: list[str] | None = None) -> int:
         return run_check()
     if args.command == "report":
         return run_report()
+    if args.command == "audit":
+        return run_audit(args.locales)
     if args.command == "write-docs":
         return run_write_docs(args.check)
     if args.command == "set":

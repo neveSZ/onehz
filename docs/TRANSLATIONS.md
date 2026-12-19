@@ -100,6 +100,10 @@ import will update the same files.
 - Indonesian: `app/src/main/res/values-in/strings*.xml`
 - Status manifests: `translations/status/pt-BR.json`, `es.json`, `de.json`, `ru.json`,
   `zh-CN.json`, `id.json`
+- Glossary and audit lists: `translations/glossary/terms.tsv`, `keep.txt`,
+  `identical.tsv`, `length.tsv`
+- AI translation and review prompts: `translations/prompts/translate.md`, `review.md`,
+  `review-tech.md`, `consistency.md`, indexed in `translations/README.md`
 - Tooling: `scripts/translations.py` (standard library only)
 - Lint policy: `app/lint.xml`
 - Locale list: `app/src/main/res/xml/locales_config.xml` and `localeFilters` in
@@ -126,7 +130,7 @@ import will update the same files.
   - `ru`: `one`, `few`, `many`, `other`;
   - `zh-CN`, `id`: `other`.
 - Do not translate:
-  - `OneHZ`, `Shizuku`, `AOD`, `AMOLED`, `Doze`;
+  - `OneHZ`, `Shizuku`, `AOD`, `AMOLED`, `Doze` (see `translations/glossary/keep.txt`);
   - package names, commands, or settings keys such as `debug_aod_brightness`;
   - keys marked `translatable="false"` in the base resources.
 - Use the platform's own term for battery saver:
@@ -147,13 +151,16 @@ import will update the same files.
 
 ## Glossary
 
-The `pt-BR` column reflects the reviewed translation; `es`, `de`, `ru`, `zh-CN`, and
-`id` follow the current unreviewed locale strings and should be confirmed by native
-speakers.
+The table below is generated from `translations/glossary/terms.tsv` by
+`python scripts/translations.py write-docs`; do not edit it by hand. The `pt-BR` column
+reflects the reviewed translation; `es`, `de`, `ru`, `zh-CN`, and `id` follow the
+current unreviewed locale strings and should be confirmed by native speakers. Shorter
+synonyms remain acceptable in running text where the context is clear.
 
+<!-- translations-glossary:start -->
 | en | pt-BR | es | de | ru | zh-CN | id |
 |---|---|---|---|---|---|---|
-| refresh rate | taxa de atualização | tasa de actualización | Bildwiederholrate | частота обновления | 刷新率 | laju penyegaran |
+| refresh rate | taxa de atualização | frecuencia de actualización | Bildwiederholrate | частота обновления | 刷新率 | laju penyegaran |
 | tier / level | faixa / nível | nivel | Stufe / Ebene | ступень / уровень | 档位 / 级别 | tahap / level |
 | hold | tempo de espera | tiempo de espera | Haltezeit | задержка | 等待时间 | waktu tunggu |
 | resting rate | taxa de repouso | tasa de reposo | Ruhefrequenz | частота покоя | 静息刷新率 | laju istirahat |
@@ -178,6 +185,7 @@ speakers.
 | state-aware description | descrição por estado | descripción por estado | zustandsabhängige Beschreibung | описание с учётом состояния | 状态感知描述 | deskripsi berbasis status |
 | rest period | descanso | descanso | Ruhephase | период покоя | 静息阶段 | istirahat |
 | maintenance window | janela de manutenção | ventana de mantenimiento | Wartungsfenster | окно обслуживания | 维护窗口 | jendela pemeliharaan |
+<!-- translations-glossary:end -->
 
 ## How to contribute
 
@@ -239,6 +247,33 @@ the origin that still applies), or by stating the reviewed keys and their own Gi
 handle in the PR. Do not mark strings you did not review. If you also changed wording,
 the review covers the new text only.
 
+### AI-assisted translation workflow
+
+The prompts in `translations/prompts/` make AI assistance repeatable without hiding
+provenance:
+
+1. **Translate** with `translate.md`, one locale and one `strings*.xml` file at a time.
+   Provide the English file, the existing locale file, the locale column of
+   `translations/glossary/terms.tsv`, and `translations/glossary/keep.txt`. Keep the same
+   context across the files of a locale so terminology stays stable.
+2. **Language review** with `review.md` on the resulting English/target pairs, in a fresh
+   session that does not see how the translation was produced. Apply only findings you
+   agree with.
+3. **Technical review** with `review-tech.md` for placeholders, plurals, keep terms,
+   glossary usage, identical strings, and XML shape. `check` verifies the mechanical
+   checks independently.
+4. **Consistency** with `consistency.md` across all files of the locale, then fix
+   terminology drift.
+5. Run `check`, `audit`, `write-docs`, and `sync` (or `set --origin ai` for changed keys)
+   so the manifests and generated docs match the XML.
+
+AI reviews are quality gates, not human reviews. They never set `reviewed_by`; a locale
+translated or reviewed only by AI stays `origin: ai` with `reviewed_by: null`.
+`python scripts/translations.py audit` reports advisory findings (compact-label length,
+missing keep terms, identical strings not listed in `identical.tsv`, possible English
+leftovers) and never fails the build. `report` prints a quality triage summary at the
+end.
+
 ### When English changes
 
 - **New English string:** add it to `values/strings*.xml`. It is immediately reported as
@@ -265,6 +300,7 @@ format checks remain errors.
 ```sh
 python scripts/translations.py check
 python scripts/translations.py report
+python scripts/translations.py audit [locale ...]
 python scripts/translations.py set <locale> <key> --origin ai|human [--reviewed-by HANDLE | --clear-review]
 python scripts/translations.py sync [locale ...] [--origin ai|human] [--reviewed-by HANDLE]
 python scripts/translations.py prune [locale ...]
@@ -273,10 +309,14 @@ python scripts/translations.py write-docs [--check]
 ```
 
 - `check` validates XML, duplicate/extra keys, `translatable="false"` handling,
-  placeholders, plural quantities, manifest schema, and hashes. Outdated translations
-  are warnings; everything else is an error.
+  placeholders, plural quantities, manifest schema, hashes, and the glossary files.
+  Outdated translations are warnings; everything else is an error.
 - `report` prints the status table, where to help, the identical-to-English triage list,
-  and any outdated keys.
+  any outdated keys, and the quality triage summary.
+- `audit` prints advisory quality findings (compact-label length, missing keep terms,
+  identical strings not listed in `identical.tsv`, possible English leftovers). It
+  always exits successfully after a valid `check` and is meant for review, not CI
+  gating.
 - `set` updates one manifest entry from the current XML.
 - `sync` reconciles manifests with XML and refreshes hashes (use `--origin` and
   `--reviewed-by` only for newly added entries).
@@ -284,7 +324,8 @@ python scripts/translations.py write-docs [--check]
   the locale XML.
 - `init` bootstraps manifests from the current XML and is not needed for normal edits;
   `--force` rebuilds existing manifests.
-- `write-docs` regenerates the status block in this file; CI runs it with `--check`.
+- `write-docs` regenerates the status and glossary blocks in this file; CI runs it with
+  `--check`.
 
 Locale arguments accept the BCP 47 names above (`pt-BR`, `es`, `de`, `ru`, `zh-CN`,
 `id`) and the resource-folder aliases (`pt-rBR`, `zh-rCN`, `in`).

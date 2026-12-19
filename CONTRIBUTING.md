@@ -58,8 +58,10 @@ devices, and no AccessibilityService.
 
 Translation corrections, new locale work, and reviews are welcome; see
 [docs/TRANSLATIONS.md](docs/TRANSLATIONS.md) for the status table, glossary, and how to
-update the status manifest. The pt-BR translation is reviewed by the author; the other
-locales are AI-generated and have not been reviewed by native speakers.
+update the status manifest. Reusable prompts for AI-assisted translation and review are
+in `translations/prompts/`; `python scripts/translations.py audit` lists advisory quality
+findings. The pt-BR translation is reviewed by the author; the other locales are
+AI-generated and have not been reviewed by native speakers.
 
 ## Code style
 
