@@ -30,6 +30,9 @@ jobs:
       - name: Validate translation status
         run: python3 scripts/translations.py check
 
+      - name: Check generated translation docs
+        run: python3 scripts/translations.py write-docs --check
+
       - name: Validate Gradle wrapper
         uses: gradle/actions/wrapper-validation@v6
 

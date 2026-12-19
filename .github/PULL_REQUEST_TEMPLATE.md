@@ -12,7 +12,8 @@
 ## Checklist
 
 - [ ] Code, comments, and logs are in English.
-- [ ] User-facing text is in string resources, with PT-BR/ES updated when needed.
+- [ ] User-facing text is in string resources, with translations updated when needed.
+- [ ] Translation changes keep `translations/status/<locale>.json` in sync and `python scripts/translations.py check` passes.
 - [ ] Unit tests added/updated for pure logic.
 - [ ] `.\gradlew.bat testDebugUnitTest` passes.
 - [ ] `.\gradlew.bat lintDebug` passes.

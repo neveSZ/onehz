@@ -31,8 +31,10 @@ devices, and no AccessibilityService.
 
 - Keep changes focused and explain the motivation.
 - Use **English** for code, comments, logs, and commit messages.
-- Put user-facing text in `app/src/main/res/values/` and add PT-BR/ES translations when
-  possible.
+- Put user-facing text in `app/src/main/res/values/`. Add or update translations in the
+  locale folders when possible and keep `translations/status/<locale>.json` in sync
+  (`python scripts/translations.py check` runs in CI); see
+  [docs/TRANSLATIONS.md](docs/TRANSLATIONS.md).
 - Add or update unit tests for pure logic.
 - When behavior or visible UI changes, update `CHANGELOG.md`, the relevant docs
   (`FEATURES`, `FAQ`, `SLEEP`, `INSTALL`) and the `fastlane` metadata. Screenshots come
@@ -54,9 +56,10 @@ devices, and no AccessibilityService.
 
 ## Translations
 
-Translation corrections are welcome, especially for English and Spanish, which are
-AI-generated and not reviewed by native speakers. See
-[docs/TRANSLATIONS.md](docs/TRANSLATIONS.md).
+Translation corrections, new locale work, and reviews are welcome; see
+[docs/TRANSLATIONS.md](docs/TRANSLATIONS.md) for the status table, glossary, and how to
+update the status manifest. The pt-BR translation is reviewed by the author; the other
+locales are AI-generated and have not been reviewed by native speakers.
 
 ## Code style
 
