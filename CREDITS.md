@@ -150,8 +150,15 @@ neste repositório. O ícone do app e as marcas em `branding/` são trabalho ori
   revisado por falante nativo.
 - **Español:** AI-generated, reviewed for consistency, not reviewed by a native speaker /
   gerado por IA, revisado para consistência, não revisado por falante nativo.
+- **Deutsch:** AI-generated, not reviewed by a native speaker / gerado por IA, não
+  revisado por falante nativo.
+- **Русский:** AI-generated, not reviewed by a native speaker / gerado por IA, não
+  revisado por falante nativo.
+- **简体中文:** AI-generated, not reviewed by a native speaker / gerado por IA, não
+  revisado por falante nativo.
 
-See [docs/TRANSLATIONS.md](docs/TRANSLATIONS.md).
+See [docs/TRANSLATIONS.md](docs/TRANSLATIONS.md) for per-string status and how to
+contribute.
 
 ## Trademarks / Marcas
 
