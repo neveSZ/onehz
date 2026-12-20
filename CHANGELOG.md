@@ -14,6 +14,14 @@ All notable changes to OneHZ are documented here. The format follows
   → What's new in this version. The notes come from the Fastlane changelogs packaged at build
   time, with English as the fallback.
 
+### Fixed
+
+- **Back no longer walks through stale pages or stacked copies:** `MainActivity` is now
+  `singleTop`, and the notification and shortcut intents reuse the existing instance. Tapping
+  the notification no longer stacks copies with their own saved pages, shortcut actions are
+  consumed after handling so theme or language recreations do not replay them, and the Sleep
+  link to Usage lands on Usage instead of a stale Diagnostics overlay.
+
 ## [1.3.4] - 2026-12-10
 
 Patch release fixing silent refresh-rate write failures, the permanent Sleep

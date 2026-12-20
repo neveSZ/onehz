@@ -122,6 +122,14 @@ Test on the target device with a clean install of the signed release APK.
       screen is still open; removing the tile in the Quick Settings panel switches it back
       to **Optional**. Detection is best-effort: a tile that predates this version is only
       noticed once the panel opens.
+- [ ] Update over the previous version and open normally: the release-notes dialog appears
+      once, in the app language, with the current store changelog; **Got it** dismisses it and
+      reopening the app does not show it again.
+- [ ] Open the app from a shortcut while an update's notes are pending: the dialog waits for
+      the next normal launch.
+- [ ] Clean install: no release-notes dialog before or after setup; Settings → About →
+      **What's new in this version** opens the same notes, and **Full changelog** opens
+      `CHANGELOG.md` on GitHub.
 
 ### Basic engine
 
@@ -145,6 +153,18 @@ Test on the target device with a clean install of the signed release APK.
 - [ ] Turn the pin off; a swipe keeps it hidden until OneHZ is opened.
 - [ ] Repeat with “Clear all” and on the lock screen; record any OEM difference.
 - [ ] Confirm no new wake lock or periodic alarm appears in `dumpsys power`/`dumpsys alarm`.
+
+### Back navigation
+
+- [ ] From Home, press Back once: the app exits to the launcher with a single press.
+- [ ] On Apps, Usage and Settings, Back returns to Home first; a second Back exits.
+- [ ] Tap the OneHZ notification several times with the app open: `adb shell dumpsys activity
+      activities` still lists a single MainActivity in the task, and Back keeps the current
+      page.
+- [ ] From Diagnostics, follow the Sleep link when it is offered, then the Usage history link:
+      it lands on the Usage tab, not on Diagnostics; Back returns to Home.
+- [ ] Open the Diagnostics, Pause and Economy shortcuts; then change the theme or language and
+      confirm the shortcut action is not replayed and no extra MainActivity instance appears.
 
 ### Profiles and battery saver
 
