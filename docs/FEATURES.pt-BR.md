@@ -245,8 +245,8 @@ Temas sistema, claro, escuro e AMOLED. O AMOLED usa preto puro em painéis OLED.
 - a lista de exceções do Doze, as medições e o estado de pausa do Sono, além da fixação da
   notificação, são estado do sistema/transitório e não entram;
 - um backup criado antes de o Sono existir **não** altera as configurações atuais do Sono na importação;
-- tema, idioma, diagnóstico, cache de atualização e snapshots internos de restauração do
-  sistema não entram;
+- tema, idioma, diagnóstico, cache de atualização, a versão vista das novidades e snapshots
+  internos de restauração do sistema não entram;
 - a importação substitui a configuração atual depois de uma confirmação;
 - perfis com taxas não suportadas pela tela atual são adaptados para a taxa mais próxima,
   e o resumo informa quantos foram adaptados;
@@ -326,7 +326,9 @@ ative a **inicialização automática**, porque o gerenciador de energia da fabr
 coberto pela isenção padrão. A isenção é opcional: o OneHZ funciona sem ela.
 
 **Atalhos do app.** Pressione e segure o ícone na tela inicial para **Pausar 1 h**,
-**Economia** e **Diagnóstico**.
+**Economia** e **Diagnóstico**. Usar um atalho mantém a tela atual do OneHZ aberta: Pausar
+e Economia mostram o toast de confirmação e Diagnóstico abre a tela de Diagnóstico na mesma
+instância do app.
 
 Nenhum desses controles faz polling, mantém wake lock ou adiciona permissão nova.
 
@@ -418,3 +420,14 @@ Em telas Samsung com suporte a brilho do AOD, uma janela noturna pode usar outro
 dentro da faixa de segurança. O valor é escolhido quando a tela apaga, usa a mesma faixa e
 é limitado como o percentual base. Mudar a janela vale no próximo bloqueio; nada é gravado
 com a tela desligada.
+
+## 24. Notas da versão no app
+
+A primeira abertura normal após uma atualização mostra uma vez o diálogo **Novidades** com
+o changelog do Fastlane da versão atual — o mesmo texto curto da loja — no idioma do app,
+com o inglês como alternativa. Uma instalação limpa não exibe o diálogo, porque a
+configuração inicial é o onboarding; abrir o app por um atalho adia o diálogo para a
+próxima abertura normal. O mesmo diálogo fica sempre disponível em **Ajustes → Sobre o
+OneHZ → Novidades desta versão**, e o botão **Changelog completo** abre o `CHANGELOG.md` no
+GitHub. A versão vista é guardada localmente (`release_notes_seen_version`) e não entra no
+backup.

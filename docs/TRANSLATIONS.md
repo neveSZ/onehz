@@ -109,6 +109,11 @@ import will update the same files.
 - Locale list: `app/src/main/res/xml/locales_config.xml` and `localeFilters` in
   `app/build.gradle.kts`
 - In-app language selector: `core/LanguageManager.kt`
+- Store listing and release notes: `fastlane/metadata/android/<locale>/` (title, short and
+  full descriptions, `changelogs/<versionCode>.txt`, icon and screenshots for `en-US`,
+  `pt-BR`, `es-ES`, `de-DE`, `ru-RU`, `zh-CN` and `id-ID`); the changelogs are also packaged
+  as the in-app release notes and follow `translations/glossary/terms.tsv` (they are not
+  tracked in the status manifests)
 
 ## Rules
 

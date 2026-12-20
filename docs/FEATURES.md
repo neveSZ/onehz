@@ -243,8 +243,8 @@ System, light, dark, and AMOLED themes. AMOLED uses true black on OLED panels.
   the same compatibility;
 - the system Doze exceptions, Sleep measurements, the pause/forced state and the
   notification pin are transient/system state and are not included;
-- theme, language, diagnostics, update cache, and internal system-restore snapshots are
-  not included;
+- theme, language, diagnostics, update cache, the release-notes seen version, and internal
+  system-restore snapshots are not included;
 - a backup created before Sleep settings existed does **not** change the current Sleep
   settings on import;
 - import replaces the current behavior configuration after a confirmation;
@@ -325,7 +325,9 @@ and enable **Autostart**, because the vendor power manager is not covered by the
 exemption. The exemption is optional: OneHZ works without it.
 
 **App shortcuts.** Long-press the launcher icon for **Pause 1 h**, **Economy** and
-**Diagnostics**.
+**Diagnostics**. Using a shortcut keeps the current OneHZ screen open: Pause and Economy
+show their confirmation toast and Diagnostics opens the Diagnostics screen on the same app
+instance.
 
 None of these entries polls, holds a wake lock or adds a new permission.
 
@@ -416,3 +418,13 @@ On Samsung panels with AOD brightness support, a night window can use a differen
 brightness inside the safety band. The value is chosen when the screen turns off, uses the
 same band and is clamped like the base percentage. Changing the window applies on the next
 lock; nothing is written while the screen is off.
+
+## 24. In-app release notes
+
+The first normal open after an update shows a one-time **What's new** dialog with the
+current version's Fastlane changelog — the same short text as the store listing — in the
+app language, with English as the fallback. A fresh install skips the dialog because Setup
+is the onboarding; opening the app from a shortcut defers it to the next normal open. The
+same dialog is always available from **Settings → About → What's new in this version**, and
+its **Full changelog** button opens `CHANGELOG.md` on GitHub. The seen version is stored
+locally (`release_notes_seen_version`) and is not part of backups.

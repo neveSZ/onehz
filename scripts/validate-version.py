@@ -16,6 +16,10 @@ ROOT = Path(__file__).resolve().parent.parent
 VERSION_FILE = ROOT / "version.properties"
 FASTLANE = ROOT / "fastlane" / "metadata" / "android"
 RELEASE_NOTES = ROOT / "docs" / "releases"
+README = ROOT / "README.md"
+README_PT_BR = ROOT / "README.pt-BR.md"
+INSTALL = ROOT / "docs" / "INSTALL.md"
+INSTALL_PT_BR = ROOT / "docs" / "INSTALL.pt-BR.md"
 
 SEMVER = re.compile(
     r"^(?P<major>0|[1-9]\d*)\.(?P<minor>0|[1-9]\d*)\.(?P<patch>0|[1-9]\d*)"
@@ -66,6 +70,53 @@ def prerelease_code(major: int, minor: int, patch: int, pre: str) -> int | None:
     if index > MAX_PRERELEASE:
         return None
     return major * 1_000_000 + minor * 10_000 + patch * 100 + index
+
+
+def check_documented_version(version: str) -> None:
+    """Stable releases must be reflected in README and INSTALL.
+
+    Prereleases skip these checks because the documented stable version intentionally stays
+    on the previous stable until the prerelease is promoted.
+    """
+    escaped = re.escape(version)
+    checks = [
+        (
+            README,
+            rf"\|\s*Stable release\s*\|\s*\*\*{escaped}\*\*\s*\|",
+            "README.md: Stable release row does not match version",
+        ),
+        (
+            README_PT_BR,
+            rf"\|\s*Versão estável\s*\|\s*\*\*{escaped}\*\*\s*\|",
+            "README.pt-BR.md: Versão estável row does not match version",
+        ),
+        (
+            README,
+            rf"apksigner verify --print-certs OneHZ-{escaped}\.apk",
+            "README.md: apksigner example does not use version",
+        ),
+        (
+            README_PT_BR,
+            rf"apksigner verify --print-certs OneHZ-{escaped}\.apk",
+            "README.pt-BR.md: apksigner example does not use version",
+        ),
+        (
+            INSTALL,
+            rf"\*\*{escaped} is the current stable\.\*\*",
+            "docs/INSTALL.md: current stable line does not match version",
+        ),
+        (
+            INSTALL_PT_BR,
+            rf"\*\*A {escaped} é a estável atual\.\*\*",
+            "docs/INSTALL.pt-BR.md: current stable line does not match version",
+        ),
+    ]
+    for path, pattern, message in checks:
+        if not path.is_file():
+            fail(f"{path.relative_to(ROOT)} is missing")
+            continue
+        if not re.search(pattern, path.read_text(encoding="utf-8")):
+            fail(f"{message} {version}")
 
 
 def main() -> int:
@@ -140,6 +191,9 @@ def main() -> int:
         expected = tag[1:] if tag.startswith("v") else tag
         if expected != version:
             fail(f"tag {tag} does not match versionName {version}")
+
+    if match and match.group("pre") is None:
+        check_documented_version(version)
 
     for warning in warnings:
         print(f"WARNING: {warning}")

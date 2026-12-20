@@ -90,9 +90,10 @@ exempt is what makes the background updates prompt; the app still works without 
 
 Yes. Settings → Data → **Backup and restore** exports a versioned JSON file through the
 system file picker. It includes all profiles, app assignments, video, AOD settings, Sleep
-settings and the master switch. Theme, language, diagnostics, Sleep measurements and the
-system Doze exceptions are not included. Importing replaces the current behavior
-configuration and adapts unsupported rates to the current panel. A backup created before
+settings and the master switch. Theme, language, diagnostics, Sleep measurements, the
+release-notes seen version and the system Doze exceptions are not included. Importing
+replaces the current behavior configuration and adapts unsupported rates to the current
+panel. A backup created before
 Sleep settings existed does **not** change the current Sleep settings.
 
 ### Does AOD brightness work on Xiaomi?
@@ -113,7 +114,7 @@ warning in the profile editor. See
 
 ### Which device was tested?
 
-A Samsung Galaxy S25+ (`SM-S936B`), Android 17, One UI 9.0, build `S936BXXUDDZJB`,
+A Samsung Galaxy S25+ (`SM-S936B`), Android 17, One UI 9.0, build `S936BXXSEDZK4`,
 and a POCO X7 Pro (`2412DPC0AG`, `rodin`), Android 16, HyperOS 3.0
 (`OS3.0.304.0.WOJMIXM`). See [COMPATIBILITY](COMPATIBILITY.md).
 
@@ -214,6 +215,14 @@ references to a matching profile (or to a deduplicated custom profile). Preferen
 migrated to DataStore on the first start; the old XML is cleared, so downgrading after the
 migration shows defaults for settings changed later. If you want the old layout back, edit
 the profiles or restore the built-ins to their device defaults.
+
+### Why did OneHZ show a "What's new" dialog after updating?
+
+The first normal open after a version change shows the current release notes once, in the
+app language (the same short text as the store listing), with English as the fallback.
+Dismiss it with **Got it**; reopening the app does not show it again. A fresh install skips
+the dialog because Setup is the onboarding, and the notes stay available from **Settings →
+About → What's new in this version**. **Full changelog** opens `CHANGELOG.md` on GitHub.
 
 ### Why does control stop after a reboot?
 

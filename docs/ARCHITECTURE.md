@@ -390,6 +390,21 @@ level increased.
   until the app is opened again. Both the pin and the optional rate are inactive while the
   system blocks OneHZ notifications, and the stored pin is cleared in that case.
 
+## 1.3.5 components
+
+- `core/ReleaseNotes` maps a language tag to the generated asset tag and decides whether the
+  first open of a version shows the notes, records the version silently, or does nothing.
+  The build's `generateReleaseNotes` task copies the Fastlane changelogs of the current
+  `versionCode` into `assets/release-notes/<tag>.txt` per release variant, with English as the
+  fallback; if English is missing, the dialog stays hidden. `MainActivity`/`OneHzShell` show
+  the dialog once in the main shell; `AboutScreen` reopens it.
+- Static launcher shortcuts target `ShortcutTrampolineActivity` (empty `taskAffinity`), which
+  forwards the allowed action to `MainActivity` with `NEW_TASK | SINGLE_TOP | CLEAR_TOP`.
+  `MainActivity` is `singleTop`, the persistent notification uses `SINGLE_TOP | CLEAR_TOP`,
+  and shortcut actions are consumed after handling; the Diagnostics shortcut drives the
+  shell's diagnostics overlay instead of recreating the activity. The Sleep → Usage link
+  clears the settings overlay before selecting the Usage tab.
+
 ## Security notes
 
 - `INTERNET` is declared only for the opt-in update checker; there is no background

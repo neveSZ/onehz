@@ -39,6 +39,12 @@ The task runs the scenarios in
 writes the profiles, and copies them into
 `app/src/<flavor>Release/generated/baselineProfiles/` (`githubRelease` and `fdroidRelease`).
 
+If adb lists the same device twice (wireless debugging over TCP and the mDNS TLS endpoint),
+the Gradle device runner tries to install on both and fails with
+`INSTALL_FAILED_DUPLICATE_PACKAGE`. Start the adb server with mDNS disabled (`ADB_MDNS=0`),
+reconnect only the TCP endpoint (`adb connect <ip>:<port>`) and confirm `adb devices` shows a
+single device before running the task.
+
 ## When to regenerate
 
 - Startup flow, theme, or navigation changes.

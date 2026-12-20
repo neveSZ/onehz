@@ -83,6 +83,20 @@ CurrentVersionCode: 1030600
 > - If you prefer F-Droid to sign with its own key instead of Reproducible Builds, remove the
 >   `Binaries:` and `AllowedAPKSigningKeys:` lines above.
 
+## Updating the metadata for a release
+
+The block above mirrors the live `metadata/io.github.nevesz.onehz.yml` in the fdroiddata fork.
+For each new stable release, after the GitHub tag is published:
+
+1. Replace the single `Builds` entry: `versionName`, `versionCode`, and `commit` set to the
+   full hash of the release preparation commit (the commit that bumps `version.properties`
+   and the changelogs, not a tag or branch).
+2. Set `CurrentVersion` and `CurrentVersionCode` to the same version. Keep `Repo`,
+   `Binaries`, `AllowedAPKSigningKeys` and the update-check fields unchanged.
+3. Push the update to the `io.github.nevesz.onehz` branch of your fork (or update the open
+   merge request) and wait for the fdroiddata pipeline to pass. Reviewers ask for the MR to
+   track the latest release while it is under review.
+
 ## Testing locally with `fdroidserver` (Docker)
 
 Follow the [Submitting to F-Droid Quick Start Guide](https://f-droid.org/docs/Submitting_to_F-Droid_Quick_Start_Guide/):

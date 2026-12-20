@@ -112,6 +112,15 @@ Release builds consume a Baseline Profile from
 `fdroidRelease`). Regenerate it on a device after changing startup code; see
 [BASELINE_PROFILE](BASELINE_PROFILE.md).
 
+## In-app release notes assets
+
+The `generateReleaseNotes` Gradle task is wired to each release variant and copies
+`fastlane/metadata/android/<locale>/changelogs/<versionCode>.txt` into the generated
+`assets/release-notes/<tag>.txt` files (`en`, `pt-BR`, `es`, `de`, `ru`, `zh-CN`, `id`).
+Missing locale files fall back to the English changelog; if the English file is missing, the
+in-app release notes stay hidden. The task follows `version.properties`, so the packaged
+notes always match the current version code.
+
 ## Troubleshooting
 
 - **Unsupported class file / JDK error:** install JDK 25 and check

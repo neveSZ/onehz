@@ -59,6 +59,10 @@ locale directories. When any changelog text is passed, the script checks that ev
 directory gets the new `<versionCode>.txt` before changing `version.properties`, and each
 text must fit in 500 characters and 500 UTF-8 bytes.
 
+For stable versions, `validate-version.py` also checks that `README.md`, `README.pt-BR.md`
+and `docs/INSTALL*` quote the current version; prerelease versions skip those checks because
+the documented stable version has not changed yet.
+
 A beta must use a `versionCode` higher than the current stable (so testers can install it
 over the stable APK) and lower than the upcoming stable (so beta users can move to the
 final release). Tag format: `v1.0.0`, `v1.0.1-beta.1`, `v1.1.0-beta.2`. Tags containing
@@ -84,17 +88,21 @@ Beta and stable cannot be installed side by side.
 
 ## Release checklist
 
-1. Run `python scripts/bump-version.py <version>` and confirm `scripts/validate-version.py`.
-2. Update `CHANGELOG.md`, `docs/releases/<version>.md`, `docs/FEATURES*`, `docs/FAQ*`,
-   `docs/INSTALL*`, `docs/SLEEP.md` and `docs/COMPATIBILITY*` for user-facing changes.
+1. Prepare the English and localized changelog texts (max 500 characters and 500 UTF-8
+   bytes each, following `translations/glossary/terms.tsv`), then run
+   `python scripts/bump-version.py <version> --changelog "<English>" --changelog-locale ...`
+   and confirm `python scripts/validate-version.py`. The build packages these changelogs into
+   the app as the one-time release notes shown after an update, so keep them short and
+   user-facing; locales without a file fall back to English.
+2. Update `CHANGELOG.md`, `docs/releases/<version>.md` (the GitHub Release body),
+   `docs/FEATURES*`, `docs/FAQ*`, `docs/INSTALL*`, `docs/SLEEP.md` and
+   `docs/COMPATIBILITY*` for user-facing changes, including the stable-version references in
+   `README.md`, `README.pt-BR.md`, `docs/INSTALL*` and `docs/COMPATIBILITY*`.
 3. Update `README.md`, `README.pt-BR.md` and the `fastlane` full descriptions when
    features change.
-4. Update the `fastlane/metadata/android/<locale>/changelogs/<versionCode>.txt` files for
-   every locale directory (`en-US`, `pt-BR`, `es-ES`, `de-DE`, `ru-RU`, `zh-CN`, `id-ID`)
-   using `bump-version.py --changelog` / `--changelog-locale`. The build packages these files
-   into the app as the one-time release notes shown after an update, so keep them short,
-   user-facing, and consistent with the glossary terms in
-   `translations/glossary/terms.tsv`; locales without a file fall back to English.
+4. If you ran `bump-version.py` without changelog texts, write the
+   `fastlane/metadata/android/<locale>/changelogs/<versionCode>.txt` files by hand for every
+   locale directory (`en-US`, `pt-BR`, `es-ES`, `de-DE`, `ru-RU`, `zh-CN`, `id-ID`).
 5. Refresh the store screenshots from the **final build** on a physical device:
    - five files per locale: `1` Home, `2` Profiles, `3` AOD, `4` Sleep, `5` Usage;
    - locales: `en-US`, `pt-BR`, `es-ES`, `de-DE`, `ru-RU`, `zh-CN`, `id-ID`;
@@ -108,7 +116,9 @@ Beta and stable cannot be installed side by side.
 8. Test the signed release on the target devices; check the Shizu Store listing after the
    release is published.
 9. Merge, tag `v<version>` and let the release workflow publish the signed APK and
-   SHA-256. Verify the tag matches `versionName` and that the release is marked stable.
+   SHA-256. Verify the tag matches `versionName` and that the release is marked stable. Then
+   update `docs/FDROID.md` and the fdroiddata fork/MR for the new version (see
+   [FDROID](FDROID.md)) and keep the MR on the latest release while it is under review.
 
 ## In-app update checker
 
@@ -173,9 +183,15 @@ Paste the clipboard into the GitHub secret. Do not paste it into issues, chat, o
       CI validates the changelog for the current `versionCode` on every push.
 - [ ] Screenshots updated if the UI changed.
 - [ ] `python3 scripts/validate-fastlane.py` passes.
-- [ ] `docs/releases/<version>.md` created (optional release notes).
+- [ ] `docs/releases/<version>.md` created (it becomes the GitHub Release body).
+- [ ] `README.md`, `README.pt-BR.md`, `docs/INSTALL*` and `docs/COMPATIBILITY*` version
+      references updated (the stable-version guard in `validate-version.py` checks README and
+      INSTALL).
 - [ ] README/README.pt-BR status, device table, user docs and the `fastlane` full
       descriptions updated if features changed.
+- [ ] `docs/FDROID.md` updated with the new version, full release-preparation commit hash and
+      `CurrentVersion`/`CurrentVersionCode`; the fdroiddata fork/MR is updated after the tag
+      is published.
 - [ ] Tests and lint pass locally.
 - [ ] `assembleRelease` produces a signed APK.
 - [ ] APK installed and tested on the device.

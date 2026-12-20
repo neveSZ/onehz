@@ -92,9 +92,10 @@ sem ela.
 
 Sim. Ajustes → Dados → **Backup e restauração** exporta um JSON versionado pelo seletor de
 arquivos do sistema. Ele inclui todos os perfis, atribuições de apps, vídeo, AOD,
-configurações do Sono e o switch mestre. Tema, idioma, diagnóstico, medições do Sono e
-exceções do Doze do sistema não entram. A importação substitui a configuração de
-comportamento atual e adapta taxas não suportadas para a tela atual. Um backup criado
+configurações do Sono e o switch mestre. Tema, idioma, diagnóstico, medições do Sono, a
+versão vista das novidades e as exceções do Doze do sistema não entram. A importação
+substitui a configuração de comportamento atual e adapta taxas não suportadas para a tela
+atual. Um backup criado
 antes de o Sono existir **não** altera as configurações atuais do Sono.
 
 ### O que é o Sono (Doze)?
@@ -123,7 +124,7 @@ OneHZ mantém 30 Hz disponível e mostra um aviso no editor de perfis. Veja
 
 ### Qual aparelho foi testado?
 
-Um Samsung Galaxy S25+ (`SM-S936B`), Android 17, One UI 9.0, build `S936BXXUDDZJB`, e um
+Um Samsung Galaxy S25+ (`SM-S936B`), Android 17, One UI 9.0, build `S936BXXSEDZK4`, e um
 POCO X7 Pro (`2412DPC0AG`, `rodin`), Android 16, HyperOS 3.0 (`OS3.0.304.0.WOJMIXM`).
 Veja [COMPATIBILIDADE](COMPATIBILITY.pt-BR.md).
 
@@ -218,6 +219,15 @@ correspondente (ou a um perfil customizado deduplicado). As preferências são m
 o DataStore na primeira abertura; o XML antigo é limpo, então um downgrade depois da
 migração mostra os padrões para ajustes alterados depois. Se quiser o layout antigo de
 volta, edite os perfis ou restaure os base para o padrão do aparelho.
+
+### Por que o OneHZ mostrou um diálogo de "Novidades" depois de atualizar?
+
+A primeira abertura normal após uma mudança de versão mostra as notas da versão atual uma
+vez, no idioma do app (o mesmo texto curto da loja), com o inglês como alternativa.
+Feche em **Entendi**; reabrir o app não mostra de novo. Uma instalação limpa não exibe o
+diálogo, porque a configuração inicial é o onboarding; as notas continuam disponíveis em
+**Ajustes → Sobre o OneHZ → Novidades desta versão**. **Changelog completo** abre o
+`CHANGELOG.md` no GitHub.
 
 ### Por que o controle para depois de reiniciar?
 
