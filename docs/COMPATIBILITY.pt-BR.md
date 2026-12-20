@@ -15,7 +15,10 @@
 | Taxas do painel | 120, 80, 60, 48, 40, 30, 26,67, 24, 20, 10 Hz | 120, 90, 60, 30 Hz |
 | Rota de controle | `refresh_rate_mode` + `peak/min` | `secure/miui_refresh_rate` |
 | Shizuku | fork thedjchi `v13.7.0-thedjchi` | fork thedjchi `v13.7.0-thedjchi` |
-| OneHZ | 1.3.4 | 1.3.4 |
+| OneHZ | 1.3.5 | 1.3.4 |
+
+A versão 1.3.5 foi validada no Samsung Galaxy S25+; a coluna do POCO X7 Pro indica a última
+versão validada nesse aparelho (1.3.4).
 
 Todo o resto é **não testado**.
 

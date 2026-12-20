@@ -15,7 +15,10 @@
 | Panel rates | 120, 80, 60, 48, 40, 30, 26.67, 24, 20, 10 Hz | 120, 90, 60, 30 Hz |
 | Control route | `refresh_rate_mode` + `peak/min` | `secure/miui_refresh_rate` |
 | Shizuku | thedjchi fork `v13.7.0-thedjchi` | thedjchi fork `v13.7.0-thedjchi` |
-| OneHZ | 1.3.4 | 1.3.4 |
+| OneHZ | 1.3.5 | 1.3.4 |
+
+Version 1.3.5 was validated on the Samsung Galaxy S25+; the POCO X7 Pro column lists the
+last version validated on that device (1.3.4).
 
 Everything else is **untested**.
 

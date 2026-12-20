@@ -48,8 +48,8 @@ direto pelo app, sem `WRITE_SECURE_SETTINGS` e **sem AccessibilityService**.
 
 | | |
 |---|---|
-| Versão estável | **1.3.4** |
-| Estável anterior | **1.3.3** |
+| Versão estável | **1.3.5** |
+| Estável anterior | **1.3.4** |
 | Aparelhos testados | Samsung Galaxy S25+ (`SM-S936B`), POCO X7 Pro (`2412DPC0AG`) |
 | Fabricantes | Samsung, Xiaomi/Redmi/POCO e AOSP/LineageOS com capacidade confirmada |
 | Veredito | Tela multi-taxa obrigatória; LTPO **não** é obrigatório |
@@ -110,6 +110,7 @@ Atualizações, desinstalação, canal beta, verificação do APK e comandos de 
 | **Sem wake locks** | O serviço opcional em primeiro plano não mantém o aparelho acordado. |
 | **Diagnóstico** | Log em memória, filtros, ações de teste e relatório copiável. |
 | **Aparência** | Temas sistema, claro, escuro e AMOLED. |
+| **Notas da versão** | A primeira abertura normal após uma atualização mostra uma vez o diálogo **Novidades** com o changelog atual no idioma do app; também fica disponível em **Ajustes → Sobre o OneHZ**. |
 | **Idiomas** | Português (Brasil), inglês, espanhol, alemão, russo, chinês simplificado e indonésio. |
 
 Detalhes, padrões e comportamento: [docs/FEATURES.pt-BR.md](docs/FEATURES.pt-BR.md).
@@ -153,7 +154,7 @@ Cada release inclui um arquivo `.sha256`. O SHA-256 do certificado de assinatura
 `D8:E8:24:B2:5F:6B:1D:29:75:BD:72:D6:89:5F:C4:7F:7B:EB:C2:05:78:41:F7:83:3C:25:67:0A:C2:04:F8:0A`
 
 ```powershell
-apksigner verify --print-certs OneHZ-1.3.4.apk
+apksigner verify --print-certs OneHZ-1.3.5.apk
 ```
 
 Veja [docs/INSTALL.pt-BR.md#verificar-o-apk](docs/INSTALL.pt-BR.md#verificar-o-apk).

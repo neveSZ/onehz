@@ -47,8 +47,8 @@ from the app, no `WRITE_SECURE_SETTINGS`, and **no AccessibilityService**.
 
 | | |
 |---|---|
-| Stable release | **1.3.4** |
-| Previous stable | **1.3.3** |
+| Stable release | **1.3.5** |
+| Previous stable | **1.3.4** |
 | Tested devices | Samsung Galaxy S25+ (`SM-S936B`), POCO X7 Pro (`2412DPC0AG`) |
 | Vendors | Samsung, Xiaomi/Redmi/POCO and capability-confirmed AOSP/LineageOS |
 | Verdict | Multi-rate display required, LTPO **not** required |
@@ -108,6 +108,7 @@ Updates, uninstall, beta channel, APK verification, and recovery commands:
 | **No wake locks** | The optional foreground service does not keep the phone awake. |
 | **Diagnostics** | In-memory log, filters, test actions, and a copyable report. |
 | **Appearance** | System, light, dark, and AMOLED themes. |
+| **Release notes** | The first normal open after an update shows a one-time **What's new** dialog with the current changelog in the app language; it is also available in **Settings → About**. |
 | **Languages** | Portuguese (Brazil), English, Spanish, German, Russian, Simplified Chinese, and Indonesian. |
 
 Details, defaults, and behavior: [docs/FEATURES.md](docs/FEATURES.md).
@@ -149,7 +150,7 @@ Every release includes a `.sha256` file. The signing certificate SHA-256 is:
 `D8:E8:24:B2:5F:6B:1D:29:75:BD:72:D6:89:5F:C4:7F:7B:EB:C2:05:78:41:F7:83:3C:25:67:0A:C2:04:F8:0A`
 
 ```powershell
-apksigner verify --print-certs OneHZ-1.3.4.apk
+apksigner verify --print-certs OneHZ-1.3.5.apk
 ```
 
 See [docs/INSTALL.md#verify-the-apk](docs/INSTALL.md#verify-the-apk).
