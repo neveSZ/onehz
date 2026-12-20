@@ -1,0 +1,1 @@
+Nuevo idioma: indonesio. Tras una actualización, un diálogo único "Novedades" muestra los cambios (también en Ajustes > Acerca de OneHZ). Corregidos el botón Atrás y los accesos directos del launcher, que ahora mantienen la página actual en lugar de apilar pantallas; el enlace del historial de Sueño ahora abre Uso.

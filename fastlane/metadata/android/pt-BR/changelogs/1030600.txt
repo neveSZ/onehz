@@ -1,0 +1,1 @@
+Novo idioma: indonésio. Após uma atualização, um diálogo único "Novidades" mostra as mudanças (também em Ajustes > Sobre o OneHZ). Corrigidos o botão Voltar e os atalhos do launcher, que agora mantêm a página atual em vez de empilhar telas; o link do histórico do Sono agora abre o Uso.

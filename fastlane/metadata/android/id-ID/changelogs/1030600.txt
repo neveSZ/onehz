@@ -1,0 +1,1 @@
+Bahasa baru: Indonesia. Setelah pembaruan, dialog "Yang baru" tampil sekali berisi perubahan (juga di Setelan > Tentang OneHZ). Tombol Kembali dan pintasan peluncur kini mempertahankan halaman saat ini alih-alih menumpuk halaman; tautan riwayat Tidur kini membuka Penggunaan.

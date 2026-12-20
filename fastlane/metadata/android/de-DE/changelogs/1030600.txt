@@ -1,0 +1,1 @@
+Neue Sprache: Indonesisch. Nach einem Update zeigt ein einmaliger Dialog "Neu" die Änderungen (auch unter Einstellungen > Über OneHZ). Zurück-Taste und Launcher-Verknüpfungen behalten jetzt die aktuelle Seite statt Seiten zu stapeln; der Link zum Schlafmodus-Verlauf öffnet jetzt die Nutzung.

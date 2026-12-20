@@ -1,0 +1,1 @@
+New Indonesian UI. After an update, a one-time "What's new" dialog shows the changes (also in Settings > About). Fixed the Back button and launcher shortcuts so they keep your current page instead of stacking copies; the Sleep history link now opens Usage.

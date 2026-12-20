@@ -4,10 +4,12 @@ All notable changes to OneHZ are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project adheres to
 [Semantic Versioning](https://semver.org/).
 
-## [Unreleased]
+## [1.3.5] - 2026-12-20
 
 ### Added
 
+- **Indonesian UI and store listing:** Indonesian (`id`) translations for the app, status
+  manifest, and Fastlane listing, with localized store screenshots.
 - **In-app release notes after an update:** the first open after a version change shows the
   same short notes as the store listing once, in the app language. A fresh install skips the
   dialog because setup is the onboarding, and the notes remain available in Settings → About
@@ -605,6 +607,7 @@ First public stable release.
 - PiP video is not detected yet.
 - Other devices, brands, and WQHD+ are untested.
 
+[1.3.5]: https://github.com/neveSZ/onehz/releases/tag/v1.3.5
 [1.3.3]: https://github.com/neveSZ/onehz/releases/tag/v1.3.3
 [1.3.2]: https://github.com/neveSZ/onehz/releases/tag/v1.3.2
 [1.3.2-beta.1]: https://github.com/neveSZ/onehz/releases/tag/v1.3.2-beta.1
