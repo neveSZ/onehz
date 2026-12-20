@@ -468,6 +468,7 @@ private fun OneHzShell(
                 onOpenUsage = {
                     homePage = null
                     tab = 2
+                    settingsPage = null
                 },
                 onOpenDiagnostics = {
                     homePage = null
