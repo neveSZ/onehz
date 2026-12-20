@@ -21,6 +21,11 @@ All notable changes to OneHZ are documented here. The format follows
   the notification no longer stacks copies with their own saved pages, shortcut actions are
   consumed after handling so theme or language recreations do not replay them, and the Sleep
   link to Usage lands on Usage instead of a stale Diagnostics overlay.
+- **Static launcher shortcuts preserve the current page:** static shortcut intents are always
+  launched with `NEW_TASK | CLEAR_TASK`, which destroyed the app task before the action ran.
+  Pause, Economy and Diagnostics now pass through an invisible trampoline activity with an
+  empty task affinity that forwards the action to the existing `MainActivity`, keeping the
+  page open with a single instance.
 
 ## [1.3.4] - 2026-12-10
 

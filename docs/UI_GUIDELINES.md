@@ -124,10 +124,14 @@ Translation keys follow the `_on` / `_off` suffix convention documented in
   rules live in Settings → Automation.
 - The tile belongs in Quick controls and in the setup optional step, not in System.
 - `MainActivity` is `singleTop`: the launcher, the persistent notification and shortcuts reuse
-  the same instance. Notification and launcher intents keep the current page; shortcut
-  actions are consumed after handling so a recreation (theme, language, rotation) does not
-  replay them. A link that jumps across areas must clear the previous overlay (for example
-  Sleep → Usage), and Back returns to Home first on tabs other than Home, then exits.
+  the same instance. Notification and launcher intents keep the current page. Static launcher
+  shortcuts always launch with `NEW_TASK | CLEAR_TASK` from the system, so they target
+  `ShortcutTrampolineActivity` (empty `taskAffinity`), which forwards the action to
+  `MainActivity` with `NEW_TASK | SINGLE_TOP | CLEAR_TOP`; do not point shortcut intents at
+  `MainActivity` directly. Shortcut actions are consumed after handling so a recreation
+  (theme, language, rotation) does not replay them. A link that jumps across areas must clear
+  the previous overlay (for example Sleep → Usage), and Back returns to Home first on tabs
+  other than Home, then exits.
 - Release notes are a one-time dialog on the first normal open after an update. A clean
   install never sees it (Setup is the onboarding), shortcut launches defer it to the next
   normal open, and the same dialog stays available from About.

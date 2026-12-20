@@ -163,8 +163,13 @@ Test on the target device with a clean install of the signed release APK.
       page.
 - [ ] From Diagnostics, follow the Sleep link when it is offered, then the Usage history link:
       it lands on the Usage tab, not on Diagnostics; Back returns to Home.
-- [ ] Open the Diagnostics, Pause and Economy shortcuts; then change the theme or language and
-      confirm the shortcut action is not replayed and no extra MainActivity instance appears.
+- [ ] Open the app on a subpage, then launch the Pause, Economy and Diagnostics shortcuts:
+      Pause and Economy show their toast and keep the current page; Diagnostics opens
+      Diagnostics; `dumpsys activity activities` still lists one MainActivity with the same
+      ActivityRecord and no ShortcutTrampolineActivity task.
+- [ ] Force-stop the app and launch a shortcut: it opens normally and handles the action.
+- [ ] After using a shortcut, change the theme or language and confirm the action is not
+      replayed and no extra MainActivity instance appears.
 
 ### Profiles and battery saver
 
