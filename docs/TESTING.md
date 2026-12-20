@@ -355,8 +355,9 @@ Test on the target device with a clean install of the signed release APK.
 
 - [ ] Regenerate the five store screenshots per locale from the final build and normalize
       them to 1170×2340.
-- [ ] Regenerate `app/src/release/generated/baselineProfiles/` on a physical device and
-      rebuild the release.
+- [ ] Regenerate `app/src/githubRelease/generated/baselineProfiles/` and
+      `app/src/fdroidRelease/generated/baselineProfiles/` on a physical device and rebuild
+      the releases.
 
 ### Release artifacts
 

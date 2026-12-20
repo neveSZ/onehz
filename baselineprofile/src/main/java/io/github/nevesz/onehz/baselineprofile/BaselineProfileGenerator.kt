@@ -13,10 +13,10 @@ import org.junit.runner.RunWith
  *
  * Run with a connected device (API 31+):
  *
- *     ./gradlew :app:generateBaselineProfile
+ *     ./gradlew :app:generateReleaseBaselineProfile
  *
- * The result is written to app/src/release/generated/baselineProfiles/ and should be
- * committed together with the change that alters startup or the main screens.
+ * The result is written to app/src/<flavor>Release/generated/baselineProfiles/ and should
+ * be committed together with the change that alters startup or the main screens.
  */
 @RunWith(AndroidJUnit4::class)
 class BaselineProfileGenerator {

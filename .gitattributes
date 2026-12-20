@@ -12,4 +12,5 @@
 *.keystore binary
 
 # Generated ART profiles: collapse in diffs and language stats
-app/src/release/generated/baselineProfiles/*.txt linguist-generated=true -diff
+app/src/githubRelease/generated/baselineProfiles/*.txt linguist-generated=true -diff
+app/src/fdroidRelease/generated/baselineProfiles/*.txt linguist-generated=true -diff

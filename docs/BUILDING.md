@@ -108,8 +108,9 @@ it.
 ## Baseline Profile
 
 Release builds consume a Baseline Profile from
-`app/src/release/generated/baselineProfiles/baseline-prof.txt`. Regenerate it on a
-device after changing startup code; see [BASELINE_PROFILE](BASELINE_PROFILE.md).
+`app/src/<flavor>Release/generated/baselineProfiles/baseline-prof.txt` (`githubRelease` and
+`fdroidRelease`). Regenerate it on a device after changing startup code; see
+[BASELINE_PROFILE](BASELINE_PROFILE.md).
 
 ## Troubleshooting
 
