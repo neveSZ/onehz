@@ -99,6 +99,8 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
 class MainActivity : AppCompatActivity() {
+    private var diagnosticsRequest by mutableIntStateOf(0)
+
     override fun onStart() {
         super.onStart()
         UpdateCenter.maybeCheckOnOpen(this)
@@ -108,6 +110,8 @@ class MainActivity : AppCompatActivity() {
         super.onNewIntent(intent)
         setIntent(intent)
         handleShortcut(intent)
+        // Consume the action so a later recreation (theme, language, rotation) does not replay it.
+        intent.action = null
     }
 
     private fun handleShortcut(intent: Intent?) {
@@ -128,7 +132,7 @@ class MainActivity : AppCompatActivity() {
                 }
             }
 
-            ACTION_DIAGNOSTICS -> recreate()
+            ACTION_DIAGNOSTICS -> diagnosticsRequest++
         }
     }
 
@@ -150,6 +154,8 @@ class MainActivity : AppCompatActivity() {
             launchAction == ACTION_ECONOMY ||
             launchAction == ACTION_DIAGNOSTICS
         if (!openDiagnostics) handleShortcut(intent)
+        // Consume the action so a later recreation does not replay the shortcut.
+        intent?.setAction(null)
         // A fresh install's onboarding is Setup; record the version so the notes do not show
         // once setup completes.
         if (!OneHzPreferences.setupCompleted(this)) {
@@ -165,6 +171,7 @@ class MainActivity : AppCompatActivity() {
                         themeMode = themeMode,
                         openDiagnostics = openDiagnostics,
                         fromShortcut = fromShortcut,
+                        diagnosticsRequest = diagnosticsRequest,
                         onThemeModeChange = { mode ->
                             OneHzPreferences.setThemeMode(this, mode)
                             applyNightMode(mode)
@@ -236,6 +243,7 @@ private fun OneHzShell(
     themeMode: ThemeMode,
     openDiagnostics: Boolean,
     fromShortcut: Boolean,
+    diagnosticsRequest: Int,
     onThemeModeChange: (ThemeMode) -> Unit
 ) {
     val context = LocalContext.current
@@ -254,6 +262,18 @@ private fun OneHzShell(
     var whatsNewNotes by rememberSaveable { mutableStateOf<String?>(null) }
     var dataVersion by remember { mutableIntStateOf(0) }
     var pendingImport by remember { mutableStateOf<Uri?>(null) }
+
+    LaunchedEffect(diagnosticsRequest) {
+        if (diagnosticsRequest <= 0) return@LaunchedEffect
+        showLanguage = false
+        editorKey = null
+        returnToProfiles = false
+        showProfiles = false
+        homePage = null
+        if (setupDone) showSetup = false
+        tab = 3
+        settingsPage = "diagnostics"
+    }
     var importResult by remember { mutableStateOf<ImportResult?>(null) }
     val rates = remember { DisplayRates.main(context).ifEmpty { ProfileDefaults.FALLBACK_RATES } }
     val exportSuccessMessage = stringResource(R.string.backup_export_success)
