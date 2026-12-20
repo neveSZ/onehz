@@ -46,12 +46,18 @@ The formulas are implemented by the release tooling:
 ```bash
 python scripts/validate-version.py          # validates name, code, changelogs
 python scripts/bump-version.py --part patch # rewrites version.properties
-python scripts/bump-version.py 1.3.0 --changelog "What changed"
+python scripts/bump-version.py 1.3.5 --changelog "English notes" \
+  --changelog-locale pt-BR="Notas em português" --changelog-locale es-ES="Notas en español"
 ```
 
 `bump-version.py` refuses to write a `versionCode` that does not increase, and CI runs
 `validate-version.py` before every build. Prefer the scripts over editing
 `version.properties` by hand so the metadata stays consistent.
+
+`--changelog` writes only `en-US`; repeat `--changelog-locale LOCALE=TEXT` for the other
+locale directories. When any changelog text is passed, the script checks that every locale
+directory gets the new `<versionCode>.txt` before changing `version.properties`, and each
+text must fit in 500 characters and 500 UTF-8 bytes.
 
 A beta must use a `versionCode` higher than the current stable (so testers can install it
 over the stable APK) and lower than the upcoming stable (so beta users can move to the
@@ -83,12 +89,15 @@ Beta and stable cannot be installed side by side.
    `docs/INSTALL*`, `docs/SLEEP.md` and `docs/COMPATIBILITY*` for user-facing changes.
 3. Update `README.md`, `README.pt-BR.md` and the `fastlane` full descriptions when
    features change.
-4. Update the `fastlane/metadata/android/<locale>/changelogs/<versionCode>.txt` files. The
-   build packages these files into the app as the one-time release notes shown after an
-   update, so keep them short and user-facing; locales without a file fall back to English.
+4. Update the `fastlane/metadata/android/<locale>/changelogs/<versionCode>.txt` files for
+   every locale directory (`en-US`, `pt-BR`, `es-ES`, `de-DE`, `ru-RU`, `zh-CN`, `id-ID`)
+   using `bump-version.py --changelog` / `--changelog-locale`. The build packages these files
+   into the app as the one-time release notes shown after an update, so keep them short,
+   user-facing, and consistent with the glossary terms in
+   `translations/glossary/terms.tsv`; locales without a file fall back to English.
 5. Refresh the store screenshots from the **final build** on a physical device:
    - five files per locale: `1` Home, `2` Profiles, `3` AOD, `4` Sleep, `5` Usage;
-   - locales: `en-US`, `es-ES`, `pt-BR`;
+   - locales: `en-US`, `pt-BR`, `es-ES`, `de-DE`, `ru-RU`, `zh-CN`, `id-ID`;
    - normalize to 1170×2340 (aspect 2.0) so `validate-fastlane.py` accepts them;
    - the README uses `1`, `2` and `4` directly from `fastlane`, so do not keep a second
      screenshot set under `docs/assets/`.
@@ -158,8 +167,8 @@ Paste the clipboard into the GitHub secret. Do not paste it into issues, chat, o
 
 - [ ] `version.properties` updated.
 - [ ] `CHANGELOG.md` updated.
-- [ ] `fastlane/metadata/android/en-US/changelogs/<versionCode>.txt` updated.
-- [ ] `fastlane/metadata/android/pt-BR/changelogs/<versionCode>.txt` updated.
+- [ ] `fastlane/metadata/android/*/changelogs/<versionCode>.txt` updated for every locale
+      directory (`en-US`, `pt-BR`, `es-ES`, `de-DE`, `ru-RU`, `zh-CN`, `id-ID`).
 - [ ] The changelog files and the `version.properties` bump are in the same commit;
       CI validates the changelog for the current `versionCode` on every push.
 - [ ] Screenshots updated if the UI changed.
