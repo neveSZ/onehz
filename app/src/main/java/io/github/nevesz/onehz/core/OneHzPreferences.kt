@@ -41,6 +41,7 @@ object OneHzPreferences {
     private const val KEY_NOTIFICATION_DETAILS = "notification_details"
     private const val KEY_BATTERY_PROMPT_SHOWN = "battery_prompt_shown"
     private const val KEY_SETUP_COMPLETED = "setup_completed"
+    private const val KEY_RELEASE_NOTES_SEEN_VERSION = "release_notes_seen_version"
     private const val KEY_TILE_ADDED = "tile_added"
     private const val KEY_THEME_MODE = "theme_mode"
     private const val KEY_UPDATES_ENABLED = "updates_enabled"
@@ -406,6 +407,13 @@ object OneHzPreferences {
 
     fun setupCompleted(context: Context) = prefs(context).getBoolean(KEY_SETUP_COMPLETED, false)
     fun setSetupCompleted(context: Context, value: Boolean) = prefs(context).edit { putBoolean(KEY_SETUP_COMPLETED, value) }
+
+    /** versionCode whose release notes were already handled; 0 means no record yet. */
+    fun releaseNotesSeenVersion(context: Context) =
+        prefs(context).getInt(KEY_RELEASE_NOTES_SEEN_VERSION, 0)
+
+    fun setReleaseNotesSeenVersion(context: Context, versionCode: Int) =
+        prefs(context).edit { putInt(KEY_RELEASE_NOTES_SEEN_VERSION, versionCode) }
 
     /**
      * Best-effort mirror of whether the Quick Settings tile is on the user's grid. Android

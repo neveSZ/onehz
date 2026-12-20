@@ -102,4 +102,10 @@
     <string name="backup_error_unreadable">No se pudo leer el archivo (o es demasiado grande).</string>
     <string name="backup_import_sleep_not_included">Esta copia de seguridad no incluye Sueño; se mantuvieron los ajustes actuales.</string>
     <string name="backup_import_master_note">El interruptor maestro seguirá el archivo.</string>
+
+    <!-- Novedades en la app, mostradas una vez tras una actualización. -->
+    <string name="whats_new_title">Novedades en la %1$s</string>
+    <string name="whats_new_about_title">Novedades de esta versión</string>
+    <string name="whats_new_got_it">Entendido</string>
+    <string name="whats_new_changelog">Registro de cambios completo</string>
 </resources>

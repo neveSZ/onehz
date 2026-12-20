@@ -102,4 +102,10 @@
     <string name="backup_error_unreadable">Datei konnte nicht gelesen werden (oder ist zu groß).</string>
     <string name="backup_import_sleep_not_included">Diese Sicherung enthält keine Schlafmodus-Einstellungen; die aktuellen Einstellungen wurden beibehalten.</string>
     <string name="backup_import_master_note">Der Hauptschalter übernimmt den Zustand aus der Datei.</string>
+
+    <!-- App-Neuerungen, einmal nach einem Update angezeigt. -->
+    <string name="whats_new_title">Neu in %1$s</string>
+    <string name="whats_new_about_title">Neu in dieser Version</string>
+    <string name="whats_new_got_it">Verstanden</string>
+    <string name="whats_new_changelog">Vollständiges Änderungsprotokoll</string>
 </resources>

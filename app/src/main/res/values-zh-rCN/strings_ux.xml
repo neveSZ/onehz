@@ -102,4 +102,10 @@
     <string name="backup_error_unreadable">无法读取该文件（或文件过大）。</string>
     <string name="backup_import_sleep_not_included">此备份不包含休眠设置，已保留当前休眠配置。</string>
     <string name="backup_import_master_note">总开关将按备份文件中的状态设置。</string>
+
+    <!-- 应用更新内容，更新后显示一次。 -->
+    <string name="whats_new_title">%1$s 更新内容</string>
+    <string name="whats_new_about_title">本版本更新内容</string>
+    <string name="whats_new_got_it">知道了</string>
+    <string name="whats_new_changelog">完整更新日志</string>
 </resources>

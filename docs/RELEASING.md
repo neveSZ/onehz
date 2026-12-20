@@ -83,7 +83,9 @@ Beta and stable cannot be installed side by side.
    `docs/INSTALL*`, `docs/SLEEP.md` and `docs/COMPATIBILITY*` for user-facing changes.
 3. Update `README.md`, `README.pt-BR.md` and the `fastlane` full descriptions when
    features change.
-4. Update the `fastlane/metadata/android/<locale>/changelogs/<versionCode>.txt` files.
+4. Update the `fastlane/metadata/android/<locale>/changelogs/<versionCode>.txt` files. The
+   build packages these files into the app as the one-time release notes shown after an
+   update, so keep them short and user-facing; locales without a file fall back to English.
 5. Refresh the store screenshots from the **final build** on a physical device:
    - five files per locale: `1` Home, `2` Profiles, `3` AOD, `4` Sleep, `5` Usage;
    - locales: `en-US`, `es-ES`, `pt-BR`;

@@ -102,4 +102,10 @@
     <string name="backup_error_unreadable">Не удалось прочитать файл (или он слишком большой).</string>
     <string name="backup_import_sleep_not_included">Эта копия не содержит настроек Сна; текущие настройки сохранены.</string>
     <string name="backup_import_master_note">Главный переключатель примет значение из файла.</string>
+
+    <!-- Новое в приложении, показывается один раз после обновления. -->
+    <string name="whats_new_title">Что нового в %1$s</string>
+    <string name="whats_new_about_title">Что нового в этой версии</string>
+    <string name="whats_new_got_it">Понятно</string>
+    <string name="whats_new_changelog">Полный список изменений</string>
 </resources>

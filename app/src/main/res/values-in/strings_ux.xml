@@ -102,4 +102,10 @@
     <string name="backup_error_unreadable">Tidak dapat membaca file (atau ukurannya terlalu besar).</string>
     <string name="backup_import_sleep_not_included">Cadangan ini tidak mencakup setelan Tidur; setelan Tidur saat ini dipertahankan.</string>
     <string name="backup_import_master_note">Sakelar utama akan mengikuti file.</string>
+
+    <!-- Yang baru di aplikasi, ditampilkan sekali setelah pembaruan. -->
+    <string name="whats_new_title">Yang baru di %1$s</string>
+    <string name="whats_new_about_title">Yang baru di versi ini</string>
+    <string name="whats_new_got_it">Mengerti</string>
+    <string name="whats_new_changelog">Catatan perubahan lengkap</string>
 </resources>

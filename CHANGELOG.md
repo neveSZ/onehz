@@ -4,6 +4,16 @@ All notable changes to OneHZ are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project adheres to
 [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Added
+
+- **In-app release notes after an update:** the first open after a version change shows the
+  same short notes as the store listing once, in the app language. A fresh install skips the
+  dialog because setup is the onboarding, and the notes remain available in Settings → About
+  → What's new in this version. The notes come from the Fastlane changelogs packaged at build
+  time, with English as the fallback.
+
 ## [1.3.4] - 2026-12-10
 
 Patch release fixing silent refresh-rate write failures, the permanent Sleep

@@ -103,4 +103,10 @@
     <string name="backup_error_unreadable">Could not read the file (or it is too large).</string>
     <string name="backup_import_sleep_not_included">This backup does not include Sleep settings; the current Sleep settings were kept.</string>
     <string name="backup_import_master_note">The master switch will follow the file.</string>
+
+    <!-- In-app release notes shown once after an update. -->
+    <string name="whats_new_title">What\'s new in %1$s</string>
+    <string name="whats_new_about_title">What\'s new in this version</string>
+    <string name="whats_new_got_it">Got it</string>
+    <string name="whats_new_changelog">Full changelog</string>
 </resources>

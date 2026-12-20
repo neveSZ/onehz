@@ -1,6 +1,14 @@
 import java.io.File
 import java.io.FileInputStream
 import java.util.Properties
+import org.gradle.api.DefaultTask
+import org.gradle.api.file.ConfigurableFileCollection
+import org.gradle.api.file.DirectoryProperty
+import org.gradle.api.provider.Property
+import org.gradle.api.tasks.Input
+import org.gradle.api.tasks.InputFiles
+import org.gradle.api.tasks.OutputDirectory
+import org.gradle.api.tasks.TaskAction
 
 plugins {
     alias(libs.plugins.android.application)
@@ -40,6 +48,77 @@ val releaseStorePassword = signingValue("storePassword", "ONEHZ_KEYSTORE_PASSWOR
 val releaseKeyAlias = signingValue("keyAlias", "ONEHZ_KEY_ALIAS")
 val releaseKeyPassword = signingValue("keyPassword", "ONEHZ_KEY_PASSWORD")
 val signingReady = releaseStoreFile?.isFile == true && releaseStorePassword != null && releaseKeyAlias != null && releaseKeyPassword != null
+
+// Packages the current Fastlane changelog of each locale as an app asset so the in-app
+// "what's new" dialog shows the same text as the store listing. Missing locales fall back
+// to English; if even English is missing, the in-app notes stay hidden.
+abstract class GenerateReleaseNotes : DefaultTask() {
+    @get:Input
+    abstract val versionCode: Property<Int>
+
+    @get:InputFiles
+    abstract val changelogs: ConfigurableFileCollection
+
+    @get:OutputDirectory
+    abstract val outputDir: DirectoryProperty
+
+    @TaskAction
+    fun generate() {
+        val locales = mapOf(
+            "en" to "en-US",
+            "pt-BR" to "pt-BR",
+            "es" to "es-ES",
+            "de" to "de-DE",
+            "ru" to "ru-RU",
+            "zh-CN" to "zh-CN",
+            "id" to "id-ID"
+        )
+        val code = versionCode.get()
+        val notesDir = outputDir.get().asFile.resolve("release-notes")
+        notesDir.deleteRecursively()
+        notesDir.mkdirs()
+        val byLocale = changelogs.files.associateBy { it.parentFile.parentFile.name }
+        val english = byLocale["en-US"]
+        if (english == null || !english.isFile) {
+            logger.warn(
+                "release notes: missing en-US changelog for $code; in-app release notes will be hidden"
+            )
+            return
+        }
+        val fallback = english.readText(Charsets.UTF_8).trim()
+        for ((tag, locale) in locales) {
+            val source = byLocale[locale]
+            val text = if (source != null && source.isFile) {
+                source.readText(Charsets.UTF_8).trim()
+            } else {
+                fallback
+            }
+            notesDir.resolve("$tag.txt").writeText(text + "\n", Charsets.UTF_8)
+        }
+    }
+}
+
+val generateReleaseNotes = tasks.register<GenerateReleaseNotes>("generateReleaseNotes") {
+    versionCode.set(appVersionCode)
+    val metadataDir = rootProject.layout.projectDirectory.dir("fastlane/metadata/android")
+    changelogs.from(
+        listOf(
+            "en-US",
+            "pt-BR",
+            "es-ES",
+            "de-DE",
+            "ru-RU",
+            "zh-CN",
+            "id-ID"
+        ).map { locale -> metadataDir.dir("$locale/changelogs").file("$appVersionCode.txt") }
+    )
+}
+
+androidComponents {
+    onVariants { variant ->
+        variant.sources.assets?.addGeneratedSourceDirectory(generateReleaseNotes) { it.outputDir }
+    }
+}
 
 android {
     namespace = "io.github.nevesz.onehz"

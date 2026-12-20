@@ -53,11 +53,13 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.core.graphics.drawable.toDrawable
 import androidx.core.view.WindowCompat
+import io.github.nevesz.onehz.BuildConfig
 import io.github.nevesz.onehz.R
 import io.github.nevesz.onehz.core.DisplayRates
 import io.github.nevesz.onehz.core.LanguageManager
 import io.github.nevesz.onehz.core.MasterPause
 import io.github.nevesz.onehz.core.OneHzPreferences
+import io.github.nevesz.onehz.core.ReleaseNotes
 import io.github.nevesz.onehz.core.ThemeMode
 import io.github.nevesz.onehz.core.backup.BackupManager
 import io.github.nevesz.onehz.core.backup.ImportResult
@@ -84,6 +86,7 @@ import io.github.nevesz.onehz.ui.settings.SettingsScreen
 import io.github.nevesz.onehz.ui.settings.SystemChangesScreen
 import io.github.nevesz.onehz.ui.settings.UsageScreen
 import io.github.nevesz.onehz.ui.setup.SetupScreen
+import io.github.nevesz.onehz.ui.whatsnew.WhatsNewDialog
 import io.github.nevesz.onehz.ui.theme.OneHZTheme
 import io.github.nevesz.onehz.ui.theme.OneHzAmoledBlack
 import io.github.nevesz.onehz.ui.theme.OneHzBg
@@ -141,8 +144,17 @@ class MainActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         applyWindowColors(initialMode)
-        val openDiagnostics = intent?.action == ACTION_DIAGNOSTICS
+        val launchAction = intent?.action
+        val openDiagnostics = launchAction == ACTION_DIAGNOSTICS
+        val fromShortcut = launchAction == ACTION_PAUSE ||
+            launchAction == ACTION_ECONOMY ||
+            launchAction == ACTION_DIAGNOSTICS
         if (!openDiagnostics) handleShortcut(intent)
+        // A fresh install's onboarding is Setup; record the version so the notes do not show
+        // once setup completes.
+        if (!OneHzPreferences.setupCompleted(this)) {
+            OneHzPreferences.setReleaseNotesSeenVersion(this, BuildConfig.VERSION_CODE)
+        }
 
         setContent {
             var themeMode by remember { mutableStateOf(initialMode) }
@@ -152,6 +164,7 @@ class MainActivity : AppCompatActivity() {
                     OneHzShell(
                         themeMode = themeMode,
                         openDiagnostics = openDiagnostics,
+                        fromShortcut = fromShortcut,
                         onThemeModeChange = { mode ->
                             OneHzPreferences.setThemeMode(this, mode)
                             applyNightMode(mode)
@@ -222,6 +235,7 @@ private fun editorProfileId(key: String?): String? =
 private fun OneHzShell(
     themeMode: ThemeMode,
     openDiagnostics: Boolean,
+    fromShortcut: Boolean,
     onThemeModeChange: (ThemeMode) -> Unit
 ) {
     val context = LocalContext.current
@@ -237,6 +251,7 @@ private fun OneHzShell(
     var showProfiles by rememberSaveable { mutableStateOf(false) }
     var returnToProfiles by rememberSaveable { mutableStateOf(false) }
     var homePage by rememberSaveable { mutableStateOf<String?>(null) }
+    var whatsNewNotes by rememberSaveable { mutableStateOf<String?>(null) }
     var dataVersion by remember { mutableIntStateOf(0) }
     var pendingImport by remember { mutableStateOf<Uri?>(null) }
     var importResult by remember { mutableStateOf<ImportResult?>(null) }
@@ -503,6 +518,27 @@ private fun OneHzShell(
 
     BackHandler(enabled = tab != 0) { tab = 0 }
 
+    LaunchedEffect(Unit) {
+        if (fromShortcut) return@LaunchedEffect
+        val currentVersion = BuildConfig.VERSION_CODE
+        val seenVersion = OneHzPreferences.releaseNotesSeenVersion(context)
+        val decision = ReleaseNotes.initialDecision(
+            seenVersion = seenVersion,
+            currentVersion = currentVersion,
+            setupCompleted = OneHzPreferences.setupCompleted(context)
+        )
+        when (decision) {
+            ReleaseNotes.Decision.SHOW -> {
+                val notes = ReleaseNotes.load(context)
+                OneHzPreferences.setReleaseNotesSeenVersion(context, currentVersion)
+                whatsNewNotes = notes
+            }
+            ReleaseNotes.Decision.MARK_SEEN ->
+                OneHzPreferences.setReleaseNotesSeenVersion(context, currentVersion)
+            ReleaseNotes.Decision.NONE -> Unit
+        }
+    }
+
     Scaffold(
         topBar = {
             TopAppBar(
@@ -596,6 +632,15 @@ private fun OneHzShell(
                 )
             }
         }
+    }
+
+    val notes = whatsNewNotes
+    if (notes != null) {
+        WhatsNewDialog(
+            versionName = BuildConfig.VERSION_NAME,
+            notes = notes,
+            onDismiss = { whatsNewNotes = null }
+        )
     }
 
     if (showLanguage) {

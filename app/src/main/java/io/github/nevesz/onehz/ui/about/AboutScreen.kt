@@ -27,6 +27,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.painterResource
@@ -35,10 +36,12 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.dp
 import io.github.nevesz.onehz.BuildConfig
 import io.github.nevesz.onehz.R
+import io.github.nevesz.onehz.core.ReleaseNotes
 import io.github.nevesz.onehz.core.update.ReleaseSelector
 import io.github.nevesz.onehz.ui.components.OneHzCard
 import io.github.nevesz.onehz.ui.components.SettingRow
 import io.github.nevesz.onehz.ui.icons.AppIcons
+import io.github.nevesz.onehz.ui.whatsnew.WhatsNewDialog
 
 private const val DEV_URL = "https://github.com/neveSZ"
 private const val REPO_URL = "https://github.com/neveSZ/onehz"
@@ -53,8 +56,11 @@ private const val LIVEPIX_URL = "https://livepix.gg/onehz"
 
 @Composable
 fun AboutScreen() {
+    val context = LocalContext.current
     val resources = LocalResources.current
     var showLicenses by remember { mutableStateOf(false) }
+    val releaseNotes = remember { ReleaseNotes.load(context) }
+    var showWhatsNew by remember { mutableStateOf(false) }
 
     LazyColumn(contentPadding = PaddingValues(horizontal = 16.dp, vertical = 12.dp)) {
         item {
@@ -84,6 +90,20 @@ fun AboutScreen() {
                 }
                 Spacer(Modifier.height(14.dp))
                 Text(stringResource(R.string.about_description), style = MaterialTheme.typography.bodyMedium)
+            }
+        }
+
+        if (releaseNotes != null) {
+            item {
+                Spacer(Modifier.height(12.dp))
+                OneHzCard {
+                    SettingRow(
+                        icon = AppIcons.newReleases(),
+                        title = stringResource(R.string.whats_new_about_title),
+                        subtitle = stringResource(R.string.about_version, BuildConfig.VERSION_NAME),
+                        onClick = { showWhatsNew = true }
+                    )
+                }
             }
         }
 
@@ -273,6 +293,14 @@ fun AboutScreen() {
                     Text(stringResource(R.string.close))
                 }
             }
+        )
+    }
+
+    if (showWhatsNew && releaseNotes != null) {
+        WhatsNewDialog(
+            versionName = BuildConfig.VERSION_NAME,
+            notes = releaseNotes,
+            onDismiss = { showWhatsNew = false }
         )
     }
 }

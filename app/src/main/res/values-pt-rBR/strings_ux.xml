@@ -102,4 +102,10 @@
     <string name="backup_error_unreadable">Não foi possível ler o arquivo (ou ele é grande demais).</string>
     <string name="backup_import_sleep_not_included">Este backup não inclui o Sono; as configurações atuais foram mantidas.</string>
     <string name="backup_import_master_note">A chave principal seguirá o arquivo.</string>
+
+    <!-- Novidades no app, exibidas uma vez após uma atualização. -->
+    <string name="whats_new_title">Novidades na %1$s</string>
+    <string name="whats_new_about_title">Novidades desta versão</string>
+    <string name="whats_new_got_it">Entendi</string>
+    <string name="whats_new_changelog">Changelog completo</string>
 </resources>
