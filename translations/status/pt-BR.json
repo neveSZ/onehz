@@ -3854,26 +3854,26 @@
       "target_sha256": "b6f1f2a32314859e5b1e55b1bfdce083e47b208a53d717facc8582c219cbd64e"
     },
     "whats_new_about_title": {
-      "origin": "ai",
-      "reviewed_by": null,
+      "origin": "human",
+      "reviewed_by": "neveSZ",
       "source_sha256": "75b3b37563655e9fef9f8dd732106fa0bffeb4521b27592383d0bb25992ca2be",
       "target_sha256": "2c4ca6fabf163c1e90cdee32a270707e8f0d126cf2cc4d1296392cca9a7488c8"
     },
     "whats_new_changelog": {
-      "origin": "ai",
-      "reviewed_by": null,
+      "origin": "human",
+      "reviewed_by": "neveSZ",
       "source_sha256": "20c77bf654fb1d99dc2450d2d554a0fca99f26ca0f95209080b25bb9bfb1ac11",
       "target_sha256": "db3d4e7e37119a302bc50cb349ffec6e856560bb2bc6c6f2f81002c6a2a66cd6"
     },
     "whats_new_got_it": {
-      "origin": "ai",
-      "reviewed_by": null,
+      "origin": "human",
+      "reviewed_by": "neveSZ",
       "source_sha256": "5ad3dbd1242a4cea217e8b68a9fd2c8187f2c337258279193f6d9a31a9f1a69c",
       "target_sha256": "9f93738a03621238f0bf6a97314711af9a0eb40b5e6ef5c125942ab6dc57b071"
     },
     "whats_new_title": {
-      "origin": "ai",
-      "reviewed_by": null,
+      "origin": "human",
+      "reviewed_by": "neveSZ",
       "source_sha256": "b774b839a11789fd27fc43044b04259e534f73d03cb8e8685493ec64dbb86251",
       "target_sha256": "24cb3eb7ab5cf3f5fb32f95523a70a0690f9613c96bc88d19fd0bb6fa3ee5645"
     }
