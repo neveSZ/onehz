@@ -15,7 +15,7 @@ uiautomator = "2.4.1"
 shizuku = "13.1.5"
 coroutines = "1.11.0"
 junit = "4.13.2"
-json = "20260814"
+json = "20261213"
 
 [libraries]
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
