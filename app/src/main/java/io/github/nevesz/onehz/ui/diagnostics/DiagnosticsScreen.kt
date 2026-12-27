@@ -54,7 +54,6 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import io.github.nevesz.onehz.R
-import io.github.nevesz.onehz.core.DisplayProfileResolver
 import io.github.nevesz.onehz.core.DisplayVendor
 import io.github.nevesz.onehz.core.DozeState
 import io.github.nevesz.onehz.core.OneHzPreferences
@@ -73,6 +72,7 @@ import io.github.nevesz.onehz.ui.components.OneHzCard
 import io.github.nevesz.onehz.ui.components.SettingRow
 import io.github.nevesz.onehz.ui.components.StatusBadge
 import io.github.nevesz.onehz.ui.components.StatusTone
+import io.github.nevesz.onehz.ui.components.rememberDisplayProfile
 import io.github.nevesz.onehz.ui.icons.AppIcons
 import io.github.nevesz.onehz.ui.viewmodel.DiagnosticsViewModel
 import kotlinx.coroutines.Dispatchers
@@ -86,7 +86,7 @@ fun DiagnosticsScreen(onOpenSleep: () -> Unit = {}) {
     val vm: DiagnosticsViewModel = viewModel()
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
-    val profile = remember { DisplayProfileResolver.detect(context) }
+    val profile = rememberDisplayProfile(context)
     val supportsAodBrightness = profile.supportsAodBrightness
     val isXiaomi = profile.vendor == DisplayVendor.XIAOMI
     var tab by rememberSaveable { mutableIntStateOf(0) }

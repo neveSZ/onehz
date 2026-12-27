@@ -1,0 +1,1 @@
+AOSP/LineageOS 的设置流程现在会先显示 Shizuku 连接步骤，并在连接后自动更新设备检测结果。同时改进 Android 12–15 的设备识别。Samsung 和 Xiaomi 无变化。

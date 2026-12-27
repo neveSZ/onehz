@@ -4,6 +4,17 @@ All notable changes to OneHZ are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project adheres to
 [Semantic Versioning](https://semver.org/).
 
+## [1.3.6] - 2026-12-27
+
+### Fixed
+
+- **AOSP/LineageOS setup now works from the start:** the Shizuku connection step is shown
+  before the device check, so you can grant access from OneHZ instead of enabling it by hand
+  in the Shizuku app. The compatibility result updates automatically as soon as Shizuku
+  connects, without rotating the screen or restarting the app.
+- **Android 12–15 AOSP devices are now recognized:** setup detects the AOSP display route on
+  those versions as well as on Android 16.
+
 ## [1.3.5] - 2026-12-20
 
 ### Added
@@ -607,6 +618,7 @@ First public stable release.
 - PiP video is not detected yet.
 - Other devices, brands, and WQHD+ are untested.
 
+[1.3.6]: https://github.com/neveSZ/onehz/releases/tag/v1.3.6
 [1.3.5]: https://github.com/neveSZ/onehz/releases/tag/v1.3.5
 [1.3.3]: https://github.com/neveSZ/onehz/releases/tag/v1.3.3
 [1.3.2]: https://github.com/neveSZ/onehz/releases/tag/v1.3.2

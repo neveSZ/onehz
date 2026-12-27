@@ -1,0 +1,1 @@
+Di AOSP/LineageOS, penyiapan kini menampilkan langkah koneksi Shizuku lebih dulu dan memperbarui pemeriksaan perangkat otomatis setelah terhubung. Deteksi Android 12–15 juga ditingkatkan. Tidak ada perubahan untuk Samsung atau Xiaomi.

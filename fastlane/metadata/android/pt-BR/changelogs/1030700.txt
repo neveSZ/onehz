@@ -1,0 +1,1 @@
+Na configuração do AOSP/LineageOS, a conexão com o Shizuku agora aparece antes da verificação do aparelho e atualiza sozinha assim que ele conecta. Melhora também o reconhecimento no Android 12 a 15. Sem mudanças em Samsung e Xiaomi.

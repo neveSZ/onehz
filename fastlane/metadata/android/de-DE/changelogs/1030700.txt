@@ -1,0 +1,1 @@
+Auf AOSP/LineageOS zeigt die Einrichtung zuerst die Shizuku-Verbindung und aktualisiert die Geräteprüfung automatisch nach dem Verbinden. Verbesserte Erkennung auf Android 12–15. Keine Änderungen für Samsung oder Xiaomi.
