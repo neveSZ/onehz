@@ -56,7 +56,7 @@ Binaries: https://github.com/neveSZ/onehz/releases/download/v%v/OneHZ-%v-fdroid.
 Builds:
   - versionName: 1.3.6
     versionCode: 1030700
-    commit: 76822090d6641eaece0dad34a8691a6731352eed
+    commit: 8bb3e0ebb4e4a0128d75b0ed93a00c8feb92038d
     subdir: app
     sudo:
       - apt-get update
