@@ -4,6 +4,25 @@ All notable changes to OneHZ are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project adheres to
 [Semantic Versioning](https://semver.org/).
 
+## [1.3.7] - 2026-12-31
+
+### Added
+
+- **Heating rule:** choose a saved profile for when the system reports thermal throttling
+  (Moderate or Severe). It is event-driven, uses Android's thermal level rather than degrees
+  Celsius, releases with hysteresis, and does nothing if the device never reports a level
+  above 0.
+- **More responsive video and per-app detection:** media playback is filtered by usage,
+  privileged playback signals identify the foreground app's player, and an AppOps foreground
+  watcher supplements the task-stack listener when the platform allows it.
+
+### Changed
+
+- F-Droid badge replaces the Obtainium badge in the READMEs; store descriptions and short
+  summaries were refreshed in all seven languages.
+- Video detection documentation now reflects the event-driven probes (no periodic 12 s
+  recheck).
+
 ## [1.3.6] - 2026-12-27
 
 ### Fixed
