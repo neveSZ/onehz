@@ -85,6 +85,13 @@ Apache License, Version 2.0
 ======================================================================
 
 ======================================================================
+Shizuku-Next fork used for testing (not bundled)
+https://github.com/rushiranpise/Shizuku-Next/tree/v14.0.48-next
+Copyright (c) rushiranpise and contributors
+Apache License, Version 2.0
+======================================================================
+
+======================================================================
 Material Symbols
 https://fonts.google.com/icons
 Copyright (c) Google LLC

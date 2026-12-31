@@ -71,6 +71,8 @@ running those ROMs yet.
 
 1. Install Shizuku and start it through wireless debugging or root. The tested fork is
    [thedjchi `v13.7.0-thedjchi`](https://github.com/thedjchi/Shizuku/tree/v13.7.0-thedjchi).
+   [Shizuku-Next `v14.0.48-next`](https://github.com/rushiranpise/Shizuku-Next/tree/v14.0.48-next)
+   was also tested on the S25+.
 2. **Recommended:** install and update from [Shizu Store](https://shizustore.com/apps/onehz),
    [F-Droid](https://f-droid.org/packages/io.github.nevesz.onehz/) or
    [GitHub Releases](../../releases/latest). You can also add the repository to
@@ -121,6 +123,7 @@ Details, defaults, and behavior: [docs/FEATURES.md](docs/FEATURES.md).
 | [Shizuku API](https://github.com/RikkaApps/Shizuku-API) by RikkaW | Bundled privileged API client | MIT |
 | [Shizuku](https://github.com/RikkaApps/Shizuku) by RikkaApps | External app required at runtime (not bundled) | Apache-2.0 |
 | [Shizuku fork](https://github.com/thedjchi/Shizuku/tree/v13.7.0-thedjchi) by thedjchi | External app used for testing (not bundled) | Apache-2.0 |
+| [Shizuku-Next fork](https://github.com/rushiranpise/Shizuku-Next/tree/v14.0.48-next) by rushiranpise | External app used for testing (not bundled) | Apache-2.0 |
 | [Adaptive Hz](https://github.com/mahmutaunal/Adaptive-Hz) by Mahmut Alperen Ünal | Portions derived into OneHZ | MIT |
 | [Obtainium](https://github.com/ImranR98/Obtainium) | Optional update client (not required) | GPL-3.0 |
 | [Jetpack Compose](https://developer.android.com/jetpack/compose) | UI toolkit | Apache-2.0 |
@@ -182,8 +185,8 @@ remain under their own licenses; see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICE
   author.
 - **Adaptive Hz** by Mahmut Alperen Ünal (MIT): OneHZ includes portions derived from it.
 - **Shizuku API** by RikkaW (MIT): bundled in the app.
-- **Shizuku app** by RikkaApps (Apache 2.0) and the **thedjchi fork** (Apache 2.0):
-  installed separately; not bundled.
+- **Shizuku app** by RikkaApps (Apache 2.0) and the **thedjchi** and **Shizuku-Next**
+  forks (Apache 2.0): installed separately; not bundled.
 - **AndroidX / Jetpack Compose / Kotlin / kotlinx.coroutines** (Apache 2.0).
 - **JUnit 4** (test only, Eclipse Public License 1.0; not distributed in the app).
 - **F-Droid badge** (CC BY-SA 3.0): documentation only, not part of the APK and not covered

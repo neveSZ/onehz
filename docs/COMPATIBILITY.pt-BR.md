@@ -14,7 +14,7 @@
 | Resolução testada | 1080 × 2340 (FHD+) | 1220 × 2712 |
 | Taxas do painel | 120, 80, 60, 48, 40, 30, 26,67, 24, 20, 10 Hz | 120, 90, 60, 30 Hz |
 | Rota de controle | `refresh_rate_mode` + `peak/min` | `secure/miui_refresh_rate` |
-| Shizuku | fork thedjchi `v13.7.0-thedjchi` | fork thedjchi `v13.7.0-thedjchi` |
+| Shizuku | fork thedjchi `v13.7.0-thedjchi`; Shizuku-Next `v14.0.48-next` | fork thedjchi `v13.7.0-thedjchi` |
 | OneHZ | 1.3.7 | 1.3.4 |
 
 A versão 1.3.7 foi validada no Samsung Galaxy S25+; a coluna do POCO X7 Pro indica a última
@@ -182,8 +182,12 @@ relatório de diagnóstico.
 
 - Testado com o **fork do thedjchi `v13.7.0-thedjchi`** no S25+ e no POCO X7 Pro:
   <https://github.com/thedjchi/Shizuku/tree/v13.7.0-thedjchi>
-- O [Shizuku](https://github.com/RikkaApps/Shizuku) oficial deve funcionar porque o app
-  usa a API padrão, mas não foi testado.
+- Também testado com o **Shizuku-Next `v14.0.48-next`** no S25+:
+  <https://github.com/rushiranpise/Shizuku-Next/tree/v14.0.48-next>
+- O app [Shizuku](https://github.com/RikkaApps/Shizuku) oficial não foi testado. O oficial
+  13.6.0 tem uma falha conhecida de UserService em aparelhos MediaTek
+  (<https://github.com/RikkaApps/Shizuku/issues/1198>); nesses aparelhos, use um dos forks
+  testados.
 - Após reiniciar, o Shizuku pode precisar ser iniciado de novo por depuração sem fio ou
   ADB. O OneHZ reconecta quando ele fica disponível.
 

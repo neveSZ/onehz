@@ -72,6 +72,8 @@ físico com essa ROM.
 
 1. Instale o Shizuku e inicie-o pela depuração sem fio ou root. O fork testado é o
    [thedjchi `v13.7.0-thedjchi`](https://github.com/thedjchi/Shizuku/tree/v13.7.0-thedjchi).
+   O [Shizuku-Next `v14.0.48-next`](https://github.com/rushiranpise/Shizuku-Next/tree/v14.0.48-next)
+   também foi testado no S25+.
 2. **Recomendado:** instale e atualize pelo [Shizu Store](https://shizustore.com/apps/onehz),
    pelo [F-Droid](https://f-droid.org/pt_BR/packages/io.github.nevesz.onehz/) ou pelo
    [GitHub Releases](../../releases/latest). Você também pode adicionar o repositório ao
@@ -122,6 +124,7 @@ Detalhes, padrões e comportamento: [docs/FEATURES.pt-BR.md](docs/FEATURES.pt-BR
 | [Shizuku API](https://github.com/RikkaApps/Shizuku-API) por RikkaW | Cliente privilegiado embutido | MIT |
 | [Shizuku](https://github.com/RikkaApps/Shizuku) por RikkaApps | App externo necessário em execução (não incluído) | Apache-2.0 |
 | [Fork do Shizuku](https://github.com/thedjchi/Shizuku/tree/v13.7.0-thedjchi) do thedjchi | App externo usado nos testes (não incluído) | Apache-2.0 |
+| [Fork Shizuku-Next](https://github.com/rushiranpise/Shizuku-Next/tree/v14.0.48-next) do rushiranpise | App externo usado nos testes (não incluído) | Apache-2.0 |
 | [Adaptive Hz](https://github.com/mahmutaunal/Adaptive-Hz) de Mahmut Alperen Ünal | Porções derivadas no OneHZ | MIT |
 | [Obtainium](https://github.com/ImranR98/Obtainium) | Cliente de atualizações opcional (não obrigatório) | GPL-3.0 |
 | [Jetpack Compose](https://developer.android.com/jetpack/compose) | Toolkit de interface | Apache-2.0 |
@@ -186,8 +189,8 @@ documentação permanecem sob suas próprias licenças; veja
   [OpenCode](https://opencode.ai), depois revisado e testado pelo autor.
 - **Adaptive Hz**, de Mahmut Alperen Ünal (MIT): o OneHZ inclui porções derivadas dele.
 - **Shizuku API**, de RikkaW (MIT): embutida no app.
-- **App Shizuku**, de RikkaApps (Apache 2.0), e o **fork do thedjchi** (Apache 2.0):
-  instalados separadamente; não incluídos.
+- **App Shizuku**, de RikkaApps (Apache 2.0), e os **forks do thedjchi e do Shizuku-Next**
+  (Apache 2.0): instalados separadamente; não incluídos.
 - **AndroidX / Jetpack Compose / Kotlin / kotlinx.coroutines** (Apache 2.0).
 - **JUnit 4** (somente testes, Eclipse Public License 1.0; não distribuído no app).
 - **Badge do F-Droid** (CC BY-SA 3.0): somente documentação, fora do APK e não coberto pela

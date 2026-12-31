@@ -72,13 +72,23 @@ The Shizuku app is installed separately by the user; it is not part of the OneHZ
 
 O app Shizuku é instalado separadamente pelo usuário; ele não faz parte do APK do OneHZ.
 
-### Shizuku fork used for testing (not bundled / não incluído)
+### Shizuku forks used for testing (not bundled / não incluídos)
+
+#### thedjchi fork
 
 - Copyright © thedjchi and contributors
 - Version tested: `v13.7.0-thedjchi`
 - License: Apache License 2.0
 - Fork: <https://github.com/thedjchi/Shizuku/tree/v13.7.0-thedjchi>
 - License text: <https://github.com/thedjchi/Shizuku/blob/v13.7.0-thedjchi/LICENSE>
+
+#### Shizuku-Next fork
+
+- Copyright © rushiranpise and contributors
+- Version tested: `v14.0.48-next`
+- License: Apache License 2.0
+- Fork: <https://github.com/rushiranpise/Shizuku-Next/tree/v14.0.48-next>
+- License text: <https://github.com/rushiranpise/Shizuku-Next/blob/v14.0.48-next/LICENSE>
 
 ### AndroidX, Jetpack Compose, Kotlin and kotlinx.coroutines
 

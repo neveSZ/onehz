@@ -17,11 +17,17 @@ Supported devices and the eligibility gate: [COMPATIBILITY](COMPATIBILITY.md).
 
 ## Shizuku
 
-OneHZ was tested with the **thedjchi fork `v13.7.0-thedjchi`**:
+OneHZ was tested with the **thedjchi fork `v13.7.0-thedjchi`** (S25+ and POCO X7 Pro):
 <https://github.com/thedjchi/Shizuku/tree/v13.7.0-thedjchi>
 
-The official Shizuku should work because OneHZ uses the standard API, but it was not
-tested. If you want to match the tested setup, use the same fork version.
+It was also tested with **Shizuku-Next `v14.0.48-next`** on the S25+:
+<https://github.com/rushiranpise/Shizuku-Next/tree/v14.0.48-next>
+
+The official [Shizuku](https://github.com/RikkaApps/Shizuku) app was not tested. Official
+13.6.0 has a known UserService failure on MediaTek devices
+(<https://github.com/RikkaApps/Shizuku/issues/1198>); on those devices use one of the
+tested forks. Forks use a different signing key, so uninstall the current Shizuku before
+installing one.
 
 Start Shizuku through wireless debugging or root. After a reboot, Shizuku may need to be
 started again; OneHZ reconnects when it becomes available and fails closed until then.
