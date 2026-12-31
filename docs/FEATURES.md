@@ -383,10 +383,13 @@ points at it.
   5). A 4-point hysteresis avoids oscillating around the limit.
 - **While charging.** Uses a profile while the charger is connected.
 - **Time window.** Uses a profile inside a window that may cross midnight.
+- **Heating.** Uses a profile when the system reports thermal throttling, at the chosen level
+  (Moderate or Severe). It is based on Android's thermal level, not degrees Celsius, and
+  releases with hysteresis; if the device never reports a level above 0, it does nothing.
 
-Precedence: pause and AOD first, then the low-battery guard, the time window, charging, the
-foreground-app assignment, and finally the selected profile. The active layer is shown in
-Diagnostics and the activity is counted in Usage.
+Precedence: pause and AOD first, then the low-battery guard, heating, the time window,
+charging, the foreground-app assignment, and finally the selected profile. The active layer is
+shown in Diagnostics and the activity is counted in Usage.
 
 ## 21. App targets
 

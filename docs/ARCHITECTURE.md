@@ -59,7 +59,12 @@ want to understand, audit, or modify the app.
   UserService, blocking in kernel `Os.poll()` on `/dev/input/eventX` plus a wakeup `Os.pipe()`
   (falling back to direct `getevent -lt` only if direct open is denied).
 - **`OneHzForeground` thread:** task-stack foreground queries in the UserService, debounced
-  at 80 ms and served through `TaskManagerForegroundResolver` (Binder).
+  at 80 ms and served through `TaskManagerForegroundResolver` (Binder). An AppOps foreground
+  watcher (`android:get_usage_stats`, `WATCH_FOREGROUND_CHANGES`) reuses the same debounced
+  query as a best-effort supplement when the platform allows it.
+- **`OneHzPlayback` thread:** privileged media playback signals in the UserService, emitted
+  from `IAudioService` callbacks (client UID, usage, content type and active state) and
+  coalesced by `PlaybackSignals.diff` before forwarding to the engine.
 
 ## UI state and preferences
 - **Preferences:** `OneHzPreferences` and `SleepPreferences` keep their synchronous
@@ -106,6 +111,7 @@ See `docs/PERFORMANCE.md` for the baseline, the remaining work and the measureme
 - display mode;
 - global settings (allowlisted Samsung and HyperOS keys, read/write);
 - video detection;
+- privileged playback monitoring (`IPlaybackCallback`) for the video path;
 - AOD brightness key;
 - client registration and destroy.
 
@@ -140,15 +146,28 @@ by unit tests for two-rate and multi-rate panels.
 `PolicyResolver.decide()` is pure and unit tested:
 
 1. **Screen off** → AOD at the panel minimum if enabled; otherwise idle.
-2. **Battery saver active and automatic Economy enabled**:
+2. **Activation guards and rules** (`ActivationRulesLogic.evaluate()`): low-battery guard,
+   thermal guard (`guard:thermal`), time window and charging, in that order. A rule points
+   at a saved profile, so the same precedence applies before battery saver, app assignments
+   and the selected profile.
+3. **Battery saver active and automatic Economy enabled**:
    - app assignment with `ignoreEco` → the assigned profile;
    - otherwise → Economy.
-3. **Foreground app with an assignment** → the assigned profile.
-4. **Selected profile**.
-5. Missing/empty profile → idle.
+4. **Foreground app with an assignment** → the assigned profile.
+5. **Selected profile**.
+6. Missing/empty profile → idle.
 
 “Idle” means OneHZ releases the session and returns the display to the system adaptive
 range.
+
+### Thermal guard
+
+`ThermalGuard` is pure and event-driven. It uses `PowerManager.OnThermalStatusChangedListener`
+registered only while the thermal rule is enabled (no polling, no wake lock). The Android
+thermal API reports throttling levels (`NONE`..`SHUTDOWN`), not degrees Celsius. Entry is at
+the configured level (Moderate or Severe by default in the UI); release requires dropping
+one level below the threshold (LIGHT has no extra hold level), and invalid readings keep the
+previous state. If the device never reports a level above `NONE`, the rule does nothing.
 
 ## Display control
 
@@ -261,6 +280,15 @@ the pinned task; `PipSignals` extracts its package and the engine keeps the vide
 while that picture-in-picture window is visible. With no positive signal enabled, video is
 not detected except for forced apps.
 
+The local `AudioManager.AudioPlaybackCallback` filters active players by media usage
+(`USAGE_MEDIA`, `USAGE_GAME`, `USAGE_UNKNOWN`) before considering playback active, keeping
+`isMusicActive` as fallback. While video mode is enabled and the screen is on, the
+UserService also registers a privileged `IAudioService` playback callback and reports only
+changes in `(uid, usage, contentType, active)`; the engine matches the UID against the
+foreground package and reuses the same probe path. This is additive: a rejected listener
+leaves the local callback in place. `DozeController` keeps its own global `isMusicActive`
+guard and is not affected by the foreground-scoped signal.
+
 ## Backup
 
 `BackupManager` writes a versioned JSON file through the Storage Access Framework. The
@@ -355,7 +383,12 @@ level increased.
 - No vendor/display eligibility → no control.
 - Shizuku missing/dead → stop control, release settings, show a warning.
 - Touch discovery failure → retry with backoff while monitoring is still wanted.
-- Task-stack listener unavailable → fall back to the touch-up foreground probe.
+- Task-stack listener unavailable → fall back to the touch-up foreground probe; the AppOps
+  foreground watcher, when accepted, is an additive best-effort signal.
+- Privileged playback listener unavailable → the local `AudioPlaybackCallback` remains the
+  video trigger.
+- Thermal listener unavailable or rule disabled → thermal rule stays inactive; the profile
+  is unchanged.
 - Privileged video dumps fail → report `UNKNOWN`; clear the floor only after repeated failure.
 - No positive video signal enabled → no video, except for packages in the forced list.
 - Settings write failures → keep the pending restore marker.

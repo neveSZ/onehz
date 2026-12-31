@@ -27,12 +27,15 @@ measure them.
 3. **Foreground and PiP changes.** The `ITaskStackListener` callback triggers a structured read
    through `TaskManagerForegroundResolver` (`ActivityTaskManager` Binder, debounced at 80 ms),
    returning both the focused package and any pinned (PiP) task in a single Binder call without
-   spawning `dumpsys activity activities`. `dumpsys activity activities` (with its 1 MB cap for
-   large One UI dumps) remains the automatic fallback if the Binder route fails.
+   spawning `dumpsys activity activities`. An AppOps foreground watcher
+   (`WATCH_FOREGROUND_CHANGES`) reuses the same debounced query as a best-effort supplement.
+   `dumpsys activity activities` (with its 1 MB cap for large One UI dumps) remains the
+   automatic fallback if the Binder route fails.
 4. **Video detection (zero periodic timer).** A privileged probe runs only on discrete events:
-   touch-up (1.8 s later), entering the resting step, `AudioPlaybackCallback` start and stop
-   transitions (`audio-start` / `audio-stop`), foreground changes and a bounded retry while
-   media audio is active. There is no periodic video recheck timer while playing.
+   touch-up (1.8 s later), entering the resting step, local `AudioPlaybackCallback` start and
+   stop transitions (`audio-start` / `audio-stop`), privileged foreground-scoped playback
+   signals (`playback-start`), foreground changes and a bounded retry while media audio is
+   active. There is no periodic video recheck timer while playing.
    - The privileged service checks its short TTL cache (800 ms) using the Binder task snapshot
      before running any dump.
    - Process PIDs for active video codecs or media players are resolved by reading

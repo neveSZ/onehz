@@ -385,10 +385,14 @@ apps que apontam para ele.
 - **Enquanto carrega.** Usa um perfil enquanto o carregador está conectado.
 - **Janela de horário.** Usa um perfil dentro de uma janela que pode atravessar a
   meia-noite.
+- **Aquecimento.** Usa um perfil quando o sistema informa aquecimento (throttling térmico),
+  no nível escolhido (Moderado ou Severo). É baseado no nível térmico do Android, não em
+  graus Celsius, e sai com histerese; se o aparelho nunca informar um nível acima de 0, a
+  regra não faz nada.
 
-Precedência: pausa e AOD primeiro, depois a proteção de bateria, a janela, o carregador, a
-atribuição do app em primeiro plano e, por fim, o perfil selecionado. A camada ativa aparece
-no Diagnóstico e o tempo entra em Uso.
+Precedência: pausa e AOD primeiro, depois a proteção de bateria, o aquecimento, a janela, o
+carregador, a atribuição do app em primeiro plano e, por fim, o perfil selecionado. A camada
+ativa aparece no Diagnóstico e o tempo entra em Uso.
 
 ## 21. Alvos por app
 
