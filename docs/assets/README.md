@@ -6,8 +6,8 @@ the OneHZ APK and none are covered by the MIT license of the OneHZ source code.
 ## Badge artwork
 
 The three "Get it on" buttons are the official store artwork, all 646×250, so they render
-at the same size (`height="64"` in the README). They are listed in this order: Shizu Store,
-GitHub, Obtainium.
+at the same size (`height="64"` in the README). They are listed in this order: F-Droid,
+Shizu Store, GitHub.
 
 ### shizustore-badge.png
 
@@ -29,15 +29,15 @@ GitHub, Obtainium.
   links to <https://github.com/neveSZ/onehz/releases/latest> and does not imply
   endorsement.
 
-### obtainium-badge.png
+### f-droid-badge.png
 
-- **Source:** official Obtainium badge,
-  <https://github.com/ImranR98/Obtainium/blob/main/assets/graphics/badge_obtainium.png>.
-- **Copyright:** © ImranR98 and Obtainium contributors.
-- **License:** GNU General Public License v3.0 (GPL-3.0). See
-  [LICENSES/GPL-3.0.txt](../../LICENSES/GPL-3.0.txt).
+- **Source:** official "Get it on F-Droid" badge,
+  <https://f-droid.org/badge/get-it-on.png> (see <https://f-droid.org/docs/Badges/>).
+- **Copyright:** © F-Droid contributors.
+- **License:** Creative Commons Attribution-ShareAlike 3.0 (CC-BY-SA 3.0).
 - **Use:** README and documentation only, linking to
-  <https://obtainium.imranr.dev/>. It does not imply endorsement by Obtainium.
+  <https://f-droid.org/packages/io.github.nevesz.onehz/>. It does not imply endorsement by
+  F-Droid.
 
 ## Screenshots
 

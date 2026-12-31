@@ -19,11 +19,11 @@
 </p>
 
 <p align="center">
+  <a href="https://f-droid.org/packages/io.github.nevesz.onehz/"><img src="docs/assets/f-droid-badge.png" alt="Disponível no F-Droid" height="64"></a>
+  &nbsp;&nbsp;
   <a href="https://shizustore.com/apps/onehz"><img src="docs/assets/shizustore-badge.png" alt="Obter no ShizuStore" height="64"></a>
   &nbsp;&nbsp;
   <a href="../../releases/latest"><img src="docs/assets/github-badge.png" alt="Obter no GitHub" height="64"></a>
-  &nbsp;&nbsp;
-  <a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https%3A%2F%2Fgithub.com%2FneveSZ%2Fonehz"><img src="docs/assets/obtainium-badge.png" alt="Obter no Obtainium" height="64"></a>
 </p>
 
 <p align="center">
@@ -66,16 +66,16 @@ físico com essa ROM.
 | Tela | Pelo menos **duas taxas de atualização** (por exemplo 120/90/60/30) |
 | Android | **12 (API 31) ou superior** (`minSdk 31`; Android 16 e 17 testados) |
 | Shizuku | Instalado e em execução |
-| Distribuição | APK assinado do GitHub Releases, Shizu Store e Obtainium; fora do Google Play |
+| Distribuição | APK assinado do GitHub Releases, Shizu Store, F-Droid e Obtainium; fora do Google Play |
 
 ## Instalação
 
 1. Instale o Shizuku e inicie-o pela depuração sem fio ou root. O fork testado é o
    [thedjchi `v13.7.0-thedjchi`](https://github.com/thedjchi/Shizuku/tree/v13.7.0-thedjchi).
-2. **Recomendado:** instale e atualize pelo [Shizu Store](https://shizustore.com/apps/onehz).
-   Você também pode instalar o APK pelo [GitHub Releases](../../releases/latest) ou
-   adicionar o repositório ao [Obtainium](https://obtainium.imranr.dev/) usando o badge
-   acima.
+2. **Recomendado:** instale e atualize pelo [Shizu Store](https://shizustore.com/apps/onehz),
+   pelo [F-Droid](https://f-droid.org/pt_BR/packages/io.github.nevesz.onehz/) ou pelo
+   [GitHub Releases](../../releases/latest). Você também pode adicionar o repositório ao
+   [Obtainium](https://obtainium.imranr.dev/).
 3. Abra o OneHZ, permita o acesso ao Shizuku e siga a tela de configuração.
 4. Ative a chave principal.
 
@@ -88,7 +88,7 @@ Atualizações, desinstalação, canal beta, verificação do APK e comandos de 
 |---|---|
 | **Escada de taxa de atualização** | 1 a 5 faixas decrescentes por perfil, com tempo de espera em cada faixa. |
 | **Controles rápidos** | Pausa de uma hora, tile nas Configurações Rápidas, notificação com estado (opcionalmente fixada) e atalhos do app. |
-| **Regras de ativação** | Proteção de bateria baixa, carregador e janela de horário, cada uma apontando para um perfil salvo. |
+| **Regras de ativação** | Proteção de bateria baixa, aquecimento, carregador e janela de horário, cada uma apontando para um perfil salvo. |
 | **Alvos por app** | Seguir um perfil, fixar uma taxa ou devolver o controle ao sistema. |
 | **Uso** | Terceira aba da barra inferior. Tempo por taxa, AOD, fora do controle, divisão por perfil e tempo por app, tudo local. |
 | **Alterações no sistema** | Lista as chaves que o OneHZ pode gravar, mostra os valores originais, restaura tudo e exporta um relatório do painel. |
@@ -123,7 +123,7 @@ Detalhes, padrões e comportamento: [docs/FEATURES.pt-BR.md](docs/FEATURES.pt-BR
 | [Shizuku](https://github.com/RikkaApps/Shizuku) por RikkaApps | App externo necessário em execução (não incluído) | Apache-2.0 |
 | [Fork do Shizuku](https://github.com/thedjchi/Shizuku/tree/v13.7.0-thedjchi) do thedjchi | App externo usado nos testes (não incluído) | Apache-2.0 |
 | [Adaptive Hz](https://github.com/mahmutaunal/Adaptive-Hz) de Mahmut Alperen Ünal | Porções derivadas no OneHZ | MIT |
-| [Obtainium](https://github.com/ImranR98/Obtainium) | Cliente de atualizações; badge só na documentação | GPL-3.0 |
+| [Obtainium](https://github.com/ImranR98/Obtainium) | Cliente de atualizações opcional (não obrigatório) | GPL-3.0 |
 | [Jetpack Compose](https://developer.android.com/jetpack/compose) | Toolkit de interface | Apache-2.0 |
 
 Créditos completos: [CREDITS.md](CREDITS.md) e
@@ -190,9 +190,8 @@ documentação permanecem sob suas próprias licenças; veja
   instalados separadamente; não incluídos.
 - **AndroidX / Jetpack Compose / Kotlin / kotlinx.coroutines** (Apache 2.0).
 - **JUnit 4** (somente testes, Eclipse Public License 1.0; não distribuído no app).
-- **Badge do Obtainium** (GPL-3.0): somente documentação, fora do APK e não coberto pela
-  licença MIT; veja [docs/assets/README.md](docs/assets/README.md) e
-  [LICENSES/GPL-3.0.txt](LICENSES/GPL-3.0.txt).
+- **Badge do F-Droid** (CC BY-SA 3.0): somente documentação, fora do APK e não coberto pela
+  licença MIT; veja [docs/assets/README.md](docs/assets/README.md).
 - **Badge do Shizu Store** (GPL-3.0): somente documentação, fora do APK e não coberto
   pela licença MIT; veja [docs/assets/README.md](docs/assets/README.md).
 - **Gradle Wrapper** (Apache 2.0): somente build, fora do APK.

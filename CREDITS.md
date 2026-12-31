@@ -6,7 +6,7 @@
 - **Repository / Repositório:** <https://github.com/neveSZ/onehz>
 - **License / Licença:** MIT for the OneHZ source code — see [LICENSE](LICENSE) and the
   [unofficial Portuguese translation](LICENSE.pt-BR.md). Third-party components and the
-  Obtainium badge keep their own licenses; see below.
+  documentation badges keep their own licenses; see below.
 - **Copyright:** © 2026 neveSZ; portions © 2025 Mahmut Alperen Ünal
 
 ## Support / Apoio
@@ -102,19 +102,17 @@ O app Shizuku é instalado separadamente pelo usuário; ele não faz parte do AP
 - `gradle/wrapper/gradle-wrapper.jar` is build tooling and is not distributed in the APK.
   / É ferramenta de build e não é distribuído no APK.
 
-### Obtainium badge
+### F-Droid badge
 
-- Copyright © ImranR98 and Obtainium contributors
-- License: GPL-3.0
-- Project: <https://github.com/ImranR98/Obtainium>
-- License text: <https://github.com/ImranR98/Obtainium/blob/main/LICENSE.txt>
-- GPL-3.0 text in this repository: [LICENSES/GPL-3.0.txt](LICENSES/GPL-3.0.txt)
-- Used only in the README/docs to link to the Obtainium app. It is not distributed in the
+- Copyright © F-Droid contributors
+- License: Creative Commons Attribution-ShareAlike 3.0 (CC-BY-SA 3.0)
+- Source: <https://f-droid.org/badge/get-it-on.png> (see <https://f-droid.org/docs/Badges/>)
+- Used only in the README/docs to link to the F-Droid listing. It is not distributed in the
   APK and is not covered by the MIT license of the OneHZ source code.
 
-O badge do Obtainium é usado apenas no README/documentação para linkar ao app
-Obtainium. Ele não é distribuído no APK e não é coberto pela licença MIT do código do
-OneHZ. Veja [docs/assets/README.md](docs/assets/README.md).
+O badge do F-Droid é usado apenas no README/documentação para linkar à listagem no F-Droid.
+Ele não é distribuído no APK e não é coberto pela licença MIT do código do OneHZ. Veja
+[docs/assets/README.md](docs/assets/README.md).
 
 ## Prior art / Trabalhos anteriores
 

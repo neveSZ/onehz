@@ -5,7 +5,7 @@ OneHZ ships two product flavors under the `distribution` dimension with the same
 
 | Flavor | Update checker | `INTERNET` permission | Target channels |
 |---|---|---|---|
-| `github` (default) | Included (opt-in, off by default) | Declared in `app/src/github/AndroidManifest.xml` | GitHub Releases, Shizu Store, Obtainium |
+| `github` (default) | Included (opt-in, off by default) | Declared in `app/src/github/AndroidManifest.xml` | GitHub Releases, Shizu Store, F-Droid, Obtainium |
 | `fdroid` | Removed at compile time (no-op stub) | **Not declared** (100% offline APK) | Official F-Droid repository |
 
 ## Why a dedicated `fdroid` flavor
@@ -18,6 +18,10 @@ OneHZ ships two product flavors under the `distribution` dimension with the same
   **Reproducible Builds**.
 - All dependencies are FOSS (`androidx.*`, `kotlinx-coroutines`, and `dev.rikka.shizuku`, MIT).
   There are no proprietary blobs, analytics, or trackers — resulting in **zero Anti-Features**.
+
+The official F-Droid badge is used in the READMEs, linking to
+<https://f-droid.org/packages/io.github.nevesz.onehz/> (see
+<https://f-droid.org/docs/Badges/>).
 
 ## Reproducible Builds
 

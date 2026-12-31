@@ -2,8 +2,8 @@
 
 **English** · [Português (Brasil)](INSTALL.pt-BR.md)
 
-OneHZ is distributed as a signed APK on GitHub Releases, Shizu Store and Obtainium. It is
-not on Google Play, and it requires Shizuku.
+OneHZ is distributed as a signed APK on GitHub Releases, Shizu Store, F-Droid and
+Obtainium. It is not on Google Play, and it requires Shizuku.
 
 ## Requirements
 
@@ -34,8 +34,8 @@ Shizuku instead.
 
 1. Install Shizuku and start it.
 2. Download the APK from [Shizu Store](https://shizustore.com/apps/onehz),
-   [GitHub Releases](../../releases), or add the repository to Obtainium using the badge
-   in the README.
+   [GitHub Releases](../../releases), [F-Droid](https://f-droid.org/packages/io.github.nevesz.onehz/),
+   or add the repository to Obtainium.
 3. Open the APK and install it. Android may ask you to allow installs from that source.
 4. Open OneHZ and allow the Shizuku permission.
 5. Follow the setup screen: compatibility, Shizuku, optional battery/Doze/notification
@@ -78,8 +78,7 @@ Obtainium remain supported alternatives.
 new version is available:
 
 1. Install Obtainium.
-2. Add `https://github.com/neveSZ/onehz` as an app source, or use the badge in the
-   README.
+2. Add `https://github.com/neveSZ/onehz` as an app source.
 3. Let Obtainium check for updates and install new releases.
 
 GitHub Releases, Shizu Store and Obtainium use the same signed APK and signing key. The

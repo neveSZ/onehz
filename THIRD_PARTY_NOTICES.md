@@ -290,15 +290,15 @@ Apache License, Version 2.0 (text below)
 Documentation and build assets (not distributed in the APK)
 ======================================================================
 
-Obtainium badge
-https://github.com/ImranR98/Obtainium
-Copyright (c) ImranR98 and Obtainium contributors
-GNU General Public License v3.0
+F-Droid badge
+https://f-droid.org/
+Copyright (c) F-Droid contributors
+Creative Commons Attribution-ShareAlike 3.0 (CC-BY-SA 3.0)
 
-docs/assets/obtainium-badge.png is the official Obtainium badge, trimmed for
-display. It is used only in the README and documentation, is not part of the
-OneHZ APK, and is not covered by the MIT license of the OneHZ source code.
-The GPL-3.0 text is available in LICENSES/GPL-3.0.txt.
+docs/assets/f-droid-badge.png is the official "Get it on F-Droid" badge from
+https://f-droid.org/badge/get-it-on.png. It is used only in the README and
+documentation, linking to the F-Droid listing, is not part of the OneHZ APK,
+and is not covered by the MIT license of the OneHZ source code.
 
 ======================================================================
 
