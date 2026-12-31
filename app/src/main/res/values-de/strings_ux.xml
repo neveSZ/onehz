@@ -20,10 +20,10 @@
     <!-- Profile: Auswahl, Referenz und Migration. -->
     <string name="profile_in_use">Aktiv: %1$s</string>
     <string name="profile_in_use_auto">Aktiv: %1$s (automatisch)</string>
-    <string name="profile_low_rate_home">30 Hz kann das Display auf diesem Gerät abdunkeln.</string>
+    <string name="profile_low_rate_home">30 Hz können das Display auf diesem Gerät abdunkeln.</string>
     <string name="profile_auto_economy_title">Automatisches Sparen</string>
     <string name="profile_auto_economy_desc_on">Aktiviert Sparsam, sobald der Energiesparmodus eingeschaltet wird.</string>
-    <string name="profile_auto_economy_desc_off">Behält das gewählte Profil im Energiesparmodus bei.</string>
+    <string name="profile_auto_economy_desc_off">Behält das ausgewählte Profil im Energiesparmodus bei.</string>
     <string name="profile_auto_economy_footer">Apps können mit der Option unten ihr eigenes Profil behalten.</string>
     <string name="profile_reference_hint">Diese App nutzt das Profil %1$s. Änderungen wirken sich auf alle Apps aus, die es nutzen.</string>
     <string name="profile_video_link">Profil-Video: mind. %1$d Hz</string>
@@ -89,7 +89,7 @@
     <string name="setup_sleep_note">Der Schlafmodus ist optional und kann später auf dem Startbildschirm aktiviert werden.</string>
 
     <!-- Sicherung: Details. -->
-    <string name="backup_intro">Exportiere oder importiere die Verhaltenskonfiguration von OneHZ. Die Datei ist ein versioniertes JSON.</string>
+    <string name="backup_intro">Exportiere oder importiere die Verhaltenskonfiguration von OneHZ. Die Datei ist eine versionierte JSON-Datei.</string>
     <string name="backup_includes_title">Enthalten</string>
     <string name="backup_includes_body">Profile, App-Zuweisungen, Video, AOD, Schlafmodus-Einstellungen, Aktivierungsregeln und der Hauptschalter.</string>
     <string name="backup_excludes_title">Nicht enthalten</string>

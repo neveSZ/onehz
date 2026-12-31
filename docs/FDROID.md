@@ -5,7 +5,7 @@ OneHZ ships two product flavors under the `distribution` dimension with the same
 
 | Flavor | Update checker | `INTERNET` permission | Target channels |
 |---|---|---|---|
-| `github` (default) | Included (opt-in, off by default) | Declared in `app/src/github/AndroidManifest.xml` | GitHub Releases, Shizu Store, Obtainium |
+| `github` (default) | Included (opt-in, off by default) | Declared in `app/src/github/AndroidManifest.xml` | GitHub Releases, ShizuStore, Obtainium |
 | `fdroid` | Removed at compile time (no-op stub) | **Not declared** (100% offline APK) | Official F-Droid repository |
 
 ## Why a dedicated `fdroid` flavor
@@ -19,13 +19,17 @@ OneHZ ships two product flavors under the `distribution` dimension with the same
 - All dependencies are FOSS (`androidx.*`, `kotlinx-coroutines`, and `dev.rikka.shizuku`, MIT).
   There are no proprietary blobs, analytics, or trackers — resulting in **zero Anti-Features**.
 
+The official F-Droid badge is used in the READMEs, linking to
+<https://f-droid.org/packages/io.github.nevesz.onehz/> (see
+<https://f-droid.org/docs/Badges/>).
+
 ## Reproducible Builds
 
 F-Droid's best practice is **Reproducible Builds**: F-Droid compiles `assembleFdroidRelease`
 from source on its own buildserver and verifies that the resulting unsigned APK matches
 `OneHZ-<version>-fdroid.apk` published on GitHub Releases byte-for-byte. When it matches,
 F-Droid keeps the upstream release signature (`AllowedAPKSigningKeys`), allowing users to
-upgrade seamlessly across GitHub Releases, Shizu Store, Obtainium, and F-Droid without
+upgrade seamlessly across GitHub Releases, ShizuStore, Obtainium, and F-Droid without
 uninstalling.
 
 ## `fdroiddata` recipe (`metadata/io.github.nevesz.onehz.yml`)
@@ -54,9 +58,9 @@ Repo: https://github.com/neveSZ/onehz.git
 Binaries: https://github.com/neveSZ/onehz/releases/download/v%v/OneHZ-%v-fdroid.apk
 
 Builds:
-  - versionName: 1.3.6
-    versionCode: 1030700
-    commit: 8bb3e0ebb4e4a0128d75b0ed93a00c8feb92038d
+  - versionName: 1.3.7
+    versionCode: 1030800
+    commit: 11055010397e983c72bf78f99a2b4168b66e730e
     subdir: app
     sudo:
       - apt-get update
@@ -70,8 +74,8 @@ AllowedAPKSigningKeys: d8e824b25f6b1d2975bd72d6895fc47f7bebc2057841f7833c25670ac
 AutoUpdateMode: Version
 UpdateCheckMode: Tags ^v[\d.]+$
 UpdateCheckData: version.properties|versionCode=(\d+)|.|versionName=(.+)
-CurrentVersion: 1.3.6
-CurrentVersionCode: 1030700
+CurrentVersion: 1.3.7
+CurrentVersionCode: 1030800
 ```
 
 > **Buildserver toolchain notes:**

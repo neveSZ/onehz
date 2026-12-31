@@ -2,7 +2,7 @@
 
 [English](INSTALL.md) · **Português (Brasil)**
 
-O OneHZ é distribuído como APK assinado no GitHub Releases, no Shizu Store e pelo
+O OneHZ é distribuído como APK assinado no GitHub Releases, no ShizuStore, no F-Droid e pelo
 Obtainium. Ele não está no Google Play e depende do Shizuku.
 
 ## Requisitos
@@ -18,15 +18,21 @@ Aparelhos suportados e a verificação de compatibilidade:
 
 ## Shizuku
 
-O OneHZ foi testado com o **fork do thedjchi `v13.7.0-thedjchi`**:
+O OneHZ foi testado com o **fork do thedjchi `v13.7.0-thedjchi`** (S25+ e POCO X7 Pro):
 <https://github.com/thedjchi/Shizuku/tree/v13.7.0-thedjchi>
 
-O Shizuku oficial deve funcionar porque o OneHZ usa a API padrão, mas não foi testado. Se
-quiser reproduzir o ambiente testado, use a mesma versão do fork.
+Também foi testado com o **Shizuku-Next `v14.0.48-next`** no S25+:
+<https://github.com/rushiranpise/Shizuku-Next/tree/v14.0.48-next>
+
+O app [Shizuku](https://github.com/RikkaApps/Shizuku) oficial não foi testado. O oficial
+13.6.0 tem uma falha conhecida de UserService em aparelhos MediaTek
+(<https://github.com/RikkaApps/Shizuku/issues/1198>); nesses aparelhos, use um dos forks
+testados. Forks usam uma chave de assinatura diferente, então desinstale o Shizuku atual
+antes de instalar um deles.
 
 Inicie o Shizuku pela depuração sem fio ou root. Depois de reiniciar, ele pode precisar
-ser iniciado de novo; o OneHZ reconecta quando ele ficar disponível e falha fechado até
-lá.
+ser iniciado de novo; o OneHZ reconecta quando ele ficar disponível e fica bloqueado (não
+altera nada) até lá.
 
 O OneHZ **não** usa `AccessibilityService`. Serviços de acessibilidade podem interferir
 em apps bancários e outros aplicativos sensíveis; todo o acesso privilegiado passa pelo
@@ -35,9 +41,9 @@ Shizuku.
 ## Instalação
 
 1. Instale o Shizuku e inicie-o.
-2. Baixe o APK no [Shizu Store](https://shizustore.com/apps/onehz),
-   [GitHub Releases](../../releases), ou adicione o repositório ao Obtainium usando o
-   badge no README.
+2. Baixe o APK no [ShizuStore](https://shizustore.com/apps/onehz),
+   [GitHub Releases](https://github.com/neveSZ/onehz/releases), [F-Droid](https://f-droid.org/pt_BR/packages/io.github.nevesz.onehz/),
+   ou adicione o repositório ao Obtainium.
 3. Abra o APK e instale. O Android pode pedir para permitir instalações dessa origem.
 4. Abra o OneHZ e permita o acesso ao Shizuku.
 5. Siga a tela de configuração: compatibilidade, Shizuku, permissões opcionais de
@@ -53,7 +59,7 @@ permissão do Shizuku que já existe.
 ## Builds beta
 
 Builds beta são publicadas como **pré-releases** na mesma página de releases e usam o
-mesmo nome de pacote e a mesma chave. **A 1.3.6 é a estável atual.**
+mesmo nome de pacote e a mesma chave. **A 1.3.7 é a estável atual.**
 
 - Estável e beta não podem ser instaladas lado a lado.
 - O `versionCode` da beta é maior que o da estável atual, então ela instala por cima da
@@ -64,15 +70,15 @@ mesmo nome de pacote e a mesma chave. **A 1.3.6 é a estável atual.**
   avisado sobre betas. O canal estável nunca oferece uma pré-release.
 - O Obtainium também acompanha pré-releases; ative essa opção nas configurações da fonte.
 
-## Shizu Store (recomendado)
+## ShizuStore (recomendado)
 
-O [Shizu Store](https://shizustore.com/apps/onehz) lista o OneHZ e baixa o APK do release
+O [ShizuStore](https://shizustore.com/apps/onehz) lista o OneHZ e baixa o APK do release
 oficial no GitHub. A assinatura é a mesma, então as atualizações instalam por cima, e a
 loja pode verificar versões novas. Instale-o em
 <https://github.com/timschneeb/ShizuStore/releases/latest>.
 
-O Shizu Store é a forma recomendada de instalar e atualizar o OneHZ. GitHub Releases e
-Obtainium continuam suportados como alternativas.
+O ShizuStore é a forma recomendada de instalar e atualizar o OneHZ. GitHub Releases,
+F-Droid e Obtainium continuam suportados como alternativas.
 
 ## Atualizações automáticas com o Obtainium
 
@@ -80,13 +86,16 @@ O [Obtainium](https://obtainium.imranr.dev/) pode acompanhar os releases do OneH
 quando houver uma versão nova:
 
 1. Instale o Obtainium.
-2. Adicione `https://github.com/neveSZ/onehz` como fonte, ou use o badge no README.
+2. Adicione `https://github.com/neveSZ/onehz` como fonte.
 3. Deixe o Obtainium verificar e instalar as novas versões.
 
-O GitHub Releases, o Shizu Store e o Obtainium usam o mesmo APK assinado e a mesma chave.
-A verificação opcional dentro do app é separada: ela só abre a página do release no GitHub
-quando você ativa. O Shizu Store é a forma recomendada de instalar e receber atualizações;
-o Obtainium também pode acompanhar os releases.
+O GitHub Releases, o ShizuStore e o Obtainium usam o mesmo APK assinado e a mesma chave.
+Com os [builds reproduzíveis do F-Droid](FDROID.md#reproducible-builds), o F-Droid também
+mantém a mesma chave de assinatura quando o build confere byte a byte, permitindo atualizar
+entre os quatro canais sem desinstalar. A verificação opcional dentro do app (apenas no
+flavor `github`) é separada: ela só abre a página do release no GitHub quando você ativa.
+O ShizuStore é a forma recomendada de instalar e receber atualizações; o Obtainium também
+pode acompanhar os releases.
 
 ## Atualização
 
@@ -127,7 +136,8 @@ O SHA-256 do certificado de assinatura é:
 `D8:E8:24:B2:5F:6B:1D:29:75:BD:72:D6:89:5F:C4:7F:7B:EB:C2:05:78:41:F7:83:3C:25:67:0A:C2:04:F8:0A`
 
 Se a impressão digital não conferir, não instale o APK. Instale apenas builds da página
-oficial de releases do GitHub.
+oficial de releases do GitHub, do ShizuStore, do F-Droid ou pelo Obtainium acompanhando
+este repositório.
 
 ## Comandos de recuperação
 
@@ -144,6 +154,13 @@ Inspecionar as chaves do HyperOS (Xiaomi/Redmi/POCO):
 ```powershell
 adb shell settings get secure miui_refresh_rate
 adb shell settings get secure user_refresh_rate
+```
+
+Redefinir as chaves de taxa `Settings.System` no AOSP/LineageOS:
+
+```powershell
+adb shell settings delete system peak_refresh_rate
+adb shell settings delete system min_refresh_rate
 ```
 
 O OneHZ salva e restaura essas chaves ao liberar o controle; os comandos acima servem

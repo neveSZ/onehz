@@ -65,6 +65,8 @@ object VideoSignals {
         "CONNECTING"
     )
     private val ACTIVE_CODES = setOf(3, 4, 5, 6, 8)
+    private val PAUSED_NAMES = setOf("PAUSED")
+    private val PAUSED_CODES = setOf(2)
 
     /**
      * State (e.g. "PLAYING(3)") of the first session owned by [packageName]. An active session
@@ -117,12 +119,22 @@ object VideoSignals {
     fun isActive(state: String): Boolean {
         val name = state.substringBefore('(')
         if (name in ACTIVE_NAMES) return true
-        val code = if ('(' in state) {
-            state.substringAfter('(').substringBefore(')').toIntOrNull()
-        } else {
-            state.toIntOrNull()
-        }
+        val code = stateCode(state)
         return code != null && code in ACTIVE_CODES
+    }
+
+    /** True only for an explicit paused player; NONE(0)/STOPPED(1) are "state not published". */
+    fun isPaused(state: String): Boolean {
+        val name = state.substringBefore('(')
+        if (name in PAUSED_NAMES) return true
+        val code = stateCode(state)
+        return code != null && code in PAUSED_CODES
+    }
+
+    private fun stateCode(state: String): Int? = if ('(' in state) {
+        state.substringAfter('(').substringBefore(')').toIntOrNull()
+    } else {
+        state.toIntOrNull()
     }
 
     fun playingState(dump: String, packageName: String): String? =
@@ -220,7 +232,7 @@ object VideoSignals {
         }
 
         val sessionPlaying = sessionState != null && isActive(sessionState)
-        if (config.useMediaSession && sessionState != null && !sessionPlaying &&
+        if (config.useMediaSession && sessionState != null && isPaused(sessionState) &&
             config.pausedSessionBlocks
         ) {
             return Verdict(Source.NONE, packageName, "session:$sessionState")

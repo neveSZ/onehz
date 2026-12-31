@@ -6,7 +6,7 @@
 |---|---|
 | 1.3.x | Yes |
 | 1.2.x | No |
-| < 1.1 | No |
+| < 1.2 | No |
 
 ## Reporting a vulnerability
 
@@ -18,7 +18,7 @@ vulnerability reporting:
 Include, when possible:
 
 - OneHZ version and APK SHA-256;
-- device model, Android/One UI build, and Shizuku version;
+- device model, Android / One UI, HyperOS, or AOSP/LineageOS build, and Shizuku version;
 - steps to reproduce;
 - impact and any suggested fix;
 - sanitized logs (remove personal data, package names you consider private, and tokens).
@@ -44,7 +44,8 @@ Out of scope:
 
 ## Network access
 
-The only outbound request is the opt-in update check:
+The only outbound request is the opt-in update check (`github` flavor only; removed at
+compile time in `fdroid`):
 
 - `https://api.github.com/repos/neveSZ/onehz/releases...`;
 - enabled only after explicit consent, only when the app opens, and never in the
@@ -61,13 +62,14 @@ own pause/profile/toggle state, and returns no data.
 
 ## Verifying releases
 
-Only install APKs from the official GitHub Releases page. Each release includes a
-SHA-256 file, and the signing certificate SHA-256 is:
+Only install APKs from the official GitHub Releases page, ShizuStore, F-Droid, or
+Obtainium tracking this repository. Each release includes a SHA-256 file, and the signing
+certificate SHA-256 is:
 
 `D8:E8:24:B2:5F:6B:1D:29:75:BD:72:D6:89:5F:C4:7F:7B:EB:C2:05:78:41:F7:83:3C:25:67:0A:C2:04:F8:0A`
 
 ```powershell
-apksigner verify --print-certs OneHZ-1.3.0.apk
+apksigner verify --print-certs OneHZ-1.3.7.apk
 ```
 
 If the fingerprint does not match, do not install the APK.

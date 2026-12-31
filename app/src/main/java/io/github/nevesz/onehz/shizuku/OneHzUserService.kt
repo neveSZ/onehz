@@ -1,5 +1,6 @@
 package io.github.nevesz.onehz.shizuku
 
+import android.media.AudioPlaybackConfiguration
 import android.os.Binder
 import android.os.Handler
 import android.os.HandlerThread
@@ -14,6 +15,8 @@ import android.system.StructPollfd
 import android.util.Log
 import io.github.nevesz.onehz.core.DozeState
 import io.github.nevesz.onehz.core.PipSignals
+import io.github.nevesz.onehz.core.PlaybackKey
+import io.github.nevesz.onehz.core.PlaybackSignals
 import io.github.nevesz.onehz.core.VideoConfig
 import io.github.nevesz.onehz.core.VideoSignals
 import java.io.BufferedReader
@@ -144,6 +147,15 @@ class OneHzUserService : IOneHzService.Stub() {
     private var taskStackListener: Any? = null
 
     @Volatile
+    private var appOpsCallbackProxy: Any? = null
+
+    @Volatile
+    private var appOpsService: Any? = null
+
+    @Volatile
+    private var appOpsForegroundActive = false
+
+    @Volatile
     private var lastForegroundNotified: String? = null
 
     @Volatile
@@ -153,6 +165,139 @@ class OneHzUserService : IOneHzService.Stub() {
 
     private val foregroundDeath = IBinder.DeathRecipient {
         stopForegroundMonitoring()
+    }
+
+    @Volatile
+    private var playbackCallback: IPlaybackCallback? = null
+
+    @Volatile
+    private var playbackDispatcher: Any? = null
+
+    @Volatile
+    private var playbackAudioService: Any? = null
+
+    private val playbackThread = HandlerThread("OneHzPlayback").apply { start() }
+    private val playbackHandler = Handler(playbackThread.looper)
+    private val playbackDeath = IBinder.DeathRecipient {
+        stopPlaybackMonitoring()
+    }
+    private val activePlaybackKeys = HashSet<PlaybackKey>()
+
+    override fun startPlaybackMonitoring(callback: IPlaybackCallback?): Boolean {
+        if (callback == null) return false
+        stopPlaybackMonitoring()
+        playbackCallback = callback
+        runCatching { callback.asBinder().linkToDeath(playbackDeath, 0) }
+        val registered = runCatching { registerPlaybackCallback() }
+            .onFailure { Log.w(TAG, "playback listener unavailable: ${it.message}") }
+            .getOrDefault(false)
+        if (!registered) {
+            playbackCallback = null
+            return false
+        }
+        return true
+    }
+
+    override fun stopPlaybackMonitoring() {
+        playbackCallback?.let { callback ->
+            runCatching { callback.asBinder().unlinkToDeath(playbackDeath, 0) }
+        }
+        playbackCallback = null
+        val dispatcher = playbackDispatcher
+        playbackDispatcher = null
+        val audio = playbackAudioService
+        playbackAudioService = null
+        if (dispatcher != null && audio != null) {
+            runCatching {
+                val iface = Class.forName("android.media.IPlaybackConfigDispatcher")
+                audio.javaClass.getMethod("unregisterPlaybackCallback", iface)
+                    .invoke(audio, dispatcher)
+            }
+        }
+        playbackHandler.post { activePlaybackKeys.clear() }
+    }
+
+    private fun registerPlaybackCallback(): Boolean {
+        val getService = Class.forName("android.os.ServiceManager")
+            .getMethod("getService", String::class.java)
+        val binder = getService.invoke(null, "audio") as? IBinder ?: return false
+        val audio = Class.forName("android.media.IAudioService\$Stub")
+            .getMethod("asInterface", IBinder::class.java)
+            .invoke(null, binder)
+        val iface = Class.forName("android.media.IPlaybackConfigDispatcher")
+        val callbackBinder = object : Binder() {
+            override fun onTransact(code: Int, data: Parcel, reply: Parcel?, flags: Int): Boolean {
+                if (code == PLAYBACK_CONFIG_TRANSACTION) {
+                    data.enforceInterface("android.media.IPlaybackConfigDispatcher")
+                    val configs = runCatching {
+                        data.createTypedArrayList(AudioPlaybackConfiguration.CREATOR)
+                    }.getOrNull()
+                    val flush = data.readInt() != 0
+                    handlePlaybackConfigs(configs, flush)
+                    return true
+                }
+                return super.onTransact(code, data, reply, flags)
+            }
+        }
+        val dispatcher = Proxy.newProxyInstance(
+            iface.classLoader,
+            arrayOf(iface)
+        ) { _, method, _ ->
+            when (method.name) {
+                "asBinder" -> callbackBinder
+                "hashCode" -> System.identityHashCode(callbackBinder)
+                "equals" -> false
+                "toString" -> "OneHzPlaybackDispatcher"
+                else -> null
+            }
+        }
+        audio.javaClass.getMethod("registerPlaybackCallback", iface).invoke(audio, dispatcher)
+        playbackDispatcher = dispatcher
+        playbackAudioService = audio
+        val initial = runCatching {
+            audio.javaClass.getMethod("getActivePlaybackConfigurations").invoke(audio) as? List<*>
+        }.getOrNull()
+        handlePlaybackConfigs(initial, flush = true)
+        return true
+    }
+
+    private fun handlePlaybackConfigs(configs: List<*>?, flush: Boolean) {
+        playbackHandler.post {
+            val keys = configs.orEmpty().mapNotNull { config ->
+                config?.let(::activePlaybackKey)
+            }.toSet()
+            val diff = PlaybackSignals.diff(activePlaybackKeys, keys)
+            activePlaybackKeys.clear()
+            activePlaybackKeys.addAll(keys)
+            val callback = playbackCallback ?: return@post
+            diff.started.forEach { key ->
+                runCatching { callback.onPlaybackSignal(key.uid, key.usage, key.contentType, true) }
+            }
+            diff.stopped.forEach { key ->
+                runCatching { callback.onPlaybackSignal(key.uid, key.usage, key.contentType, false) }
+            }
+        }
+    }
+
+    private fun activePlaybackKey(config: Any): PlaybackKey? {
+        val active = runCatching {
+            config.javaClass.getMethod("isActive").invoke(config) as? Boolean
+        }.getOrNull() ?: return null
+        if (!active) return null
+        val uid = runCatching {
+            config.javaClass.getMethod("getClientUid").invoke(config) as? Int
+        }.getOrNull() ?: return null
+        if (uid < 0) return null
+        val attrs = runCatching {
+            config.javaClass.getMethod("getAudioAttributes").invoke(config)
+        }.getOrNull() ?: return null
+        val usage = runCatching {
+            attrs.javaClass.getMethod("getUsage").invoke(attrs) as? Int
+        }.getOrNull() ?: return null
+        val type = runCatching {
+            attrs.javaClass.getMethod("getContentType").invoke(attrs) as? Int
+        }.getOrNull() ?: 0
+        return PlaybackKey(uid, usage, type)
     }
 
     override fun foregroundPackage(): String = queryForeground(force = false)
@@ -179,15 +324,19 @@ class OneHzUserService : IOneHzService.Stub() {
         stopForegroundMonitoring()
         foregroundCallback = callback
         runCatching { callback.asBinder().linkToDeath(foregroundDeath, 0) }
-        val registered = runCatching { registerTaskStackListener() }
+        val taskListener = runCatching { registerTaskStackListener() }
             .onFailure { Log.w(TAG, "foreground listener unavailable: ${it.message}") }
             .getOrDefault(false)
-        if (!registered) {
+        val appOps = runCatching { registerAppOpsForegroundWatcher() }
+            .onFailure { Log.w(TAG, "foreground appops watcher unavailable: ${it.message}") }
+            .getOrDefault(false)
+        appOpsForegroundActive = appOps
+        if (!taskListener && !appOps) {
             foregroundCallback = null
             return false
         }
         scheduleForegroundQuery(immediate = true)
-        return true
+        return taskListener
     }
 
     override fun stopForegroundMonitoring() {
@@ -197,7 +346,63 @@ class OneHzUserService : IOneHzService.Stub() {
         foregroundCallback = null
         lastForegroundNotified = null
         foregroundHandler.removeCallbacks(foregroundQuery)
+        stopAppOpsForegroundWatcher()
         unregisterTaskStackListener()
+    }
+
+    private fun registerAppOpsForegroundWatcher(): Boolean {
+        if (appOpsCallbackProxy != null) return true
+        val getService = Class.forName("android.os.ServiceManager")
+            .getMethod("getService", String::class.java)
+        val binder = getService.invoke(null, "appops") as? IBinder ?: return false
+        val service = Class.forName("com.android.internal.app.IAppOpsService\$Stub")
+            .getMethod("asInterface", IBinder::class.java)
+            .invoke(null, binder)
+        val method = service.javaClass.methods.firstOrNull {
+            it.name == "startWatchingModeWithFlags"
+        } ?: return false
+        val callbackType = method.parameterTypes.last()
+        val callbackBinder = object : Binder() {
+            override fun onTransact(code: Int, data: Parcel, reply: Parcel?, flags: Int): Boolean {
+                if (appOpsForegroundActive) scheduleForegroundQuery(immediate = false)
+                return true
+            }
+        }
+        val proxy = Proxy.newProxyInstance(
+            callbackType.classLoader,
+            arrayOf(callbackType)
+        ) { _, called, _ ->
+            when (called.name) {
+                "asBinder" -> callbackBinder
+                "hashCode" -> System.identityHashCode(callbackBinder)
+                "equals" -> false
+                "toString" -> "OneHzAppOpsForeground"
+                else -> null
+            }
+        }
+        val op = runCatching {
+            Class.forName("android.app.AppOpsManager")
+                .getMethod("strOpToOp", String::class.java)
+                .invoke(null, "android:get_usage_stats") as? Int
+        }.getOrNull() ?: 43
+        method.invoke(service, op, null, 1, proxy)
+        appOpsCallbackProxy = proxy
+        appOpsService = service
+        return true
+    }
+
+    private fun stopAppOpsForegroundWatcher() {
+        appOpsForegroundActive = false
+        val proxy = appOpsCallbackProxy
+        val service = appOpsService
+        appOpsCallbackProxy = null
+        appOpsService = null
+        if (proxy == null || service == null) return
+        runCatching {
+            service.javaClass.methods.firstOrNull {
+                it.name == "stopWatchingMode" && it.parameterCount == 1
+            }?.invoke(service, proxy)
+        }
     }
 
     private fun registerTaskStackListener(): Boolean {
@@ -387,7 +592,7 @@ class OneHzUserService : IOneHzService.Stub() {
         ) {
             val pipSession = VideoSignals.sessionState(sessions(), pipPackage)
             if (probeFailed) return unknown(pkg)
-            if (pipSession != null && !VideoSignals.isActive(pipSession)) {
+            if (pipSession != null && VideoSignals.isPaused(pipSession)) {
                 return cacheVideo(
                     pkg,
                     pipPackage,
@@ -405,7 +610,7 @@ class OneHzUserService : IOneHzService.Stub() {
         // paused PiP window falls under the same rule: a paused player is not consuming
         // frames, and resuming it in the window is a touch that probes again.
         if (cfg.useMediaSession && cfg.pausedSessionBlocks &&
-            session != null && !VideoSignals.isActive(session)
+            session != null && VideoSignals.isPaused(session)
         ) {
             return cacheVideo(
                 pkg,
@@ -1009,7 +1214,11 @@ class OneHzUserService : IOneHzService.Stub() {
             monitors.values.all { it.usingEvdev } -> "evdev"
             else -> "getevent"
         }
-        return "commands=${commandCount.get()} · settings=$settingsMode · touch=$touchMode(${monitors.size}) · foreground=$source"
+        val appOps = when {
+            !appOpsForegroundActive -> "off"
+            else -> "watcher"
+        }
+        return "commands=${commandCount.get()} · settings=$settingsMode · touch=$touchMode(${monitors.size}) · foreground=$source · appops=$appOps"
     }
 
     override fun registerClient(client: IBinder?) {
@@ -1029,6 +1238,10 @@ class OneHzUserService : IOneHzService.Stub() {
     }
 
     private fun shutdownAndExit() {
+        try {
+            stopPlaybackMonitoring()
+        } catch (_: Throwable) {
+        }
         try {
             stopForegroundMonitoring()
         } catch (_: Throwable) {
@@ -1226,6 +1439,7 @@ class OneHzUserService : IOneHzService.Stub() {
         const val VIDEO_CACHE_MS = 800L
         const val VIDEO_CACHE_NEGATIVE_MS = 800L
         const val TASK_STACK_CHANGED_TRANSACTION = 1
+        const val PLAYBACK_CONFIG_TRANSACTION = 1
 
         val EVDEV_EVENT_SIZE: Int = runCatching {
             BinaryEvdevParser.eventSizeForArch(Os.uname().machine)

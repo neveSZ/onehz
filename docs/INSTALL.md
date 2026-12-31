@@ -2,8 +2,8 @@
 
 **English** · [Português (Brasil)](INSTALL.pt-BR.md)
 
-OneHZ is distributed as a signed APK on GitHub Releases, Shizu Store and Obtainium. It is
-not on Google Play, and it requires Shizuku.
+OneHZ is distributed as a signed APK on GitHub Releases, ShizuStore, F-Droid and
+Obtainium. It is not on Google Play, and it requires Shizuku.
 
 ## Requirements
 
@@ -17,11 +17,17 @@ Supported devices and the eligibility gate: [COMPATIBILITY](COMPATIBILITY.md).
 
 ## Shizuku
 
-OneHZ was tested with the **thedjchi fork `v13.7.0-thedjchi`**:
+OneHZ was tested with the **thedjchi fork `v13.7.0-thedjchi`** (S25+ and POCO X7 Pro):
 <https://github.com/thedjchi/Shizuku/tree/v13.7.0-thedjchi>
 
-The official Shizuku should work because OneHZ uses the standard API, but it was not
-tested. If you want to match the tested setup, use the same fork version.
+It was also tested with **Shizuku-Next `v14.0.48-next`** on the S25+:
+<https://github.com/rushiranpise/Shizuku-Next/tree/v14.0.48-next>
+
+The official [Shizuku](https://github.com/RikkaApps/Shizuku) app was not tested. Official
+13.6.0 has a known UserService failure on MediaTek devices
+(<https://github.com/RikkaApps/Shizuku/issues/1198>); on those devices use one of the
+tested forks. Forks use a different signing key, so uninstall the current Shizuku before
+installing one.
 
 Start Shizuku through wireless debugging or root. After a reboot, Shizuku may need to be
 started again; OneHZ reconnects when it becomes available and fails closed until then.
@@ -33,9 +39,9 @@ Shizuku instead.
 ## Install
 
 1. Install Shizuku and start it.
-2. Download the APK from [Shizu Store](https://shizustore.com/apps/onehz),
-   [GitHub Releases](../../releases), or add the repository to Obtainium using the badge
-   in the README.
+2. Download the APK from [ShizuStore](https://shizustore.com/apps/onehz),
+   [GitHub Releases](https://github.com/neveSZ/onehz/releases), [F-Droid](https://f-droid.org/packages/io.github.nevesz.onehz/),
+   or add the repository to Obtainium.
 3. Open the APK and install it. Android may ask you to allow installs from that source.
 4. Open OneHZ and allow the Shizuku permission.
 5. Follow the setup screen: compatibility, Shizuku, optional battery/Doze/notification
@@ -51,7 +57,7 @@ existing Shizuku permission.
 ## Beta builds
 
 Beta builds are published as **pre-releases** on the same releases page and use the same
-package name and signing key. **1.3.6 is the current stable.**
+package name and signing key. **1.3.7 is the current stable.**
 
 - Stable and beta cannot be installed side by side.
 - A beta `versionCode` is higher than the current stable, so you can install it over the
@@ -62,15 +68,15 @@ package name and signing key. **1.3.6 is the current stable.**
   releases. The stable channel never offers a pre-release.
 - Obtainium can also track pre-releases; enable that option in the app source settings.
 
-## Shizu Store (recommended)
+## ShizuStore (recommended)
 
-[Shizu Store](https://shizustore.com/apps/onehz) lists OneHZ and downloads the APK from
+[ShizuStore](https://shizustore.com/apps/onehz) lists OneHZ and downloads the APK from
 the official GitHub release. The signature is the same, so updates work in place, and the
 store can check for new versions. Install it from
 <https://github.com/timschneeb/ShizuStore/releases/latest>.
 
-Shizu Store is the recommended way to install and update OneHZ. GitHub Releases and
-Obtainium remain supported alternatives.
+ShizuStore is the recommended way to install and update OneHZ. GitHub Releases, F-Droid
+and Obtainium remain supported alternatives.
 
 ## Automatic updates with Obtainium
 
@@ -78,14 +84,15 @@ Obtainium remain supported alternatives.
 new version is available:
 
 1. Install Obtainium.
-2. Add `https://github.com/neveSZ/onehz` as an app source, or use the badge in the
-   README.
+2. Add `https://github.com/neveSZ/onehz` as an app source.
 3. Let Obtainium check for updates and install new releases.
 
-GitHub Releases, Shizu Store and Obtainium use the same signed APK and signing key. The
-optional in-app update checker is separate: it only opens the GitHub release page when you
-enable it. Shizu Store is the recommended way to install and receive updates; Obtainium
-can also track releases.
+GitHub Releases, ShizuStore and Obtainium use the same signed APK and signing key. With
+[F-Droid Reproducible Builds](FDROID.md#reproducible-builds), F-Droid also keeps the same
+upstream signing key when the build matches byte-for-byte, so updates work across all four
+channels. The optional in-app update checker (`github` flavor only) is separate: it only
+opens the GitHub release page when you enable it. ShizuStore is the recommended way to
+install and receive updates; Obtainium can also track releases.
 
 ## Update
 
@@ -126,7 +133,8 @@ The signing certificate SHA-256 is:
 `D8:E8:24:B2:5F:6B:1D:29:75:BD:72:D6:89:5F:C4:7F:7B:EB:C2:05:78:41:F7:83:3C:25:67:0A:C2:04:F8:0A`
 
 If the fingerprint does not match, do not install the APK. Only install builds from the
-official GitHub Releases page.
+official GitHub Releases page, ShizuStore, F-Droid, or Obtainium tracking this
+repository.
 
 ## Recovery commands
 
@@ -143,6 +151,13 @@ Inspect the HyperOS keys (Xiaomi/Redmi/POCO):
 ```powershell
 adb shell settings get secure miui_refresh_rate
 adb shell settings get secure user_refresh_rate
+```
+
+Reset AOSP/LineageOS `Settings.System` refresh-rate keys:
+
+```powershell
+adb shell settings delete system peak_refresh_rate
+adb shell settings delete system min_refresh_rate
 ```
 
 OneHZ snapshots and restores these keys on release; the commands above are only for

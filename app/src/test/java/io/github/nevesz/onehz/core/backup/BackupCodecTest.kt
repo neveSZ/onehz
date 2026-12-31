@@ -53,7 +53,10 @@ class BackupCodecTest {
             windowEnabled = true,
             windowStartMinute = 23 * 60,
             windowEndMinute = 7 * 60,
-            windowProfileId = "balanced"
+            windowProfileId = "balanced",
+            thermalEnabled = true,
+            thermalMinStatus = 3,
+            thermalProfileId = "economy"
         ),
         appVersion = "1.2.0-beta.1",
         deviceRates = listOf(30, 60, 90, 120)

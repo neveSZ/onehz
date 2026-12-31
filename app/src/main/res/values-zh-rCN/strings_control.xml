@@ -37,7 +37,7 @@
     <string name="settings_notification_details_desc_on">在配置旁显示当前刷新率，如“均衡 · 60 Hz”。</string>
     <string name="settings_notification_details_desc_off">仅显示配置名称，如“均衡”。</string>
     <string name="settings_notification_details_desc_disabled">请先开启 OneHZ 通知以使用此选项。</string>
-    <string name="settings_pin_notification_desc_disabled">请先开启 OneHZ 通知以固定。</string>
+    <string name="settings_pin_notification_desc_disabled">请先开启 OneHZ 通知后再固定。</string>
     <!-- Battery optimization warning (F-02) -->
     <string name="settings_battery_warning_title">已启用电池优化</string>
     <string name="settings_battery_warning_body">系统可能会延迟 OneHZ 通知更新。建议允许应用无限制运行。</string>

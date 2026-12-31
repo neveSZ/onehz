@@ -6,7 +6,7 @@
 - **Repository / Repositório:** <https://github.com/neveSZ/onehz>
 - **License / Licença:** MIT for the OneHZ source code — see [LICENSE](LICENSE) and the
   [unofficial Portuguese translation](LICENSE.pt-BR.md). Third-party components and the
-  Obtainium badge keep their own licenses; see below.
+  documentation badges keep their own licenses; see below.
 - **Copyright:** © 2026 neveSZ; portions © 2025 Mahmut Alperen Ünal
 
 ## Support / Apoio
@@ -17,7 +17,7 @@
 
 Donations are optional and never unlock features. Doações são opcionais e nunca
 desbloqueiam funcionalidades. The same links are available in the app under
-**About → Support OneHZ** / **Sobre → Apoiar o OneHZ**.
+**Settings → About OneHZ → Support OneHZ** / **Ajustes → Sobre o OneHZ → Apoiar o OneHZ**.
 
 ## LLM-assisted development / Desenvolvimento assistido por LLM
 
@@ -44,7 +44,7 @@ OneHZ includes portions derived from Adaptive Hz. The upstream copyright and per
 notice are reproduced in [NOTICE](NOTICE), [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)
 and in the app under **About → Third-party licenses**.
 
-O OneHZ inclui porções derivadas do Adaptive Hz. O aviso de copyright e a permissão
+O OneHZ inclui partes derivadas do Adaptive Hz. O aviso de copyright e a permissão
 originais estão em [NOTICE](NOTICE), [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) e no
 app em **Sobre → Licenças de terceiros**.
 
@@ -72,13 +72,32 @@ The Shizuku app is installed separately by the user; it is not part of the OneHZ
 
 O app Shizuku é instalado separadamente pelo usuário; ele não faz parte do APK do OneHZ.
 
-### Shizuku fork used for testing (not bundled / não incluído)
+### Shizuku forks used for testing (not bundled / não incluídos)
+
+#### thedjchi fork
 
 - Copyright © thedjchi and contributors
 - Version tested: `v13.7.0-thedjchi`
 - License: Apache License 2.0
 - Fork: <https://github.com/thedjchi/Shizuku/tree/v13.7.0-thedjchi>
 - License text: <https://github.com/thedjchi/Shizuku/blob/v13.7.0-thedjchi/LICENSE>
+
+#### Shizuku-Next fork
+
+- Copyright © rushiranpise and contributors
+- Version tested: `v14.0.48-next`
+- License: Apache License 2.0
+- Fork: <https://github.com/rushiranpise/Shizuku-Next/tree/v14.0.48-next>
+- License text: <https://github.com/rushiranpise/Shizuku-Next/blob/v14.0.48-next/LICENSE>
+
+### Material Symbols
+
+- Copyright © Google LLC
+- License: Apache License 2.0
+- Project: <https://fonts.google.com/icons>
+- OneHZ bundles a subset of Material Symbols Outlined as vector drawables in `res/drawable`.
+  / O OneHZ embute um subconjunto de ícones Material Symbols Outlined como vector drawables
+  em `res/drawable`.
 
 ### AndroidX, Jetpack Compose, Kotlin and kotlinx.coroutines
 
@@ -102,19 +121,42 @@ O app Shizuku é instalado separadamente pelo usuário; ele não faz parte do AP
 - `gradle/wrapper/gradle-wrapper.jar` is build tooling and is not distributed in the APK.
   / É ferramenta de build e não é distribuído no APK.
 
-### Obtainium badge
+### F-Droid badge
 
-- Copyright © ImranR98 and Obtainium contributors
-- License: GPL-3.0
-- Project: <https://github.com/ImranR98/Obtainium>
-- License text: <https://github.com/ImranR98/Obtainium/blob/main/LICENSE.txt>
-- GPL-3.0 text in this repository: [LICENSES/GPL-3.0.txt](LICENSES/GPL-3.0.txt)
-- Used only in the README/docs to link to the Obtainium app. It is not distributed in the
+- Copyright © F-Droid contributors
+- License: Creative Commons Attribution-ShareAlike 3.0 (CC-BY-SA 3.0)
+- Source: <https://f-droid.org/badge/get-it-on.png> (see <https://f-droid.org/docs/Badges/>)
+- Used only in the README/docs to link to the F-Droid listing. It is not distributed in the
   APK and is not covered by the MIT license of the OneHZ source code.
 
-O badge do Obtainium é usado apenas no README/documentação para linkar ao app
-Obtainium. Ele não é distribuído no APK e não é coberto pela licença MIT do código do
-OneHZ. Veja [docs/assets/README.md](docs/assets/README.md).
+O badge do F-Droid é usado apenas no README/documentação para linkar à listagem no F-Droid.
+Ele não é distribuído no APK e não é coberto pela licença MIT do código do OneHZ. Veja
+[docs/assets/README.md](docs/assets/README.md).
+
+### ShizuStore badge
+
+- Copyright © timschneeb and ShizuStore contributors
+- License: GNU General Public License v3.0 (GPL-3.0) — see
+  [LICENSES/GPL-3.0.txt](LICENSES/GPL-3.0.txt)
+- Source: <https://github.com/timschneeb/ShizuStore/blob/master/artwork/get-it-on-shizustore.png>
+- Used only in the README/docs to link to the ShizuStore listing. It is not distributed in
+  the APK and is not covered by the MIT license of the OneHZ source code.
+
+O badge do ShizuStore é usado apenas no README/documentação para linkar à listagem no
+ShizuStore. Ele não é distribuído no APK e não é coberto pela licença MIT do código do OneHZ.
+Veja [docs/assets/README.md](docs/assets/README.md).
+
+### GitHub badge
+
+- Copyright © @flocke / Kunzisoft (based on the F-Droid badge artwork)
+- License: Creative Commons Attribution-ShareAlike 3.0 (CC-BY-SA 3.0)
+- Source: <https://github.com/Kunzisoft/Github-badge>
+- Used only in the README/docs to link to GitHub Releases. It is not distributed in the APK
+  and is not covered by the MIT license of the OneHZ source code.
+
+O badge do GitHub é usado apenas no README/documentação para linkar aos releases no GitHub.
+Ele não é distribuído no APK e não é coberto pela licença MIT do código do OneHZ. Veja
+[docs/assets/README.md](docs/assets/README.md).
 
 ## Prior art / Trabalhos anteriores
 
@@ -135,12 +177,12 @@ interfaces públicas do Android (`dumpsys deviceidle`, `PowerManager` e os broad
 device-idle). Ele não compartilha código, assets, textos, estrutura de arquivos ou opções
 com eles, e nenhum código GPL está incluído no OneHZ. Veja [docs/SLEEP.md](docs/SLEEP.md).
 
-## No closed-source code / Sem código closed-source
+## No closed-source code / Sem código de código fechado
 
 No source code, assets, icons, or resources from closed-source applications are included
 in this repository. The launcher icon and brand marks in `branding/` are original work.
 
-Nenhum código-fonte, asset, ícone ou recurso de aplicativos closed-source está incluído
+Nenhum código-fonte, asset, ícone ou recurso de aplicativos de código fechado está incluído
 neste repositório. O ícone do app e as marcas em `branding/` são trabalho original.
 
 ## Translations / Traduções

@@ -30,7 +30,7 @@
     <string name="profile_video_link_match">Video profil: sesuaikan laju · minimum %1$d Hz</string>
     <string name="profile_video_link_off">Video profil: nonaktif</string>
     <string name="profile_video_summary_off">Video: nonaktif</string>
-    <string name="profile_times_label">Tahan: %1$s</string>
+    <string name="profile_times_label">Waktu tunggu: %1$s</string>
     <string name="profile_delete_active_note">Ini adalah profil yang dipilih. %1$s akan dipilih.</string>
     <string name="profile_reset_editor_body">Kolom kembali ke bawaan perangkat. Tinjau lalu ketuk Simpan.</string>
     <string name="profile_reset_editor_confirm">Atur ulang kolom</string>
@@ -54,7 +54,7 @@
 
     <!-- Sleep: confirmation, states and measurements. -->
     <string name="sleep_confirm_title">Aktifkan Tidur?</string>
-    <string name="sleep_confirm_body">Tidur memaksa Doze segera setelah layar mati. Notifikasi dan panggilan internet dari aplikasi seperti WhatsApp dan Telegram mungkin tertunda. Panggilan biasa dan alarm tetap berfungsi. Anda dapat menjeda selama satu jam kapan saja.</string>
+    <string name="sleep_confirm_body">Tidur memaksa Doze segera setelah layar mati. Notifikasi dan panggilan internet dari aplikasi seperti WhatsApp dan Telegram mungkin tertunda. Panggilan biasa dan alarm tetap berfungsi. Anda dapat menjedanya selama satu jam kapan saja.</string>
     <string name="sleep_confirm_enable">Aktifkan</string>
     <string name="sleep_confirm_cancel">Jangan sekarang</string>
     <string name="sleep_state_ready_desc">Masuk ke Doze saat layar mati.</string>
@@ -65,10 +65,10 @@
     <string name="sleep_paused_note">Opsi di bawah dijeda; pilihan Anda tetap disimpan.</string>
     <string name="sleep_usage_empty_enabled">Belum ada pengukuran. Biarkan layar mati beberapa saat.</string>
     <string name="sleep_partial_badge">Data sebagian</string>
-    <string name="sleep_measure_note">Diukur oleh OneHZ. Termasuk AOD. Konsumsi bervariasi tergantung perangkat dan penggunaan.</string>
+    <string name="sleep_measure_note">Diukur oleh OneHZ. Termasuk Always On Display. Konsumsi bervariasi tergantung perangkat dan penggunaan.</string>
     <string name="sleep_whitelist_effect">Ini mengubah pengecualian Doze sistem dan dapat meningkatkan konsumsi baterai.</string>
-    <string name="sleep_failure_hint">Ini dapat terjadi pada beberapa build sistem. Periksa diagnostik atau coba Doze ringan.</string>
-    <string name="sleep_details_hint">5 sesi tidur terakhir. Sesi singkat juga dicantumkan.</string>
+    <string name="sleep_failure_hint">Ini dapat terjadi pada beberapa versi sistem. Periksa diagnostik atau coba Doze ringan.</string>
+    <string name="sleep_details_hint">5 sesi Tidur terakhir. Sesi singkat juga dicantumkan.</string>
     <string name="sleep_warning_dismiss">Mengerti</string>
 
     <!-- AOD detail. -->
@@ -84,7 +84,7 @@
 
     <!-- Setup clarifications. -->
     <string name="setup_shizuku_help">Cara menyiapkan Shizuku</string>
-    <string name="setup_shizuku_reboot">Shizuku mungkin perlu dimulai ulang setelah ponsel dinyalakan ulang.</string>
+    <string name="setup_shizuku_reboot">Shizuku mungkin perlu dimulai ulang setelah perangkat dinyalakan ulang.</string>
     <string name="setup_finish_note">OneHZ akan mulai mengontrol layar sekarang.</string>
     <string name="setup_sleep_note">Tidur bersifat opsional dan dapat diaktifkan nanti di Beranda.</string>
 
@@ -94,14 +94,14 @@
     <string name="backup_includes_body">Profil, penetapan aplikasi, video, AOD, setelan Tidur, aturan aktivasi, dan sakelar utama.</string>
     <string name="backup_excludes_title">Tidak mencakup</string>
     <string name="backup_excludes_body">Tema, bahasa, sematan notifikasi, diagnostik, cache, pengukuran Tidur, status jeda/paksa, dan pengecualian Doze sistem.</string>
-    <string name="backup_export_hint">Ekspor sebelum mengubah setelan jika Anda ingin cara untuk kembali.</string>
+    <string name="backup_export_hint">Ekspor sebelum mengubah setelan agar Anda dapat memulihkannya nanti.</string>
     <string name="backup_import_hint">Impor menggantikan konfigurasi perilaku saat ini.</string>
     <string name="backup_import_success_title">Impor selesai</string>
     <string name="backup_import_error_title">Impor gagal</string>
     <string name="backup_error_invalid">Ini bukan cadangan OneHZ yang valid.</string>
     <string name="backup_error_unreadable">Tidak dapat membaca file (atau ukurannya terlalu besar).</string>
     <string name="backup_import_sleep_not_included">Cadangan ini tidak mencakup setelan Tidur; setelan Tidur saat ini dipertahankan.</string>
-    <string name="backup_import_master_note">Sakelar utama akan mengikuti file.</string>
+    <string name="backup_import_master_note">Status sakelar utama akan mengikuti isi file.</string>
 
     <!-- Yang baru di aplikasi, ditampilkan sekali setelah pembaruan. -->
     <string name="whats_new_title">Yang baru di %1$s</string>

@@ -7,7 +7,7 @@
 | JDK | **25** (the Gradle daemon toolchain is set to 25) |
 | Android SDK platform | **37.1** |
 | Build tools | **36.0.0** |
-| Gradle | wrapper included (9.9.3) |
+| Gradle | wrapper included (9.9.4) |
 
 The project uses AGP 9.5.3, Kotlin 2.4.21, Compose, and `compileSdk` 37.1 / `targetSdk` 37.
 `minSdk` is 31.
@@ -102,7 +102,7 @@ Release builds use R8 full mode by default, plus resource shrinking. The rules i
 Do not remove these keeps without testing a full release build on a device.
 
 The current APK is about **4 MB**. `mapping.txt` is generated under
-`app/build/outputs/mapping/release/`; keep it for crash deobfuscation and do not commit
+`app/build/outputs/mapping/<flavor>Release/`; keep it for crash deobfuscation and do not commit
 it.
 
 ## Baseline Profile
@@ -125,7 +125,7 @@ notes always match the current version code.
 
 - **Unsupported class file / JDK error:** install JDK 25 and check
   `gradle/gradle-daemon-jvm.properties`.
-- **`platform android-37 not found`:** install the SDK platform above.
+- **`platform android-37.1 not found`:** install the SDK platform above.
 - **Release APK unsigned:** no signing values were found. Check the properties/env
   variables.
 - **`INSTALL_FAILED_UPDATE_INCOMPATIBLE`:** the installed APK uses a different signing

@@ -21,11 +21,11 @@
 </p>
 
 <p align="center">
+  <a href="https://f-droid.org/packages/io.github.nevesz.onehz/"><img src="docs/assets/f-droid-badge.png" alt="Get it on F-Droid" height="64"></a>
+  &nbsp;&nbsp;
   <a href="https://shizustore.com/apps/onehz"><img src="docs/assets/shizustore-badge.png" alt="Get it on ShizuStore" height="64"></a>
   &nbsp;&nbsp;
-  <a href="../../releases/latest"><img src="docs/assets/github-badge.png" alt="Get it on GitHub" height="64"></a>
-  &nbsp;&nbsp;
-  <a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https%3A%2F%2Fgithub.com%2FneveSZ%2Fonehz"><img src="docs/assets/obtainium-badge.png" alt="Get it on Obtainium" height="64"></a>
+  <a href="https://github.com/neveSZ/onehz/releases/latest"><img src="docs/assets/github-badge.png" alt="Get it on GitHub" height="64"></a>
 </p>
 
 <p align="center">
@@ -47,8 +47,8 @@ from the app, no `WRITE_SECURE_SETTINGS`, and **no AccessibilityService**.
 
 | | |
 |---|---|
-| Stable release | **1.3.6** |
-| Previous stable | **1.3.5** |
+| Stable release | **1.3.7** |
+| Previous stable | **1.3.6** |
 | Tested devices | Samsung Galaxy S25+ (`SM-S936B`), POCO X7 Pro (`2412DPC0AG`) |
 | Vendors | Samsung, Xiaomi/Redmi/POCO and capability-confirmed AOSP/LineageOS |
 | Verdict | Multi-rate display required, LTPO **not** required |
@@ -63,17 +63,20 @@ running those ROMs yet.
 |---|---|
 | Device | Samsung phone, Xiaomi/Redmi/POCO phone (HyperOS/MIUI), or capability-confirmed AOSP/LineageOS ROM (experimental, untested) |
 | Display | At least **two refresh rates** (for example 120/90/60/30) |
-| Android | **12 (API 31) or newer** (`minSdk 31`; Android 16 and 17 tested) |
+| Android | **12 (API 31) or newer** (`minSdk 31`; Android 17 tested) |
 | Shizuku | Installed and running |
-| Distribution | Signed APK from GitHub Releases, Shizu Store and Obtainium; not on Google Play |
+| Distribution | Signed APK from GitHub Releases, ShizuStore, F-Droid and Obtainium; not on Google Play |
 
 ## Install
 
 1. Install Shizuku and start it through wireless debugging or root. The tested fork is
    [thedjchi `v13.7.0-thedjchi`](https://github.com/thedjchi/Shizuku/tree/v13.7.0-thedjchi).
-2. **Recommended:** install and update from [Shizu Store](https://shizustore.com/apps/onehz).
-   You can also install the APK from [GitHub Releases](../../releases/latest), or add the
-   repository to [Obtainium](https://obtainium.imranr.dev/) using the badge above.
+   [Shizuku-Next `v14.0.48-next`](https://github.com/rushiranpise/Shizuku-Next/tree/v14.0.48-next)
+   was also tested on the S25+.
+2. **Recommended:** install and update from [ShizuStore](https://shizustore.com/apps/onehz),
+   [F-Droid](https://f-droid.org/packages/io.github.nevesz.onehz/) or
+   [GitHub Releases](https://github.com/neveSZ/onehz/releases/latest). You can also add the repository to
+   [Obtainium](https://obtainium.imranr.dev/).
 3. Open OneHZ, allow the Shizuku permission, and follow the setup screen.
 4. Turn on the master switch.
 
@@ -86,7 +89,7 @@ Updates, uninstall, beta channel, APK verification, and recovery commands:
 |---|---|
 | **Refresh-rate staircase** | 1 to 5 descending tiers per profile, with per-tier hold times. |
 | **Quick controls** | One-hour pause, Quick Settings tile, state-aware notification (optionally pinned) and launcher shortcuts. |
-| **Activation rules** | Low-battery guard, charging and a time window, each pointing at a saved profile. |
+| **Activation rules** | Low-battery guard, heating, charging and a time window, each pointing at a saved profile. |
 | **Per-app targets** | Follow a profile, pin a fixed rate or hand control back to the system. |
 | **Usage** | Third bottom-bar tab. Time per rate, AOD, uncontrolled time, profile split and per-app time, all local. |
 | **System changes** | Lists the keys OneHZ may write, shows original values, restores everything and exports a panel report. |
@@ -101,7 +104,7 @@ Updates, uninstall, beta channel, APK verification, and recovery commands:
 | **Per-app profiles** | Apps reference a saved profile, without copying the staircase or polling. |
 | **Video mode** | A per-profile minimum rate while a video plays, with an optional **Try to match video rate** setting. Detection rules and the global forced-app list open in a dedicated sheet, and the card warns when no rule is active. |
 | **Picture-in-picture** | Detected from the pinned task; the video floor stays active while the window is visible. |
-| **Backup and restore** | Versioned JSON export/import of profiles, app assignments, activation rules, video, AOD, Sleep settings and the master switch. Sleep measurements, the notification pin and the system Doze exceptions are not included. |
+| **Backup and restore** | Versioned JSON export/import of profiles, app assignments, activation rules, video, the forced-video app list, AOD (including the night schedule), Sleep settings and the master switch. Sleep measurements, the notification pin and the system Doze exceptions are not included. |
 | **Wake pulse** | Applies the first tier on screen-on/unlock for about one second. |
 | **Device-aware defaults** | Sensible profiles on a fresh install. |
 | **Guided setup** | Display compatibility, Shizuku, battery/Doze, notifications, and an optional Quick Settings tile. |
@@ -120,8 +123,9 @@ Details, defaults, and behavior: [docs/FEATURES.md](docs/FEATURES.md).
 | [Shizuku API](https://github.com/RikkaApps/Shizuku-API) by RikkaW | Bundled privileged API client | MIT |
 | [Shizuku](https://github.com/RikkaApps/Shizuku) by RikkaApps | External app required at runtime (not bundled) | Apache-2.0 |
 | [Shizuku fork](https://github.com/thedjchi/Shizuku/tree/v13.7.0-thedjchi) by thedjchi | External app used for testing (not bundled) | Apache-2.0 |
+| [Shizuku-Next fork](https://github.com/rushiranpise/Shizuku-Next/tree/v14.0.48-next) by rushiranpise | External app used for testing (not bundled) | Apache-2.0 |
 | [Adaptive Hz](https://github.com/mahmutaunal/Adaptive-Hz) by Mahmut Alperen Ünal | Portions derived into OneHZ | MIT |
-| [Obtainium](https://github.com/ImranR98/Obtainium) | Update client; badge only in the docs | GPL-3.0 |
+| [Obtainium](https://github.com/ImranR98/Obtainium) | Optional update client (not required) | GPL-3.0 |
 | [Jetpack Compose](https://developer.android.com/jetpack/compose) | UI toolkit | Apache-2.0 |
 
 Full credits: [CREDITS.md](CREDITS.md) and [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
@@ -150,7 +154,7 @@ Every release includes a `.sha256` file. The signing certificate SHA-256 is:
 `D8:E8:24:B2:5F:6B:1D:29:75:BD:72:D6:89:5F:C4:7F:7B:EB:C2:05:78:41:F7:83:3C:25:67:0A:C2:04:F8:0A`
 
 ```powershell
-apksigner verify --print-certs OneHZ-1.3.6.apk
+apksigner verify --print-certs OneHZ-1.3.7.apk
 ```
 
 See [docs/INSTALL.md#verify-the-apk](docs/INSTALL.md#verify-the-apk).
@@ -163,7 +167,7 @@ All features are free and open source. Donations are optional and never unlock a
   one-time.
 - **Brazil:** [LivePix](https://livepix.gg/onehz) — Pix in BRL.
 
-Both links are also available in the app under **About → Support OneHZ**. Bug reports and
+Both links are also available in the app under **Settings → About OneHZ → Support OneHZ**. Bug reports and
 suggestions are welcome through GitHub Issues. Include your device model, Android/One
 UI/HyperOS build, Shizuku version, OneHZ version, and the diagnostic report. Remove any
 personal data before posting.
@@ -181,14 +185,16 @@ remain under their own licenses; see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICE
   author.
 - **Adaptive Hz** by Mahmut Alperen Ünal (MIT): OneHZ includes portions derived from it.
 - **Shizuku API** by RikkaW (MIT): bundled in the app.
-- **Shizuku app** by RikkaApps (Apache 2.0) and the **thedjchi fork** (Apache 2.0):
-  installed separately; not bundled.
+- **Shizuku app** by RikkaApps (Apache 2.0) and the **thedjchi** and **Shizuku-Next**
+  forks (Apache 2.0): installed separately; not bundled.
 - **AndroidX / Jetpack Compose / Kotlin / kotlinx.coroutines** (Apache 2.0).
 - **JUnit 4** (test only, Eclipse Public License 1.0; not distributed in the app).
-- **Obtainium badge** (GPL-3.0): documentation only, not part of the APK and not covered
-  by the MIT license; see [docs/assets/README.md](docs/assets/README.md) and
-  [LICENSES/GPL-3.0.txt](LICENSES/GPL-3.0.txt).
-- **Shizu Store badge** (GPL-3.0): documentation only, not part of the APK and not
+- **org.json:json** (test only, JSON License; not distributed in the app).
+- **F-Droid badge** (CC BY-SA 3.0): documentation only, not part of the APK and not covered
+  by the MIT license; see [docs/assets/README.md](docs/assets/README.md).
+- **ShizuStore badge** (GPL-3.0): documentation only, not part of the APK and not
+  covered by the MIT license; see [docs/assets/README.md](docs/assets/README.md).
+- **GitHub badge** (CC BY-SA 3.0): documentation only, not part of the APK and not
   covered by the MIT license; see [docs/assets/README.md](docs/assets/README.md).
 - **Gradle Wrapper** (Apache 2.0): build only, not part of the APK.
 

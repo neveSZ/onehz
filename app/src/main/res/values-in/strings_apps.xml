@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_target_title">Yang digunakan aplikasi ini</string>
+    <string name="app_target_title">Mode untuk aplikasi ini</string>
     <string name="app_target_profile">Profil</string>
     <string name="app_target_fixed">Laju tetap</string>
     <string name="app_target_ignore">Bawaan sistem</string>

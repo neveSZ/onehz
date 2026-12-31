@@ -113,7 +113,7 @@ Beta and stable cannot be installed side by side.
    (`docs/BASELINE_PROFILE.md`).
 7. Run `scripts/validate-fastlane.py`, `testGithubDebugUnitTest`, `testFdroidDebugUnitTest`,
    `lintGithubDebug`, `lintFdroidDebug`, `assembleGithubRelease` and `assembleFdroidRelease`.
-8. Test the signed release on the target devices; check the Shizu Store listing after the
+8. Test the signed release on the target devices; check the ShizuStore listing after the
    release is published.
 9. Merge, tag `v<version>` and let the release workflow publish the signed APK and
    SHA-256. Verify the tag matches `versionName` and that the release is marked stable. Then
@@ -182,7 +182,7 @@ Paste the clipboard into the GitHub secret. Do not paste it into issues, chat, o
 - [ ] The changelog files and the `version.properties` bump are in the same commit;
       CI validates the changelog for the current `versionCode` on every push.
 - [ ] Screenshots updated if the UI changed.
-- [ ] `python3 scripts/validate-fastlane.py` passes.
+- [ ] `python scripts/validate-fastlane.py` passes.
 - [ ] `docs/releases/<version>.md` created (it becomes the GitHub Release body).
 - [ ] `README.md`, `README.pt-BR.md`, `docs/INSTALL*` and `docs/COMPATIBILITY*` version
       references updated (the stable-version guard in `validate-version.py` checks README and
@@ -193,7 +193,7 @@ Paste the clipboard into the GitHub secret. Do not paste it into issues, chat, o
       `CurrentVersion`/`CurrentVersionCode`; the fdroiddata fork/MR is updated after the tag
       is published.
 - [ ] Tests and lint pass locally.
-- [ ] `assembleRelease` produces a signed APK.
+- [ ] `assembleGithubRelease` and `assembleFdroidRelease` produce signed APKs.
 - [ ] APK installed and tested on the device.
 - [ ] No secrets or keystore in `git status` / `git ls-files`.
 - [ ] `gitleaks` (or equivalent) run.

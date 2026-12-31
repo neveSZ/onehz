@@ -1,45 +1,46 @@
 OneHZ mantiene bajo control la frecuencia de actualización de pantallas Samsung y Xiaomi/Redmi/POCO: más fluida al tocar, más tranquila en reposo y más ligera con la pantalla apagada.
 
-Cambia la frecuencia de actualización solo mediante Shizuku. No requiere root, no usa ADB directo desde la app, no usa WRITE_SECURE_SETTINGS y no usa AccessibilityService.
+Cambia la frecuencia de actualización solo mediante Shizuku. Sin root, sin ADB directo desde la app, sin WRITE_SECURE_SETTINGS ni AccessibilityService.
 
 Funciones
 * Perfiles reutilizables Economía, Equilibrado y Rendimiento, además de perfiles personalizados.
 * Selección manual del perfil activo, con Economía automática opcional mientras el ahorro de batería del sistema está activo.
-* Asignaciones por app que siguen un perfil guardado, fijan una tasa o devuelven el control al sistema.
-* Reglas de activación por batería baja, cargador y franja horaria, cada una apuntando a un perfil guardado.
+* Asignaciones por app que siguen un perfil guardado, fijan una frecuencia o devuelven el control al sistema.
+* Reglas de activación por batería baja, cargador, horario y calentamiento, cada una asociada a un perfil guardado.
 * Mínimo de vídeo y reglas de detección por perfil, además de una lista global de apps siempre tratadas como vídeo. Picture-in-picture se detecta en la tarea fijada.
-* El control del AOD tiene un único interruptor maestro en Inicio; tasa y brillo son independientes. El AOD usa siempre la tasa más baja de la pantalla; brillo del AOD solo en Samsung con banda de seguridad, horario nocturno y restauración del sistema.
-* Sueño (Doze forzado) opcional, con aviso al activarlo, protecciones y mediciones locales. Uso muestra el resumen completo y el detalle mantiene uno compacto.
-* Copia de seguridad de perfiles, asignaciones y destinos por app, reglas de activación, vídeo, AOD, ajustes de Sueño y el interruptor maestro.
-* Controles rápidos: pausa de una hora, tile de encendido/apagado, notificación con estado y modo fijado opcional, y atajos.
-* Pantalla de cambios del sistema con las claves que OneHZ puede escribir, valores actuales y originales, restauración total y un informe del panel.
+* El control del AOD tiene un único interruptor maestro en Inicio; frecuencia y brillo son independientes. El AOD usa siempre el mínimo del panel; brillo del AOD solo en Samsung con banda de seguridad, horario nocturno y restauración del sistema.
+* Sueño (Doze forzado) opcional, con aviso al activarlo, protecciones y mediciones locales. Uso muestra el resumen de Sueño/Doze y el detalle mantiene uno compacto.
+* Copia de seguridad y restauración de perfiles, asignaciones y destinos por app, reglas de activación, vídeo, AOD, ajustes de Sueño y el interruptor maestro.
+* Controles rápidos: pausa de una hora, mosaico de encendido/apagado, notificación con estado y modo fijado opcional, y atajos.
+* Pantalla de cambios del sistema con las claves que OneHZ puede escribir, valores actuales y originales, restauración total e informe del panel.
 * Perfiles predeterminados según el dispositivo en una instalación nueva.
 * Configuración guiada para compatibilidad de pantalla, Shizuku, optimización de batería, Doze y notificaciones.
-* Diagnóstico, temas claro/oscuro/AMOLED e interfaz en PT-BR, inglés, español, alemán, ruso, chino simplificado e indonesio.
+* Diagnóstico, temas claro/oscuro/AMOLED e interfaz en portugués (Brasil), inglés, español, alemán, ruso, chino simplificado e indonesio.
 
 Requisitos
-* Samsung, Xiaomi/Redmi/POCO o ROM AOSP/LineageOS confirmada (experimental, sin probar) con al menos dos tasas de actualización. Sin LTPO.
+* Samsung, Xiaomi/Redmi/POCO (HyperOS/MIUI) o AOSP/LineageOS confirmado (experimental) con al menos dos frecuencias. LTPO no es obligatorio.
 * Android 12 (API 31) o superior.
 * Shizuku instalado y en ejecución.
 
-La app Shizuku es independiente y no está incluida en OneHZ. OneHZ incluye solo la biblioteca cliente Shizuku API, con licencia MIT. Sin la app Shizuku, OneHZ no puede controlar la pantalla. Probado en Samsung Galaxy S25+ (SM-S936B) con Android 17 / One UI 9.0 y en POCO X7 Pro (2412DPC0AG) con Android 16 / HyperOS 3.0; otros modelos y versiones pueden funcionar, pero no están probados.
+Shizuku es una app aparte; OneHZ usa la biblioteca cliente Shizuku API (MIT). Probado en Galaxy S25+ (Android 17/One UI 9.0) y POCO X7 Pro (Android 17/HyperOS 3.0); otros modelos sin garantía.
 
 Notas
+* Calentamiento: nivel térmico Android (Moderado/Severo), no °C; sin efecto si el dispositivo nunca informa un nivel superior a 0.
 * El brillo del AOD es solo para Samsung; en Xiaomi la fila aparece desactivada con una explicación.
 * En el POCO X7 Pro probado, 30 Hz es más oscuro a nivel de panel. OneHZ no puede compensarlo y muestra un aviso en el editor de perfiles.
 
 Privacidad
 * Sin anuncios, analíticas, telemetría ni cuentas.
 * Los perfiles y ajustes se quedan en el dispositivo.
-* La comprobación opcional de actualizaciones está desactivada por defecto. Cuando se activa, solo consulta la API pública de releases de GitHub al abrir la app. Nunca descarga ni instala un APK y nunca se ejecuta en segundo plano.
+* F-Droid 100 % sin conexión: sin INTERNET ni comprobador — F-Droid actualiza. En GitHub, la comprobación opcional viene desactivada por defecto y solo lee la API pública de releases; nunca descarga ni instala APK.
 
 Permisos
-* QUERY_ALL_PACKAGES: listar las apps instaladas para crear perfiles por app.
+* QUERY_ALL_PACKAGES: listar apps instaladas para perfiles por app.
 * RECEIVE_BOOT_COMPLETED: reaplicar el perfil después de reiniciar.
 * FOREGROUND_SERVICE / FOREGROUND_SERVICE_SPECIAL_USE: mantener vivo el servicio opcional del motor.
 * POST_NOTIFICATIONS: mostrar la notificación del servicio en primer plano.
 * REQUEST_IGNORE_BATTERY_OPTIMIZATIONS: opcional, para que el sistema no detenga el motor.
-* INTERNET: solo en la compilación GitHub; F-Droid no lo declara.
-* Permiso de Shizuku: realizar las operaciones privilegiadas de pantalla y ajustes.
+* INTERNET: solo en la compilación GitHub, para la comprobación opcional. F-Droid no declara INTERNET ni incluye comprobador.
+* Permiso de Shizuku: operaciones privilegiadas de pantalla y ajustes.
 
 OneHZ es software libre bajo la licencia MIT. Código fuente y releases: https://github.com/neveSZ/onehz

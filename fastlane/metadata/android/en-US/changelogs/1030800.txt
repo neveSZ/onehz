@@ -1,0 +1,3 @@
+Your phone getting warm? You can now choose a calmer profile for when it heats up — OneHZ switches back on its own once it cools down.
+
+Video mode and per-app profiles are more responsive too: the right rate kicks in faster when you switch apps or start watching something, with no extra steps.

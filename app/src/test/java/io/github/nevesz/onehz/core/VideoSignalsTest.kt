@@ -417,6 +417,30 @@ class VideoSignalsTest {
     }
 
     @Test
+    fun `state NONE is unpublished and does not veto a playing decoder`() {
+        val pids = VideoSignals.processPids(ps, "com.google.android.youtube")
+        val verdict = VideoSignals.decide(
+            packageName = "com.google.android.youtube",
+            sessionState = "NONE(0)",
+            pids = pids,
+            codecPids = VideoSignals.videoCodecPids(processes),
+            audioStarted = true
+        )
+        assertEquals(VideoSignals.Source.PLAYING, verdict.source)
+        assertTrue(verdict.detail.orEmpty().startsWith("audio+"))
+    }
+
+    @Test
+    fun `only an explicit paused state blocks playback`() {
+        assertTrue(VideoSignals.isPaused("PAUSED(2)"))
+        assertTrue(VideoSignals.isPaused("2"))
+        assertFalse(VideoSignals.isPaused("STOPPED(1)"))
+        assertFalse(VideoSignals.isPaused("NONE(0)"))
+        assertFalse(VideoSignals.isPaused("PLAYING(3)"))
+        assertFalse(VideoSignals.isActive("NONE(0)"))
+    }
+
+    @Test
     fun `video rule is a floor and never lowers a tier`() {
         assertEquals(20, VideoSignals.floorHz(10, 20))
         assertEquals(60, VideoSignals.floorHz(60, 20))

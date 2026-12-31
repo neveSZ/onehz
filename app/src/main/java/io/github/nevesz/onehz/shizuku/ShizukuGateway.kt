@@ -35,7 +35,7 @@ object ShizukuGateway {
     private const val TAG = "Shizuku"
     private const val SERVICE_TAG = "onehz_privileged_service"
     private const val PROCESS_SUFFIX = "onehz_core"
-    private const val API_REVISION = 19
+    private const val API_REVISION = 20
     private const val TOUCH_ACTION_DOWN = 0
     private const val TOUCH_ACTION_UP = 1
     private const val TOUCH_ACTION_STOPPED = 2
@@ -60,6 +60,11 @@ object ShizukuGateway {
     /** True while the privileged service is reporting task-stack changes. */
     @Volatile
     var foregroundMonitorActive = false
+        private set
+
+    /** True while the privileged service is reporting media playback changes. */
+    @Volatile
+    var playbackMonitorActive = false
         private set
 
     private val mainHandler = Handler(Looper.getMainLooper())
@@ -127,6 +132,12 @@ object ShizukuGateway {
         }
     }
 
+    private val playbackCallback = object : IPlaybackCallback.Stub() {
+        override fun onPlaybackSignal(uid: Int, usage: Int, contentType: Int, active: Boolean) {
+            OneHzEngine.onPlaybackSignal(uid, usage, contentType, active)
+        }
+    }
+
     private val userServiceArgs by lazy {
         Shizuku.UserServiceArgs(
             ComponentName(BuildConfig.APPLICATION_ID, OneHzUserService::class.java.name)
@@ -146,6 +157,7 @@ object ShizukuGateway {
             }
             service = IOneHzService.Stub.asInterface(binder)
             foregroundMonitorActive = false
+            playbackMonitorActive = false
             binding = false
             rebindAttempt = 0
             rebindPending = false
@@ -182,6 +194,7 @@ object ShizukuGateway {
     private val binderDead = Shizuku.OnBinderDeadListener {
         service = null
         foregroundMonitorActive = false
+        playbackMonitorActive = false
         AospRoute.reset()
         DisplayProfileResolver.invalidate()
         DisplayRates.invalidate()
@@ -223,6 +236,7 @@ object ShizukuGateway {
             if (!running) {
                 service = null
                 foregroundMonitorActive = false
+                playbackMonitorActive = false
                 publishState(ShizukuState.NOT_RUNNING)
                 onUnavailable?.invoke()
                 scheduleRebind()
@@ -284,6 +298,26 @@ object ShizukuGateway {
         foregroundMonitorActive = false
         runCatching { service?.stopForegroundMonitoring() }
         Diagnostics.foregroundSource.value = "off"
+    }
+
+    /** Asks the UserService to report media playback changes for the video path. */
+    fun startPlaybackMonitoring(): Boolean {
+        val active = service ?: return false
+        val started = runCatching {
+            active.startPlaybackMonitoring(playbackCallback)
+        }.getOrDefault(false)
+        playbackMonitorActive = started
+        Diagnostics.log(
+            TAG,
+            if (started) "playback listener active" else "playback listener unavailable"
+        )
+        return started
+    }
+
+    fun stopPlaybackMonitoring() {
+        if (!playbackMonitorActive) return
+        playbackMonitorActive = false
+        runCatching { service?.stopPlaybackMonitoring() }
     }
 
     fun setDozeWhitelisted(packageName: String, enabled: Boolean): Boolean =
@@ -444,6 +478,7 @@ object ShizukuGateway {
     private fun lost(reason: String) {
         service = null
         foregroundMonitorActive = false
+        playbackMonitorActive = false
         binding = false
         AospRoute.reset()
         DisplayProfileResolver.invalidate()
@@ -583,6 +618,7 @@ object ShizukuGateway {
         destroyed = true
         monitoringRequested = false
         stopForegroundMonitoring()
+        stopPlaybackMonitoring()
         synchronized(downDevices) { downDevices.clear() }
         cachedDevices = emptyList()
         service?.let { runCatching { it.destroy() } }

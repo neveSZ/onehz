@@ -12,7 +12,7 @@
     <string name="sleep_delay_warning">Benachrichtigungen und Internetanrufe von Apps wie WhatsApp und Telegram können sich verzögern. Normale Anrufe und Wecker funktionieren weiter.</string>
 
     <string name="sleep_deep_title">Tiefes Doze</string>
-    <string name="sleep_deep_desc_on">Nutzt den tiefsten Ruhezustand. Ausschalten, falls das AOD einfriert.</string>
+    <string name="sleep_deep_desc_on">Nutzt den tiefsten Ruhezustand. Schalte die Option aus, falls das AOD einfriert.</string>
     <string name="sleep_deep_desc_off">Nutzt leichtes Doze mit häufigeren Wartungsfenstern.</string>
     <string name="sleep_doze_charging_title">Doze beim Laden</string>
     <string name="sleep_doze_charging_desc_on">Doze bleibt aktiv, während das Gerät am Strom hängt.</string>
@@ -24,7 +24,7 @@
     <string name="sleep_doze_music_off">Doze pausiert, solange Musik läuft.</string>
     <string name="sleep_window_title">Zeitfenster</string>
     <string name="sleep_window_desc_on">Doze wird nur zwischen %1$s und %2$s genutzt.</string>
-    <string name="sleep_window_desc_off">Kein Zeitfenster: Doze bleibt jederzeit aktiv.</string>
+    <string name="sleep_window_desc_off">Kein Zeitfenster: Doze gilt immer, wenn das Display ausgeht.</string>
     <string name="sleep_window_start">Start</string>
     <string name="sleep_window_end">Ende</string>
 
@@ -62,9 +62,9 @@
     </plurals>
     <string name="sleep_session_light">leicht</string>
     <string name="sleep_session_deep">tief</string>
-    <string name="sleep_session_charging">lädt auf</string>
-    <string name="sleep_rest_charging">Sitzung wird geladen — Verbrauch nicht gemessen.</string>
+    <string name="sleep_session_charging">lädt</string>
+    <string name="sleep_rest_charging">Gerät wurde während der Sitzung geladen — Verbrauch nicht gemessen.</string>
     <string name="sleep_diagnostics_title">Doze funktioniert nicht?</string>
-    <string name="sleep_diagnostics_desc">Diagnose öffnen und Doze testen.</string>
+    <string name="sleep_diagnostics_desc">Öffne die Diagnose und teste Doze.</string>
     <string name="sleep_partial_hint">OneHZ war nicht den gesamten Zeitraum aktiv.</string>
 </resources>

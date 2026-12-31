@@ -39,7 +39,7 @@ exceto a última, um tempo de espera.
 - o perfil ativo é escolhido na Home; o card mostra o perfil **selecionado** e, quando forem diferentes, o perfil **em uso**;
 - o card do perfil na Home tem o atalho **Automatizar este perfil**, que abre as regras de ativação;
 - os perfis base podem ser editados e restaurados para o padrão do aparelho;
-- perfis customizados podem ser criados, renomeados, editados, duplicados e excluídos;
+- perfis personalizados podem ser criados, renomeados, editados, duplicados e excluídos;
 - um perfil excluído pode ser restaurado pela ação curta **Desfazer**, incluindo as
   atribuições de apps que ele tinha;
 - cada perfil guarda suas próprias configurações de vídeo;
@@ -71,14 +71,14 @@ de bateria do sistema está ativa.
 **O que faz:** aplica uma taxa fixa enquanto a tela está desligada / Always On Display
 está ativo.
 
-**Chave principal.** O switch do AOD na tela inicial é o único master desta seção.
-Desligá-lo pausa a taxa e o brilho sem redefinir as escolhas. A tela de detalhe do AOD
-não repete o master. O switch de taxa está disponível em todos os aparelhos suportados;
-somente o brilho depende do fabricante.
+**Chave principal.** A chave principal do AOD na tela inicial é a única chave geral desta
+seção. Desligá-la pausa a taxa e o brilho sem redefinir as escolhas. A tela de detalhe do
+AOD não repete a chave principal. A opção de taxa está disponível em todos os aparelhos
+suportados; somente o brilho depende do fabricante.
 
 **Como funciona:**
 
-- o master do AOD é independente dos perfis;
+- a chave principal do AOD é independente dos perfis;
 - o AOD sempre usa a **menor taxa exposta pela tela**;
 - quando a tela desliga, timers e o monitor de toque param, então o aparelho entra no
   Doze normalmente;
@@ -89,8 +89,8 @@ somente o brilho depende do fabricante.
 **O que faz:** na Samsung, define o brilho do AOD a partir de uma porcentagem do brilho
 da tela no momento do bloqueio, com uma faixa de segurança.
 
-**Independente da taxa.** O brilho tem o próprio switch e continua disponível quando a
-taxa está desligada. Ele ainda obedece ao master do AOD na tela inicial.
+**Independente da taxa.** O brilho tem o próprio controle e continua disponível quando a
+taxa está desligada. Ele ainda obedece à chave principal do AOD na tela inicial.
 
 **Como funciona:**
 
@@ -103,7 +103,7 @@ taxa está desligada. Ele ainda obedece ao master do AOD na tela inicial.
 - “Restaurar brilho do sistema” remove a chave e devolve o controle ao sistema.
 
 Este recurso é **somente Samsung**. No Xiaomi, onde o processo do fabricante controla
-o brilho do AOD, a linha aparece como um switch desabilitado explicando que o painel
+o brilho do AOD, a linha aparece como um controle desabilitado explicando que o painel
 cuida disso. Se você desinstalar o OneHZ, desative o
 brilho do AOD antes. Se a chave ficar para trás, remova com:
 
@@ -145,17 +145,18 @@ um vídeo está tocando.
 - sem MediaSession, um player de áudio `USAGE_MEDIA` iniciado confirma a reprodução;
 - apps somente de áudio, a câmera e jogos não mantêm decodificador de vídeo, então não
   acionam o piso;
-- uma sondagem roda ~1,8 s depois de soltar o dedo e uma rechecagem lenta roda a cada 12 s
-  enquanto um vídeo está ativo;
+- uma sondagem roda ~1,8 s depois de soltar o dedo e em eventos discretos (soltar o dedo,
+  início/fim do áudio, troca de app em primeiro plano e uma nova tentativa limitada enquanto há
+  áudio de mídia ativo), sem temporizador periódico;
 - o mínimo de vídeo tem prioridade sobre o perfil enquanto a reprodução durar;
 - **Tentar igualar a taxa do vídeo:** quando ativada, a taxa mínima configurada passa a ser o fallback. Se o app informar a taxa do vídeo, o Android ajusta a tela para uma taxa compatível. Apps que não informam a taxa continuam usando o mínimo fixo;
 - a lista de apps forçados é global e vale para todos os perfis, mas as regras, o mínimo e a opção de combinar ficam em cada perfil.
 
 Os padrões ligam MediaSession, o veto de sessão pausada e a regra de decodificador; a
 regra de áudio de mídia fica desligada. Cada regra pode ser alterada por perfil em uma
-sheet de detecção dedicada; o card mostra a contagem de regras ativas e avisa quando
+folha de detecção dedicada; o card mostra a contagem de regras ativas e avisa quando
 nenhum sinal positivo está ativo. A lista de apps forçados é global e abre na mesma
-sheet. Uma janela picture-in-picture é detectada pela tarefa fixada e mantém o piso de vídeo
+folha. Uma janela picture-in-picture é detectada pela tarefa fixada e mantém o piso de vídeo
 enquanto estiver visível e tocando; uma janela pausada libera o piso como um player pausado
 em tela cheia.
 
@@ -184,7 +185,7 @@ chegam juntos.
   - **Desempenho**: máxima 5 s → maior acima de 60 Hz 8 s → 60 Hz ou maior;
 - o mínimo de vídeo é 30 Hz na Economia e 60 Hz no Equilibrado/Desempenho;
 - taxas não suportadas são rejeitadas no editor;
-- no S25+ testado (10/20/24/27/30/40/48/60/80/120 Hz), os perfis gerados são Economia
+- no S25+ testado (10/20/24/26,67/30/40/48/60/80/120 Hz), os perfis gerados são Economia
   120 → 60 → 10, Equilibrado 120 → 80 → 10 e Desempenho 120 → 80 → 60.
 
 Usuários existentes mantêm as escadas Normal/ECO como Equilibrado/Economia e recebem um
@@ -193,17 +194,19 @@ segue os novos padrões 30/60/60.
 
 ## 10. Configuração guiada
 
+- status do Shizuku e pedido de permissão (sempre exibidos antes para permitir confirmar a
+  rota por capacidade via Shizuku antes de concluir a compatibilidade);
 - verificação de compatibilidade do fabricante/tela;
-- status do Shizuku e pedido de permissão;
 - isenção de otimização de bateria;
-- lista de permissão do Doze (pelo Shizuku);
+- exceções do Doze (pelo Shizuku);
 - permissão de notificação;
 - notificação do serviço em primeiro plano (opcionalmente fixada em Controles rápidos);
 - tile opcional nas Configurações Rápidas, mostrado como **Opcional** ou **Adicionado**.
 
 A etapa opcional oferece apenas o tile. O Uso tem aba própria na barra inferior, e as
 regras de ativação e o Diagnóstico ficam em Ajustes. Nenhuma ação opcional conclui a
-configuração; somente **Concluir e ativar** faz isso.
+configuração; somente **Concluir e ativar** faz isso (liberado apenas com Shizuku pronto e
+compatibilidade OK).
 
 ## 11. Sem wake locks
 
@@ -238,15 +241,15 @@ Temas sistema, claro, escuro e AMOLED. O AMOLED usa preto puro em painéis OLED.
 - Ajustes → Dados → **Backup e restauração** grava um JSON versionado pelo seletor de
   arquivos do sistema, sem permissão de armazenamento;
 - o arquivo inclui todos os perfis, o perfil ativo, atribuições de apps e os alvos delas,
-  regras de ativação, vídeo, AOD, configurações do Sono, switch mestre e a lista global de
+  regras de ativação, vídeo, AOD, configurações do Sono, chave principal e a lista global de
   apps forçados como vídeo;
 - os alvos por app usam o schema 2 de perfis, que ainda lê arquivos schema 1, e o backup
   mantém a mesma compatibilidade;
 - a lista de exceções do Doze, as medições e o estado de pausa do Sono, além da fixação da
   notificação, são estado do sistema/transitório e não entram;
-- um backup criado antes de o Sono existir **não** altera as configurações atuais do Sono na importação;
 - tema, idioma, diagnóstico, cache de atualização, a versão vista das novidades e snapshots
   internos de restauração do sistema não entram;
+- um backup criado antes de o Sono existir **não** altera as configurações atuais do Sono na importação;
 - a importação substitui a configuração atual depois de uma confirmação;
 - perfis com taxas não suportadas pela tela atual são adaptados para a taxa mais próxima,
   e o resumo informa quantos foram adaptados;
@@ -259,23 +262,23 @@ Veja o [status das traduções](TRANSLATIONS.md).
 
 ## 16. Sono (Doze forçado)
 
-Opcional e desligado por padrão. O switch do Sono na tela inicial é o único master. Com o
-Sono desligado, o detalhe mantém as opções de comportamento e a lista de apps que acordam
-visíveis e editáveis, e mostra o resumo compacto das medições; apenas pausar/retomar exige
-o Sono ligado. O teste de Doze fica no Diagnóstico, não nesta tela. O detalhe mostra uma
-nota compacta quando o Sono está desligado, uma linha de status só para estados de
-ativo/pausado/falha e um aviso dispensável dentro do card "Como funciona".
+Opcional e desligado por padrão. A primeira ativação pede confirmação porque notificações e
+chamadas por internet podem atrasar. A chave principal do Sono na tela inicial é a única
+chave geral. Com o Sono desligado, o detalhe mantém as opções de comportamento e a lista de
+apps que acordam visíveis e editáveis, e mostra o resumo compacto das medições; apenas
+pausar/retomar exige o Sono ligado. O teste de Doze fica no Diagnóstico, não nesta tela. O
+detalhe mostra uma nota compacta quando o Sono está desligado, uma linha de status só para
+estados de ativo/pausado/falha e um aviso dispensável dentro do card "Como funciona".
 
-Ao apagar a tela, o OneHZ pede ao sistema para entrar em
-Doze na hora, em vez de esperar os temporizadores de inatividade. A primeira ativação pede
-confirmação porque notificações e chamadas por internet podem atrasar:
+Ao apagar a tela, o OneHZ pede ao sistema para entrar em Doze na hora, em vez de esperar os
+temporizadores de inatividade:
 
 - Doze profundo (padrão) ou leve;
 - condições reavaliadas com a tela apagada: pausa de uma hora, janela de horário que pode
   cruzar a meia-noite, carregamento e reprodução de música;
-- um switch **Doze durante o carregamento** (ligado por padrão) que mantém o Doze na
+- uma opção **Doze durante o carregamento** (ligada por padrão) que mantém o Doze na
   tomada; desligue para pausar enquanto carrega;
-- um switch **Doze com música** (desligado por padrão) para manter o Doze durante o áudio;
+- uma opção **Doze com música** (desligada por padrão) para manter o Doze durante o áudio;
 - `unforce` ao acender a tela, ao desligar o recurso e depois de crash ou reboot;
 - verificação pelo estado real de device-idle, com a mensagem explícita "O aparelho não
   entrou em Doze" em vez de um falso sucesso;
@@ -384,10 +387,14 @@ apps que apontam para ele.
 - **Enquanto carrega.** Usa um perfil enquanto o carregador está conectado.
 - **Janela de horário.** Usa um perfil dentro de uma janela que pode atravessar a
   meia-noite.
+- **Aquecimento.** Usa um perfil quando o sistema informa aquecimento (throttling térmico),
+  no nível escolhido (Moderado ou Severo). É baseado no nível térmico do Android, não em
+  graus Celsius, e sai com histerese; se o aparelho nunca informar um nível acima de 0, a
+  regra não faz nada.
 
-Precedência: pausa e AOD primeiro, depois a proteção de bateria, a janela, o carregador, a
-atribuição do app em primeiro plano e, por fim, o perfil selecionado. A camada ativa aparece
-no Diagnóstico e o tempo entra em Uso.
+Precedência: pausa e AOD primeiro, depois a proteção de bateria, o aquecimento, a janela, o
+carregador, a atribuição do app em primeiro plano e, por fim, o perfil selecionado. A camada
+ativa aparece no Diagnóstico e o tempo entra em Uso.
 
 ## 21. Alvos por app
 

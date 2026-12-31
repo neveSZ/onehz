@@ -541,5 +541,6 @@ fun DurationStepper(
     }
 }
 
+@Composable
 private fun formatStepSeconds(seconds: Float): String =
-    String.format(java.util.Locale.getDefault(), "%.1f s", seconds)
+    stringResource(R.string.duration_seconds, seconds)

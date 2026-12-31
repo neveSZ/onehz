@@ -4,4 +4,4 @@ Versão 1.2.1
 * Vídeo: taxa mínima separada das regras de detecção, agora em uma sheet dedicada
 * Configurações em DataStore com migração automática; exporte um backup antes
 * Inicialização mais rápida com Baseline Profile e menos dependência de ícones
-* Novo: instale e atualize pelo Shizu Store
+* Novo: instale e atualize pelo ShizuStore

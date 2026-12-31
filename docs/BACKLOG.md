@@ -8,7 +8,9 @@ These are documented as known limitations rather than promises.
 
 ### Support for other models
 
-- OneHZ supports Samsung and Xiaomi/Redmi/POCO devices with at least two refresh rates.
+- OneHZ supports Samsung and Xiaomi/Redmi/POCO devices, plus an experimental
+  capability-confirmed AOSP/LineageOS route (untested on physical hardware), with at least
+  two refresh rates.
 - LTPO is no longer required.
 - Other models still need real-device validation; PRs with fixtures and testing are
   welcome.
@@ -41,7 +43,8 @@ These are documented as known limitations rather than promises.
 ## Ideas
 
 - Thermal activation rule (`PowerManager.OnThermalStatusChangedListener`, event-driven, no
-  polling) to switch to a cooler/economy profile when the device heats up.
+  polling) to switch to a cooler/economy profile when the device heats up. **Implemented in
+  1.3.7.**
 - Automation Intent helper in Settings → Automation to copy ready-to-use broadcast actions and
   extras (including custom `profileId` values) for Tasker/MacroDroid.
 - Optional low-brightness activation rule (secondary, off by default, with hysteresis) to

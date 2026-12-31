@@ -6,32 +6,33 @@ Funktionen
 * Wiederverwendbare Profile Sparsam, Ausgewogen und Leistung sowie eigene Profile.
 * Manuelle Profilauswahl mit optionalem Automatischem Sparen während des Energiesparmodus.
 * App-Zuweisungen, die einem gespeicherten Profil folgen, eine feste Rate sperren oder die Kontrolle an das System zurückgeben.
-* Aktivierungsregeln für niedrigen Akku, Laden und ein Zeitfenster, jeweils verknüpft mit einem gespeicherten Profil.
+* Aktivierungsregeln für niedrigen Akku, Laden, Zeitfenster und Geräteerwärmung, jeweils mit gespeichertem Profil.
 * Videomindestrate und Erkennungsregeln pro Profil sowie eine globale Liste erzwungener Video-Apps. Bild-in-Bild wird über die angeheftete Aufgabe erkannt.
-* Ein zentraler AOD-Hauptschalter auf Start; Rate und Helligkeit sind unabhängig. AOD nutzt das Panel-Minimum; AOD-Helligkeit nur auf Samsung mit Sicherheitsbereich, Nachtzeitplan und Wiederherstellung.
+* Ein zentraler AOD-Hauptschalter auf Start; Rate und Helligkeit sind unabhängig. AOD nutzt stets das Minimum; AOD-Helligkeit nur auf Samsung mit Sicherheitsbereich, Nachtzeitplan und Wiederherstellung.
 * Optionaler Schlafmodus (erzwungenes Doze) mit Hinweis vor Aktivierung, Schutzregeln und lokalen Messwerten. Nutzung zeigt die Übersicht, die Detailansicht eine kompakte Zusammenfassung.
 * Sicherung und Wiederherstellung von Profilen, App-Zuweisungen, Aktivierungsregeln, Video, AOD, Schlafmodus und Hauptschalter.
 * Schnellsteuerung: 1-Stunden-Pause, Ein/Aus-Kachel, statusabhängige Benachrichtigung (optional angeheftet) und App-Verknüpfungen.
 * Systemänderungen mit allen Schlüsseln, aktuellen/ursprünglichen Werten, Komplett-Wiederherstellung und Panel-Bericht.
 * Geräteabhängige Standardprofile bei einer Neuinstallation.
 * Geführte Ersteinrichtung für Displaykompatibilität, Shizuku, Akkuoptimierung, Doze und Benachrichtigungen.
-* Diagnose, Hell/Dunkel/AMOLED-Designs und Oberfläche: Englisch, Portugiesisch (Brasilien), Spanisch, Deutsch, Russisch, vereinfachtes Chinesisch und Indonesisch.
+* Diagnose, Hell-/Dunkel-/AMOLED-Designs und Oberfläche: Englisch, Portugiesisch (Brasilien), Spanisch, Deutsch, Russisch, vereinfachtes Chinesisch und Indonesisch.
 
 Voraussetzungen
-* Ein Samsung- oder Xiaomi/Redmi/POCO-Smartphone (HyperOS/MIUI) oder ein AOSP/LineageOS-ROM mit bestätigter Route (ungetestet), dessen Display mindestens zwei Bildwiederholraten bietet. LTPO ist nicht erforderlich.
+* Samsung, Xiaomi/Redmi/POCO (HyperOS/MIUI) oder bestätigtes AOSP/LineageOS (experimentell) mit mindestens zwei Bildwiederholraten. LTPO nicht erforderlich.
 * Android 12 (API 31) oder neuer.
 * Installiertes und laufendes Shizuku.
 
-Die Shizuku-App ist separat und nicht in OneHZ enthalten. OneHZ enthält nur die MIT-lizenzierte Shizuku-API-Clientbibliothek. Ohne die Shizuku-App kann OneHZ das Display nicht steuern. Getestet auf Samsung Galaxy S25+ (SM-S936B) mit Android 17 / One UI 9.0 und POCO X7 Pro (2412DPC0AG) mit Android 16 / HyperOS 3.0; andere Modelle und Android-Versionen können funktionieren, sind aber ungetestet.
+Die Shizuku-App ist separat; OneHZ nutzt die Shizuku-API-Clientbibliothek (MIT). Getestet auf Galaxy S25+ (Android 17/One UI 9.0) und POCO X7 Pro (Android 17/HyperOS 3.0); andere Modelle ohne Garantie.
 
 Hinweise
+* Erwärmung: Android-Thermalstufe (Mäßig/Stark), nicht °C; ohne Wirkung, wenn das Gerät nie eine Stufe über 0 meldet.
 * AOD-Helligkeit funktioniert nur auf Samsung; auf Xiaomi wird die Zeile deaktiviert mit einer Erklärung angezeigt.
 * Auf dem getesteten POCO X7 Pro ist 30 Hz hardwarebedingt dunkler. OneHZ kann dies nicht ausgleichen und zeigt im Profileditor einen Hinweis.
 
 Datenschutz
 * Keine Werbung, Analysen, Telemetrie oder Konten.
 * Profile und Einstellungen bleiben auf dem Gerät.
-* Eine optionale Update-Prüfung ist standardmäßig aus. Aktiviert ruft sie nur beim Öffnen der App die öffentliche GitHub-Releases-API ab, lädt niemals APKs herunter und läuft nie im Hintergrund.
+* F-Droid-Build offline: kein INTERNET, keine Update-Prüfung — F-Droid aktualisiert. GitHub-Build: Optionale Prüfung ist standardmäßig aus und liest, aktiviert, nur beim Öffnen die GitHub-Releases-API; lädt/installiert nie APKs.
 
 Berechtigungen
 * QUERY_ALL_PACKAGES: Installierte Apps für App-Profile auflisten.
@@ -39,7 +40,7 @@ Berechtigungen
 * FOREGROUND_SERVICE / FOREGROUND_SERVICE_SPECIAL_USE: Optionalen Steuerungsdienst aktiv halten.
 * POST_NOTIFICATIONS: Benachrichtigung des Vordergrunddienstes anzeigen.
 * REQUEST_IGNORE_BATTERY_OPTIMIZATIONS: Optional, damit das System den Dienst nicht beendet.
-* INTERNET: nur im GitHub-Build; F-Droid-Build ohne INTERNET.
+* INTERNET: nur im GitHub-Build für die optionale Update-Prüfung. Der F-Droid-Build deklariert kein INTERNET und enthält keine Update-Prüfung.
 * Shizuku-Berechtigung: Privilegierte Display- und Einstellungsoperationen ausführen.
 
 OneHZ ist freie Software unter der MIT-Lizenz. Quellcode und Releases: https://github.com/neveSZ/onehz

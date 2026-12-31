@@ -251,7 +251,7 @@ object AodBrightnessController {
         if (ok) {
             lastTarget = target
             OneHzPreferences.setAodBrightnessWritten(ctx, true)
-            val effective = if (effectivePct != pct) " (efetivo $effectivePct%)" else ""
+            val effective = if (effectivePct != pct) " (effective $effectivePct%)" else ""
             Diagnostics.log(
                 TAG,
                 "$reason: screen $raw -> $target/255 (chosen $pct%$effective · band $min-$max%)"

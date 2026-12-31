@@ -20,10 +20,10 @@
     <string name="shortcut_diagnostics_long">Abrir el diagnóstico de OneHZ</string>
     <string name="shortcut_pause_done">En pausa durante una hora</string>
     <string name="shortcut_economy_done">Perfil Economía seleccionado</string>
-    <string name="settings_add_tile">Añadir tile</string>
+    <string name="settings_add_tile">Añadir mosaico</string>
     <string name="settings_add_tile_desc">Coloca OneHZ en Ajustes rápidos.</string>
-    <string name="tile_add_requested">Solicitud del tile enviada</string>
-    <string name="tile_add_unsupported">Abre Ajustes rápidos, edita los tiles y añade OneHZ.</string>
+    <string name="tile_add_requested">Solicitud de mosaico enviada</string>
+    <string name="tile_add_unsupported">Abre Ajustes rápidos, edita los mosaicos y añade OneHZ.</string>
     <string name="settings_pin_notification">Fijar notificación</string>
     <string name="settings_pin_notification_desc_off">Se puede descartar. OneHZ sigue funcionando.</string>
     <string name="settings_pin_notification_desc_on">Permanece visible y vuelve si se descarta.</string>

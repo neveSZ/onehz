@@ -19,7 +19,10 @@ data class ActivationRules(
     val windowEnabled: Boolean = false,
     val windowStartMinute: Int = 23 * 60,
     val windowEndMinute: Int = 7 * 60,
-    val windowProfileId: String? = null
+    val windowProfileId: String? = null,
+    val thermalEnabled: Boolean = false,
+    val thermalMinStatus: Int = ThermalGuard.DEFAULT_THRESHOLD,
+    val thermalProfileId: String? = null
 )
 
 data class ActivationDecision(val profileId: String, val layer: String)
@@ -47,10 +50,14 @@ object ActivationRulesLogic {
         batteryLevel: Int,
         charging: Boolean,
         minuteOfDay: Int,
-        lowBatteryActive: Boolean
+        lowBatteryActive: Boolean,
+        thermalActive: Boolean = false
     ): ActivationDecision? {
         if (rules.lowBatteryEnabled && lowBatteryActive) {
             rules.lowBatteryProfileId?.let { return ActivationDecision(it, "guard:battery") }
+        }
+        if (rules.thermalEnabled && thermalActive) {
+            rules.thermalProfileId?.let { return ActivationDecision(it, "guard:thermal") }
         }
         if (rules.windowEnabled &&
             inWindow(minuteOfDay, rules.windowStartMinute, rules.windowEndMinute)
@@ -117,6 +124,9 @@ object ActivationRulesCodec {
         put("windowStartMinute", rules.windowStartMinute)
         put("windowEndMinute", rules.windowEndMinute)
         put("windowProfileId", rules.windowProfileId)
+        put("thermalEnabled", rules.thermalEnabled)
+        put("thermalMinStatus", rules.thermalMinStatus)
+        put("thermalProfileId", rules.thermalProfileId)
     }.toString()
 
     fun decode(raw: String?): ActivationRules {
@@ -131,7 +141,12 @@ object ActivationRulesCodec {
             windowEnabled = root.optBoolean("windowEnabled", false),
             windowStartMinute = root.optInt("windowStartMinute", 23 * 60).coerceIn(0, 24 * 60 - 1),
             windowEndMinute = root.optInt("windowEndMinute", 7 * 60).coerceIn(0, 24 * 60 - 1),
-            windowProfileId = root.optString("windowProfileId").takeIf { it.isNotBlank() }
+            windowProfileId = root.optString("windowProfileId").takeIf { it.isNotBlank() },
+            thermalEnabled = root.optBoolean("thermalEnabled", false),
+            thermalMinStatus = ThermalGuard.clampThreshold(
+                root.optInt("thermalMinStatus", ThermalGuard.DEFAULT_THRESHOLD)
+            ),
+            thermalProfileId = root.optString("thermalProfileId").takeIf { it.isNotBlank() }
         )
     }
 }

@@ -1,6 +1,8 @@
 locale	key	reason
 pt-BR	about_links	Common UI loanword in Portuguese.
+pt-BR	aod_title	Android feature name kept alongside its acronym.
 pt-BR	diag_section_status	Same word in Portuguese.
+pt-BR	duration_seconds	Format-only template with SI second unit.
 pt-BR	home_source_app	Format template; "App" is the usual short form in the UI.
 pt-BR	input_status	Native Portuguese word.
 pt-BR	layer_aod	Android feature name.
@@ -14,6 +16,7 @@ pt-BR	usage_duration	Format-only template.
 pt-BR	usage_duration_h	Format-only template.
 pt-BR	usage_duration_min	Format-only template.
 pt-BR	video_state_pip	Android feature name used as-is.
+es	duration_seconds	Format-only template with SI second unit.
 es	home_source_app	Format template; "App" is the usual short form in the UI.
 es	input_status	Native Spanish word.
 es	layer_aod	Android feature name.
@@ -28,7 +31,6 @@ es	usage_aod	Android feature name.
 es	usage_duration	Format-only template.
 es	usage_duration_h	Format-only template.
 es	usage_duration_min	Format-only template.
-es	video_state_pip	Android feature name used as-is.
 de	about_links	German plural of "Link" is standard.
 de	about_version	Same word in German.
 de	aod_schedule_start	Same word in German.
@@ -38,6 +40,7 @@ de	diag_section_screen	Common German display term.
 de	diag_section_status	Same word in German.
 de	diag_section_video	Same word in German.
 de	diag_tests_card_title	German plural of "Test".
+de	duration_seconds	Format-only template with SI second unit.
 de	filter_system	Same word in German.
 de	home_aod_summary_rate	Format template; "Rate" is the established shorthand for Bildwiederholrate.
 de	home_source_app	Format template; "App" is the usual short form in the UI.

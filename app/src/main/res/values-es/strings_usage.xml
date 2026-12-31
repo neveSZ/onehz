@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="usage_title">Uso</string>
-    <string name="usage_desc">Cuánto tiempo pasó OneHZ en cada tasa y en Doze. Los datos se quedan en este dispositivo.</string>
+    <string name="usage_desc">Cuánto tiempo pasó OneHZ en cada frecuencia y en Doze. Los datos se quedan en este dispositivo.</string>
     <string name="usage_today">Hoy</string>
     <string name="usage_week">Últimos 7 días</string>
     <string name="usage_aod">Always On Display</string>

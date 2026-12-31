@@ -143,8 +143,8 @@ while a video is playing.
 - without a MediaSession, a started `USAGE_MEDIA` audio player confirms playback;
 - audio-only apps, the camera, and games do not hold a video decoder, so they do not
   trigger the floor;
-- a probe runs ~1.8 s after the finger lifts and a slow recheck runs every 12 s while a
-  video is active;
+- a probe runs ~1.8 s after the finger lifts and on discrete events (touch-up, audio start/stop,
+  foreground change and a bounded retry while media audio is active), with no periodic timer;
 - the video minimum has priority over the profile while playback lasts;
 - **Try to match video rate:** when enabled, the configured minimum becomes the fallback. If
   the app reports the video rate, Android chooses a compatible display rate. Apps that do not
@@ -184,7 +184,7 @@ together.
   - **Performance**: maximum 5 s → highest rate above 60 Hz 8 s → 60 Hz or higher;
 - Economy video minimum is 30 Hz; Balanced and Performance use 60 Hz;
 - unsupported rates are rejected in the editor;
-- on the tested S25+ (10/20/24/27/30/40/48/60/80/120 Hz), the generated profiles are
+- on the tested S25+ (10/20/24/26.67/30/40/48/60/80/120 Hz), the generated profiles are
   Economy 120 → 60 → 10, Balanced 120 → 80 → 10 and Performance 120 → 80 → 60.
 
 Existing users keep their Normal/ECO staircases as Balanced/Economy and receive a new
@@ -193,8 +193,9 @@ the new 30/60/60 defaults.
 
 ## 10. Guided setup
 
+- Shizuku status and permission request (always shown first so capability-confirmed routes
+  can be probed via Shizuku before finalizing compatibility);
 - vendor/display compatibility check;
-- Shizuku status and permission request;
 - battery-optimization exemption;
 - Doze exception list (through Shizuku);
 - notification permission;
@@ -203,7 +204,7 @@ the new 30/60/60 defaults.
 
 The optional step offers only the tile. Usage has its own bottom-bar tab, and activation
 rules and Diagnostics live in Settings. No optional action completes setup; only **Finish
-and enable** does.
+and enable** does (gated on both Shizuku ready and compatibility OK).
 
 ## 11. No wake locks
 
@@ -383,10 +384,13 @@ points at it.
   5). A 4-point hysteresis avoids oscillating around the limit.
 - **While charging.** Uses a profile while the charger is connected.
 - **Time window.** Uses a profile inside a window that may cross midnight.
+- **Heating.** Uses a profile when the system reports thermal throttling, at the chosen level
+  (Moderate or Severe). It is based on Android's thermal level, not degrees Celsius, and
+  releases with hysteresis; if the device never reports a level above 0, it does nothing.
 
-Precedence: pause and AOD first, then the low-battery guard, the time window, charging, the
-foreground-app assignment, and finally the selected profile. The active layer is shown in
-Diagnostics and the activity is counted in Usage.
+Precedence: pause and AOD first, then the low-battery guard, heating, the time window,
+charging, the foreground-app assignment, and finally the selected profile. The active layer is
+shown in Diagnostics and the activity is counted in Usage.
 
 ## 21. App targets
 

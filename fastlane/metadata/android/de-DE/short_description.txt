@@ -1,1 +1,1 @@
-Bildwiederholrate für Samsung und Xiaomi/Redmi/POCO via Shizuku
+Adaptive Bildwiederholrate via Shizuku: flüssig beim Tippen, sparsam in Ruhe

@@ -17,14 +17,14 @@
     <string name="sleep_doze_charging_title">Doze durante o carregamento</string>
     <string name="sleep_doze_charging_desc_on">O Doze continua com o aparelho na tomada.</string>
     <string name="sleep_doze_charging_desc_off">O Doze pausa enquanto o aparelho está na tomada.</string>
-    <string name="sleep_state_charging_hint">Ligue \"Doze durante o carregamento\" para manter o Doze ativo enquanto carrega.</string>
-    <string name="sleep_state_music_hint">Ligue \"Doze com música\" para manter o Doze durante o áudio.</string>
+    <string name="sleep_state_charging_hint">Ligue “Doze durante o carregamento” para manter o Doze ativo enquanto carrega.</string>
+    <string name="sleep_state_music_hint">Ligue “Doze com música” para manter o Doze enquanto houver áudio.</string>
     <string name="sleep_doze_music_title">Doze com música</string>
     <string name="sleep_doze_music_on">O Doze continua com música tocando. O áudio pode falhar em alguns aparelhos.</string>
     <string name="sleep_doze_music_off">O Doze pausa enquanto há música tocando.</string>
     <string name="sleep_window_title">Janela de horário</string>
     <string name="sleep_window_desc_on">O Doze só é usado entre %1$s e %2$s.</string>
-    <string name="sleep_window_desc_off">Sem janela: o Doze fica ativo a qualquer hora.</string>
+    <string name="sleep_window_desc_off">Sem janela: o Doze vale sempre que a tela apaga.</string>
     <string name="sleep_window_start">Início</string>
     <string name="sleep_window_end">Fim</string>
 
@@ -57,15 +57,15 @@
     <string name="sleep_whitelist_failed">Não foi possível atualizar as exceções do Doze.</string>
     <string name="sleep_whitelist_note">Esses apps entram nas exceções do Doze do sistema pelo Shizuku.</string>
     <plurals name="sleep_maintenance_count">
-        <item quantity="one">%1$d manutenção</item>
-        <item quantity="other">%1$d manutenções</item>
-        <item quantity="many">%1$d manutenções</item>
+        <item quantity="one">%1$d janela de manutenção</item>
+        <item quantity="other">%1$d janelas de manutenção</item>
+        <item quantity="many">%1$d janelas de manutenção</item>
     </plurals>
     <string name="sleep_session_light">leve</string>
     <string name="sleep_session_deep">profundo</string>
     <string name="sleep_session_charging">carregando</string>
-    <string name="sleep_rest_charging">Sessão carregando — consumo não medido.</string>
-    <string name="sleep_diagnostics_title">Problemas com Doze?</string>
+    <string name="sleep_rest_charging">Carregando durante a sessão — consumo não medido.</string>
+    <string name="sleep_diagnostics_title">Problemas com o Doze?</string>
     <string name="sleep_diagnostics_desc">Abrir o diagnóstico e testar o Doze.</string>
     <string name="sleep_partial_hint">O OneHZ não ficou ativo o período inteiro.</string>
 </resources>

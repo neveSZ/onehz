@@ -30,7 +30,7 @@ confirmada continuam bloqueados em vez de fingir que funcionam.
 ### Por que a tela precisa de duas taxas de atualização?
 
 A escada alterna entre taxas. Uma tela de taxa única não tem para onde mudar, então o app
-falha fechado. **LTPO não é obrigatório**; uma tela 120/90/60/30 já basta.
+fica bloqueado (não altera nada). **LTPO não é obrigatório**; uma tela 120/90/60/30 já basta.
 
 ### O que são Economia, Equilibrado e Desempenho?
 
@@ -91,20 +91,13 @@ sem ela.
 ### Posso fazer backup das configurações?
 
 Sim. Ajustes → Dados → **Backup e restauração** exporta um JSON versionado pelo seletor de
-arquivos do sistema. Ele inclui todos os perfis, atribuições de apps, vídeo, AOD,
-configurações do Sono e o switch mestre. Tema, idioma, diagnóstico, medições do Sono, a
-versão vista das novidades e as exceções do Doze do sistema não entram. A importação
-substitui a configuração de comportamento atual e adapta taxas não suportadas para a tela
-atual. Um backup criado
-antes de o Sono existir **não** altera as configurações atuais do Sono.
-
-### O que é o Sono (Doze)?
-
-O Sono é um recurso opcional que pede ao Android para entrar em **Doze** assim que a tela
-apaga. Doze é o estado de repouso profundo do Android. Ligações normais e alarmes
-continuam funcionando, mas notificações e chamadas por internet (WhatsApp, Telegram etc.)
-podem atrasar. O Sono vem desligado, pede confirmação antes da primeira ativação e pode ser
-pausado por 1 hora a qualquer momento. Veja [SONO](SLEEP.md).
+arquivos do sistema. Ele inclui todos os perfis, atribuições de apps e os alvos delas,
+regras de ativação, vídeo e lista global de apps forçados, AOD (incluindo a agenda noturna
+Samsung), configurações do Sono e a chave principal. Tema, idioma, diagnóstico, medições do
+Sono, a versão vista das novidades e as exceções do Doze do sistema não entram. A
+importação substitui a configuração de comportamento atual e adapta taxas não suportadas
+para a tela atual. Um backup criado antes de o Sono existir **não** altera as configurações
+atuais do Sono.
 
 ### O brilho do AOD funciona no Xiaomi?
 
@@ -125,7 +118,7 @@ OneHZ mantém 30 Hz disponível e mostra um aviso no editor de perfis. Veja
 ### Qual aparelho foi testado?
 
 Um Samsung Galaxy S25+ (`SM-S936B`), Android 17, One UI 9.0, build `S936BXXSEDZK4`, e um
-POCO X7 Pro (`2412DPC0AG`, `rodin`), Android 16, HyperOS 3.0 (`OS3.0.304.0.WOJMIXM`).
+POCO X7 Pro (`2412DPC0AG`, `rodin`), Android 17, HyperOS 3.0 (`OS3.0.304.0.WOJMIXM`).
 Veja [COMPATIBILIDADE](COMPATIBILITY.pt-BR.md).
 
 ### Como obter builds beta?
@@ -184,7 +177,7 @@ estável.
 - As preferências foram para o DataStore com migração automática. Exporte um backup antes
   de fazer downgrade, porque o XML antigo é limpo após a migração.
 - Baseline Profile, ícones embutidos, edge-to-edge, ViewModels e ferramentas de release.
-- Distribuição pelo Shizu Store (recomendado), GitHub Releases e Obtainium.
+- Distribuição pelo ShizuStore (recomendado), GitHub Releases e Obtainium.
 
 ### O que mudou na 1.2.1-beta.1?
 
@@ -211,6 +204,14 @@ estável.
 - Backup inclui as configurações do Sono; um backup sem Sono não altera as atuais.
 - Home reorganizada; AOD e Sono agora têm telas de detalhe.
 
+### O que é o Sono (Doze)?
+
+O Sono é um recurso opcional que pede ao Android para entrar em **Doze** assim que a tela
+apaga. Doze é o estado de repouso profundo do Android. Ligações normais e alarmes
+continuam funcionando, mas notificações e chamadas por internet (WhatsApp, Telegram etc.)
+podem atrasar. O Sono vem desligado, pede confirmação antes da primeira ativação e pode ser
+pausado por 1 hora a qualquer momento. Veja [SONO](SLEEP.md).
+
 ### Atualizar vai mudar meus perfis?
 
 As escadas são mantidas, mas o modelo muda. Normal vira Equilibrado, ECO vira Economia e
@@ -232,12 +233,12 @@ diálogo, porque a configuração inicial é o onboarding; as notas continuam di
 ### Por que o controle para depois de reiniciar?
 
 O Shizuku pode precisar ser reiniciado após um reboot (depuração sem fio/ADB). O OneHZ
-reconecta quando o Shizuku fica disponível e falha fechado até lá.
+reconecta quando o Shizuku fica disponível e fica bloqueado (não altera nada) até lá.
 
 ### Por que o perfil do app não foi aplicado logo depois de abrir?
 
 Versões antigas reliam o app em primeiro plano só no toque para baixo, então um app aberto
-pela launcher, recentes ou notificação podia continuar sendo tratado como o app anterior
+pelo launcher, recentes ou notificação podia continuar sendo tratado como o app anterior
 até você tocar dentro dele. O OneHZ agora acompanha mudanças de task-stack com a tela
 ligada e, quando a plataforma rejeita esse listener, faz uma leitura no toque para cima.
 Se ainda acontecer, toque uma vez dentro do app e envie um relatório de diagnóstico.
@@ -245,7 +246,7 @@ Se ainda acontecer, toque uma vez dentro do app e envie um relatório de diagnó
 ### Por que o OneHZ não está no Google Play?
 
 Ele usa Shizuku, `QUERY_ALL_PACKAGES` e isenção de otimização de bateria, além de alterar
-ajustes internos da Samsung e do HyperOS. A distribuição pelo Shizu Store, GitHub
+ajustes internos da Samsung e do HyperOS. A distribuição pelo ShizuStore, F-Droid, GitHub
 Releases e Obtainium mantém o projeto simples e transparente.
 
 ### O OneHZ coleta dados?
@@ -314,7 +315,7 @@ firmware não informa.
 
 ### Posso compilar sozinho?
 
-Sim. Veja [COMPILAÇÃO](BUILDING.md). Você precisa de JDK 25, SDK 37 e build-tools
+Sim. Veja [COMPILAÇÃO](BUILDING.md). Você precisa de JDK 25, SDK 37.1 e build-tools
 36.0.0.
 
 ### Posso usar em outro modelo Samsung ou Xiaomi?
@@ -371,9 +372,10 @@ volta sozinha; **Retomar agora** encerra antes.
 
 ### O que as regras de ativação fazem?
 
-Elas escolhem temporariamente um perfil salvo conforme bateria baixa, carregador ou janela
-de horário. Ficam em **Ajustes → Automação → Regras de ativação**. A proteção de bateria
-tem histerese, o motivo ativo aparece no Diagnóstico e o tempo entra em Uso.
+Elas escolhem temporariamente um perfil salvo conforme bateria baixa, aquecimento,
+carregador ou janela de horário. Ficam em **Ajustes → Automação → Regras de ativação**.
+As proteções de bateria e aquecimento têm histerese, o motivo ativo aparece no Diagnóstico
+e o tempo entra em Uso.
 
 ### Um app pode usar uma taxa fixa em vez de um perfil?
 
@@ -397,5 +399,5 @@ acompanhamento contínuo não está ativo, o card marca os dados por app como pa
 ### Outro app pode controlar o OneHZ?
 
 Sim, pelos broadcasts explícitos de pausa, retomada, perfil e alternância documentados em
-[FEATURES.pt-BR](FEATURES.pt-BR.md). Nenhum dado é retornado e nenhuma operação
+[FEATURES.pt-BR](FEATURES.pt-BR.md#22-automação). Nenhum dado é retornado e nenhuma operação
 privilegiada é exposta.

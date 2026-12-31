@@ -34,6 +34,7 @@ import androidx.compose.ui.unit.dp
 import io.github.nevesz.onehz.R
 import io.github.nevesz.onehz.core.ActivationRules
 import io.github.nevesz.onehz.core.ActivationRulesStore
+import io.github.nevesz.onehz.core.ThermalGuard
 import io.github.nevesz.onehz.core.profile.DeviceProfile
 import io.github.nevesz.onehz.core.profile.ProfileStore
 import io.github.nevesz.onehz.engine.OneHzEngine
@@ -51,6 +52,7 @@ fun ActivationRulesScreen(
     val profiles = remember(dataVersion) { ProfileStore.state(context).profiles }
     var rules by remember(dataVersion) { mutableStateOf(ActivationRulesStore.get(context)) }
     var picker by remember { mutableStateOf<PickerTarget?>(null) }
+    var levelPicker by remember { mutableStateOf(false) }
 
     fun update(next: ActivationRules) {
         rules = next
@@ -146,6 +148,34 @@ fun ActivationRulesScreen(
                     }
                 }
             }
+            item {
+                OneHzCard {
+                    ToggleRow(
+                        title = stringResource(R.string.rules_thermal_title),
+                        descriptionOn = stringResource(R.string.rules_thermal_on),
+                        descriptionOff = stringResource(R.string.rules_thermal_off),
+                        checked = rules.thermalEnabled,
+                        onCheckedChange = { update(rules.copy(thermalEnabled = it)) }
+                    )
+                    if (rules.thermalEnabled) {
+                        RuleRow(
+                            title = stringResource(R.string.rules_thermal_level),
+                            subtitle = stringResource(thermalLevelLabel(rules.thermalMinStatus)),
+                            onClick = { levelPicker = true }
+                        )
+                        RuleRow(
+                            title = stringResource(R.string.rules_profile),
+                            subtitle = profileName(rules.thermalProfileId, profiles),
+                            onClick = { picker = PickerTarget.THERMAL }
+                        )
+                        Text(
+                            text = stringResource(R.string.rules_thermal_note),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    }
+                }
+            }
     }
 
     picker?.let { target ->
@@ -155,6 +185,7 @@ fun ActivationRulesScreen(
                 PickerTarget.LOW_BATTERY -> rules.lowBatteryProfileId
                 PickerTarget.CHARGING -> rules.chargingProfileId
                 PickerTarget.WINDOW -> rules.windowProfileId
+                PickerTarget.THERMAL -> rules.thermalProfileId
             },
             onDismiss = { picker = null },
             onSelect = { id ->
@@ -162,15 +193,57 @@ fun ActivationRulesScreen(
                     PickerTarget.LOW_BATTERY -> rules.copy(lowBatteryProfileId = id)
                     PickerTarget.CHARGING -> rules.copy(chargingProfileId = id)
                     PickerTarget.WINDOW -> rules.copy(windowProfileId = id)
+                    PickerTarget.THERMAL -> rules.copy(thermalProfileId = id)
                 }
                 update(next)
                 picker = null
             }
         )
     }
+
+    if (levelPicker) {
+        AlertDialog(
+            onDismissRequest = { levelPicker = false },
+            title = { Text(stringResource(R.string.rules_thermal_level)) },
+            text = {
+                Column(Modifier.verticalScroll(rememberScrollState())) {
+                    thermalLevels.forEach { level ->
+                        Row(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .clickable {
+                                    update(rules.copy(thermalMinStatus = level))
+                                    levelPicker = false
+                                }
+                                .padding(vertical = 6.dp),
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            RadioButton(
+                                selected = rules.thermalMinStatus == level,
+                                onClick = null
+                            )
+                            Text(
+                                text = stringResource(thermalLevelLabel(level)),
+                                modifier = Modifier.padding(start = 8.dp)
+                            )
+                        }
+                    }
+                }
+            },
+            confirmButton = {
+                TextButton(onClick = { levelPicker = false }) { Text(stringResource(R.string.cancel)) }
+            }
+        )
+    }
 }
 
-private enum class PickerTarget { LOW_BATTERY, CHARGING, WINDOW }
+private enum class PickerTarget { LOW_BATTERY, CHARGING, WINDOW, THERMAL }
+
+private val thermalLevels = listOf(ThermalGuard.STATUS_MODERATE, ThermalGuard.STATUS_SEVERE)
+
+private fun thermalLevelLabel(level: Int): Int =
+    if (level >= ThermalGuard.STATUS_SEVERE) R.string.rules_thermal_level_severe
+    else R.string.rules_thermal_level_moderate
 
 @Composable
 private fun ThresholdRow(percent: Int, onChange: (Int) -> Unit) {

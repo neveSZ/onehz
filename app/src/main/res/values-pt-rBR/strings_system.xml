@@ -5,7 +5,7 @@
     <string name="system_changes_desc">Valores que o OneHZ pode gravar pelo Shizuku, com o valor original quando a sessão guardou um backup. Restaurar desliga a chave principal primeiro.</string>
     <string name="system_changes_unavailable">Conecte o Shizuku para ler os valores atuais.</string>
     <string name="system_changes_empty">O OneHZ não está sobrescrevendo nenhum valor agora.</string>
-    <string name="system_changes_external">Outro app alterou uma configuração de taxa desde a última checagem. O OneHZ reaplicou os valores dele.</string>
+    <string name="system_changes_external">Outro app alterou uma configuração de taxa desde a última verificação. O OneHZ reaplicou os próprios valores.</string>
     <string name="system_changes_current">Atual</string>
     <string name="system_changes_original">Original</string>
     <string name="system_changes_unknown">desconhecido</string>

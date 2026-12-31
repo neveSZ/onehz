@@ -5,7 +5,7 @@
 ## Tested on
 
 - Device:
-- Android / One UI:
+- Android / One UI or HyperOS:
 - Shizuku:
 - OneHZ version:
 
@@ -15,9 +15,9 @@
 - [ ] User-facing text is in string resources, with translations updated when needed.
 - [ ] Translation changes keep `translations/status/<locale>.json` in sync and `python scripts/translations.py check` passes.
 - [ ] Unit tests added/updated for pure logic.
-- [ ] `.\gradlew.bat testDebugUnitTest` passes.
-- [ ] `.\gradlew.bat lintDebug` passes.
-- [ ] `.\gradlew.bat assembleDebug` passes.
+- [ ] `.\gradlew.bat testGithubDebugUnitTest testFdroidDebugUnitTest` passes.
+- [ ] `.\gradlew.bat lintGithubDebug lintFdroidDebug` passes.
+- [ ] `.\gradlew.bat assembleGithubDebug assembleFdroidDebug` passes.
 - [ ] Release behavior was tested (R8/AIDL/Shizuku) if the change touches those paths.
 - [ ] No keystore, password, APK, build output, or personal data is included.
 - [ ] No code/assets from closed-source apps are included.

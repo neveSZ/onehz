@@ -89,9 +89,11 @@ exempt is what makes the background updates prompt; the app still works without 
 ### Can I back up my settings?
 
 Yes. Settings → Data → **Backup and restore** exports a versioned JSON file through the
-system file picker. It includes all profiles, app assignments, video, AOD settings, Sleep
-settings and the master switch. Theme, language, diagnostics, Sleep measurements, the
-release-notes seen version and the system Doze exceptions are not included. Importing
+system file picker. It includes all profiles, app assignments and their targets, activation
+rules, video settings and the forced-video app list, AOD settings (including the Samsung
+AOD night schedule), Sleep settings and the master switch. Theme, language, diagnostics,
+Sleep measurements, the release-notes seen version and the system Doze exceptions are not
+included. Importing
 replaces the current behavior configuration and adapts unsupported rates to the current
 panel. A backup created before
 Sleep settings existed does **not** change the current Sleep settings.
@@ -115,7 +117,7 @@ warning in the profile editor. See
 ### Which device was tested?
 
 A Samsung Galaxy S25+ (`SM-S936B`), Android 17, One UI 9.0, build `S936BXXSEDZK4`,
-and a POCO X7 Pro (`2412DPC0AG`, `rodin`), Android 16, HyperOS 3.0
+and a POCO X7 Pro (`2412DPC0AG`, `rodin`), Android 17, HyperOS 3.0
 (`OS3.0.304.0.WOJMIXM`). See [COMPATIBILITY](COMPATIBILITY.md).
 
 ### How do I get beta builds?
@@ -172,7 +174,7 @@ it installs over the stable release and keeps your settings. The next stable has
 - Preferences moved to DataStore with a one-time migration. Export a backup before
   downgrading, because the legacy XML is cleared after the migration.
 - Baseline Profile, bundled icons, edge-to-edge, ViewModels, and release tooling.
-- Distributed through Shizu Store (recommended), GitHub Releases, and Obtainium.
+- Distributed through ShizuStore (recommended), GitHub Releases, and Obtainium.
 
 ### What changed in 1.2.1-beta.1?
 
@@ -240,8 +242,8 @@ touch once inside the app and send a diagnostics report.
 ### Why is OneHZ not on Google Play?
 
 It uses Shizuku, `QUERY_ALL_PACKAGES`, and a battery-optimization exemption, and it
-modifies hidden Samsung and HyperOS settings. Distribution through Shizu Store, GitHub
-Releases and Obtainium keeps the project simple and transparent.
+modifies hidden Samsung and HyperOS settings. Distribution through ShizuStore, F-Droid,
+GitHub Releases and Obtainium keeps the project simple and transparent.
 
 ### Does OneHZ collect data?
 
@@ -299,7 +301,7 @@ adb shell settings get secure user_refresh_rate
 
 Grant the optional battery exemption to reduce the chance of the app being killed.
 
-### Why 1 Hz is not listed?
+### Why is 1 Hz not listed?
 
 OneHZ lists the rates exposed by the system for the current panel. On the tested S25+,
 the system exposes 10 Hz as the minimum even though the panel is LTPO. The app does not
@@ -307,7 +309,7 @@ invent rates the firmware does not report.
 
 ### Can I build it myself?
 
-Yes. See [BUILDING](BUILDING.md). You need JDK 25, SDK 37, and build-tools 36.0.0.
+Yes. See [BUILDING](BUILDING.md). You need JDK 25, SDK 37.1, and build-tools 36.0.0.
 
 ### Can I use it on another Samsung or Xiaomi model?
 
@@ -362,10 +364,10 @@ values and resumes on its own; **Resume now** ends it early.
 
 ### What do activation rules do?
 
-They temporarily choose a saved profile based on low battery, the charger or a time
-window. They live in **Settings → Automation → Activation rules**. The low-battery guard
-has hysteresis, and the active reason appears in Diagnostics and the activity is counted
-in Usage.
+They temporarily choose a saved profile based on low battery, heating, the charger or a
+time window. They live in **Settings → Automation → Activation rules**. The low-battery
+and thermal guards have hysteresis, and the active reason appears in Diagnostics and the
+activity is counted in Usage.
 
 ### Can an app use a fixed rate instead of a profile?
 
