@@ -1,1 +1,1 @@
-Refresh-rate control for Samsung and Xiaomi/Redmi/POCO screens via Shizuku
+Smooth on touch, calm at rest: adaptive refresh rate via Shizuku
