@@ -73,6 +73,7 @@ object Diagnostics {
     val lastTouchAt = MutableStateFlow("-")
     val screenBrightness = MutableStateFlow("-")
     val batterySaver = MutableStateFlow(false)
+    val thermalStatus = MutableStateFlow(0)
     val displayRoute = MutableStateFlow("-")
     val externalChange = MutableStateFlow(false)
 
@@ -167,6 +168,7 @@ object Diagnostics {
         appendLine("Display route: ${displayRoute.value}")
         appendLine("Brightness: ${screenBrightness.value}")
         appendLine("Battery saver: ${if (batterySaver.value) "on" else "off"}")
+        appendLine("Thermal status: ${thermalStatus.value}")
         appendLine("Video: ${videoSource.value} (${videoDetail.value})")
         appendLine("Sleep: ${dozePhase.value} (${dozeDetail.value})")
         aodBrightness.value?.let {

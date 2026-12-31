@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="rules_title">Regras de ativação</string>
-    <string name="rules_desc">Troca temporariamente para um perfil salvo conforme a bateria, o carregador ou o horário. As regras nunca copiam um perfil.</string>
-    <string name="rules_short">Bateria, carregador e janela de horário</string>
+    <string name="rules_desc">Troca temporariamente para um perfil salvo conforme a bateria, o carregador, o horário ou o aquecimento do aparelho. As regras nunca copiam um perfil.</string>
+    <string name="rules_short">Bateria, carregador, janela de horário e aquecimento</string>
     <string name="rules_low_battery_title">Proteção de bateria baixa</string>
     <string name="rules_low_battery_on">Usa o perfil escolhido quando a bateria está no limite ou abaixo dele.</string>
     <string name="rules_low_battery_off">O nível de bateria não muda o perfil.</string>
@@ -18,4 +18,11 @@
     <string name="rules_pick_profile">Escolher um perfil</string>
     <string name="rules_start">Início</string>
     <string name="rules_end">Fim</string>
+    <string name="rules_thermal_title">Aquecimento</string>
+    <string name="rules_thermal_on">Usa o perfil escolhido quando o sistema informa aquecimento (throttling térmico).</string>
+    <string name="rules_thermal_off">O aquecimento do aparelho não muda o perfil.</string>
+    <string name="rules_thermal_level">Nível</string>
+    <string name="rules_thermal_level_moderate">Moderado</string>
+    <string name="rules_thermal_level_severe">Severo</string>
+    <string name="rules_thermal_note">Usa o nível térmico informado pelo Android, não graus Celsius. Se o aparelho nunca informar um nível acima de 0, a regra não faz nada.</string>
 </resources>

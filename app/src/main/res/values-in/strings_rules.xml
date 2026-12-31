@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="rules_title">Aturan aktivasi</string>
-    <string name="rules_desc">Beralih sementara ke profil tersimpan berdasarkan baterai, pengisi daya, atau waktu. Aturan tidak pernah menyalin profil.</string>
-    <string name="rules_short">Baterai, pengisian daya, dan rentang waktu</string>
+    <string name="rules_desc">Beralih sementara ke profil tersimpan berdasarkan baterai, pengisi daya, waktu, atau panas perangkat. Aturan tidak pernah menyalin profil.</string>
+    <string name="rules_short">Baterai, pengisian daya, rentang waktu, dan panas</string>
     <string name="rules_low_battery_title">Perlindungan baterai lemah</string>
     <string name="rules_low_battery_on">Menggunakan profil yang dipilih saat baterai pada atau di bawah ambang batas.</string>
     <string name="rules_low_battery_off">Tingkat baterai tidak mengubah profil.</string>
@@ -18,4 +18,11 @@
     <string name="rules_pick_profile">Pilih profil</string>
     <string name="rules_start">Mulai</string>
     <string name="rules_end">Akhir</string>
+    <string name="rules_thermal_title">Panas</string>
+    <string name="rules_thermal_on">Memakai profil terpilih saat sistem melaporkan pembatasan termal.</string>
+    <string name="rules_thermal_off">Panas perangkat tidak mengubah profil.</string>
+    <string name="rules_thermal_level">Tingkat</string>
+    <string name="rules_thermal_level_moderate">Sedang</string>
+    <string name="rules_thermal_level_severe">Berat</string>
+    <string name="rules_thermal_note">Berdasarkan tingkat termal yang dilaporkan Android, bukan derajat Celsius. Jika perangkat tidak pernah melaporkan tingkat di atas 0, aturan ini tidak melakukan apa-apa.</string>
 </resources>

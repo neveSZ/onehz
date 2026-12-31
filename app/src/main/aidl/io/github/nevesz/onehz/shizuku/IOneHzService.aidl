@@ -2,6 +2,7 @@ package io.github.nevesz.onehz.shizuku;
 
 import android.os.IBinder;
 import io.github.nevesz.onehz.shizuku.IForegroundCallback;
+import io.github.nevesz.onehz.shizuku.IPlaybackCallback;
 import io.github.nevesz.onehz.shizuku.ITouchCallback;
 
 interface IOneHzService {
@@ -64,4 +65,11 @@ interface IOneHzService {
 
     /** Restores settings captured before the first privileged write. */
     boolean restoreCapturedSettings();
+
+    /**
+     * Starts media playback callbacks from the privileged process. Returns false when the
+     * platform rejects the listener; the app then keeps its local playback trigger.
+     */
+    boolean startPlaybackMonitoring(IPlaybackCallback callback);
+    void stopPlaybackMonitoring();
 }

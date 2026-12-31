@@ -102,6 +102,33 @@ class PolicyResolverTest {
     }
 
     @Test
+    fun `thermal rule wins over app and automatic economy`() {
+        val decision = PolicyResolver.decide(
+            input(
+                batterySaver = true,
+                app = appProfile,
+                appIgnoreEco = false,
+                ruleProfile = performance,
+                ruleLayer = "guard:thermal"
+            ),
+            0
+        )
+        assertTrue(decision is PolicyDecision.Apply)
+        val policy = (decision as PolicyDecision.Apply).policy
+        assertEquals("performance", policy.profileId)
+        assertEquals("guard:thermal", policy.layer)
+    }
+
+    @Test
+    fun `pause still wins over the thermal rule`() {
+        val decision = PolicyResolver.decide(
+            input(paused = true, ruleProfile = performance, ruleLayer = "guard:thermal"),
+            0
+        )
+        assertEquals(PolicyDecision.Idle(IdleReason.PAUSED), decision)
+    }
+
+    @Test
     fun `pause wins over an activation rule`() {
         val decision = PolicyResolver.decide(
             input(paused = true, ruleProfile = performance, ruleLayer = "rule:charging"),

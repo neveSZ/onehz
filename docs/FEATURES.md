@@ -143,8 +143,8 @@ while a video is playing.
 - without a MediaSession, a started `USAGE_MEDIA` audio player confirms playback;
 - audio-only apps, the camera, and games do not hold a video decoder, so they do not
   trigger the floor;
-- a probe runs ~1.8 s after the finger lifts and a slow recheck runs every 12 s while a
-  video is active;
+- a probe runs ~1.8 s after the finger lifts and on discrete events (touch-up, audio start/stop,
+  foreground change and a bounded retry while media audio is active), with no periodic timer;
 - the video minimum has priority over the profile while playback lasts;
 - **Try to match video rate:** when enabled, the configured minimum becomes the fallback. If
   the app reports the video rate, Android chooses a compatible display rate. Apps that do not

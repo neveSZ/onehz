@@ -28,6 +28,16 @@ class DiagnosticsReportTest {
     }
 
     @Test
+    fun `report includes the thermal status`() {
+        try {
+            Diagnostics.thermalStatus.value = 3
+            assertTrue(Diagnostics.report().contains("Thermal status: 3"))
+        } finally {
+            Diagnostics.thermalStatus.value = 0
+        }
+    }
+
+    @Test
     fun `ring buffer keeps logs for report and syncEntries without copying when unobserved`() {
         try {
             Diagnostics.clear()

@@ -12,6 +12,8 @@ import android.os.HandlerThread
 import android.os.PowerManager
 import android.os.SystemClock
 import io.github.nevesz.onehz.core.MasterPause
+import io.github.nevesz.onehz.core.MediaAudioSignals
+import io.github.nevesz.onehz.core.ThermalGuard
 import io.github.nevesz.onehz.core.OneHzPreferences
 import io.github.nevesz.onehz.core.RateMode
 import io.github.nevesz.onehz.core.RateStats
@@ -74,6 +76,9 @@ object OneHzEngine {
     private var foregroundMonitoringActive = false
     private var lastForegroundMonitorAttempt = 0L
     @Volatile
+    private var playbackMonitoringActive = false
+    private var lastPlaybackMonitorAttempt = 0L
+    @Volatile
     private var index = 0
     @Volatile
     private var steps: List<TierStep> = emptyList()
@@ -105,6 +110,9 @@ object OneHzEngine {
     private var audioManager: AudioManager? = null
     private var powerManager: PowerManager? = null
     private var batteryManager: BatteryManager? = null
+    private var thermalStatus = 0
+    private var thermalActive = false
+    private var thermalListener: PowerManager.OnThermalStatusChangedListener? = null
 
     @Volatile
     private var cachedBatteryLevel = -1
@@ -123,30 +131,57 @@ object OneHzEngine {
 
     private val audioCallback = object : AudioManager.AudioPlaybackCallback() {
         override fun onPlaybackConfigChanged(configs: MutableList<AudioPlaybackConfiguration>) {
-            handler.post {
-                val ctx = appContext ?: return@post
-                // isMusicActive is global: another app playing keeps it true, so a video that
-                // resumes without a foreground change produces no false->true transition. React
-                // to both playback start and stop events so no periodic recheck timer is needed.
-                val active = (audioManager ?: (ctx.getSystemService(Context.AUDIO_SERVICE) as? AudioManager))
+            // isMusicActive is global: another app playing keeps it true, so a video that
+            // resumes without a foreground change produces no false->true transition. React
+            // to both playback start and stop events so no periodic recheck timer is needed.
+            // The callback delivers active players with their usage preserved even for a
+            // normal app, so sonification or alarms on STREAM_MUSIC do not count as media.
+            val usages = runCatching {
+                configs.map { it.audioAttributes?.usage ?: MediaAudioSignals.USAGE_UNKNOWN }
+            }.getOrDefault(emptyList())
+            val active = MediaAudioSignals.hasActiveMedia(usages) ||
+                (audioManager ?: (appContext?.getSystemService(Context.AUDIO_SERVICE) as? AudioManager))
                     ?.isMusicActive == true
-                mediaAudioActive = active
-                if (!started || screenOff || !videoEligible()) return@post
-                if (!active) {
-                    if (videoActive) {
-                        handler.removeCallbacks(audioStopProbe)
-                        handler.postDelayed(audioStopProbe, AUDIO_STOP_DEBOUNCE_MS)
-                    }
-                    return@post
-                }
-                handler.removeCallbacks(audioStopProbe)
-                val now = SystemClock.elapsedRealtime()
-                if (now - lastAudioTriggerAt < AUDIO_TRIGGER_COOLDOWN_MS) return@post
-                lastAudioTriggerAt = now
-                Diagnostics.log("video", "trigger audio-start")
-                requestVideoCheck(ctx, "audio-start")
-            }
+            handler.post { handleAudioActivity(active, "audio-start") }
         }
+    }
+
+    /**
+     * Shared media-playback transition handler for the local callback and the privileged
+     * playback callback. Runs on the engine thread.
+     */
+    private fun handleAudioActivity(active: Boolean, reason: String) {
+        val ctx = appContext ?: return
+        mediaAudioActive = active
+        if (!started || screenOff || !videoEligible()) return
+        if (!active) {
+            if (videoActive) {
+                handler.removeCallbacks(audioStopProbe)
+                handler.postDelayed(audioStopProbe, AUDIO_STOP_DEBOUNCE_MS)
+            }
+            return
+        }
+        handler.removeCallbacks(audioStopProbe)
+        val now = SystemClock.elapsedRealtime()
+        if (now - lastAudioTriggerAt < AUDIO_TRIGGER_COOLDOWN_MS) return
+        lastAudioTriggerAt = now
+        Diagnostics.log("video", "trigger $reason")
+        requestVideoCheck(ctx, reason)
+    }
+
+    /**
+     * Media playback change reported by the privileged service (client UID and active state
+     * are not anonymized there). Only the foreground app's player triggers the video path.
+     */
+    fun onPlaybackSignal(uid: Int, usage: Int, contentType: Int, active: Boolean) = handler.post {
+        if (!MediaAudioSignals.isMediaUsage(usage)) return@post
+        val ctx = appContext ?: return@post
+        val foregroundUid = foregroundPackage?.let { pkg ->
+            runCatching { ctx.packageManager.getPackageUid(pkg, 0) }.getOrNull()
+        }
+        if (foregroundUid != null && uid != foregroundUid) return@post
+        Diagnostics.log("playback", "signal active=$active uid=$uid usage=$usage type=$contentType")
+        handleAudioActivity(active, "playback-start")
     }
 
     private val negativeRetry = Runnable {
@@ -284,6 +319,8 @@ object OneHzEngine {
         hasAppAssignments = false
         foregroundMonitoringActive = false
         lastForegroundMonitorAttempt = 0L
+        playbackMonitoringActive = false
+        lastPlaybackMonitorAttempt = 0L
         videoActive = false
         videoPackage = null
         videoSource = VideoSignals.Source.NONE
@@ -304,8 +341,16 @@ object OneHzEngine {
             runCatching { manager.unregisterAudioPlaybackCallback(audioCallback) }
         }
         audioManager = null
+        thermalListener?.let { listener ->
+            runCatching { powerManager?.removeThermalStatusListener(listener) }
+        }
+        thermalListener = null
+        thermalActive = false
+        thermalStatus = 0
+        Diagnostics.thermalStatus.value = 0
         SessionArbiter.release(appContext)
         ShizukuGateway.stopForegroundMonitoring()
+        ShizukuGateway.stopPlaybackMonitoring()
         ShizukuGateway.stopTouchMonitoring()
         Diagnostics.foregroundPackage.value = null
         Diagnostics.foregroundSource.value = "off"
@@ -705,6 +750,12 @@ object OneHzEngine {
         }
         val rules = ActivationRulesStore.get(ctx)
         syncBatteryReceiver(ctx, started && rules.lowBatteryEnabled)
+        syncThermalListener(ctx, started && rules.thermalEnabled)
+        thermalActive = if (rules.thermalEnabled) {
+            ThermalGuard.update(thermalStatus, rules.thermalMinStatus, thermalActive)
+        } else {
+            false
+        }
         if (started) {
             if (!rules.windowEnabled || rules.windowProfileId == null) {
                 if (lastScheduledWindowRules != null) {
@@ -765,7 +816,8 @@ object OneHzEngine {
             batteryLevel = batteryLevel,
             charging = charging,
             minuteOfDay = minuteOfDay,
-            lowBatteryActive = lowBatteryActive
+            lowBatteryActive = lowBatteryActive,
+            thermalActive = thermalActive
         )
 
         when (val decision = PolicyResolver.resolve(
@@ -869,6 +921,7 @@ object OneHzEngine {
                         videoEnabled = videoSettings.enabled
                     )
                 )
+                syncPlaybackMonitoring(started && !screenOff && videoSettings.enabled)
                 SessionArbiter.apply(
                     ctx,
                     TierRequest(hz, index, policy.profile.steps.size, layer, peakHz),
@@ -897,6 +950,7 @@ object OneHzEngine {
         videoSettings = VideoSettings(enabled = false, minHz = 60)
         handler.removeCallbacks(stepRunnable)
         handler.removeCallbacks(foregroundProbe)
+        appContext?.let { syncThermalListener(it, false) }
         clearVideoState("idle")
         SessionArbiter.release(appContext)
         Diagnostics.idleReason.value = reason
@@ -927,9 +981,11 @@ object OneHzEngine {
                     videoEnabled = videoSettings.enabled
                 )
             )
+            syncPlaybackMonitoring(false)
         } else {
             syncTouchMonitoring(false)
             syncForegroundMonitoring(needed = false)
+            syncPlaybackMonitoring(false)
         }
     }
 
@@ -966,6 +1022,74 @@ object OneHzEngine {
             foregroundMonitoringActive -> "listener"
             hasAppAssignments -> "probe"
             else -> "off"
+        }
+    }
+
+    /**
+     * Privileged playback listener used by the video path. The local AudioPlaybackCallback
+     * remains the fallback; a rejected listener is retried no sooner than the monitor retry.
+     */
+    private fun syncPlaybackMonitoring(needed: Boolean) {
+        if (needed && !playbackMonitoringActive) {
+            val now = SystemClock.elapsedRealtime()
+            if (lastPlaybackMonitorAttempt != 0L &&
+                now - lastPlaybackMonitorAttempt < ForegroundRefreshPolicy.MONITOR_RETRY_MS
+            ) {
+                return
+            }
+            lastPlaybackMonitorAttempt = now
+            playbackMonitoringActive = ShizukuGateway.startPlaybackMonitoring()
+        } else if (!needed && playbackMonitoringActive) {
+            playbackMonitoringActive = false
+            ShizukuGateway.stopPlaybackMonitoring()
+        }
+    }
+
+    /**
+     * Registers the platform thermal status listener only while the thermal rule is enabled.
+     * The callback is event-driven; there is no polling and no wake lock.
+     */
+    private fun syncThermalListener(ctx: Context, needed: Boolean) {
+        val pm = powerManager
+            ?: (ctx.getSystemService(Context.POWER_SERVICE) as? PowerManager).also {
+                powerManager = it
+            }
+        if (needed && thermalListener == null && pm != null) {
+            thermalStatus = pm.currentThermalStatus
+            Diagnostics.thermalStatus.value = thermalStatus
+            val listener = PowerManager.OnThermalStatusChangedListener { status ->
+                handler.post { handleThermalStatus(status) }
+            }
+            val registered = runCatching {
+                pm.addThermalStatusListener(listener)
+            }.isSuccess
+            if (registered) {
+                thermalListener = listener
+                Diagnostics.log("thermal", "listener active (status=$thermalStatus)")
+            } else {
+                thermalActive = false
+                Diagnostics.log("thermal", "listener unavailable")
+            }
+        } else if (!needed && thermalListener != null) {
+            val listener = thermalListener
+            thermalListener = null
+            listener?.let { runCatching { pm?.removeThermalStatusListener(it) } }
+            thermalActive = false
+        }
+    }
+
+    private fun handleThermalStatus(status: Int) {
+        val ctx = appContext ?: return
+        if (!started) return
+        val rules = ActivationRulesStore.get(ctx)
+        if (!rules.thermalEnabled) return
+        val wasActive = thermalActive
+        thermalStatus = status
+        Diagnostics.thermalStatus.value = status
+        thermalActive = ThermalGuard.update(status, rules.thermalMinStatus, wasActive)
+        Diagnostics.log("thermal", "status=$status active=$thermalActive threshold=${rules.thermalMinStatus}")
+        if (thermalActive != wasActive) {
+            applyCurrent("thermal")
         }
     }
 

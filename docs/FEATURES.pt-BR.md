@@ -145,8 +145,9 @@ um vídeo está tocando.
 - sem MediaSession, um player de áudio `USAGE_MEDIA` iniciado confirma a reprodução;
 - apps somente de áudio, a câmera e jogos não mantêm decodificador de vídeo, então não
   acionam o piso;
-- uma sondagem roda ~1,8 s depois de soltar o dedo e uma rechecagem lenta roda a cada 12 s
-  enquanto um vídeo está ativo;
+- uma sondagem roda ~1,8 s depois de soltar o dedo e em eventos discretos (soltar o dedo,
+  início/fim do áudio, troca de app em primeiro plano e uma nova tentativa limitada enquanto há
+  áudio de mídia ativo), sem temporizador periódico;
 - o mínimo de vídeo tem prioridade sobre o perfil enquanto a reprodução durar;
 - **Tentar igualar a taxa do vídeo:** quando ativada, a taxa mínima configurada passa a ser o fallback. Se o app informar a taxa do vídeo, o Android ajusta a tela para uma taxa compatível. Apps que não informam a taxa continuam usando o mínimo fixo;
 - a lista de apps forçados é global e vale para todos os perfis, mas as regras, o mínimo e a opção de combinar ficam em cada perfil.

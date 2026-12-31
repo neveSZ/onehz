@@ -52,6 +52,42 @@ class ActivationRulesTest {
     }
 
     @Test
+    fun `thermal rule runs after battery and before window and charging`() {
+        val rules = ActivationRules(
+            lowBatteryEnabled = true,
+            lowBatteryProfileId = "economy",
+            thermalEnabled = true,
+            thermalMinStatus = ThermalGuard.STATUS_MODERATE,
+            thermalProfileId = "balanced",
+            windowEnabled = true,
+            windowProfileId = "performance",
+            chargingEnabled = true,
+            chargingProfileId = "performance"
+        )
+        assertEquals(
+            ActivationDecision("economy", "guard:battery"),
+            ActivationRulesLogic.evaluate(rules, 10, true, 23 * 60, true, thermalActive = true)
+        )
+        assertEquals(
+            ActivationDecision("balanced", "guard:thermal"),
+            ActivationRulesLogic.evaluate(rules, 50, true, 23 * 60, false, thermalActive = true)
+        )
+        assertEquals(
+            ActivationDecision("performance", "rule:window"),
+            ActivationRulesLogic.evaluate(rules, 50, true, 23 * 60, false, thermalActive = false)
+        )
+    }
+
+    @Test
+    fun `thermal rule is inert when disabled`() {
+        val rules = ActivationRules(
+            thermalEnabled = false,
+            thermalProfileId = "balanced"
+        )
+        assertNull(ActivationRulesLogic.evaluate(rules, 50, false, 12 * 60, false, thermalActive = true))
+    }
+
+    @Test
     fun `codec keeps every rule`() {
         val rules = ActivationRules(
             lowBatteryEnabled = true,
@@ -62,8 +98,25 @@ class ActivationRulesTest {
             windowEnabled = true,
             windowStartMinute = 1200,
             windowEndMinute = 420,
-            windowProfileId = "balanced"
+            windowProfileId = "balanced",
+            thermalEnabled = true,
+            thermalMinStatus = ThermalGuard.STATUS_SEVERE,
+            thermalProfileId = "economy"
         )
         assertEquals(rules, ActivationRulesCodec.decode(ActivationRulesCodec.encode(rules)))
+    }
+
+    @Test
+    fun `codec defaults thermal fields for older json`() {
+        val decoded = ActivationRulesCodec.decode("""{"lowBatteryEnabled":true,"lowBatteryPercent":20}""")
+        assertEquals(false, decoded.thermalEnabled)
+        assertEquals(ThermalGuard.DEFAULT_THRESHOLD, decoded.thermalMinStatus)
+        assertNull(decoded.thermalProfileId)
+    }
+
+    @Test
+    fun `codec clamps an unsupported thermal threshold`() {
+        val decoded = ActivationRulesCodec.decode("""{"thermalMinStatus":99}""")
+        assertEquals(ThermalGuard.MAX_THRESHOLD, decoded.thermalMinStatus)
     }
 }

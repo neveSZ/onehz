@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="rules_title">Aktivierungsregeln</string>
-    <string name="rules_desc">Wechselt je nach Akkustand, Ladegerät oder Uhrzeit vorübergehend zu einem gespeicherten Profil. Regeln kopieren niemals ein Profil.</string>
-    <string name="rules_short">Akku, Laden und Zeitfenster</string>
+    <string name="rules_desc">Wechselt je nach Akkustand, Ladegerät, Uhrzeit oder Erwärmung des Geräts vorübergehend zu einem gespeicherten Profil. Regeln kopieren niemals ein Profil.</string>
+    <string name="rules_short">Akku, Laden, Zeitfenster und Erwärmung</string>
     <string name="rules_low_battery_title">Schutz bei niedrigem Akku</string>
     <string name="rules_low_battery_on">Nutzt das gewählte Profil, wenn der Akku den Schwellenwert erreicht oder unterschreitet.</string>
     <string name="rules_low_battery_off">Der Akkustand ändert das Profil nicht.</string>
@@ -18,4 +18,11 @@
     <string name="rules_pick_profile">Profil wählen</string>
     <string name="rules_start">Start</string>
     <string name="rules_end">Ende</string>
+    <string name="rules_thermal_title">Erwärmung</string>
+    <string name="rules_thermal_on">Verwendet das ausgewählte Profil, wenn das System eine thermische Drosselung meldet.</string>
+    <string name="rules_thermal_off">Die Erwärmung des Geräts ändert das Profil nicht.</string>
+    <string name="rules_thermal_level">Stufe</string>
+    <string name="rules_thermal_level_moderate">Mäßig</string>
+    <string name="rules_thermal_level_severe">Stark</string>
+    <string name="rules_thermal_note">Basiert auf der von Android gemeldeten thermischen Stufe, nicht auf Grad Celsius. Wenn das Gerät nie eine Stufe über 0 meldet, bewirkt die Regel nichts.</string>
 </resources>
