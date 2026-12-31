@@ -53,7 +53,6 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import io.github.nevesz.onehz.R
 import io.github.nevesz.onehz.core.AodBrightnessMath
-import io.github.nevesz.onehz.core.DisplayGate
 import io.github.nevesz.onehz.core.OneHzPreferences
 import io.github.nevesz.onehz.diagnostic.Diagnostics
 import io.github.nevesz.onehz.engine.AodBrightnessController
@@ -61,6 +60,7 @@ import io.github.nevesz.onehz.engine.OneHzEngine
 import java.util.Locale
 import io.github.nevesz.onehz.ui.components.OneHzCard
 import io.github.nevesz.onehz.ui.components.ToggleRow
+import io.github.nevesz.onehz.ui.components.rememberDisplayGate
 import io.github.nevesz.onehz.ui.icons.AppIcons
 import io.github.nevesz.onehz.ui.viewmodel.AodViewModel
 import kotlin.math.roundToInt
@@ -102,7 +102,7 @@ fun AodScreen(
     onBack: () -> Unit,
 ) {
     val vm: AodViewModel = viewModel()
-    val gate = remember { DisplayGate.evaluate(context) }
+    val gate = rememberDisplayGate(context)
     val aodInfo by vm.aodInfo.collectAsStateWithLifecycle()
     var state by remember(dataVersion) { mutableStateOf(loadAod(context)) }
     var refresh by remember { mutableIntStateOf(0) }

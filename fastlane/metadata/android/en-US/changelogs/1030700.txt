@@ -1,0 +1,1 @@
+Setup on AOSP/LineageOS now shows the Shizuku connection step before the device check and updates automatically once Shizuku connects. Also improves detection on Android 12–15. No changes on Samsung or Xiaomi.

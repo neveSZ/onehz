@@ -217,7 +217,7 @@
     <string name="setup_pending">待处理</string>
 
     <string name="unsupported_title">不支持此设备</string>
-    <string name="unsupported_body">OneHZ 仅适用于屏幕提供至少两档刷新率的 Samsung 或 Xiaomi/Redmi/POCO 设备。未进行任何更改。</string>
+    <string name="unsupported_body">OneHZ 仅适用于屏幕提供至少两档刷新率的 Samsung、Xiaomi/Redmi/POCO 或 AOSP/LineageOS 设备。在 AOSP 上需连接 Shizuku 以确认控制路径。未进行任何更改。</string>
 
     <string name="notification_channel_name">OneHZ 服务</string>
     <string name="notification_channel_desc">在不使用唤醒锁的情况下保持刷新率控制活跃。</string>

@@ -217,7 +217,7 @@
     <string name="setup_pending">Menunggu</string>
 
     <string name="unsupported_title">Perangkat tidak didukung</string>
-    <string name="unsupported_body">OneHZ hanya berfungsi pada perangkat Samsung atau Xiaomi/Redmi/POCO dengan layar yang mendukung setidaknya dua laju penyegaran. Tidak ada yang diubah.</string>
+    <string name="unsupported_body">OneHZ hanya berfungsi pada perangkat Samsung, Xiaomi/Redmi/POCO atau AOSP/LineageOS dengan layar yang mendukung setidaknya dua laju penyegaran. Di AOSP, hubungkan Shizuku untuk mengonfirmasi jalur. Tidak ada yang diubah.</string>
 
     <string name="notification_channel_name">Layanan OneHZ</string>
     <string name="notification_channel_desc">Menjaga kontrol laju penyegaran tetap aktif tanpa wake lock.</string>

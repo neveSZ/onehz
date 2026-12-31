@@ -405,6 +405,21 @@ level increased.
   shell's diagnostics overlay instead of recreating the activity. The Sleep → Usage link
   clears the settings overlay before selecting the Usage tab.
 
+## 1.3.6 components
+
+- `ShizukuGateway.displayRouteVersion` is incremented after each privileged display-route
+  probe or reset, once the vendor and rate caches have been invalidated. The UI helpers in
+  `ui/components/DisplayGateState` recompute `DisplayGate`, `DisplayProfileResolver` and
+  `DisplayRates` when that version or the lifecycle resume changes, so setup and home screens
+  do not keep the pre-Shizuku result.
+- `SetupScreen` always shows the Shizuku connection step; Finish remains gated on both
+  `gate.eligible` and `ShizukuState.READY`, preserving fail-closed behavior.
+- `AospRoute` accepts either the Android 16+ `mSupportedRefreshRates` marker or the
+  `mSupportedModesByDisplay`/`mDefaultModeByDisplay` fields printed by the Android 12–15
+  `DisplayModeDirector`, together with the `SettingsObserver` refresh-rate policy fields.
+  `OneHzUserService.displayCapabilities()` filters the dump in the shell so the probe is not
+  affected by the size of the full `dumpsys display` output.
+
 ## Security notes
 
 - `INTERNET` is declared only for the opt-in update checker; there is no background

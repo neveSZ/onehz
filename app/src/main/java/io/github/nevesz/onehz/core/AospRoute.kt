@@ -15,7 +15,12 @@ object AospRoute {
 
     fun evaluate(capabilities: String?) {
         val dump = capabilities.orEmpty()
-        val hasRates = dump.contains("mSupportedRefreshRates")
+        // Android 16+ prints mSupportedRefreshRates from LocalDisplayAdapter. Android 12-15
+        // expose the DisplayModeDirector mode maps instead, with the same SettingsObserver
+        // policy fields on every release.
+        val hasRates = dump.contains("mSupportedRefreshRates") ||
+            dump.contains("mSupportedModesByDisplay") ||
+            dump.contains("mDefaultModeByDisplay")
         val hasPolicy = dump.contains("mDefaultPeakRefreshRate") ||
             dump.contains("mDefaultRefreshRate")
         verified = hasRates && hasPolicy
