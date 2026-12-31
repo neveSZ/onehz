@@ -238,7 +238,7 @@
     <string name="setup_pending">Pending</string>
 
     <string name="unsupported_title">Device not supported</string>
-    <string name="unsupported_body">OneHZ only works on Samsung or Xiaomi/Redmi/POCO devices with a display that exposes at least two refresh rates. Nothing was changed.</string>
+    <string name="unsupported_body">OneHZ only works on Samsung, Xiaomi/Redmi/POCO or AOSP/LineageOS devices with a display that exposes at least two refresh rates. On AOSP, connect Shizuku to confirm the route. Nothing was changed.</string>
 
     <string name="notification_channel_name">OneHZ service</string>
     <string name="notification_channel_desc">Keeps refresh-rate control active without wake locks.</string>

@@ -54,9 +54,9 @@ Repo: https://github.com/neveSZ/onehz.git
 Binaries: https://github.com/neveSZ/onehz/releases/download/v%v/OneHZ-%v-fdroid.apk
 
 Builds:
-  - versionName: 1.3.5
-    versionCode: 1030600
-    commit: 76822090d6641eaece0dad34a8691a6731352eed
+  - versionName: 1.3.6
+    versionCode: 1030700
+    commit: 8bb3e0ebb4e4a0128d75b0ed93a00c8feb92038d
     subdir: app
     sudo:
       - apt-get update
@@ -70,8 +70,8 @@ AllowedAPKSigningKeys: d8e824b25f6b1d2975bd72d6895fc47f7bebc2057841f7833c25670ac
 AutoUpdateMode: Version
 UpdateCheckMode: Tags ^v[\d.]+$
 UpdateCheckData: version.properties|versionCode=(\d+)|.|versionName=(.+)
-CurrentVersion: 1.3.5
-CurrentVersionCode: 1030600
+CurrentVersion: 1.3.6
+CurrentVersionCode: 1030700
 ```
 
 > **Buildserver toolchain notes:**

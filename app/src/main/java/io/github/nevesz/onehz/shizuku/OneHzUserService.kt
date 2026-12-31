@@ -976,22 +976,14 @@ class OneHzUserService : IOneHzService.Stub() {
         settingGet("system", AOD_BRIGHTNESS_KEY).toIntOrNull() ?: -1
 
     /** Filtered dump used only to verify that the AOSP refresh-rate route is present. */
-    override fun displayCapabilities(): String {
-        val dump = exec(
-            "/system/bin/dumpsys",
-            "display",
-            maxBytes = 65_536,
-            timeoutMs = 2_500
-        ).output
-        return dump.lineSequence()
-            .filter {
-                it.contains("mSupportedRefreshRates") ||
-                    it.contains("mDefaultPeakRefreshRate") ||
-                    it.contains("mDefaultRefreshRate") ||
-                    it.contains("mBaseModeId")
-            }
-            .joinToString("\n")
-    }
+    override fun displayCapabilities(): String = exec(
+        "/system/bin/sh",
+        "-c",
+        "dumpsys display | grep -E 'mSupportedRefreshRates|mSupportedModesByDisplay|" +
+            "mDefaultModeByDisplay|mDefaultPeakRefreshRate|mDefaultRefreshRate'",
+        maxBytes = 65_536,
+        timeoutMs = 2_500
+    ).output
 
     /** On-demand read-back so the hot path can trust the exit code. */
     override fun verifySettings(): String {

@@ -55,7 +55,6 @@ import androidx.core.graphics.drawable.toDrawable
 import androidx.core.view.WindowCompat
 import io.github.nevesz.onehz.BuildConfig
 import io.github.nevesz.onehz.R
-import io.github.nevesz.onehz.core.DisplayRates
 import io.github.nevesz.onehz.core.LanguageManager
 import io.github.nevesz.onehz.core.MasterPause
 import io.github.nevesz.onehz.core.OneHzPreferences
@@ -73,6 +72,7 @@ import io.github.nevesz.onehz.engine.OneHzKeepAliveService
 import io.github.nevesz.onehz.ui.about.AboutScreen
 import io.github.nevesz.onehz.ui.apps.AppsScreen
 import io.github.nevesz.onehz.ui.components.ConfirmDialog
+import io.github.nevesz.onehz.ui.components.rememberDisplayRates
 import io.github.nevesz.onehz.ui.diagnostics.DiagnosticsScreen
 import io.github.nevesz.onehz.ui.home.AodScreen
 import io.github.nevesz.onehz.ui.home.HomeScreen
@@ -275,7 +275,7 @@ private fun OneHzShell(
         settingsPage = "diagnostics"
     }
     var importResult by remember { mutableStateOf<ImportResult?>(null) }
-    val rates = remember { DisplayRates.main(context).ifEmpty { ProfileDefaults.FALLBACK_RATES } }
+    val rates = rememberDisplayRates(context).ifEmpty { ProfileDefaults.FALLBACK_RATES }
     val exportSuccessMessage = stringResource(R.string.backup_export_success)
     val exportFailedMessage = stringResource(R.string.backup_export_failed)
 

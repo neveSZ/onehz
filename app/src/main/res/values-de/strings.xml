@@ -221,7 +221,7 @@
     <string name="setup_pending">Ausstehend</string>
 
     <string name="unsupported_title">Gerät nicht unterstützt</string>
-    <string name="unsupported_body">OneHZ funktioniert nur auf Samsung- oder Xiaomi/Redmi/POCO-Geräten mit einem Display, das mindestens zwei Bildwiederholraten bietet. Es wurde nichts geändert.</string>
+    <string name="unsupported_body">OneHZ funktioniert nur auf Samsung-, Xiaomi/Redmi/POCO- oder AOSP/LineageOS-Geräten mit einem Display, das mindestens zwei Bildwiederholraten bietet. Auf AOSP muss Shizuku verbunden werden, um den Pfad zu bestätigen. Es wurde nichts geändert.</string>
 
     <string name="notification_channel_name">OneHZ-Dienst</string>
     <string name="notification_channel_desc">Hält die Bildwiederholraten-Steuerung ohne Wake Locks aktiv.</string>

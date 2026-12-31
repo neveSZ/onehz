@@ -46,6 +46,13 @@ object ShizukuGateway {
 
     val state = MutableStateFlow(ShizukuState.NOT_RUNNING)
 
+    /**
+     * Incremented whenever the privileged display-route probe changes the cached vendor,
+     * rates or eligibility. UI reads this to recompute [io.github.nevesz.onehz.core.DisplayGate]
+     * instead of keeping a stale result from before Shizuku connected.
+     */
+    val displayRouteVersion = MutableStateFlow(0)
+
     @Volatile
     var service: IOneHzService? = null
         private set
@@ -151,6 +158,7 @@ object ShizukuGateway {
                 AospRoute.evaluate(capabilities)
                 DisplayProfileResolver.invalidate()
                 DisplayRates.invalidate()
+                displayRouteVersion.value += 1
                 Diagnostics.log(TAG, "display route: ${AospRoute.detail}")
                 Diagnostics.log(
                     TAG,
@@ -174,6 +182,10 @@ object ShizukuGateway {
     private val binderDead = Shizuku.OnBinderDeadListener {
         service = null
         foregroundMonitorActive = false
+        AospRoute.reset()
+        DisplayProfileResolver.invalidate()
+        DisplayRates.invalidate()
+        displayRouteVersion.value += 1
         publishState(ShizukuState.NOT_RUNNING)
         Diagnostics.log(TAG, "binder died")
         onUnavailable?.invoke()
@@ -436,6 +448,7 @@ object ShizukuGateway {
         AospRoute.reset()
         DisplayProfileResolver.invalidate()
         DisplayRates.invalidate()
+        displayRouteVersion.value += 1
         publishState(ShizukuState.SERVICE_UNAVAILABLE)
         Diagnostics.log(TAG, "UserService $reason")
         onUnavailable?.invoke()

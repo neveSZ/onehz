@@ -225,7 +225,7 @@
     <string name="setup_pending">Pendente</string>
 
     <string name="unsupported_title">Aparelho incompatível</string>
-    <string name="unsupported_body">O OneHZ só funciona em Samsung ou Xiaomi/Redmi/POCO com uma tela que exponha pelo menos duas taxas de atualização. Nada foi alterado.</string>
+    <string name="unsupported_body">O OneHZ só funciona em Samsung, Xiaomi/Redmi/POCO ou AOSP/LineageOS com uma tela que exponha pelo menos duas taxas de atualização. No AOSP, conecte o Shizuku para confirmar a rota. Nada foi alterado.</string>
 
     <string name="notification_channel_name">Serviço do OneHZ</string>
     <string name="notification_channel_desc">Mantém o controle de frequência ativo sem wake locks.</string>

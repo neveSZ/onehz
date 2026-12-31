@@ -229,7 +229,7 @@
     <string name="setup_pending">Ожидание</string>
 
     <string name="unsupported_title">Устройство не поддерживается</string>
-    <string name="unsupported_body">OneHZ работает только на устройствах Samsung или Xiaomi/Redmi/POCO с экраном, поддерживающим не менее двух частот обновления. Ничего не изменено.</string>
+    <string name="unsupported_body">OneHZ работает только на устройствах Samsung, Xiaomi/Redmi/POCO или AOSP/LineageOS с экраном, поддерживающим не менее двух частот обновления. На AOSP подключите Shizuku для подтверждения маршрута. Ничего не изменено.</string>
 
     <string name="notification_channel_name">Служба OneHZ</string>
     <string name="notification_channel_desc">Поддерживает управление частотой без wake lock.</string>

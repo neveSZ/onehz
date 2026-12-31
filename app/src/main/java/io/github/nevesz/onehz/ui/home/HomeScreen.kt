@@ -62,8 +62,6 @@ import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import io.github.nevesz.onehz.R
-import io.github.nevesz.onehz.core.DisplayGate
-import io.github.nevesz.onehz.core.DisplayProfileResolver
 import io.github.nevesz.onehz.core.DisplayVendor
 import io.github.nevesz.onehz.core.MasterPause
 import io.github.nevesz.onehz.core.OneHzPreferences
@@ -89,6 +87,8 @@ import io.github.nevesz.onehz.ui.components.SettingRow
 import io.github.nevesz.onehz.ui.components.StatusBadge
 import io.github.nevesz.onehz.ui.components.StatusTone
 import io.github.nevesz.onehz.ui.components.ToggleRow
+import io.github.nevesz.onehz.ui.components.rememberDisplayGate
+import io.github.nevesz.onehz.ui.components.rememberDisplayProfile
 import io.github.nevesz.onehz.ui.components.rememberPartialSheetState
 import io.github.nevesz.onehz.ui.icons.AppIcons
 import io.github.nevesz.onehz.ui.profile.profileLabel
@@ -155,7 +155,7 @@ fun HomeScreen(
     val vm: HomeViewModel = viewModel()
     val shizuku by vm.shizuku.collectAsStateWithLifecycle()
     val update by vm.update.collectAsStateWithLifecycle()
-    val gate = remember { DisplayGate.evaluate(context) }
+    val gate = rememberDisplayGate(context)
     val activeKey by vm.activeTierKey.collectAsStateWithLifecycle()
     val activeStep by vm.activeStep.collectAsStateWithLifecycle()
     val activeStepCount by vm.activeStepCount.collectAsStateWithLifecycle()
@@ -554,7 +554,7 @@ private fun ProfileCard(
     onEditProfile: (String) -> Unit,
     onOpenRules: () -> Unit
 ) {
-    val isXiaomi = remember { DisplayProfileResolver.detect(context).vendor == DisplayVendor.XIAOMI }
+    val isXiaomi = rememberDisplayProfile(context).vendor == DisplayVendor.XIAOMI
     val lowRate = selected?.frequency?.steps?.any { it.hz <= 30 } == true
     OneHzCard {
         Row(verticalAlignment = Alignment.CenterVertically) {

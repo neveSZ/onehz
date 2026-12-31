@@ -49,7 +49,6 @@ import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import io.github.nevesz.onehz.R
-import io.github.nevesz.onehz.core.DisplayGate
 import io.github.nevesz.onehz.core.OneHzPreferences
 import io.github.nevesz.onehz.engine.OneHzEngine
 import io.github.nevesz.onehz.engine.OneHzKeepAliveService
@@ -60,6 +59,7 @@ import io.github.nevesz.onehz.ui.components.NotificationAccess
 import io.github.nevesz.onehz.ui.components.OneHzCard
 import io.github.nevesz.onehz.ui.components.StatusBadge
 import io.github.nevesz.onehz.ui.components.StatusTone
+import io.github.nevesz.onehz.ui.components.rememberDisplayGate
 import io.github.nevesz.onehz.ui.icons.AppIcons
 import io.github.nevesz.onehz.ui.tile.TileRequest
 import io.github.nevesz.onehz.ui.tile.TileStatus
@@ -79,7 +79,7 @@ fun SetupScreen(
     val uriHandler = LocalUriHandler.current
     val scope = rememberCoroutineScope()
     val shizuku by vm.shizuku.collectAsStateWithLifecycle()
-    val gate = remember { DisplayGate.evaluate(context) }
+    val gate = rememberDisplayGate(context)
 
     var refresh by remember { mutableIntStateOf(0) }
     var dozeWhitelisted by remember { mutableStateOf(false) }
@@ -171,44 +171,42 @@ fun SetupScreen(
                         color = MaterialTheme.colorScheme.error
                     )
                 }
-                if (gate.eligible) {
-                    HorizontalDivider(Modifier.padding(vertical = 12.dp))
-                    SetupCheckItem(
-                        icon = AppIcons.bolt(),
-                        title = stringResource(R.string.setup_shizuku_title),
-                        description = stringResource(R.string.setup_shizuku_desc),
-                        statusText = when (shizuku) {
-                            ShizukuState.READY -> stringResource(R.string.setup_granted)
-                            ShizukuState.PERMISSION_REQUIRED -> stringResource(R.string.status_permission)
-                            ShizukuState.NOT_RUNNING -> stringResource(R.string.status_not_running)
-                            ShizukuState.SERVICE_UNAVAILABLE -> stringResource(R.string.status_unavailable)
-                        },
-                        tone = if (shizuku == ShizukuState.READY) StatusTone.OK else StatusTone.WARN
-                    ) {
-                        if (shizuku != ShizukuState.READY) {
-                            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                                OutlinedButton(onClick = { ShizukuGateway.refresh() }) {
-                                    Text(stringResource(R.string.reconnect))
-                                }
-                                if (shizuku == ShizukuState.PERMISSION_REQUIRED) {
-                                    Button(onClick = { ShizukuGateway.requestPermission() }) {
-                                        Text(stringResource(R.string.allow_shizuku))
-                                    }
+                HorizontalDivider(Modifier.padding(vertical = 12.dp))
+                SetupCheckItem(
+                    icon = AppIcons.bolt(),
+                    title = stringResource(R.string.setup_shizuku_title),
+                    description = stringResource(R.string.setup_shizuku_desc),
+                    statusText = when (shizuku) {
+                        ShizukuState.READY -> stringResource(R.string.setup_granted)
+                        ShizukuState.PERMISSION_REQUIRED -> stringResource(R.string.status_permission)
+                        ShizukuState.NOT_RUNNING -> stringResource(R.string.status_not_running)
+                        ShizukuState.SERVICE_UNAVAILABLE -> stringResource(R.string.status_unavailable)
+                    },
+                    tone = if (shizuku == ShizukuState.READY) StatusTone.OK else StatusTone.WARN
+                ) {
+                    if (shizuku != ShizukuState.READY) {
+                        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                            OutlinedButton(onClick = { ShizukuGateway.refresh() }) {
+                                Text(stringResource(R.string.reconnect))
+                            }
+                            if (shizuku == ShizukuState.PERMISSION_REQUIRED) {
+                                Button(onClick = { ShizukuGateway.requestPermission() }) {
+                                    Text(stringResource(R.string.allow_shizuku))
                                 }
                             }
                         }
-                        Spacer(Modifier.height(6.dp))
-                        TextButton(onClick = {
-                            uriHandler.openUri("https://github.com/neveSZ/onehz/blob/main/docs/INSTALL.md")
-                        }) {
-                            Text(stringResource(R.string.setup_shizuku_help))
-                        }
-                        Text(
-                            text = stringResource(R.string.setup_shizuku_reboot),
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant
-                        )
                     }
+                    Spacer(Modifier.height(6.dp))
+                    TextButton(onClick = {
+                        uriHandler.openUri("https://github.com/neveSZ/onehz/blob/main/docs/INSTALL.md")
+                    }) {
+                        Text(stringResource(R.string.setup_shizuku_help))
+                    }
+                    Text(
+                        text = stringResource(R.string.setup_shizuku_reboot),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
                 }
             }
         }

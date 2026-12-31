@@ -15,9 +15,9 @@
 | Taxas do painel | 120, 80, 60, 48, 40, 30, 26,67, 24, 20, 10 Hz | 120, 90, 60, 30 Hz |
 | Rota de controle | `refresh_rate_mode` + `peak/min` | `secure/miui_refresh_rate` |
 | Shizuku | fork thedjchi `v13.7.0-thedjchi` | fork thedjchi `v13.7.0-thedjchi` |
-| OneHZ | 1.3.5 | 1.3.4 |
+| OneHZ | 1.3.6 | 1.3.4 |
 
-A versão 1.3.5 foi validada no Samsung Galaxy S25+; a coluna do POCO X7 Pro indica a última
+A versão 1.3.6 foi validada no Samsung Galaxy S25+; a coluna do POCO X7 Pro indica a última
 versão validada nesse aparelho (1.3.4).
 
 Todo o resto é **não testado**.
@@ -29,8 +29,8 @@ Todo o resto é **não testado**.
 1. uma rota de exibição suportada é confirmada:
    - Samsung: `Settings.Secure.refresh_rate_mode`;
    - Xiaomi/Redmi/POCO: `Settings.Secure.miui_refresh_rate` ou `user_refresh_rate`;
-   - AOSP/LineageOS: rota `DisplayModeDirector` confirmada por capacidade via Shizuku (não
-     testada em aparelho físico);
+   - AOSP/LineageOS: rota `DisplayModeDirector` confirmada por capacidade via Shizuku (configuração
+     e detecção verificadas em emuladores Android 15 e 16; não testada em aparelho físico);
 2. a tela expõe **pelo menos duas taxas de atualização distintas**.
 
 **LTPO não é obrigatório.** Uma tela 120/90/60/30 é aceita. Se qualquer verificação
@@ -45,7 +45,7 @@ adb shell getprop ro.product.brand
 adb shell getprop ro.build.version.release
 adb shell getprop ro.build.version.oneui
 adb shell getprop ro.mi.os.version.name
-adb shell dumpsys display | Select-String "mSupportedRefreshRates"
+adb shell dumpsys display | Select-String "mSupportedRefreshRates|mSupportedModesByDisplay|mDefaultModeByDisplay|mDefaultPeakRefreshRate"
 adb shell settings get secure refresh_rate_mode
 adb shell settings get secure miui_refresh_rate
 adb shell settings get secure user_refresh_rate
@@ -74,6 +74,10 @@ A rota AOSP define uma política de taxa, não uma trava física absoluta: apps,
 energia, térmico, AOD e HAL podem limitar a taxa observada. O diagnóstico mostra separadamente
 o valor solicitado e o valor observado; uma divergência não dispara reaplicação em loop.
 
+A configuração e a confirmação da rota em AOSP puro foram verificadas em emuladores Android 15
+e 16 com o Shizuku 13.6.0 iniciado via ADB. Esses emuladores expõem apenas 60 Hz, então trocar
+a taxa, perfis, AOD e Sono nessa rota ainda não foi testado.
+
 ## Limitações do painel
 
 ### Brilho em 30 Hz no HyperOS
@@ -98,8 +102,9 @@ deixaria a tela inteira mais escura.
 ## Limitações conhecidas
 
 - **Samsung, Xiaomi/Redmi/POCO e AOSP/LineageOS com capacidade confirmada.** Outros caminhos
-  são rejeitados pela verificação de compatibilidade. A rota AOSP/LineageOS não foi testada
-  em aparelho nesta beta.
+  são rejeitados pela verificação de compatibilidade. A configuração na rota AOSP/LineageOS foi
+  verificada em emuladores; o controle de taxa nessa rota ainda não foi testado em aparelho
+  físico.
 - **Tela multi-taxa obrigatória.** A verificação exige pelo menos duas taxas de
   atualização; LTPO não é obrigatório.
 - **Telas com duas taxas.** Economia, Equilibrado e Desempenho usam as mesmas duas faixas
@@ -149,7 +154,9 @@ deixaria a tela inteira mais escura.
 - dobráveis e telas de capa (não testados);
 - tablets (não testados);
 - modo WQHD+ no Samsung testado (não testado);
-- Android 12–15 (o minSdk permite, mas somente Android 16 e 17 foram testados);
+- detecção da rota AOSP no Android 12–15 (verificada no emulador Android 15; controle de taxa
+  nessas versões não foi testado);
+- Android 12–15 em aparelhos Samsung e Xiaomi (somente Android 16 e 17 foram testados);
 - HyperOS 1/2 (o fallback de rota existe, mas somente o HyperOS 3 foi testado);
 - outras versões do Shizuku.
 

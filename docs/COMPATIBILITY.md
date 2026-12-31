@@ -15,9 +15,9 @@
 | Panel rates | 120, 80, 60, 48, 40, 30, 26.67, 24, 20, 10 Hz | 120, 90, 60, 30 Hz |
 | Control route | `refresh_rate_mode` + `peak/min` | `secure/miui_refresh_rate` |
 | Shizuku | thedjchi fork `v13.7.0-thedjchi` | thedjchi fork `v13.7.0-thedjchi` |
-| OneHZ | 1.3.5 | 1.3.4 |
+| OneHZ | 1.3.6 | 1.3.4 |
 
-Version 1.3.5 was validated on the Samsung Galaxy S25+; the POCO X7 Pro column lists the
+Version 1.3.6 was validated on the Samsung Galaxy S25+; the POCO X7 Pro column lists the
 last version validated on that device (1.3.4).
 
 Everything else is **untested**.
@@ -29,8 +29,8 @@ Everything else is **untested**.
 1. a supported display route is confirmed:
    - Samsung: `Settings.Secure.refresh_rate_mode`;
    - Xiaomi/Redmi/POCO: `Settings.Secure.miui_refresh_rate` or `user_refresh_rate`;
-   - AOSP/LineageOS: capability-confirmed `DisplayModeDirector` route via Shizuku (untested
-     on physical hardware);
+   - AOSP/LineageOS: capability-confirmed `DisplayModeDirector` route via Shizuku (setup and
+     detection verified on Android 15 and 16 emulators; untested on physical hardware);
 2. the display exposes **at least two distinct refresh rates**.
 
 **LTPO is not required.** A 120/90/60/30 panel is accepted. If any check fails,
@@ -45,7 +45,7 @@ adb shell getprop ro.product.brand
 adb shell getprop ro.build.version.release
 adb shell getprop ro.build.version.oneui
 adb shell getprop ro.mi.os.version.name
-adb shell dumpsys display | Select-String "mSupportedRefreshRates"
+adb shell dumpsys display | Select-String "mSupportedRefreshRates|mSupportedModesByDisplay|mDefaultModeByDisplay|mDefaultPeakRefreshRate"
 adb shell settings get secure refresh_rate_mode
 adb shell settings get secure miui_refresh_rate
 adb shell settings get secure user_refresh_rate
@@ -74,6 +74,10 @@ The AOSP route defines a policy range, not an absolute physical lock. Apps, powe
 thermal state, AOD and the HAL can limit the observed rate. Diagnostics reports requested and
 observed rates separately; a mismatch does not trigger a write loop.
 
+Setup and route confirmation on plain AOSP were verified on Android 15 and 16 emulators
+with Shizuku 13.6.0 started over ADB. Those emulators expose a single 60 Hz rate, so changing
+the refresh rate, profiles, AOD and Sleep on this route remain untested.
+
 **This route has not been validated on a physical AOSP/LineageOS device yet.** Use it at
 your own risk and send compatibility reports.
 
@@ -101,8 +105,8 @@ brightness there is no headroom to compensate upward, and dimming 60/120 Hz to m
 ## Known limitations
 
 - **Samsung, Xiaomi/Redmi/POCO and capability-confirmed AOSP/LineageOS.** Other routes are
-  rejected by the compatibility gate. The AOSP/LineageOS route is untested on physical devices
-  in this beta.
+  rejected by the compatibility gate. Setup on the AOSP/LineageOS route was verified on
+  emulators; rate control on that route is still untested on physical devices.
 - **Multi-rate display required.** The gate requires at least two refresh rates; LTPO
   is not required.
 - **Two-rate panels.** Economy, Balanced and Performance use the same two bands and
@@ -153,7 +157,9 @@ brightness there is no headroom to compensate upward, and dimming 60/120 Hz to m
 - foldables and cover screens (untested);
 - tablets (untested);
 - WQHD+ mode on the tested Samsung (untested);
-- Android 12–15 (minSdk allows them, but only Android 16 and 17 were tested);
+- AOSP route detection on Android 12–15 (verified on the Android 15 emulator; rate control
+  on those versions is untested);
+- Android 12–15 on Samsung and Xiaomi devices (only Android 16 and 17 were tested);
 - HyperOS 1/2 (the route fallback exists, but only HyperOS 3 was tested);
 - other Shizuku versions.
 
