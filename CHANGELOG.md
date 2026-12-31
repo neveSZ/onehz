@@ -22,6 +22,9 @@ All notable changes to OneHZ are documented here. The format follows
   summaries were refreshed in all seven languages.
 - Video detection documentation now reflects the event-driven probes (no periodic 12 s
   recheck).
+- **Video floor on apps with unpublished MediaSession state:** a `NONE(0)` or `STOPPED(1)`
+  state no longer counts as paused, so apps such as YouTube Shorts keep the video minimum
+  while a decoder and audio are active.
 
 ## [1.3.6] - 2026-12-27
 

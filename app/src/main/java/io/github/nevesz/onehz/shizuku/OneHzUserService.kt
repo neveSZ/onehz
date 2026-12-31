@@ -592,7 +592,7 @@ class OneHzUserService : IOneHzService.Stub() {
         ) {
             val pipSession = VideoSignals.sessionState(sessions(), pipPackage)
             if (probeFailed) return unknown(pkg)
-            if (pipSession != null && !VideoSignals.isActive(pipSession)) {
+            if (pipSession != null && VideoSignals.isPaused(pipSession)) {
                 return cacheVideo(
                     pkg,
                     pipPackage,
@@ -610,7 +610,7 @@ class OneHzUserService : IOneHzService.Stub() {
         // paused PiP window falls under the same rule: a paused player is not consuming
         // frames, and resuming it in the window is a touch that probes again.
         if (cfg.useMediaSession && cfg.pausedSessionBlocks &&
-            session != null && !VideoSignals.isActive(session)
+            session != null && VideoSignals.isPaused(session)
         ) {
             return cacheVideo(
                 pkg,
