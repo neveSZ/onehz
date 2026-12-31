@@ -4,14 +4,14 @@
     <string name="rules_desc">Cambia temporalmente a un perfil guardado según la batería, el cargador, la hora o el calentamiento del dispositivo. Las reglas nunca copian un perfil.</string>
     <string name="rules_short">Batería, carga, franja horaria y calentamiento</string>
     <string name="rules_low_battery_title">Protección de batería baja</string>
-    <string name="rules_low_battery_on">Usa el perfil elegido cuando la batería está en el límite o por debajo.</string>
+    <string name="rules_low_battery_on">Usa el perfil seleccionado cuando la batería está en el límite o por debajo.</string>
     <string name="rules_low_battery_off">El nivel de batería no cambia el perfil.</string>
     <string name="rules_threshold">Límite</string>
     <string name="rules_charging_title">Mientras carga</string>
-    <string name="rules_charging_on">Usa el perfil elegido mientras el cargador está conectado.</string>
+    <string name="rules_charging_on">Usa el perfil seleccionado mientras el cargador está conectado.</string>
     <string name="rules_charging_off">Cargar no cambia el perfil.</string>
     <string name="rules_window_title">Ventana de horario</string>
-    <string name="rules_window_on">Usa el perfil elegido dentro de la ventana, incluso cruzando la medianoche.</string>
+    <string name="rules_window_on">Usa el perfil seleccionado dentro de la ventana, incluso cruzando la medianoche.</string>
     <string name="rules_window_off">La hora no cambia el perfil.</string>
     <string name="rules_profile">Perfil</string>
     <string name="rules_no_profile">Ninguno seleccionado</string>
@@ -19,10 +19,10 @@
     <string name="rules_start">Inicio</string>
     <string name="rules_end">Fin</string>
     <string name="rules_thermal_title">Calentamiento</string>
-    <string name="rules_thermal_on">Usa el perfil seleccionado cuando el sistema informa limitación térmica.</string>
+    <string name="rules_thermal_on">Usa el perfil seleccionado cuando el sistema informa de un calentamiento alto.</string>
     <string name="rules_thermal_off">El calentamiento del dispositivo no cambia el perfil.</string>
     <string name="rules_thermal_level">Nivel</string>
     <string name="rules_thermal_level_moderate">Moderado</string>
-    <string name="rules_thermal_level_severe">Severo</string>
+    <string name="rules_thermal_level_severe">Alto</string>
     <string name="rules_thermal_note">Se basa en el nivel térmico que informa Android, no en grados Celsius. Si el dispositivo nunca informa un nivel superior a 0, la regla no hace nada.</string>
 </resources>

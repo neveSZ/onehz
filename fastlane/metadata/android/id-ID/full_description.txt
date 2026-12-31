@@ -1,4 +1,4 @@
-OneHZ menjaga laju penyegaran layar Samsung dan Xiaomi/Redmi/POCO tetap terkendali: lebih mulus saat disentuh, lebih tenang saat istirahat, dan lebih ringan saat layar mati.
+OneHZ menjaga laju penyegaran layar Samsung dan Xiaomi/Redmi/POCO tetap terkendali: lebih mulus saat disentuh, lebih tenang saat diam, dan lebih ringan saat layar mati.
 
 Aplikasi ini mengubah laju penyegaran layar hanya melalui Shizuku. Tidak perlu root, tanpa ADB langsung dari aplikasi, tanpa WRITE_SECURE_SETTINGS, dan tanpa AccessibilityService.
 
@@ -22,7 +22,7 @@ Persyaratan
 * Android 12 (API 31) atau lebih baru.
 * Shizuku terpasang dan berjalan.
 
-Aplikasi Shizuku terpisah; OneHZ memakai pustaka klien Shizuku API (MIT). Diuji pada Galaxy S25+ (Android 17/One UI 9.0) dan POCO X7 Pro (Android 16/HyperOS 3.0); model lain tanpa jaminan.
+Aplikasi Shizuku terpisah; OneHZ memakai pustaka klien Shizuku API (MIT). Diuji pada Galaxy S25+ (Android 17/One UI 9.0) dan POCO X7 Pro (Android 17/HyperOS 3.0); model lain belum diuji dan tidak dijamin.
 
 Catatan
 * Panas: tingkat termal Android (Sedang/Berat), bukan °C; tanpa efek jika perangkat tidak pernah melaporkan tingkat di atas 0.
@@ -32,7 +32,7 @@ Catatan
 Privasi
 * Tanpa iklan, analitik, telemetri, atau akun.
 * Profil dan setelan tetap di perangkat.
-* F-Droid 100% offline: tanpa INTERNET dan tanpa pemeriksa - F-Droid yang memperbarui. Di GitHub, pemeriksaan opsional nonaktif dan hanya membaca API GitHub Releases publik; tidak pernah mengunduh atau memasang APK.
+* F-Droid 100% offline: tanpa INTERNET dan tanpa pemeriksa pembaruan — F-Droid yang memperbarui. Di GitHub, pemeriksaan opsional nonaktif secara bawaan dan hanya membaca API GitHub Releases publik; tidak pernah mengunduh atau memasang APK.
 
 Izin
 * QUERY_ALL_PACKAGES: menampilkan daftar aplikasi terpasang agar Anda dapat membuat profil per aplikasi.

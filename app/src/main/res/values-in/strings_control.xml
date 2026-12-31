@@ -28,7 +28,7 @@
     <string name="settings_pin_notification_desc_off">Dapat digeser untuk ditutup. OneHZ tetap berjalan.</string>
     <string name="settings_pin_notification_desc_on">Tetap terlihat dan muncul kembali jika digeser.</string>
     <string name="settings_pin_notification_dialog_title">Sematkan notifikasi?</string>
-    <string name="settings_pin_notification_dialog_body">Notifikasi tetap berada di panel saat OneHZ aktif. Di Android 14 dan yang lebih baru, sistem tetap mengizinkan penggeseran; OneHZ langsung memulihkannya. Ini tidak menjaga layanan tetap hidup atau mengubah konsumsi baterai. Anda dapat menonaktifkannya di sini kapan saja.</string>
+    <string name="settings_pin_notification_dialog_body">Notifikasi tetap berada di panel saat OneHZ aktif. Di Android 14 dan yang lebih baru, sistem tetap mengizinkan penggeseran; OneHZ langsung memulihkannya. Ini tidak mencegah layanan dihentikan oleh sistem atau mengubah konsumsi baterai. Anda dapat menonaktifkannya di sini kapan saja.</string>
     <string name="settings_pin_notification_confirm">Sematkan</string>
     <string name="settings_notifications">Notifikasi</string>
     <string name="settings_notifications_desc_on">Aktif. Ketuk untuk meninjau di setelan sistem.</string>

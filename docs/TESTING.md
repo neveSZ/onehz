@@ -18,9 +18,9 @@ The reliability branch adds these checks before any device validation:
 - per-app usage is accumulated from foreground transitions already delivered to the engine.
 
 ```powershell
-.\gradlew.bat testDebugUnitTest
-.\gradlew.bat lintDebug
-.\gradlew.bat assembleRelease
+.\gradlew.bat testGithubDebugUnitTest testFdroidDebugUnitTest
+.\gradlew.bat lintGithubDebug lintFdroidDebug
+.\gradlew.bat assembleGithubRelease assembleFdroidRelease
 ```
 
 Unit tests cover the pure logic:
@@ -105,7 +105,7 @@ Test on the target device with a clean install of the signed release APK.
 
 ### Install and setup
 
-- [ ] Install the signed release from Shizu Store, GitHub Releases or Obtainium; the
+- [ ] Install the signed release from ShizuStore, F-Droid, GitHub Releases or Obtainium; the
   package and signing key must match.
 - [ ] Upgrade from the previous stable/beta and confirm the DataStore migration keeps
   profiles, app assignments, AOD, Sleep and video settings.
@@ -222,7 +222,7 @@ Test on the target device with a clean install of the signed release APK.
 - [ ] Check the diagnostics timings: the idle command takes a few tens of milliseconds and
       confirmation appears at the first retry on a responsive ROM.
 - [ ] Set light mode; confirm the state still becomes `IDLE` (or report the ROM result).
-- [ ] Add an app to **Apps that may wake the device**; confirm it appears in
+- [ ] Add an app to **Apps that can wake**; confirm it appears in
       `adb shell dumpsys deviceidle whitelist`, then remove it and confirm it is gone.
 - [ ] Kill and restart the app while asleep; no forced state is left behind.
 - [ ] Reboot while forced; the boot path clears the flag.
@@ -267,7 +267,7 @@ Test on the target device with a clean install of the signed release APK.
 - [ ] Switch apps; the old app's video state is cleared.
 - [ ] Play audio only; it does not trigger the floor.
 - [ ] Open the camera; it does not trigger the floor.
-- [ ] Disable each rule in **Configure detection**; the verdict changes as expected.
+- [ ] Disable each rule in **Video detection** (**Detection rules**); the verdict changes as expected.
 - [ ] Add an app to the forced list; the floor applies in that app even when paused.
 - [ ] Change the rules or the forced list while a video plays; the floor updates without
       a new touch.
@@ -275,7 +275,7 @@ Test on the target device with a clean install of the signed release APK.
       closes.
 - [ ] Start playback without touching the screen; the floor is applied within two seconds.
 - [ ] Wait 15 s without touching the screen; the floor is still applied.
-- [ ] Enable **Try to match the video**; a 24 fps clip uses a compatible rate instead of the
+- [ ] Enable **Try to match video rate**; a 24 fps clip uses a compatible rate instead of the
       fixed minimum.
 - [ ] With matching enabled, force a failed privileged dump; diagnostics reports `UNKNOWN`
       instead of no video.
@@ -299,7 +299,8 @@ Test on the target device with a clean install of the signed release APK.
 - [ ] Usage refreshes on return, every 30 seconds while visible, and through the refresh
       button.
 - [ ] With OneHZ off and no data, Usage shows one empty state with **Enable OneHZ**.
-- [ ] Switch PT-BR, English, and Spanish.
+- [ ] Switch across all 7 languages (English, Portuguese (Brazil), Spanish, German, Russian,
+      Simplified Chinese, and Indonesian).
 - [ ] Switch system/light/dark/AMOLED themes.
 - [ ] Diagnostics: filters, pause, clear, copy report.
 - [ ] Test first/resting/full cycle buttons.
@@ -315,8 +316,8 @@ Test on the target device with a clean install of the signed release APK.
 - [ ] Switch to the pre-release channel; confirm the check uses the release list and
       clearly labels pre-releases.
 - [ ] Use “Check now”; it bypasses the interval and restarts it.
-- [ ] Publish/test a newer release; the Home banner appears with “Ver release”.
-- [ ] “Agora não” hides the banner for that version; Settings still reports it.
+- [ ] Publish/test a newer release; the Home banner appears with “View release”.
+- [ ] “Not now” hides the banner for that version; Settings still reports it.
 - [ ] Confirm only `https://github.com/neveSZ/onehz/releases/...` opens.
 - [ ] Disable the option; no further checks are made.
 - [ ] Airplane mode; the automatic check fails silently and the manual check reports a
@@ -459,8 +460,8 @@ Samsung (AOD rate):
 
 | Device | Android | Software | Build | Status |
 |---|---|---|---|---|
-| SM-S936B (S25+) | 17 / API 37 | One UI 9.0 | `S936BXXUDDZJB` | Tested |
-| POCO X7 Pro (`2412DPC0AG`, `rodin`) | 16 / API 36 | HyperOS 3.0 (`OS3.0.304.0.WOJMIXM`) | `BP2A.250605.031.A3` | Tested |
+| SM-S936B (S25+) | 17 / API 37 | One UI 9.0 | `S936BXXSEDZK4` | Tested |
+| POCO X7 Pro (`2412DPC0AG`, `rodin`) | 17 / API 37 | HyperOS 3.0 (`OS3.0.304.0.WOJMIXM`) | `BP2A.250605.031.A3` | Tested |
 
 Other devices are **untested**. Report results with the bug report template.
 

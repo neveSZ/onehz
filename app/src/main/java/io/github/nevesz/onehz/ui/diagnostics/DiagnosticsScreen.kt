@@ -647,7 +647,7 @@ private fun copyReport(context: Context) {
     Diagnostics.refreshSystem(context)
     val report = Diagnostics.report()
     val clipboard = context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
-    clipboard.setPrimaryClip(ClipData.newPlainText("OneHZ diagnostics", report))
+    clipboard.setPrimaryClip(ClipData.newPlainText(context.getString(R.string.settings_diagnostics), report))
     Toast.makeText(context, context.getString(R.string.report_copied), Toast.LENGTH_SHORT).show()
 }
 

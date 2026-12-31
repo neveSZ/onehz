@@ -7,30 +7,30 @@
     <string name="sleep_state_music">Doze dijeda: musik diputar</string>
     <string name="sleep_state_outside_window">Di luar jam yang diizinkan</string>
     <string name="sleep_state_waiting_service">Menunggu Shizuku</string>
-    <string name="sleep_state_failed">Ponsel tidak masuk ke Doze</string>
+    <string name="sleep_state_failed">Perangkat tidak masuk ke Doze</string>
     <string name="sleep_requires_master">Aktifkan OneHZ terlebih dahulu.</string>
     <string name="sleep_delay_warning">Notifikasi dan panggilan internet dari aplikasi seperti WhatsApp dan Telegram mungkin tertunda. Panggilan biasa dan alarm tetap berfungsi.</string>
 
     <string name="sleep_deep_title">Doze mendalam</string>
-    <string name="sleep_deep_desc_on">Menggunakan status siaga terdalam. Nonaktifkan jika AOD membeku.</string>
+    <string name="sleep_deep_desc_on">Menggunakan status siaga terdalam. Nonaktifkan jika AOD macet.</string>
     <string name="sleep_deep_desc_off">Menggunakan Doze ringan, dengan jendela pemeliharaan yang lebih sering.</string>
     <string name="sleep_doze_charging_title">Doze saat mengisi daya</string>
     <string name="sleep_doze_charging_desc_on">Doze tetap berjalan saat perangkat terhubung ke pengisi daya.</string>
     <string name="sleep_doze_charging_desc_off">Doze dijeda saat perangkat terhubung ke pengisi daya.</string>
-    <string name="sleep_state_charging_hint">Aktifkan \"Doze saat mengisi daya\" agar Doze tetap aktif saat mengisi daya.</string>
+    <string name="sleep_state_charging_hint">Aktifkan \"Doze saat mengisi daya\" agar Doze tetap aktif saat terhubung ke pengisi daya.</string>
     <string name="sleep_state_music_hint">Aktifkan \"Doze saat musik diputar\" agar Doze tetap aktif selama audio.</string>
     <string name="sleep_doze_music_title">Doze saat musik diputar</string>
     <string name="sleep_doze_music_on">Doze tetap berjalan saat musik diputar. Audio mungkin tersendat di beberapa perangkat.</string>
     <string name="sleep_doze_music_off">Doze dijeda saat musik diputar.</string>
     <string name="sleep_window_title">Rentang waktu</string>
     <string name="sleep_window_desc_on">Doze hanya digunakan antara %1$s dan %2$s.</string>
-    <string name="sleep_window_desc_off">Tanpa rentang waktu: Doze tetap aktif kapan saja.</string>
+    <string name="sleep_window_desc_off">Tanpa jendela waktu: Doze berlaku setiap kali layar mati.</string>
     <string name="sleep_window_start">Mulai</string>
     <string name="sleep_window_end">Akhir</string>
 
     <string name="sleep_pause">Jeda selama 1 jam</string>
     <string name="sleep_resume">Lanjutkan</string>
-    <string name="sleep_whitelist_title">Aplikasi yang dapat membangunkan</string>
+    <string name="sleep_whitelist_title">Aplikasi yang dapat membangunkan perangkat</string>
     <string name="sleep_whitelist_desc">Menjaga aplikasi ini di luar Doze.</string>
 
     <string name="sleep_usage_title">24 jam terakhir</string>

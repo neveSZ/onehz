@@ -8,7 +8,9 @@ These are documented as known limitations rather than promises.
 
 ### Support for other models
 
-- OneHZ supports Samsung and Xiaomi/Redmi/POCO devices with at least two refresh rates.
+- OneHZ supports Samsung and Xiaomi/Redmi/POCO devices, plus an experimental
+  capability-confirmed AOSP/LineageOS route (untested on physical hardware), with at least
+  two refresh rates.
 - LTPO is no longer required.
 - Other models still need real-device validation; PRs with fixtures and testing are
   welcome.

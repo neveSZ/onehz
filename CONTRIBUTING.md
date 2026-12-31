@@ -8,7 +8,7 @@ that issues or pull requests will be reviewed or merged.
 - Read [README.md](README.md), [docs/FAQ.md](docs/FAQ.md), and
   [docs/COMPATIBILITY.md](docs/COMPATIBILITY.md).
 - Make sure Shizuku is running and OneHZ is enabled.
-- Try the diagnostics screen: **Settings → Diagnostics → Copy diagnostics**.
+- Try the diagnostics screen: **Settings → System → Diagnostics → Copy diagnostics**.
 - Remove personal data (package names you consider private, account names, tokens).
 
 ## Bug reports
@@ -24,8 +24,8 @@ Use the bug report template and include:
 ## Feature requests
 
 Explain the problem first, then the proposed behavior. Keep in mind the tested scope:
-Samsung and Xiaomi/Redmi/POCO devices with at least two refresh rates, two tested
-devices, and no AccessibilityService.
+Samsung, Xiaomi/Redmi/POCO, and experimental capability-confirmed AOSP/LineageOS devices
+with at least two refresh rates, two tested devices, and no AccessibilityService.
 
 ## Pull requests
 
@@ -37,14 +37,14 @@ devices, and no AccessibilityService.
   [docs/TRANSLATIONS.md](docs/TRANSLATIONS.md).
 - Add or update unit tests for pure logic.
 - When behavior or visible UI changes, update `CHANGELOG.md`, the relevant docs
-  (`FEATURES`, `FAQ`, `SLEEP`, `INSTALL`) and the `fastlane` metadata. Screenshots come
+  (`FEATURES`, `COMPATIBILITY`, `FAQ`, `SLEEP`, `INSTALL`) and the `fastlane` metadata. Screenshots come
   from the final build; see [docs/RELEASING.md](docs/RELEASING.md).
 - Run:
 
   ```powershell
-  .\gradlew.bat testDebugUnitTest
-  .\gradlew.bat lintDebug
-  .\gradlew.bat assembleDebug
+  .\gradlew.bat testGithubDebugUnitTest testFdroidDebugUnitTest
+  .\gradlew.bat lintGithubDebug lintFdroidDebug
+  .\gradlew.bat assembleGithubDebug assembleFdroidDebug
   ```
 
 - Do not commit keystores, `keystore.properties`, `local.properties`, APKs, build

@@ -5,8 +5,7 @@ independent lever: when the screen turns off, OneHZ asks the platform to enter D
 immediately instead of waiting for the system's inactivity timers.
 
 This document describes the design, the platform interfaces used, the measurement rules,
-and the known limitations. It was written before the implementation and is the reference
-for the code review.
+and the known limitations, serving as the reference for code review and testing.
 
 ## Scope
 
@@ -193,7 +192,7 @@ shell call.
   `unforce` and clears the flag, so a crash cannot leave the device forced.
 - `onDestroy` of the foreground service and disabling the feature both send `unforce`.
 - If neither the deep nor the light state reports `IDLE` or `IDLE_MAINTENANCE`, the card
-  shows “the ROM did not enter Doze” and the raw state is written to the diagnostics log.
+  shows “The phone did not enter Doze” and the raw state is written to the diagnostics log.
 
 ## Measurement
 
@@ -217,7 +216,7 @@ From those segments:
   duration of at least 30 minutes. Screen-on gaps shorter than 2 minutes are merged into
   the same session, so a quick glance at the clock does not split a night in two.
 - **Battery rate**: `(levelStart - levelEnd) / hours` for a session, in percent per hour,
-  labelled **Battery use**. It is shown as `—` when the session is shorter than 15 minutes,
+  labelled **Consumption**. It is shown as `—` when the session is shorter than 15 minutes,
   when the level is unknown, or when the level ended higher than it started (which means
   the device was charging). A session with no measurable drop reports `0.0%/h`.
 - **Maintenance**: the number of idle sessions inside a sleep session minus one.

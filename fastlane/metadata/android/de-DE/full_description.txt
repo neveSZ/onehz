@@ -8,21 +8,21 @@ Funktionen
 * App-Zuweisungen, die einem gespeicherten Profil folgen, eine feste Rate sperren oder die Kontrolle an das System zurückgeben.
 * Aktivierungsregeln für niedrigen Akku, Laden, Zeitfenster und Geräteerwärmung, jeweils mit gespeichertem Profil.
 * Videomindestrate und Erkennungsregeln pro Profil sowie eine globale Liste erzwungener Video-Apps. Bild-in-Bild wird über die angeheftete Aufgabe erkannt.
-* Ein zentraler AOD-Hauptschalter auf Start; Rate und Helligkeit sind unabhängig. AOD nutzt das Panel-Minimum; AOD-Helligkeit nur auf Samsung mit Sicherheitsbereich, Nachtzeitplan und Wiederherstellung.
+* Ein zentraler AOD-Hauptschalter auf Start; Rate und Helligkeit sind unabhängig. AOD nutzt stets das Minimum; AOD-Helligkeit nur auf Samsung mit Sicherheitsbereich, Nachtzeitplan und Wiederherstellung.
 * Optionaler Schlafmodus (erzwungenes Doze) mit Hinweis vor Aktivierung, Schutzregeln und lokalen Messwerten. Nutzung zeigt die Übersicht, die Detailansicht eine kompakte Zusammenfassung.
 * Sicherung und Wiederherstellung von Profilen, App-Zuweisungen, Aktivierungsregeln, Video, AOD, Schlafmodus und Hauptschalter.
 * Schnellsteuerung: 1-Stunden-Pause, Ein/Aus-Kachel, statusabhängige Benachrichtigung (optional angeheftet) und App-Verknüpfungen.
 * Systemänderungen mit allen Schlüsseln, aktuellen/ursprünglichen Werten, Komplett-Wiederherstellung und Panel-Bericht.
 * Geräteabhängige Standardprofile bei einer Neuinstallation.
 * Geführte Ersteinrichtung für Displaykompatibilität, Shizuku, Akkuoptimierung, Doze und Benachrichtigungen.
-* Diagnose, Hell/Dunkel/AMOLED-Designs und Oberfläche: Englisch, Portugiesisch (Brasilien), Spanisch, Deutsch, Russisch, vereinfachtes Chinesisch und Indonesisch.
+* Diagnose, Hell-/Dunkel-/AMOLED-Designs und Oberfläche: Englisch, Portugiesisch (Brasilien), Spanisch, Deutsch, Russisch, vereinfachtes Chinesisch und Indonesisch.
 
 Voraussetzungen
 * Samsung, Xiaomi/Redmi/POCO (HyperOS/MIUI) oder bestätigtes AOSP/LineageOS (experimentell) mit mindestens zwei Bildwiederholraten. LTPO nicht erforderlich.
 * Android 12 (API 31) oder neuer.
 * Installiertes und laufendes Shizuku.
 
-Die Shizuku-App ist separat; OneHZ nutzt die Shizuku-API-Clientbibliothek (MIT). Getestet auf Galaxy S25+ (Android 17/One UI 9.0) und POCO X7 Pro (Android 16/HyperOS 3.0); andere Modelle ohne Garantie.
+Die Shizuku-App ist separat; OneHZ nutzt die Shizuku-API-Clientbibliothek (MIT). Getestet auf Galaxy S25+ (Android 17/One UI 9.0) und POCO X7 Pro (Android 17/HyperOS 3.0); andere Modelle ohne Garantie.
 
 Hinweise
 * Erwärmung: Android-Thermalstufe (Mäßig/Stark), nicht °C; ohne Wirkung, wenn das Gerät nie eine Stufe über 0 meldet.
@@ -32,7 +32,7 @@ Hinweise
 Datenschutz
 * Keine Werbung, Analysen, Telemetrie oder Konten.
 * Profile und Einstellungen bleiben auf dem Gerät.
-* F-Droid-Build 100 % offline: kein INTERNET und keine Update-Prüfung — F-Droid aktualisiert. Im GitHub-Build ist die optionale Prüfung aus und liest nur beim Öffnen die öffentliche GitHub-Releases-API; sie lädt oder installiert nie APKs.
+* F-Droid-Build offline: kein INTERNET, keine Update-Prüfung — F-Droid aktualisiert. GitHub-Build: Optionale Prüfung ist standardmäßig aus und liest, aktiviert, nur beim Öffnen die GitHub-Releases-API; lädt/installiert nie APKs.
 
 Berechtigungen
 * QUERY_ALL_PACKAGES: Installierte Apps für App-Profile auflisten.

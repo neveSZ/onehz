@@ -7,7 +7,7 @@
 | Item | Samsung Galaxy S25+ | POCO X7 Pro |
 |---|---|---|
 | Aparelho | `SM-S936B` (`pa2q`) | `2412DPC0AG` (`rodin`) |
-| Android | 17 (API 37) | 16 (API 36) |
+| Android | 17 (API 37) | 17 (API 37) |
 | Software | One UI 9.0 (`ro.build.version.oneui=90000`) | HyperOS 3.0 (`OS3.0.304.0.WOJMIXM`) |
 | Build | `S936BXXSEDZK4` | `BP2A.250605.031.A3` |
 | Patch de segurança | 2026-11-05 | 2026-10-01 |
@@ -56,14 +56,13 @@ adb shell settings get secure user_refresh_rate
 - Xiaomi/Redmi/POCO com HyperOS/MIUI e pelo menos duas taxas de atualização.
 - ROMs AOSP/LineageOS Android 12+ com `DisplayModeDirector`, desde que o Shizuku confirme a rota e a tela exponha pelo menos duas taxas.
 - Testado somente no S25+ e no POCO X7 Pro acima.
-- **A rota AOSP/LineageOS ainda não foi validada em aparelho físico**; use-a por sua conta e risco e envie relatórios de compatibilidade.
 
 ### Rota AOSP/LineageOS
 
-Quando a rota do fabricante não existe, o OneHZ pode usar `system/peak_refresh_rate` e
-`system/min_refresh_rate`, as mesmas chaves usadas pelo Android e pelo LineageOS para definir
-a faixa de taxa. A detecção é por capacidade, não pelo nome do fabricante: um aparelho
-Samsung ou Xiaomi com AOSP também pode usar essa rota.
+Quando a rota do fabricante não existe, o OneHZ pode usar `Settings.System`
+`peak_refresh_rate` e `min_refresh_rate`, as mesmas chaves usadas pelo Android e pelo
+LineageOS para definir a faixa de taxa. A detecção é por capacidade, não pelo nome do
+fabricante: um aparelho Samsung ou Xiaomi com AOSP também pode usar essa rota.
 
 A confirmação acontece uma vez por conexão com o Shizuku, lendo um dump filtrado de
 `dumpsys display`. Se a confirmação falhar, o app permanece bloqueado e não grava nada.
@@ -76,6 +75,9 @@ o valor solicitado e o valor observado; uma divergência não dispara reaplicaç
 A configuração e a confirmação da rota em AOSP puro foram verificadas em emuladores Android 15
 e 16 com o Shizuku 13.6.0 iniciado via ADB. Esses emuladores expõem apenas 60 Hz, então trocar
 a taxa, perfis, AOD e Sono nessa rota ainda não foi testado.
+
+**A rota AOSP/LineageOS ainda não foi validada em aparelho físico.** Use-a por sua conta e
+risco e envie relatórios de compatibilidade.
 
 ## Limitações do painel
 
@@ -111,7 +113,7 @@ deixaria a tela inteira mais escura.
 - **Mínimo do AOD.** O AOD usa a menor taxa exposta pela tela. Em painéis que rejeitam
   taxas muito baixas no AOD, o motor cai para 30 Hz e registra a falha.
 - **Dois aparelhos testados.** Samsung S25+ `SM-S936B` (Android 17 / One UI 9.0) e
-  POCO X7 Pro `2412DPC0AG` (Android 16 / HyperOS 3.0).
+  POCO X7 Pro `2412DPC0AG` (Android 17 / HyperOS 3.0).
 - Outras versões de Android/One UI/HyperOS e WQHD+ não foram testadas.
 - O Shizuku precisa estar rodando. Após reiniciar, pode ser necessário iniciá-lo de novo
   via depuração sem fio/ADB.
@@ -153,9 +155,9 @@ deixaria a tela inteira mais escura.
 - dobráveis e telas de capa (não testados);
 - tablets (não testados);
 - modo WQHD+ no Samsung testado (não testado);
-- detecção da rota AOSP no Android 12–15 (verificada no emulador Android 15; controle de taxa
-  nessas versões não foi testado);
-- Android 12–15 em aparelhos Samsung e Xiaomi (somente Android 16 e 17 foram testados);
+- detecção da rota AOSP no Android 12–14 (a detecção no Android 15 foi verificada no emulador;
+  controle de taxa no Android 12–15 não foi testado);
+- Android 12–16 em aparelhos Samsung e Xiaomi (somente Android 17 foi testado);
 - HyperOS 1/2 (o fallback de rota existe, mas somente o HyperOS 3 foi testado);
 - outras versões do Shizuku.
 
@@ -174,7 +176,7 @@ Xiaomi/HyperOS:
 - `user_refresh_rate` (fallback do HyperOS 1).
 
 Uma atualização de firmware pode renomear, restringir ou remover esses ajustes. Nesse
-caso, o OneHZ falha fechado e mostra o estado detectado. Relate o build do firmware e o
+caso, o OneHZ fica bloqueado (não altera nada) e mostra o estado detectado. Relate o build do firmware e o
 relatório de diagnóstico.
 
 ## Shizuku

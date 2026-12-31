@@ -29,7 +29,7 @@
     <string name="master_off_hint">Aktiviere OneHZ, um Frequenzen anzuwenden.</string>
     <string name="home_status_off">Aus</string>
     <string name="home_section_profiles">Profile</string>
-    <string name="home_shizuku_pending_title">Shizuku erfordert Aufmerksamkeit</string>
+    <string name="home_shizuku_pending_title">Shizuku benötigt Aufmerksamkeit</string>
     <string name="home_shizuku_pending_permission">Erlaube OneHZ den Zugriff auf Shizuku, um das Display zu steuern.</string>
     <string name="home_shizuku_pending_not_running">Öffne Shizuku und starte den Dienst.</string>
     <string name="home_shizuku_pending_unavailable">Der Shizuku-Dienst ist nicht verfügbar. Öffne Shizuku und versuche es erneut.</string>
@@ -40,7 +40,7 @@
     <string name="aod_hint_on">Hält das Panel-Minimum bei ausgeschaltetem Display. Gilt nur bei aktivem AOD.</string>
     <string name="aod_hint_off">Nutzt die adaptive Rate des Systems. Gilt nur bei aktivem AOD.</string>
     <string name="aod_brightness_title">AOD-Helligkeit</string>
-    <string name="aod_brightness_desc_on">Wendet beim Sperren %1$d%% Helligkeit auf das AOD an. Folgt keinem Umgebungslicht.</string>
+    <string name="aod_brightness_desc_on">Wendet beim Sperren %1$d%% Helligkeit auf das AOD an. Das AOD folgt dabei nicht dem Umgebungslicht.</string>
     <string name="aod_brightness_desc_off">Das AOD folgt der Systemhelligkeit und dem Umgebungslicht.</string>
     <string name="aod_brightness_pct_label">AOD-Helligkeit: %1$d%% der Displayhelligkeit</string>
     <string name="aod_brightness_show_limits">Sicherheitsgrenzen</string>
@@ -76,7 +76,7 @@
     <string name="video_diag_title">Videoerkennung</string>
     <string name="video_diag_state">Status</string>
     <string name="video_diag_test">Erkennung testen</string>
-    <string name="video_diag_hint">Bei laufendem Video ausführen, um Paket, Sitzung, Codec und Audio zu sehen.</string>
+    <string name="video_diag_hint">Führe den Test bei laufendem Video aus, um Paket, Sitzung, Codec und Audio zu sehen.</string>
     <string name="video_diag_config">Regeln: %1$s · erzwungen: %2$d</string>
     <string name="video_rules_title">Erkennungsregeln</string>
     <string name="video_detection_title">Videoerkennung</string>
@@ -94,8 +94,8 @@
     <string name="video_rule_codec_title">Videodecoder voraussetzen</string>
     <string name="video_rule_codec_desc_on">Die Vordergrund-App muss einen Videocodec halten.</string>
     <string name="video_rule_codec_desc_off">Video wird ohne aktiven Codec akzeptiert, nützlich bei verspäteter Decoder-Meldung.</string>
-    <string name="video_rule_audio_title">Ohne Sitzung laufendes Medienaudio verlangen</string>
-    <string name="video_rule_audio_desc_on">Ohne Sitzung bestätigt ein gestarteter Mediaplayer die Wiedergabe.</string>
+    <string name="video_rule_audio_title">Ohne Sitzung aktives Medienaudio verlangen</string>
+    <string name="video_rule_audio_desc_on">Ohne Sitzung bestätigt eine aktive Medienwiedergabe das Video.</string>
     <string name="video_rule_audio_desc_off">Ohne Sitzung ist nur der Decoder erforderlich.</string>
     <string name="video_rules_none_warning">Keine Erkennungsregel aktiv. Videos werden nur für Apps in der erzwungenen Liste erkannt.</string>
     <string name="video_forced_title">Apps immer als Video behandeln</string>
@@ -122,11 +122,12 @@
     <string name="profile_how_title">So funktioniert es</string>
     <string name="profile_how_body">Beim Berühren des Displays springt die Rate auf die erste Stufe. Nach der festgelegten Zeit sinkt sie auf die nächste. Die letzte Stufe bleibt ohne Zeitlimit im Ruhezustand.</string>
     <string name="profile_low_rate_warning_title">Helligkeit bei 30 Hz</string>
-    <string name="profile_low_rate_warning_body">Auf diesem Gerät kann 30 Hz die Panel-Helligkeit verringern. Das ist eine Hardware-Einschränkung, die OneHZ nicht ausgleichen kann.</string>
+    <string name="profile_low_rate_warning_body">Auf diesem Gerät können 30 Hz die Panel-Helligkeit verringern. Das ist eine Hardware-Einschränkung, die OneHZ nicht ausgleichen kann.</string>
     <string name="profile_issue_too_many">Maximal 5 Stufen.</string>
-    <string name="profile_issue_not_descending">Stufen müssen absteigen (z. B. 120 auf 60).</string>
+    <string name="profile_issue_not_descending">Stufen müssen absteigend sein (z. B. 120 auf 60).</string>
     <string name="profile_issue_unsupported">Eine der Frequenzen wird von diesem Gerät nicht unterstützt.</string>
     <string name="profile_issue_hold">Die Haltezeit muss zwischen %1$.1f s und %2$.1f s liegen.</string>
+    <string name="duration_seconds">%1$.1f s</string>
     <string name="profile_discard_title">Änderungen verwerfen?</string>
     <string name="profile_discard_body">Deine Änderungen an diesem Profil gehen verloren.</string>
     <string name="profile_discard">Verwerfen</string>
@@ -182,7 +183,7 @@
 
     <string name="about_title">Über OneHZ</string>
     <string name="about_version">Version %1$s</string>
-    <string name="about_description">OneHZ hält die Bildwiederholrate unter Kontrolle: flüssiger bei Berührung, ruhiger im Ruhezustand und sparsamer bei ausgeschaltetem Display.</string>
+    <string name="about_description">OneHZ hält die Bildwiederholrate unter Kontrolle: flüssiger bei Berührung, ruhiger im Leerlauf und sparsamer bei ausgeschaltetem Display.</string>
     <string name="about_links">Links</string>
     <string name="about_repo_title">OneHZ auf GitHub</string>
     <string name="about_license">OneHZ-Lizenz (%1$s)</string>
@@ -198,7 +199,7 @@
     <string name="about_made_by_handle">OneHZ von @neveSZ</string>
 
     <string name="setup_title">Willkommen bei OneHZ</string>
-    <string name="setup_intro">Gerät und Shizuku sind erforderlich. Die weiteren Berechtigungen werden empfohlen.</string>
+    <string name="setup_intro">Ein kompatibles Gerät und Shizuku sind erforderlich. Die weiteren Berechtigungen werden empfohlen.</string>
     <string name="setup_compat_title">Gerätekompatibilität</string>
     <string name="setup_shizuku_title">Shizuku-Verbindung</string>
     <string name="setup_shizuku_desc">Erforderlich zur Steuerung des Displays.</string>
@@ -224,7 +225,7 @@
     <string name="unsupported_body">OneHZ funktioniert nur auf Samsung-, Xiaomi/Redmi/POCO- oder AOSP/LineageOS-Geräten mit einem Display, das mindestens zwei Bildwiederholraten bietet. Auf AOSP muss Shizuku verbunden werden, um den Pfad zu bestätigen. Es wurde nichts geändert.</string>
 
     <string name="notification_channel_name">OneHZ-Dienst</string>
-    <string name="notification_channel_desc">Hält die Bildwiederholraten-Steuerung ohne Wake Locks aktiv.</string>
+    <string name="notification_channel_desc">Hält die Bildwiederholraten-Steuerung ohne Wakelocks aktiv.</string>
     <string name="notification_stop">Ausschalten</string>
 
     <string name="summary_tab">Übersicht</string>
@@ -236,7 +237,7 @@
     <string name="update_info">Aktualisieren</string>
     <string name="report_copied">Diagnose kopiert</string>
     <string name="diag_shizuku">Shizuku-Dienst</string>
-    <string name="diag_ltpo">Multi-Rate-Display</string>
+    <string name="diag_ltpo">Multi-Raten-Display</string>
     <string name="diag_tier">Aktuelle Stufe</string>
     <string name="diag_last_write">Letzte Änderung</string>
     <string name="diag_control_method">Display-Steuerungsmethode</string>
@@ -245,10 +246,10 @@
     <string name="diag_system_state">Helligkeit und Energie</string>
     <string name="diag_brightness">Helligkeit</string>
     <string name="diag_battery_saver">Energiesparmodus</string>
-    <string name="diag_route">Raten-Route</string>
+    <string name="diag_route">Steuerungspfad</string>
     <string name="diag_state_on">Ein</string>
     <string name="diag_state_off">Aus</string>
-    <string name="diag_low_rate_note">Bei diesem Panel kann 30 Hz die Helligkeit verringern. Das ist eine Hardware-Einschränkung; keine App kann sie ausgleichen.</string>
+    <string name="diag_low_rate_note">Bei diesem Panel können 30 Hz die Helligkeit verringern. Das ist eine Hardware-Einschränkung; keine App kann sie ausgleichen.</string>
     <string name="log_filter_all">Alle</string>
     <string name="log_search">Protokoll filtern</string>
     <string name="log_tag_touch">Berührung</string>
@@ -288,7 +289,7 @@
     <string name="update_check_desc_on">Prüft GitHub beim Öffnen von OneHZ. Nichts läuft im Hintergrund.</string>
     <string name="update_check_desc_off">Keine automatischen GitHub-Prüfungen. Manuelle Prüfung bleibt möglich.</string>
     <string name="update_enable_dialog_title">GitHub-Prüfung erlauben?</string>
-    <string name="update_enable_dialog_body">OneHZ ruft die öffentliche GitHub-API nur beim Öffnen der App ab. Automatische Prüfungen erfolgen höchstens einmal pro gewähltem Intervall. Es werden weder Konto, Kennung noch Telemetrie gesendet. GitHub erhält deine IP-Adresse und den App-User-Agent wie bei jeder HTTPS-Anfrage. Es laufen niemals Hintergrundprüfungen. Android gewährt Internetzugriff bei der Installation; diese Option steuert nur, ob OneHZ ihn nutzt.\n\nDu kannst später zu Vorabversionen wechseln, die jedoch instabil sein können.</string>
+    <string name="update_enable_dialog_body">OneHZ ruft die öffentliche GitHub-API nur beim Öffnen der App ab. Automatische Prüfungen erfolgen höchstens einmal pro gewähltem Intervall. Es werden keine Konto-, Kennungs- oder Telemetriedaten gesendet. GitHub erhält deine IP-Adresse und den User-Agent der App wie bei jeder HTTPS-Anfrage. Es laufen niemals Hintergrundprüfungen. Android gewährt Internetzugriff bei der Installation; diese Option steuert nur, ob OneHZ ihn nutzt.\n\nDu kannst später zu Vorabversionen wechseln, die jedoch instabil sein können.</string>
     <string name="update_enable_confirm">Prüfung aktivieren</string>
     <string name="update_enable_cancel">Nicht jetzt</string>
     <string name="update_interval_title">Mindestintervall</string>
@@ -300,9 +301,9 @@
     <string name="update_channel_title">Update-Kanal</string>
     <string name="update_channel_hint">Stabile Versionen werden empfohlen. Vorabversionen können Fehler enthalten und sich häufiger ändern.</string>
     <string name="update_channel_stable">Nur stabil</string>
-    <string name="update_channel_stable_desc">Ignoriert Betas und Release Candidates.</string>
+    <string name="update_channel_stable_desc">Ignoriert Betas und Release-Kandidaten.</string>
     <string name="update_channel_all">Stabil + Vorabversionen</string>
-    <string name="update_channel_all_desc">Enthält Betas und Release Candidates.</string>
+    <string name="update_channel_all_desc">Enthält Betas und Release-Kandidaten.</string>
     <string name="update_check_now">Jetzt prüfen</string>
     <string name="update_checking">Prüfe…</string>
     <string name="update_last_check">Letzte Prüfung: %1$s</string>
@@ -323,7 +324,7 @@
     <string name="update_banner_prerelease_title">Neue Testversion verfügbar</string>
     <string name="update_banner_body">OneHZ %1$s ist auf GitHub verfügbar.</string>
     <string name="update_banner_prerelease_body">OneHZ %1$s ist auf GitHub verfügbar. Vorabversionen können instabil sein.</string>
-    <string name="update_view_release">Release ansehen</string>
+    <string name="update_view_release">Version ansehen</string>
     <string name="update_dismiss">Nicht jetzt</string>
     <string name="update_open_releases">GitHub Releases öffnen</string>
     <!-- Project and support -->
@@ -333,9 +334,9 @@
     <string name="about_support_livepix_title">LivePix (Brasilien)</string>
     <string name="about_support_livepix_subtitle">Brasilien · Pix (BRL)</string>
     <string name="about_support_note">Beide Optionen sind freiwillig und schalten niemals Funktionen frei.</string>
-    <string name="about_project_status">Persönliches Projekt, bereitgestellt wie besehen. Es gibt keine Wartungsgarantie, aber Fehlerberichte und Vorschläge sind willkommen.</string>
-    <string name="about_translation_note">Português (Brasil) wurde vom Autor geprüft. Andere Sprachen wurden per KI generiert und nicht von Muttersprachlern geprüft.</string>
-    <string name="about_llm_note">Entwickelt mit LLM-Unterstützung über den OpenCode-Harness, danach vom Autor auf einem Galaxy S25+ und einem POCO X7 Pro geprüft und getestet.</string>
+    <string name="about_project_status">Persönliches Projekt, ohne Gewähr bereitgestellt. Es gibt keine Wartungsgarantie, aber Fehlerberichte und Vorschläge sind willkommen.</string>
+    <string name="about_translation_note">Portugiesisch (Brasilien) wurde vom Autor geprüft. Andere Sprachen wurden per KI generiert und nicht von Muttersprachlern geprüft.</string>
+    <string name="about_llm_note">Entwickelt mit LLM-Unterstützung über OpenCode, danach vom Autor auf einem Galaxy S25+ und einem POCO X7 Pro geprüft und getestet.</string>
     <string name="about_not_affiliated">Keine Verbindung zu Samsung oder Xiaomi. Samsung, Galaxy, One UI, Xiaomi, Redmi, POCO, HyperOS und MIUI sind Marken ihrer jeweiligen Eigentümer.</string>
 
     <!-- Profiles -->
@@ -406,14 +407,14 @@
     <string name="setup_optional_note">Die Kachel ist aus, bis du auf Abschließen und aktivieren tippst. Regeln und Diagnose findest du in den Einstellungen.</string>
     <string name="diag_doze_test_title">Doze-Test</string>
     <string name="diag_doze_test_button">Doze jetzt testen</string>
-    <string name="diag_doze_test_hint">Versetzt das Gerät 10 Sekunden lang in Doze und beendet ihn wieder. Das Display bleibt an.</string>
+    <string name="diag_doze_test_hint">Versetzt das Gerät 10 Sekunden lang in den Doze-Modus und beendet ihn wieder. Das Display bleibt an.</string>
     <string name="diag_doze_test_running">Teste…</string>
     <string name="diag_doze_test_ok">Doze bestätigt.</string>
     <string name="diag_doze_test_failed">Doze konnte auf diesem System nicht bestätigt werden.</string>
     <string name="diag_doze_test_requires_sleep">Aktiviere zuerst den Schlafmodus, um Doze zu testen.</string>
     <string name="setup_tile_added">Hinzugefügt</string>
     <string name="settings_tile_added">Kachel hinzugefügt</string>
-    <string name="settings_tile_added_desc">Zum Entfernen die Schnelleinstellungen bearbeiten.</string>
+    <string name="settings_tile_added_desc">Bearbeite die Schnelleinstellungen, um sie zu entfernen.</string>
     <string name="settings_section_about">Über</string>
     <string name="home_automate_profile">Dieses Profil automatisieren</string>
     <string name="diag_tests_card_title">Tests</string>

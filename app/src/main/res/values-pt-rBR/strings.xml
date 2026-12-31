@@ -27,16 +27,16 @@
     <string name="master_switch_desc_on">Controla a frequência da tela automaticamente enquanto você usa o aparelho.</string>
     <string name="master_switch_desc_off">Devolve a frequência da tela ao padrão do sistema.</string>
     <string name="master_off_hint">Ative o OneHZ para aplicar as frequências.</string>
-    <string name="home_status_off">Desativado</string>
+    <string name="home_status_off">Desligado</string>
     <string name="home_section_profiles">Perfis</string>
     <string name="home_shizuku_pending_title">O Shizuku precisa de atenção</string>
     <string name="home_shizuku_pending_permission">Permita que o OneHZ use o Shizuku para controlar a tela.</string>
     <string name="home_shizuku_pending_not_running">Abra o Shizuku e inicie o serviço.</string>
-    <string name="home_shizuku_pending_unavailable">O serviço do Shizuku não está disponível. Abra o app Shizuku e tente de novo.</string>
+    <string name="home_shizuku_pending_unavailable">O serviço do Shizuku não está disponível. Abra o app Shizuku e tente novamente.</string>
     <string name="layer_aod">Always On Display</string>
     <string name="step_of">Etapa %1$d de %2$d</string>
 
-    <string name="aod_title">AOD (Always On Display)</string>
+    <string name="aod_title">Always On Display (AOD)</string>
     <string name="aod_hint_on">Mantém a taxa mínima com a tela apagada. Só vale com o AOD ativo.</string>
     <string name="aod_hint_off">Usa a taxa adaptativa do sistema. Só vale com o AOD ativo.</string>
     <string name="aod_brightness_title">Brilho do AOD</string>
@@ -76,7 +76,7 @@
     <string name="video_diag_title">Detecção de vídeo</string>
     <string name="video_diag_state">Estado</string>
     <string name="video_diag_test">Testar detecção</string>
-    <string name="video_diag_hint">Use com um vídeo tocando para ver o pacote, a sessão, o codec e o áudio.</string>
+    <string name="video_diag_hint">Use com um vídeo tocando para ver o pacote, a sessão, o codec e o estado do áudio.</string>
     <string name="video_diag_config">Regras: %1$s · forçados: %2$d</string>
     <string name="video_rules_title">Regras de detecção</string>
     <string name="video_detection_title">Detecção de vídeo</string>
@@ -90,13 +90,13 @@
     <string name="video_rule_session_desc_on">Lê o estado de reprodução informado pela sessão de mídia do app.</string>
     <string name="video_rule_session_desc_off">Ignora a sessão de mídia do app.</string>
     <string name="video_rule_paused_title">Sessão pausada bloqueia vídeo</string>
-    <string name="video_rule_paused_desc_on">Uma sessão pausada conta como não reproduzindo, mesmo com um decodificador aberto.</string>
+    <string name="video_rule_paused_desc_on">Uma sessão pausada conta como parada, mesmo com um decodificador aberto.</string>
     <string name="video_rule_paused_desc_off">Uma sessão pausada ainda pode contar como reprodução.</string>
     <string name="video_rule_codec_title">Exigir decodificador de vídeo</string>
     <string name="video_rule_codec_desc_on">O app em primeiro plano precisa manter um codec de vídeo.</string>
-    <string name="video_rule_codec_desc_off">O vídeo é aceito sem um codec ativo, útil para apps que informam decodificadores tarde.</string>
-    <string name="video_rule_audio_title">Sem sessão, exigir áudio de mídia tocando</string>
-    <string name="video_rule_audio_desc_on">Sem sessão, um player de mídia iniciado confirma a reprodução.</string>
+    <string name="video_rule_codec_desc_off">O vídeo é aceito sem um codec ativo — útil para apps que informam decodificadores com atraso.</string>
+    <string name="video_rule_audio_title">Sem sessão, exigir áudio de mídia ativo</string>
+    <string name="video_rule_audio_desc_on">Sem sessão, a reprodução ativa de mídia confirma o vídeo.</string>
     <string name="video_rule_audio_desc_off">Sem sessão, só o decodificador é exigido.</string>
     <string name="video_rules_none_warning">Nenhuma regra de detecção está ativa. O vídeo não será detectado, exceto para apps da lista forçada.</string>
     <string name="video_forced_title">Apps sempre tratados como vídeo</string>
@@ -128,12 +128,13 @@
     <string name="profile_issue_not_descending">As etapas devem diminuir (por exemplo, 120 para 60).</string>
     <string name="profile_issue_unsupported">Uma das frequências não é suportada por este aparelho.</string>
     <string name="profile_issue_hold">A espera deve ficar entre %1$.1f s e %2$.1f s.</string>
+    <string name="duration_seconds">%1$.1f s</string>
     <string name="profile_discard_title">Descartar alterações?</string>
     <string name="profile_discard_body">As alterações deste perfil serão perdidas.</string>
     <string name="profile_discard">Descartar</string>
     <string name="profile_keep_editing">Continuar editando</string>
 
-    <string name="search_apps">Buscar aplicativo</string>
+    <string name="search_apps">Buscar apps</string>
     <string name="filter_all">Todos</string>
     <string name="filter_configured">Configurados</string>
     <string name="filter_suggested">Sugeridos</string>
@@ -141,14 +142,14 @@
     <string name="installed_count">Instalados (%1$d)</string>
     <string name="configured_count">Configurados (%1$d)</string>
     <string name="suggested_count">Sugeridos (%1$d)</string>
-    <string name="empty_apps">Nenhum aplicativo encontrado</string>
-    <string name="empty_apps_body">Tente outra busca ou inclua aplicativos do sistema.</string>
-    <string name="select_apps">Selecionar aplicativos</string>
+    <string name="empty_apps">Nenhum app encontrado</string>
+    <string name="empty_apps_body">Tente outra busca ou inclua apps do sistema.</string>
+    <string name="select_apps">Selecionar apps</string>
     <string name="delete_selected">Remover</string>
     <string name="delete_selected_confirm_title">Remover atribuições?</string>
     <string name="delete_selected_confirm_body">Os apps selecionados deixarão de ter um perfil. O OneHZ voltará a usar o perfil ativo para eles.</string>
-    <string name="app_added">Aplicativo adicionado</string>
-    <string name="app_removed">Aplicativo removido</string>
+    <string name="app_added">App adicionado</string>
+    <string name="app_removed">App removido</string>
     <string name="eco_kept">Mantém o perfil</string>
     <string name="ignore_eco_label">Manter o perfil deste app durante a economia de bateria</string>
     <string name="ignore_eco_desc_on">Mantém o perfil deste app mesmo com a economia de bateria ligada.</string>
@@ -160,9 +161,9 @@
         <item quantity="many">%1$d selecionados</item>
     </plurals>
     <plurals name="removed_count">
-        <item quantity="one">%1$d aplicativo removido</item>
-        <item quantity="other">%1$d aplicativos removidos</item>
-        <item quantity="many">%1$d aplicativos removidos</item>
+        <item quantity="one">%1$d app removido</item>
+        <item quantity="other">%1$d apps removidos</item>
+        <item quantity="many">%1$d apps removidos</item>
     </plurals>
     <plurals name="video_forced_count">
         <item quantity="one">%1$d app</item>
@@ -186,12 +187,12 @@
 
     <string name="about_title">Sobre o OneHZ</string>
     <string name="about_version">Versão %1$s</string>
-    <string name="about_description">O OneHZ mantém a taxa de atualização da tela sob controle: mais fluida quando você toca, mais tranquila no repouso e mais econômica com a tela desligada.</string>
+    <string name="about_description">O OneHZ mantém a taxa de atualização da tela sob controle: mais fluida quando você toca, mais tranquila quando ociosa e mais leve com a tela desligada.</string>
     <string name="about_links">Links</string>
     <string name="about_repo_title">OneHZ no GitHub</string>
     <string name="about_license">Licença do OneHZ (%1$s)</string>
     <string name="credits_inspired">Créditos</string>
-    <string name="credits_adaptive_subtitle">Porções derivadas · © 2025 Mahmut Alperen Ünal</string>
+    <string name="credits_adaptive_subtitle">Partes derivadas · © 2025 Mahmut Alperen Ünal</string>
     <string name="credits_shizuku_api_subtitle">Cliente embutido · © 2021 RikkaW</string>
     <string name="credits_shizuku">App Shizuku (Apache 2.0)</string>
     <string name="credits_shizuku_subtitle">Não incluído · @RikkaApps</string>
@@ -202,7 +203,7 @@
     <string name="about_made_by_handle">OneHZ por @neveSZ</string>
 
     <string name="setup_title">Bem-vindo ao OneHZ</string>
-    <string name="setup_intro">Aparelho e Shizuku são obrigatórios. As outras permissões são recomendadas.</string>
+    <string name="setup_intro">Um aparelho compatível e o Shizuku são obrigatórios. As outras permissões são recomendadas.</string>
     <string name="setup_compat_title">Compatibilidade do aparelho</string>
     <string name="setup_shizuku_title">Conexão com o Shizuku</string>
     <string name="setup_shizuku_desc">Necessário para controlar a tela.</string>
@@ -211,7 +212,7 @@
     <string name="setup_recommended">Recomendado</string>
     <string name="setup_battery_title">Otimização de bateria</string>
     <string name="setup_battery_desc">Evita que o sistema pause o OneHZ.</string>
-    <string name="setup_battery_button">Abrir ajustes de bateria</string>
+    <string name="setup_battery_button">Abrir configurações de bateria</string>
     <string name="setup_doze_title">Manter o OneHZ ativo (Doze)</string>
     <string name="setup_doze_desc">Adiciona somente o OneHZ às exceções do Doze do sistema. Não é o recurso Sono.</string>
     <string name="setup_doze_button">Adicionar às exceções</string>
@@ -240,7 +241,7 @@
     <string name="update_info">Atualizar</string>
     <string name="report_copied">Diagnóstico copiado</string>
     <string name="diag_shizuku">Serviço Shizuku</string>
-    <string name="diag_ltpo">Tela multi-taxa</string>
+    <string name="diag_ltpo">Tela multitaxa</string>
     <string name="diag_tier">Etapa atual</string>
     <string name="diag_last_write">Última alteração</string>
     <string name="diag_control_method">Método de controle da tela</string>
@@ -278,7 +279,7 @@
     <string name="input_state_no_service">Sem serviço</string>
     <string name="input_state_list_failed">Falha ao listar dispositivos</string>
     <string name="input_state_empty_list">Lista de dispositivos vazia</string>
-    <string name="input_state_no_touchscreen">Nenhum touchscreen encontrado</string>
+    <string name="input_state_no_touchscreen">Nenhuma tela sensível ao toque encontrada</string>
     <string name="input_state_active">Ativo</string>
     <string name="input_state_start_failed">Falha ao iniciar</string>
     <string name="verify_settings">Verificar controle da tela</string>
@@ -289,14 +290,14 @@
     <!-- Atualizações -->
     <string name="update_section_title">Atualizações</string>
     <string name="update_check_title">Verificar atualizações</string>
-    <string name="update_check_desc_on">Consulta o GitHub quando você abre o OneHZ. Nada roda em segundo plano.</string>
-    <string name="update_check_desc_off">Sem consultas automáticas ao GitHub. Você ainda pode verificar manualmente.</string>
-    <string name="update_enable_dialog_title">Permitir consulta ao GitHub?</string>
-    <string name="update_enable_dialog_body">O OneHZ consultará a API pública do GitHub somente quando você abrir o app. A checagem automática acontece no máximo uma vez por intervalo escolhido. Nenhuma conta, identificador ou telemetria é enviado. O GitHub recebe seu endereço IP e o User-Agent do app, como em qualquer requisição HTTPS. A verificação nunca roda em segundo plano. O Android concede acesso à internet na instalação; esta opção controla apenas se o OneHZ usa esse acesso.\n\nVocê pode mudar para pré-releases depois, mas elas podem ser instáveis.</string>
-    <string name="update_enable_confirm">Ativar checagem</string>
+    <string name="update_check_desc_on">Verifica o GitHub quando você abre o OneHZ. Nada roda em segundo plano.</string>
+    <string name="update_check_desc_off">Sem verificações automáticas no GitHub. Você ainda pode verificar manualmente.</string>
+    <string name="update_enable_dialog_title">Permitir verificações no GitHub?</string>
+    <string name="update_enable_dialog_body">O OneHZ verificará a API pública do GitHub somente quando você abrir o app. A verificação automática acontece no máximo uma vez por intervalo escolhido. Não enviamos conta, identificador nem telemetria. O GitHub recebe seu endereço IP e o User-Agent do app, como em qualquer requisição HTTPS. A verificação nunca roda em segundo plano. O Android concede acesso à internet na instalação; esta opção controla apenas se o OneHZ usa esse acesso.\n\nVocê pode mudar para pré-releases depois, mas elas podem ser instáveis.</string>
+    <string name="update_enable_confirm">Ativar verificação</string>
     <string name="update_enable_cancel">Agora não</string>
     <string name="update_interval_title">Intervalo mínimo</string>
-    <string name="update_interval_hint">A próxima checagem automática acontece quando você abrir o OneHZ depois deste período. Verificar agora reinicia o intervalo.</string>
+    <string name="update_interval_hint">A próxima verificação automática acontece quando você abrir o OneHZ depois deste período. Verificar agora reinicia o intervalo.</string>
     <string name="update_interval_24h">A cada 24 horas</string>
     <string name="update_interval_3d">A cada 3 dias</string>
     <string name="update_interval_7d">A cada 7 dias</string>
@@ -311,8 +312,8 @@
     <string name="update_checking">Verificando…</string>
     <string name="update_last_check">Última verificação: %1$s</string>
     <string name="update_never_checked">Ainda não verificada</string>
-    <string name="update_idle">Pronto para consultar o GitHub.</string>
-    <string name="update_next_check">A checagem automática só acontece quando você abre o OneHZ.</string>
+    <string name="update_idle">Pronto para verificar o GitHub.</string>
+    <string name="update_next_check">A verificação automática só acontece quando você abre o OneHZ.</string>
     <string name="update_available">Atualização disponível: %1$s</string>
     <string name="update_available_prerelease">Pré-release disponível: %1$s</string>
     <string name="update_up_to_date">Você está na versão mais recente deste canal.</string>
@@ -324,7 +325,7 @@
     <string name="update_error_invalid_response">Não foi possível ler a resposta do GitHub.</string>
     <string name="update_error_version">Não foi possível comparar a versão instalada.</string>
     <string name="update_banner_title">Nova versão disponível</string>
-    <string name="update_banner_prerelease_title">Nova versão de teste disponível</string>
+    <string name="update_banner_prerelease_title">Nova pré-release disponível</string>
     <string name="update_banner_body">O OneHZ %1$s está disponível no GitHub.</string>
     <string name="update_banner_prerelease_body">O OneHZ %1$s está disponível no GitHub. Pré-releases podem ser instáveis.</string>
     <string name="update_view_release">Ver release</string>
@@ -339,7 +340,7 @@
     <string name="about_support_note">As duas opções são opcionais e nunca desbloqueiam funcionalidades.</string>
     <string name="about_project_status">Projeto pessoal, fornecido como está. Não há garantia de manutenção, mas relatos de bugs e sugestões são bem-vindos.</string>
     <string name="about_translation_note">O português foi revisado pelo autor. Os demais idiomas foram gerados por IA e não foram revisados por falantes nativos.</string>
-    <string name="about_llm_note">Desenvolvido com auxílio de LLM pelo harness OpenCode, depois revisado e testado pelo autor em um Galaxy S25+ e um POCO X7 Pro.</string>
+    <string name="about_llm_note">Desenvolvido com auxílio de LLM pelo OpenCode, depois revisado e testado pelo autor em um Galaxy S25+ e um POCO X7 Pro.</string>
     <string name="about_not_affiliated">Sem vínculo com a Samsung nem com a Xiaomi. Samsung, Galaxy, One UI, Xiaomi, Redmi, POCO, HyperOS e MIUI são marcas de seus respectivos proprietários.</string>
     <!-- Perfis (beta 1.2) -->
     <string name="profile_economy_title">Economia</string>
@@ -397,7 +398,7 @@
     <string name="backup_export_success">Configuração exportada.</string>
     <string name="backup_export_failed">Não foi possível exportar a configuração.</string>
     <string name="backup_import_confirm_title">Importar configuração?</string>
-    <string name="backup_import_confirm_body">Isso substitui todos os perfis, atribuições de apps, regras de ativação, vídeo, AOD, configurações do Sono e a chave principal atuais. Tema, idioma, medições do Sono e exceções do Doze do sistema não são alterados.</string>
+    <string name="backup_import_confirm_body">Isso substitui os perfis atuais, atribuições de apps, regras de ativação, vídeo, AOD, configurações do Sono e a chave principal. Tema, idioma, medições do Sono e exceções do Doze do sistema não são alterados.</string>
     <string name="backup_import_success">Perfis: %1$d · Atribuições de apps: %2$d.</string>
     <string name="backup_import_adapted">Perfis adaptados para esta tela: %1$d.</string>
     <string name="backup_import_missing">Atribuições movidas para Equilibrado: %1$d.</string>
@@ -411,7 +412,7 @@
     <string name="setup_optional_note">O tile começa desligado até você tocar em Concluir e ativar. Regras e Diagnóstico ficam em Ajustes.</string>
     <string name="diag_doze_test_title">Teste de Doze</string>
     <string name="diag_doze_test_button">Testar Doze agora</string>
-    <string name="diag_doze_test_hint">Coloca o aparelho em Doze por 10 segundos e sai em seguida. A tela fica ligada.</string>
+    <string name="diag_doze_test_hint">Coloca o aparelho em Doze por 10 segundos e depois sai do modo. A tela fica ligada.</string>
     <string name="diag_doze_test_running">Testando…</string>
     <string name="diag_doze_test_ok">Doze confirmado.</string>
     <string name="diag_doze_test_failed">Não foi possível confirmar o Doze neste sistema.</string>

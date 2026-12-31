@@ -1,6 +1,7 @@
 package io.github.nevesz.onehz.ui.home
 
 import android.content.Context
+import android.text.format.DateFormat
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.res.stringResource
@@ -58,15 +59,15 @@ fun sleepQuickStatus(
     }
 }
 
+@Composable
 internal fun formatSleepDuration(ms: Long): String {
     val minutes = (ms / 60_000L).coerceAtLeast(0L)
     val hours = minutes / 60
     val rest = minutes % 60
-    // Matches usage_duration / usage_duration_min so both screens read the same.
     return when {
-        hours > 0 && rest == 0L -> "$hours h"
-        hours > 0 -> "$hours h $rest min"
-        else -> "$minutes min"
+        hours > 0 && rest == 0L -> stringResource(R.string.usage_duration_h, hours)
+        hours > 0 -> stringResource(R.string.usage_duration, hours, rest)
+        else -> stringResource(R.string.usage_duration_min, minutes)
     }
 }
 
@@ -79,8 +80,10 @@ internal fun formatSleepRate(value: Double): String =
 internal fun formatSleepClock(epoch: Long): String =
     SimpleDateFormat("HH:mm", Locale.getDefault()).format(Date(epoch))
 
-internal fun formatSleepMoment(epoch: Long): String =
-    SimpleDateFormat("dd/MM HH:mm", Locale.getDefault()).format(Date(epoch))
+internal fun formatSleepMoment(epoch: Long): String {
+    val pattern = DateFormat.getBestDateTimePattern(Locale.getDefault(), "ddMM HHmm")
+    return SimpleDateFormat(pattern, Locale.getDefault()).format(Date(epoch))
+}
 
 internal fun formatSleepMinute(minuteOfDay: Int): String =
     String.format(Locale.getDefault(), "%02d:%02d", minuteOfDay / 60, minuteOfDay % 60)

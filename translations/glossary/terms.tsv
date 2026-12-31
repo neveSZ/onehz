@@ -1,6 +1,6 @@
 en	pt-BR	es	de	ru	zh-CN	id	notes
 refresh rate	taxa de atualização	frecuencia de actualización	Bildwiederholrate	частота обновления	刷新率	laju penyegaran	UI copy also uses shorter forms such as frequência / frecuencia / Frequenz / частота экрана where the context is clear.
-tier / level	faixa / nível	nivel	Stufe / Ebene	ступень / уровень	档位 / 级别	tahap / level	A step in a profile; use "tahap" for profile steps in Indonesian.
+step / level	etapa / nível	paso / nivel	Stufe / Ebene	ступень / уровень	档位 / 级别	tahap / level	A step in a profile; use "step" (PT "etapa", ES "paso", ID "tahap") for profile steps.
 hold	tempo de espera	tiempo de espera	Haltezeit	задержка	等待时间	waktu tunggu	Time before dropping to the next step; "wait" in validation messages.
 resting rate	taxa de repouso	tasa de reposo	Ruhefrequenz	частота покоя	静息刷新率	laju istirahat	The last profile step, which has no time limit.
 profile	perfil	perfil	Profil	профиль	配置文件	profil	Reusable set of refresh-rate steps.
@@ -22,5 +22,5 @@ wake pulse	pulso de despertar	pulso de despertar	Aufweckimpuls	импульс п
 Sleep	Sono	Sueño	Schlafmodus	Сон	休眠	Tidur	OneHZ feature that forces Doze (capitalized feature name).
 Doze with music	Doze com música	Doze con música	Doze bei Musik	Doze при музыке	播放音乐时保持 Doze	Doze saat musik diputar	Keep Doze active while audio is playing.
 state-aware description	descrição por estado	descripción por estado	zustandsabhängige Beschreibung	описание с учётом состояния	状态感知描述	deskripsi berbasis status	_on / _off switch copy describes the current state.
-rest period	descanso	descanso	Ruhephase	период покоя	静息阶段	istirahat	Time spent in the resting step.
+rest period	descanso	reposo	Ruhephase	период покоя	静息阶段	istirahat	Time spent in the resting step.
 maintenance window	janela de manutenção	ventana de mantenimiento	Wartungsfenster	окно обслуживания	维护窗口	jendela pemeliharaan	Short Doze window where Android lets network work through.

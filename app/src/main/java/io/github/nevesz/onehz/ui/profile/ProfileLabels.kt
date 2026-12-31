@@ -32,14 +32,17 @@ fun profileTimes(profile: DeviceProfile): String? {
     val holds = profile.frequency.steps.dropLast(1)
         .mapNotNull { it.holdMs }
     if (holds.isEmpty()) return null
-    return stringResource(
-        R.string.profile_times_label,
-        holds.joinToString(" / ") { formatSeconds(it) }
-    )
+    val formatted = StringBuilder()
+    for (i in holds.indices) {
+        if (i > 0) formatted.append(" / ")
+        formatted.append(formatSeconds(holds[i]))
+    }
+    return stringResource(R.string.profile_times_label, formatted.toString())
 }
 
+@Composable
 fun formatSeconds(ms: Long): String =
-    String.format(java.util.Locale.getDefault(), "%.1f s", ms / 1000f)
+    stringResource(R.string.duration_seconds, ms / 1000f)
 
 @Composable
 fun profileVideoSummary(profile: DeviceProfile): String = when {

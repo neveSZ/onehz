@@ -42,7 +42,7 @@ measure them.
      `/proc/<pid>/cmdline` in-process for only the candidate PIDs instead of spawning `ps -A`
      (kept only as a fallback if procfs is unreadable).
    - Failed dumps return `UNKNOWN` instead of a false negative.
-   - **Try to match the video** keeps the configured minimum as fallback and lets Android choose
+   - **Try to match video rate** keeps the configured minimum as fallback and lets Android choose
      a compatible rate from the reported video rate; it does not add polling or MediaCodec probes.
 5. **Battery and idle controllers.**
    - `ACTION_BATTERY_CHANGED` is registered only when the low-battery guard is enabled, and

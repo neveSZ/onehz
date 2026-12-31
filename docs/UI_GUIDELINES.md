@@ -16,7 +16,7 @@ Good:
 |---|---|---|
 | Doze with music | Doze is ignoring music playback. | Doze pauses while music is playing. |
 | Automatic Economy | Activates Economy when system battery saver turns on. | Keeps the selected profile when battery saver turns on. |
-| Only within a time window | Doze is only used between 23:00 and 07:00. | Doze can be used at any time. |
+| Only within a time window | Doze is only used between 23:00 and 07:00. | Doze has no window. |
 
 Avoid:
 
@@ -82,8 +82,8 @@ Translation keys follow the `_on` / `_off` suffix convention documented in
   Do not repeat "on/off"; the switch already says it.
 - Do not use "local only" or "everything stays on this device" as the main description of a
   screen. Privacy is useful context, but the title and subtitle must explain the screen.
-- Use "Inactive" for a stopped or unapplied state; use "Fora do controle" only for time
-  that OneHZ did not control. Do not use "Sem controle" alone.
+- Use "Inactive" for a stopped or unapplied state; use "Uncontrolled" (PT "Fora do controle")
+  only for time that OneHZ did not control. Do not use "Sem controle" alone in PT-BR.
 - Use "Consumption" (PT "Consumo", ES "Consumo") for the battery rate metric.
 - Use "Sleep" for the OneHZ feature and "Doze" for the Android state. Do not translate
   Doze.
@@ -94,7 +94,8 @@ Translation keys follow the `_on` / `_off` suffix convention documented in
   activation rules. Use "System" for system changes and diagnostics.
 - Use "time window" (PT "janela de horário", ES "ventana de horario") as a noun; describe
   the off state as "no window" instead of "can be used at any time".
-- Keep the glossary stable across the app and the three locales:
+- Keep the glossary stable across all 7 locales (`en`, `pt-BR`, `es`, `de`, `ru`, `zh-CN`, `id`;
+  see [TRANSLATIONS.md](TRANSLATIONS.md) for the full table):
 
 | Term | EN | PT-BR | ES |
 |---|---|---|---|

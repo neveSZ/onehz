@@ -184,7 +184,7 @@ together.
   - **Performance**: maximum 5 s → highest rate above 60 Hz 8 s → 60 Hz or higher;
 - Economy video minimum is 30 Hz; Balanced and Performance use 60 Hz;
 - unsupported rates are rejected in the editor;
-- on the tested S25+ (10/20/24/27/30/40/48/60/80/120 Hz), the generated profiles are
+- on the tested S25+ (10/20/24/26.67/30/40/48/60/80/120 Hz), the generated profiles are
   Economy 120 → 60 → 10, Balanced 120 → 80 → 10 and Performance 120 → 80 → 60.
 
 Existing users keep their Normal/ECO staircases as Balanced/Economy and receive a new
@@ -193,8 +193,9 @@ the new 30/60/60 defaults.
 
 ## 10. Guided setup
 
+- Shizuku status and permission request (always shown first so capability-confirmed routes
+  can be probed via Shizuku before finalizing compatibility);
 - vendor/display compatibility check;
-- Shizuku status and permission request;
 - battery-optimization exemption;
 - Doze exception list (through Shizuku);
 - notification permission;
@@ -203,7 +204,7 @@ the new 30/60/60 defaults.
 
 The optional step offers only the tile. Usage has its own bottom-bar tab, and activation
 rules and Diagnostics live in Settings. No optional action completes setup; only **Finish
-and enable** does.
+and enable** does (gated on both Shizuku ready and compatibility OK).
 
 ## 11. No wake locks
 

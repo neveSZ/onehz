@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="rules_title">Activation rules</string>
-    <string name="rules_desc">Temporarily switch to a saved profile based on the battery, the charger, the time of day or device heating. Rules never copy a profile.</string>
-    <string name="rules_short">Battery, charging, time window and heating</string>
+    <string name="rules_desc">Temporarily switch to a saved profile based on the battery, the charger, the time of day, or device heating. Rules never copy a profile.</string>
+    <string name="rules_short">Battery, charging, time window, and heating</string>
     <string name="rules_low_battery_title">Low battery guard</string>
     <string name="rules_low_battery_on">Uses the selected profile when the battery is at or below the threshold.</string>
     <string name="rules_low_battery_off">Battery level does not change the profile.</string>
@@ -19,7 +19,7 @@
     <string name="rules_start">Start</string>
     <string name="rules_end">End</string>
     <string name="rules_thermal_title">Heating</string>
-    <string name="rules_thermal_on">Uses the selected profile when the system reports thermal throttling.</string>
+    <string name="rules_thermal_on">Uses the selected profile when the system reports high heat.</string>
     <string name="rules_thermal_off">Device heating does not change the profile.</string>
     <string name="rules_thermal_level">Level</string>
     <string name="rules_thermal_level_moderate">Moderate</string>

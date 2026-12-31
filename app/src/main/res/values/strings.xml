@@ -103,8 +103,8 @@
     <string name="video_rule_codec_title">Require a video decoder</string>
     <string name="video_rule_codec_desc_on">The foreground app must hold a video codec.</string>
     <string name="video_rule_codec_desc_off">Video is accepted without an active codec, useful for apps that report decoders late.</string>
-    <string name="video_rule_audio_title">Require playing media audio without a session</string>
-    <string name="video_rule_audio_desc_on">Without a session, a started media player confirms playback.</string>
+    <string name="video_rule_audio_title">Require active media audio without a session</string>
+    <string name="video_rule_audio_desc_on">Without a session, active media playback confirms video.</string>
     <string name="video_rule_audio_desc_off">Without a session, only the decoder is required.</string>
     <string name="video_rules_none_warning">No detection rule is enabled. Video will not be detected unless the app is in the forced list.</string>
     <string name="video_forced_title">Apps always treated as video</string>
@@ -136,6 +136,7 @@
     <string name="profile_issue_not_descending">Steps must decrease (for example, 120 to 60).</string>
     <string name="profile_issue_unsupported">One of the frequencies is not supported by this device.</string>
     <string name="profile_issue_hold">The wait must be between %1$.1f s and %2$.1f s.</string>
+    <string name="duration_seconds">%1$.1f s</string>
     <string name="profile_discard_title">Discard changes?</string>
     <string name="profile_discard_body">Your changes to this profile will be lost.</string>
     <string name="profile_discard">Discard</string>
@@ -160,7 +161,7 @@
     <string name="eco_kept">Keeps its profile</string>
     <string name="ignore_eco_label">Keep this app\'s profile during battery saver</string>
     <string name="ignore_eco_desc_on">Keeps this app\'s profile even while system battery saver is on.</string>
-    <string name="ignore_eco_desc_off">Follows the automatic Economy setting while battery saver is on.</string>
+    <string name="ignore_eco_desc_off">Follows the Automatic Economy setting while battery saver is on.</string>
     <string name="app_economy_override_hint">While battery saver is on, Automatic Economy replaces this profile unless the switch above is on.</string>
     <plurals name="selected_count">
         <item quantity="one">%1$d selected</item>
@@ -192,7 +193,7 @@
 
     <string name="about_title">About OneHZ</string>
     <string name="about_version">Version %1$s</string>
-    <string name="about_description">OneHZ keeps the screen refresh rate under control: smoother when you touch it, quieter when you rest, and lighter when the screen is off.</string>
+    <string name="about_description">OneHZ keeps the screen refresh rate under control: smoother when you touch it, quieter when idle, and lighter when the screen is off.</string>
     <string name="about_links">Links</string>
     <string name="about_repo_title">OneHZ on GitHub</string>
     <string name="about_repo_subtitle" translatable="false">github.com/neveSZ/onehz</string>
@@ -215,7 +216,7 @@
     <string name="about_made_by_handle">OneHZ by @neveSZ</string>
 
     <string name="setup_title">Welcome to OneHZ</string>
-    <string name="setup_intro">Device and Shizuku are required. The other permissions are recommended.</string>
+    <string name="setup_intro">A compatible device and Shizuku are required. The other permissions are recommended.</string>
     <string name="setup_compat_title">Device compatibility</string>
     <string name="setup_shizuku_title">Shizuku connection</string>
     <string name="setup_shizuku_desc">Needed to control the display.</string>
@@ -238,7 +239,7 @@
     <string name="setup_pending">Pending</string>
 
     <string name="unsupported_title">Device not supported</string>
-    <string name="unsupported_body">OneHZ only works on Samsung, Xiaomi/Redmi/POCO or AOSP/LineageOS devices with a display that exposes at least two refresh rates. On AOSP, connect Shizuku to confirm the route. Nothing was changed.</string>
+    <string name="unsupported_body">OneHZ only works on Samsung, Xiaomi/Redmi/POCO, or AOSP/LineageOS devices with a display that exposes at least two refresh rates. On AOSP, connect Shizuku to confirm the route. Nothing was changed.</string>
 
     <string name="notification_channel_name">OneHZ service</string>
     <string name="notification_channel_desc">Keeps refresh-rate control active without wake locks.</string>
@@ -265,7 +266,7 @@
     <string name="diag_route">Rate route</string>
     <string name="diag_state_on">On</string>
     <string name="diag_state_off">Off</string>
-    <string name="diag_low_rate_note">On this panel, 30 Hz can reduce the brightness. It is a hardware limitation; no app can compensate for it.</string>
+    <string name="diag_low_rate_note">30 Hz can reduce the panel brightness. It is a hardware limitation; no app can compensate for it.</string>
     <string name="log_filter_all">All</string>
     <string name="log_search">Filter log</string>
     <string name="log_tag_touch">Touch</string>
@@ -356,8 +357,8 @@
     <string name="about_support_note">Both options are optional and never unlock features.</string>
     <string name="about_project_status">Personal project, provided as-is. There is no maintenance guarantee, but bug reports and suggestions are welcome.</string>
     <string name="about_translation_note">Português (Brasil) was reviewed by the author. Other languages are AI-generated and were not reviewed by native speakers.</string>
-    <string name="about_llm_note">Developed with LLM assistance through the OpenCode harness, then reviewed and tested by the author on a Galaxy S25+ and a POCO X7 Pro.</string>
-    <string name="about_not_affiliated">Not affiliated with Samsung or Xiaomi. Samsung, Galaxy, One UI, Xiaomi, Redmi, POCO, HyperOS and MIUI are trademarks of their respective owners.</string>
+    <string name="about_llm_note">Developed with LLM assistance through OpenCode, then reviewed and tested by the author on a Galaxy S25+ and a POCO X7 Pro.</string>
+    <string name="about_not_affiliated">Not affiliated with Samsung or Xiaomi. Samsung, Galaxy, One UI, Xiaomi, Redmi, POCO, HyperOS, and MIUI are trademarks of their respective owners.</string>
 
     <!-- Profiles (1.2 beta) -->
     <string name="profile_economy_title">Economy</string>
@@ -413,7 +414,7 @@
     <string name="backup_export_success">Configuration exported.</string>
     <string name="backup_export_failed">Could not export the configuration.</string>
     <string name="backup_import_confirm_title">Import configuration?</string>
-    <string name="backup_import_confirm_body">This replaces all current profiles, app assignments, activation rules, video, AOD, Sleep settings and the master switch. Theme, language, Sleep measurements and the system Doze exceptions are not changed.</string>
+    <string name="backup_import_confirm_body">This replaces all current profiles, app assignments, activation rules, video, AOD, Sleep settings, and the master switch. Theme, language, Sleep measurements, and the system Doze exceptions are not changed.</string>
     <string name="backup_import_success">Profiles: %1$d · App assignments: %2$d.</string>
     <string name="backup_import_adapted">Profiles adapted to this screen: %1$d.</string>
     <string name="backup_import_missing">App assignments moved to Balanced: %1$d.</string>
@@ -427,7 +428,7 @@
     <string name="setup_optional_note">The tile starts off until you tap Finish and enable. Rules and Diagnostics are in Settings.</string>
     <string name="diag_doze_test_title">Doze test</string>
     <string name="diag_doze_test_button">Test Doze now</string>
-    <string name="diag_doze_test_hint">Puts the device into Doze for 10 seconds and leaves it again. The screen stays on.</string>
+    <string name="diag_doze_test_hint">Puts the device into Doze for 10 seconds, then exits it. The screen stays on.</string>
     <string name="diag_doze_test_running">Testing…</string>
     <string name="diag_doze_test_ok">Doze confirmed.</string>
     <string name="diag_doze_test_failed">Could not confirm Doze on this system.</string>

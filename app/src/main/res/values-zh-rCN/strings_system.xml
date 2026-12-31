@@ -16,7 +16,7 @@
     <string name="system_changes_export_failed">无法写入报告。</string>
     <string name="system_changes_restore">全部恢复</string>
     <string name="system_changes_restore_title">恢复系统值？</string>
-    <string name="system_changes_restore_body">此操作将关闭 OneHZ，恢复已记录的刷新率和省电模式设置，并清除 AOD 亮度覆盖。休眠、配置文件和应用配置将保留。</string>
+    <string name="system_changes_restore_body">此操作将关闭 OneHZ，恢复已记录的刷新率和省电模式设置，并清除 AOD 亮度覆盖。休眠、配置文件和应用分配将保留。</string>
     <string name="system_changes_restore_confirm">恢复</string>
     <string name="system_changes_restored">已恢复系统值，OneHZ 已关闭。</string>
 </resources>

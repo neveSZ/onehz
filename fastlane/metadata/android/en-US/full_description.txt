@@ -1,4 +1,4 @@
-OneHZ keeps the refresh rate of Samsung and Xiaomi/Redmi/POCO displays under control: smoother when you touch the screen, quieter when you rest, and lighter when the screen is off.
+OneHZ keeps the refresh rate of Samsung and Xiaomi/Redmi/POCO displays under control: smoother when you touch the screen, quieter when idle, and lighter when the screen is off.
 
 It changes the display refresh rate through Shizuku only. There is no root requirement, no direct ADB from the app, no WRITE_SECURE_SETTINGS, and no AccessibilityService.
 
@@ -22,7 +22,7 @@ Requirements
 * Android 12 (API 31) or newer.
 * Shizuku installed and running.
 
-The Shizuku app is separate. OneHZ uses the MIT-licensed Shizuku API client library and cannot control the display without Shizuku. Tested on the Galaxy S25+ (Android 17 / One UI 9.0) and POCO X7 Pro (Android 16 / HyperOS 3.0); other models may work but are untested.
+The Shizuku app is separate. OneHZ uses the MIT-licensed Shizuku API client library and cannot control the display without Shizuku. Tested on the Galaxy S25+ (Android 17 / One UI 9.0) and POCO X7 Pro (Android 17 / HyperOS 3.0); other models may work but are untested.
 
 Notes
 * Heating uses Android's thermal level (Moderate/Severe), not degrees Celsius; no effect if the device never reports above 0.
@@ -32,7 +32,7 @@ Notes
 Privacy
 * No ads, analytics, telemetry, or accounts.
 * Profiles and settings stay on the device.
-* The F-Droid build is 100% offline: no INTERNET permission and no update checker — F-Droid handles updates. The GitHub build has an off-by-default check that only reads the public GitHub Releases API; it never downloads or installs APKs.
+* The F-Droid build is 100% offline: no INTERNET permission and no update checker — F-Droid handles updates. The GitHub build has an off-by-default check that reads the public GitHub Releases API only when you open the app; it never downloads or installs APKs.
 
 Permissions
 * QUERY_ALL_PACKAGES: list installed apps so you can create per-app profiles.

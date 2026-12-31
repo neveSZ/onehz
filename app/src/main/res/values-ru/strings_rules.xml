@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="rules_title">Правила активации</string>
-    <string name="rules_desc">Временно переключается на сохранённый профиль в зависимости от батареи, зарядного устройства, времени суток или нагрева устройства. Правила никогда не копируют профиль.</string>
+    <string name="rules_desc">Временно переключает на сохранённый профиль в зависимости от заряда батареи, зарядки, времени суток или нагрева устройства. Правила ссылаются на профиль, не создавая копию.</string>
     <string name="rules_short">Батарея, зарядка, временное окно и нагрев</string>
     <string name="rules_low_battery_title">Защита при низком заряде</string>
     <string name="rules_low_battery_on">Использует выбранный профиль при заряде не выше порога.</string>
@@ -19,7 +19,7 @@
     <string name="rules_start">Начало</string>
     <string name="rules_end">Конец</string>
     <string name="rules_thermal_title">Нагрев</string>
-    <string name="rules_thermal_on">Использует выбранный профиль, когда система сообщает о тепловой задержке.</string>
+    <string name="rules_thermal_on">Использует выбранный профиль, когда система сообщает о сильном нагреве.</string>
     <string name="rules_thermal_off">Нагрев устройства не меняет профиль.</string>
     <string name="rules_thermal_level">Уровень</string>
     <string name="rules_thermal_level_moderate">Умеренный</string>

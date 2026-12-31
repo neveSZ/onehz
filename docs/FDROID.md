@@ -5,7 +5,7 @@ OneHZ ships two product flavors under the `distribution` dimension with the same
 
 | Flavor | Update checker | `INTERNET` permission | Target channels |
 |---|---|---|---|
-| `github` (default) | Included (opt-in, off by default) | Declared in `app/src/github/AndroidManifest.xml` | GitHub Releases, Shizu Store, F-Droid, Obtainium |
+| `github` (default) | Included (opt-in, off by default) | Declared in `app/src/github/AndroidManifest.xml` | GitHub Releases, ShizuStore, Obtainium |
 | `fdroid` | Removed at compile time (no-op stub) | **Not declared** (100% offline APK) | Official F-Droid repository |
 
 ## Why a dedicated `fdroid` flavor
@@ -29,7 +29,7 @@ F-Droid's best practice is **Reproducible Builds**: F-Droid compiles `assembleFd
 from source on its own buildserver and verifies that the resulting unsigned APK matches
 `OneHZ-<version>-fdroid.apk` published on GitHub Releases byte-for-byte. When it matches,
 F-Droid keeps the upstream release signature (`AllowedAPKSigningKeys`), allowing users to
-upgrade seamlessly across GitHub Releases, Shizu Store, Obtainium, and F-Droid without
+upgrade seamlessly across GitHub Releases, ShizuStore, Obtainium, and F-Droid without
 uninstalling.
 
 ## `fdroiddata` recipe (`metadata/io.github.nevesz.onehz.yml`)

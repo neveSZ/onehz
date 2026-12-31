@@ -12,26 +12,26 @@
     <string name="home_source_video">Vídeo · mínimo %1$d Hz</string>
     <string name="home_section_screen_off">Pantalla apagada</string>
     <string name="home_aod_summary_off">Desactivado</string>
-    <string name="home_aod_summary_on">Tasa %1$d Hz · brillo %2$d%%</string>
-    <string name="home_aod_summary_rate">Tasa %1$d Hz</string>
+    <string name="home_aod_summary_on">Frecuencia %1$d Hz · brillo %2$d%%</string>
+    <string name="home_aod_summary_rate">Frecuencia %1$d Hz</string>
     <string name="home_aod_summary_brightness">Brillo %1$d%%</string>
     <string name="home_sleep_summary_off">Desactivado</string>
 
     <!-- Perfiles: selección, referencia y migración. -->
     <string name="profile_in_use">En uso: %1$s</string>
-    <string name="profile_in_use_auto">En uso: %1$s (automática)</string>
+    <string name="profile_in_use_auto">En uso: %1$s (automático)</string>
     <string name="profile_low_rate_home">30 Hz puede hacer que la pantalla se vea más oscura en este dispositivo.</string>
     <string name="profile_auto_economy_title">Economía automática</string>
     <string name="profile_auto_economy_desc_on">Activa Economía cuando el ahorro de batería del sistema se activa.</string>
-    <string name="profile_auto_economy_desc_off">Mantiene el perfil elegido cuando el ahorro de batería del sistema se activa.</string>
+    <string name="profile_auto_economy_desc_off">Mantiene el perfil seleccionado cuando el ahorro de batería del sistema se activa.</string>
     <string name="profile_auto_economy_footer">Las apps pueden mantener su propio perfil con la opción de abajo.</string>
     <string name="profile_reference_hint">Esta app usa el perfil %1$s. Editarlo cambia todas las apps que lo usan.</string>
     <string name="profile_video_link">Vídeo del perfil: mínimo %1$d Hz</string>
-    <string name="profile_video_link_match">Vídeo del perfil: igualar tasa · mínimo %1$d Hz</string>
+    <string name="profile_video_link_match">Vídeo del perfil: igualar frecuencia · mínimo %1$d Hz</string>
     <string name="profile_video_link_off">Vídeo del perfil: desactivado</string>
     <string name="profile_video_summary_off">Vídeo: desactivado</string>
     <string name="profile_times_label">Tiempos: %1$s</string>
-    <string name="profile_delete_active_note">Este es el perfil seleccionado. %1$s será seleccionado.</string>
+    <string name="profile_delete_active_note">Este es el perfil seleccionado. Se seleccionará %1$s.</string>
     <string name="profile_reset_editor_body">Los campos vuelven a los valores del dispositivo. Revisa y toca Guardar.</string>
     <string name="profile_reset_editor_confirm">Restablecer campos</string>
     <string name="profile_reset_editor_title">¿Restablecer campos?</string>
@@ -76,7 +76,7 @@
     <string name="aod_control_off">Control del AOD desactivado. Actívalo desde la pantalla de inicio.</string>
     <string name="aod_requires_master">Activa OneHZ para controlar el AOD.</string>
     <string name="aod_brightness_unsupported">No se puede ajustar en este dispositivo. El panel gestiona el brillo del AOD automáticamente.</string>
-    <string name="aod_rate_title">Tasa en AOD</string>
+    <string name="aod_rate_title">Frecuencia en AOD</string>
     <string name="aod_brightness_restore_confirm">Restaurar brillo</string>
     <string name="aod_brightness_restore_confirm_title">¿Restaurar brillo del sistema?</string>
     <string name="aod_brightness_restore_body">Elimina el valor guardado y devuelve el brillo del AOD al sistema.</string>
@@ -91,7 +91,7 @@
     <!-- Copia de seguridad: detalle. -->
     <string name="backup_intro">Exporta o importa la configuración de comportamiento de OneHZ. El archivo es un JSON versionado.</string>
     <string name="backup_includes_title">Incluye</string>
-    <string name="backup_includes_body">Perfiles, asignaciones de apps, vídeo, AOD, ajustes de Sueño, reglas de activación y el interruptor maestro.</string>
+    <string name="backup_includes_body">Perfiles, asignaciones de apps, vídeo, AOD, ajustes de Sueño, reglas de activación y el interruptor principal.</string>
     <string name="backup_excludes_title">No incluye</string>
     <string name="backup_excludes_body">Tema, idioma, notificación fija, diagnóstico, caché, mediciones de Sueño, pausa/estado forzado y las excepciones de Doze del sistema.</string>
     <string name="backup_export_hint">Exporta antes de cambiar la configuración si quieres una forma de volver.</string>
@@ -101,10 +101,10 @@
     <string name="backup_error_invalid">Esta no es una copia de seguridad válida de OneHZ.</string>
     <string name="backup_error_unreadable">No se pudo leer el archivo (o es demasiado grande).</string>
     <string name="backup_import_sleep_not_included">Esta copia de seguridad no incluye Sueño; se mantuvieron los ajustes actuales.</string>
-    <string name="backup_import_master_note">El interruptor maestro seguirá el archivo.</string>
+    <string name="backup_import_master_note">El interruptor principal adoptará el estado del archivo.</string>
 
     <!-- Novedades en la app, mostradas una vez tras una actualización. -->
-    <string name="whats_new_title">Novedades en la %1$s</string>
+    <string name="whats_new_title">Novedades en %1$s</string>
     <string name="whats_new_about_title">Novedades de esta versión</string>
     <string name="whats_new_got_it">Entendido</string>
     <string name="whats_new_changelog">Registro de cambios completo</string>

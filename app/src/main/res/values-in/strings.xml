@@ -88,13 +88,13 @@
     <string name="video_rule_session_desc_on">Membaca status pemutaran yang dilaporkan oleh sesi media aplikasi.</string>
     <string name="video_rule_session_desc_off">Mengabaikan sesi media aplikasi.</string>
     <string name="video_rule_paused_title">Sesi yang dijeda memblokir video</string>
-    <string name="video_rule_paused_desc_on">Sesi yang dijeda dianggap tidak memutar, meskipun dekoder masih ditahan.</string>
+    <string name="video_rule_paused_desc_on">Sesi yang dijeda dianggap tidak memutar, meskipun dekoder masih aktif.</string>
     <string name="video_rule_paused_desc_off">Sesi yang dijeda masih dapat dianggap memutar.</string>
     <string name="video_rule_codec_title">Wajibkan dekoder video</string>
-    <string name="video_rule_codec_desc_on">Aplikasi di latar depan harus mempertahankan kodek video.</string>
+    <string name="video_rule_codec_desc_on">Aplikasi di latar depan harus menggunakan kodek video.</string>
     <string name="video_rule_codec_desc_off">Video diterima tanpa kodek aktif, berguna untuk aplikasi yang terlambat melaporkan dekoder.</string>
-    <string name="video_rule_audio_title">Wajibkan audio media diputar tanpa sesi</string>
-    <string name="video_rule_audio_desc_on">Tanpa sesi, pemutar media yang dimulai mengonfirmasi pemutaran.</string>
+    <string name="video_rule_audio_title">Wajibkan audio media aktif jika tidak ada sesi</string>
+    <string name="video_rule_audio_desc_on">Tanpa sesi, audio media yang sedang diputar mengonfirmasi video.</string>
     <string name="video_rule_audio_desc_off">Tanpa sesi, hanya dekoder yang diperlukan.</string>
     <string name="video_rules_none_warning">Tidak ada aturan deteksi yang aktif. Video tidak akan terdeteksi kecuali aplikasi berada di daftar paksa.</string>
     <string name="video_forced_title">Aplikasi yang selalu dianggap video</string>
@@ -126,6 +126,7 @@
     <string name="profile_issue_not_descending">Tahap harus menurun (misalnya, 120 ke 60).</string>
     <string name="profile_issue_unsupported">Salah satu frekuensi tidak didukung oleh perangkat ini.</string>
     <string name="profile_issue_hold">Waktu tunggu harus antara %1$.1f dtk dan %2$.1f dtk.</string>
+    <string name="duration_seconds">%1$.1f dtk</string>
     <string name="profile_discard_title">Buang perubahan?</string>
     <string name="profile_discard_body">Perubahan Anda pada profil ini akan hilang.</string>
     <string name="profile_discard">Buang</string>
@@ -148,7 +149,7 @@
     <string name="app_added">Aplikasi ditambahkan</string>
     <string name="app_removed">Aplikasi dihapus</string>
     <string name="eco_kept">Mempertahankan profilnya</string>
-    <string name="ignore_eco_label">Pertahankan profil aplikasi ini saat penghemat baterai</string>
+    <string name="ignore_eco_label">Pertahankan profil aplikasi ini saat penghemat baterai aktif</string>
     <string name="ignore_eco_desc_on">Mempertahankan profil aplikasi ini meskipun penghemat baterai sistem aktif.</string>
     <string name="ignore_eco_desc_off">Mengikuti setelan Hemat otomatis saat penghemat baterai aktif.</string>
     <string name="app_economy_override_hint">Saat penghemat baterai aktif, Hemat otomatis menggantikan profil ini kecuali sakelar di atas aktif.</string>
@@ -178,7 +179,7 @@
 
     <string name="about_title">Tentang OneHZ</string>
     <string name="about_version">Versi %1$s</string>
-    <string name="about_description">OneHZ menjaga laju penyegaran layar tetap terkendali: lebih mulus saat disentuh, lebih tenang saat istirahat, dan lebih ringan saat layar mati.</string>
+    <string name="about_description">OneHZ menjaga laju penyegaran layar tetap terkendali: lebih mulus saat disentuh, lebih tenang saat istirahat, dan lebih hemat saat layar mati.</string>
     <string name="about_links">Tautan</string>
     <string name="about_repo_title">OneHZ di GitHub</string>
     <string name="about_license">Lisensi OneHZ (%1$s)</string>
@@ -194,7 +195,7 @@
     <string name="about_made_by_handle">OneHZ oleh @neveSZ</string>
 
     <string name="setup_title">Selamat datang di OneHZ</string>
-    <string name="setup_intro">Perangkat dan Shizuku wajib. Izin lainnya disarankan.</string>
+    <string name="setup_intro">Perangkat yang kompatibel dan Shizuku wajib. Izin lainnya disarankan.</string>
     <string name="setup_compat_title">Kompatibilitas perangkat</string>
     <string name="setup_shizuku_title">Koneksi Shizuku</string>
     <string name="setup_shizuku_desc">Diperlukan untuk mengontrol layar.</string>
@@ -284,7 +285,7 @@
     <string name="update_check_desc_on">Memeriksa GitHub saat Anda membuka OneHZ. Tidak ada yang berjalan di latar belakang.</string>
     <string name="update_check_desc_off">Tidak ada pemeriksaan GitHub otomatis. Anda tetap dapat memeriksa secara manual.</string>
     <string name="update_enable_dialog_title">Izinkan pemeriksaan GitHub?</string>
-    <string name="update_enable_dialog_body">OneHZ akan menghubungi API publik GitHub hanya saat Anda membuka aplikasi. Pemeriksaan otomatis dilakukan paling banyak sekali per interval yang dipilih. Tidak ada akun, pengenal, atau telemetri yang dikirim. GitHub menerima alamat IP dan User-Agent aplikasi Anda, seperti permintaan HTTPS lainnya. Pemeriksaan tidak pernah berjalan di latar belakang. Android memberikan akses internet saat pemasangan; opsi ini hanya mengontrol apakah OneHZ menggunakannya.\n\nAnda dapat beralih ke pra-rilis nanti, tetapi mungkin tidak stabil.</string>
+    <string name="update_enable_dialog_body">OneHZ akan menghubungi API publik GitHub hanya saat Anda membuka aplikasi. Pemeriksaan otomatis dilakukan paling banyak sekali per interval yang dipilih. Tidak ada akun, pengenal, atau telemetri yang dikirim. GitHub menerima alamat IP dan User-Agent aplikasi Anda, seperti permintaan HTTPS lainnya. Pemeriksaan tidak pernah berjalan di latar belakang. Android memberikan akses internet saat pemasangan; opsi ini hanya mengontrol apakah OneHZ menggunakannya.\n\nAnda dapat beralih ke prarilis nanti, tetapi mungkin tidak stabil.</string>
     <string name="update_enable_confirm">Aktifkan pemeriksaan</string>
     <string name="update_enable_cancel">Jangan sekarang</string>
     <string name="update_interval_title">Interval minimum</string>
@@ -294,10 +295,10 @@
     <string name="update_interval_7d">Setiap 7 hari</string>
     <string name="update_interval_30d">Sebulan sekali</string>
     <string name="update_channel_title">Saluran pembaruan</string>
-    <string name="update_channel_hint">Rilis stabil disarankan. Pra-rilis mungkin mengandung bug dan lebih sering berubah.</string>
+    <string name="update_channel_hint">Rilis stabil disarankan. Prarilis mungkin mengandung bug dan lebih sering berubah.</string>
     <string name="update_channel_stable">Hanya stabil</string>
     <string name="update_channel_stable_desc">Mengabaikan versi beta dan kandidat rilis.</string>
-    <string name="update_channel_all">Stabil + pra-rilis</string>
+    <string name="update_channel_all">Stabil + prarilis</string>
     <string name="update_channel_all_desc">Mencakup versi beta dan kandidat rilis.</string>
     <string name="update_check_now">Periksa sekarang</string>
     <string name="update_checking">Memeriksa…</string>
@@ -306,11 +307,11 @@
     <string name="update_idle">Siap memeriksa GitHub.</string>
     <string name="update_next_check">Pemeriksaan otomatis hanya terjadi saat Anda membuka OneHZ.</string>
     <string name="update_available">Pembaruan tersedia: %1$s</string>
-    <string name="update_available_prerelease">Pra-rilis tersedia: %1$s</string>
+    <string name="update_available_prerelease">Prarilis tersedia: %1$s</string>
     <string name="update_up_to_date">Anda menggunakan versi terbaru untuk saluran ini.</string>
     <string name="update_no_releases">Belum ada rilis yang dipublikasikan.</string>
     <string name="update_error_network">Tidak dapat terhubung. Periksa koneksi Anda lalu coba lagi.</string>
-    <string name="update_error_rate_limit">Batas laju GitHub tercapai. Coba lagi nanti.</string>
+    <string name="update_error_rate_limit">Batas permintaan GitHub tercapai. Coba lagi nanti.</string>
     <string name="update_error_http">GitHub mengembalikan galat (%1$d).</string>
     <string name="update_error_http_generic">GitHub mengembalikan respons yang tidak terduga.</string>
     <string name="update_error_invalid_response">Respons GitHub tidak dapat dibaca.</string>
@@ -318,7 +319,7 @@
     <string name="update_banner_title">Versi baru tersedia</string>
     <string name="update_banner_prerelease_title">Versi uji baru tersedia</string>
     <string name="update_banner_body">OneHZ %1$s tersedia di GitHub.</string>
-    <string name="update_banner_prerelease_body">OneHZ %1$s tersedia di GitHub. Pra-rilis mungkin tidak stabil.</string>
+    <string name="update_banner_prerelease_body">OneHZ %1$s tersedia di GitHub. Prarilis mungkin tidak stabil.</string>
     <string name="update_view_release">Lihat rilis</string>
     <string name="update_dismiss">Jangan sekarang</string>
     <string name="update_open_releases">Buka GitHub Releases</string>
@@ -326,13 +327,13 @@
     <!-- Project and support -->
     <string name="about_support_title">Dukung OneHZ</string>
     <string name="about_support_body">OneHZ gratis dan sumber terbuka. Jika bermanfaat bagi Anda, Anda dapat mendukung pengembangannya:</string>
-    <string name="about_support_github_subtitle">Internasional · bulanan atau sekali</string>
+    <string name="about_support_github_subtitle">Internasional · bulanan atau sekali bayar</string>
     <string name="about_support_livepix_title">LivePix (Brasil)</string>
     <string name="about_support_livepix_subtitle">Brasil · Pix (BRL)</string>
     <string name="about_support_note">Kedua opsi bersifat opsional dan tidak pernah membuka fitur.</string>
     <string name="about_project_status">Proyek pribadi, disediakan apa adanya. Tidak ada jaminan pemeliharaan, tetapi laporan bug dan saran sangat diterima.</string>
     <string name="about_translation_note">Bahasa Portugis (Brasil) telah ditinjau oleh penulis. Bahasa lainnya dibuat oleh AI dan belum ditinjau oleh penutur asli.</string>
-    <string name="about_llm_note">Dikembangkan dengan bantuan LLM melalui harness OpenCode, lalu ditinjau dan diuji oleh penulis pada Galaxy S25+ dan POCO X7 Pro.</string>
+    <string name="about_llm_note">Dikembangkan dengan bantuan LLM melalui OpenCode, lalu ditinjau dan diuji oleh penulis pada Galaxy S25+ dan POCO X7 Pro.</string>
     <string name="about_not_affiliated">Tidak berafiliasi dengan Samsung atau Xiaomi. Samsung, Galaxy, One UI, Xiaomi, Redmi, POCO, HyperOS, dan MIUI adalah merek dagang dari pemiliknya masing-masing.</string>
 
     <!-- Profiles (1.2 beta) -->
@@ -401,7 +402,7 @@
     <string name="setup_optional_note">Ubin mulai dalam keadaan nonaktif hingga Anda mengetuk Selesai dan aktifkan. Aturan dan Diagnostik ada di Setelan.</string>
     <string name="diag_doze_test_title">Uji Doze</string>
     <string name="diag_doze_test_button">Uji Doze sekarang</string>
-    <string name="diag_doze_test_hint">Memasukkan perangkat ke Doze selama 10 detik lalu mengeluarkannya lagi. Layar tetap menyala.</string>
+    <string name="diag_doze_test_hint">Memasukkan perangkat ke Doze selama 10 detik lalu mengeluarkannya kembali. Layar tetap menyala.</string>
     <string name="diag_doze_test_running">Menguji…</string>
     <string name="diag_doze_test_ok">Doze terkonfirmasi.</string>
     <string name="diag_doze_test_failed">Tidak dapat mengonfirmasi Doze pada sistem ini.</string>

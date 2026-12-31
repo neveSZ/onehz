@@ -289,6 +289,14 @@ foreground package and reuses the same probe path. This is additive: a rejected 
 leaves the local callback in place. `DozeController` keeps its own global `isMusicActive`
 guard and is not affected by the foreground-scoped signal.
 
+The result is cached for 800 ms in the UserService, keyed by package, PiP package and config.
+When the configuration changes the engine re-probes immediately instead of waiting for
+a touch; otherwise it probes on touch-up, entering the resting step, foreground changes,
+`audio-start` / `audio-stop` transitions and bounded retries while media audio is active, with
+no periodic polling timer. With **Try to match video rate**, the configured minimum becomes
+the fallback and Android may select a compatible rate reported by the app; the engine does not
+read `MediaCodec` or poll SurfaceFlinger.
+
 ## Backup
 
 `BackupManager` writes a versioned JSON file through the Storage Access Framework. The
@@ -298,14 +306,6 @@ profile schema 2, which still reads schema 1 files. The notification pin is deli
 excluded, along with internal system-restore snapshots, update caches, logs and
 diagnostics. On import, unsupported rates are adapted to the current panel and missing
 profile references fall back to Balanced.
-
-The result is cached for 800 ms in the UserService, keyed by package, PiP package and config.
-When the configuration changes the engine re-probes immediately instead of waiting for
-a touch; otherwise it probes on touch-up, entering the resting step, foreground changes,
-`audio-start` / `audio-stop` transitions and bounded retries while media audio is active, with
-no periodic polling timer. With **Try to match the video**, the configured minimum becomes the
-fallback and Android may select a compatible rate reported by the app; the engine does not read
-`MediaCodec` or poll SurfaceFlinger.
 
 ## AOD rate
 
@@ -319,7 +319,7 @@ fall back to 30 Hz.
 Samsung's AOD service reads `debug_aod_brightness` (Settings.System, 0–255) when the AOD
 starts. OneHZ:
 
-1. observes interactive screen brightness changes (debounced 400 ms);
+1. observes interactive screen brightness changes (debounced 600 ms);
 2. computes the target from a percentage with a safety band;
 3. pre-writes the key while the screen is on;
 4. rechecks once on `SCREEN_OFF`;
@@ -357,7 +357,7 @@ screen-off settling delay.
 `cmd`/`dumpsys` exit with 0 even for an unknown subcommand, so success is confirmed through
 the printed `mState` and `mLightState` values (with `PowerManager.isDeviceIdleMode()` as a
 quick deep check). Verification runs at 0/400/1200 ms and stops at the first confirmation.
-A failed confirmation shows “The ROM did not enter Doze” and is written to diagnostics.
+A failed confirmation shows “The phone did not enter Doze” and is written to diagnostics.
 
 Whitelist changes use `cmd deviceidle whitelist` and are confirmed by reading the list
 back; `dumpsys deviceidle sys-whitelist` exits without changing anything on some builds.
@@ -455,8 +455,8 @@ level increased.
 
 ## Security notes
 
-- `INTERNET` is declared only for the opt-in update checker; there is no background
-  network use.
+- `INTERNET` is declared only in the `github` flavor for the opt-in update checker
+  (removed at compile time in `fdroid`); there is no background network use.
 - No AccessibilityService.
 - Command allowlists for secure/global/system keys.
 - Device paths must match `/dev/input/event[0-9]+`.

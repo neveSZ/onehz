@@ -19,7 +19,7 @@
     <string name="rules_start">Mulai</string>
     <string name="rules_end">Akhir</string>
     <string name="rules_thermal_title">Panas</string>
-    <string name="rules_thermal_on">Memakai profil terpilih saat sistem melaporkan pembatasan termal.</string>
+    <string name="rules_thermal_on">Menggunakan profil terpilih saat sistem melaporkan suhu tinggi.</string>
     <string name="rules_thermal_off">Panas perangkat tidak mengubah profil.</string>
     <string name="rules_thermal_level">Tingkat</string>
     <string name="rules_thermal_level_moderate">Sedang</string>

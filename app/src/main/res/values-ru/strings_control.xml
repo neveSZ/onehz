@@ -15,11 +15,11 @@
     <string name="shortcut_pause_short">Пауза 1 ч</string>
     <string name="shortcut_pause_long">Приостановить OneHZ на час</string>
     <string name="shortcut_economy_short">Экономия</string>
-    <string name="shortcut_economy_long">Переключить на профиль Экономия</string>
+    <string name="shortcut_economy_long">Переключить на профиль «Экономия»</string>
     <string name="shortcut_diagnostics_short">Диагностика</string>
     <string name="shortcut_diagnostics_long">Открыть диагностику OneHZ</string>
     <string name="shortcut_pause_done">Пауза на один час</string>
-    <string name="shortcut_economy_done">Выбран профиль Экономия</string>
+    <string name="shortcut_economy_done">Выбран профиль «Экономия»</string>
     <string name="settings_add_tile">Добавить плитку</string>
     <string name="settings_add_tile_desc">Добавляет OneHZ в быстрые настройки.</string>
     <string name="tile_add_requested">Запрос на плитку отправлен</string>
@@ -34,14 +34,14 @@
     <string name="settings_notifications_desc_on">Вкл. Нажмите, чтобы открыть системные настройки.</string>
     <string name="settings_notifications_desc_off">Выкл. Нажмите, чтобы разрешить.</string>
     <string name="settings_notification_details">Показывать частоту</string>
-    <string name="settings_notification_details_desc_on">Показывает частоту рядом с профилем, например Баланс · 60 Hz.</string>
-    <string name="settings_notification_details_desc_off">Показывает только профиль, например Баланс.</string>
+    <string name="settings_notification_details_desc_on">Показывает частоту рядом с профилем, например «Баланс · 60 Hz».</string>
+    <string name="settings_notification_details_desc_off">Показывает только профиль, например «Баланс».</string>
     <string name="settings_notification_details_desc_disabled">Включите уведомления OneHZ для этой опции.</string>
     <string name="settings_pin_notification_desc_disabled">Включите уведомления OneHZ, чтобы закрепить.</string>
     <!-- Battery optimization warning (F-02) -->
     <string name="settings_battery_warning_title">Включена оптимизация батареи</string>
     <string name="settings_battery_warning_body">Система может задерживать обновление уведомления OneHZ. Разрешите работу приложения без ограничений.</string>
-    <string name="settings_battery_warning_hyperos">В HyperOS также проверьте «Без ограничений» и Автозапуск в настройках приложения.</string>
+    <string name="settings_battery_warning_hyperos">В HyperOS также проверьте «Без ограничений» и «Автозапуск» в настройках приложения.</string>
     <string name="settings_battery_warning_action">Разрешить</string>
     <string name="settings_battery_warning_later">Не сейчас</string>
     <string name="settings_battery_dialog_title">Разрешить OneHZ работу без ограничений?</string>

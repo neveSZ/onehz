@@ -62,4 +62,4 @@ adb shell dumpsys package io.github.nevesz.onehz | grep -i profile
 ```
 
 The profile is also validated by the plugin at build time; malformed rules fail
-`assembleRelease`.
+`assembleGithubRelease` / `assembleFdroidRelease`.

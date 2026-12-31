@@ -19,10 +19,10 @@
 
     <!-- Perfis: seleção, referência e migração. -->
     <string name="profile_in_use">Em uso: %1$s</string>
-    <string name="profile_in_use_auto">Em uso: %1$s (automática)</string>
+    <string name="profile_in_use_auto">Em uso: %1$s (automático)</string>
     <string name="profile_low_rate_home">30 Hz pode deixar a tela mais escura neste aparelho.</string>
     <string name="profile_auto_economy_title">Economia automática</string>
-    <string name="profile_auto_economy_desc_on">Ativa Economia quando a economia de bateria do sistema liga.</string>
+    <string name="profile_auto_economy_desc_on">Ativa o perfil Economia quando a economia de bateria do sistema liga.</string>
     <string name="profile_auto_economy_desc_off">Mantém o perfil escolhido quando a economia de bateria do sistema liga.</string>
     <string name="profile_auto_economy_footer">Apps podem manter o próprio perfil com a opção abaixo.</string>
     <string name="profile_reference_hint">Este app usa o perfil %1$s. Editar esse perfil muda todos os apps que o usam.</string>
@@ -60,7 +60,7 @@
     <string name="sleep_state_ready_desc">Entra em Doze quando a tela apaga.</string>
     <string name="sleep_state_off">Sono desligado. Ative na tela inicial.</string>
     <string name="sleep_how_title">Como o Sono funciona</string>
-    <string name="sleep_how_body">Doze é o estado de repouso profundo do Android. O Sono entra nele assim que a tela apaga e sai quando a tela acende. Ligações normais e alarmes continuam acordando o aparelho. Chamadas por internet e notificações podem atrasar até o Android abrir uma janela de manutenção.</string>
+    <string name="sleep_how_body">O Doze é o estado de repouso do Android. O Sono entra nele assim que a tela apaga e sai quando a tela acende. Ligações normais e alarmes continuam acordando o aparelho. Chamadas por internet e notificações podem atrasar até o Android abrir uma janela de manutenção.</string>
     <string name="sleep_options_title">Comportamento</string>
     <string name="sleep_paused_note">As opções abaixo ficam pausadas; suas escolhas são mantidas.</string>
     <string name="sleep_usage_empty_enabled">Ainda sem medições. Deixe a tela apagada por um tempo.</string>
@@ -100,12 +100,12 @@
     <string name="backup_import_error_title">Falha na importação</string>
     <string name="backup_error_invalid">Este não é um backup válido do OneHZ.</string>
     <string name="backup_error_unreadable">Não foi possível ler o arquivo (ou ele é grande demais).</string>
-    <string name="backup_import_sleep_not_included">Este backup não inclui o Sono; as configurações atuais foram mantidas.</string>
+    <string name="backup_import_sleep_not_included">Este backup não inclui as configurações do Sono; as atuais foram mantidas.</string>
     <string name="backup_import_master_note">A chave principal seguirá o arquivo.</string>
 
     <!-- Novidades no app, exibidas uma vez após uma atualização. -->
     <string name="whats_new_title">Novidades na %1$s</string>
     <string name="whats_new_about_title">Novidades desta versão</string>
     <string name="whats_new_got_it">Entendi</string>
-    <string name="whats_new_changelog">Changelog completo</string>
+    <string name="whats_new_changelog">Histórico completo de alterações</string>
 </resources>

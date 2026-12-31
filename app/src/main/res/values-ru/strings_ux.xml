@@ -22,7 +22,7 @@
     <string name="profile_in_use_auto">Применён: %1$s (авто)</string>
     <string name="profile_low_rate_home">30 Hz может делать экран темнее на этом устройстве.</string>
     <string name="profile_auto_economy_title">Автоэкономия</string>
-    <string name="profile_auto_economy_desc_on">Включает Экономию при активации системного энергосбережения.</string>
+    <string name="profile_auto_economy_desc_on">Включает «Экономию» при активации системного энергосбережения.</string>
     <string name="profile_auto_economy_desc_off">Сохраняет выбранный профиль при энергосбережении.</string>
     <string name="profile_auto_economy_footer">Приложения могут сохранять свой профиль с помощью опции ниже.</string>
     <string name="profile_reference_hint">Это приложение использует профиль «%1$s». Изменение профиля затронет все приложения с ним.</string>
@@ -31,14 +31,14 @@
     <string name="profile_video_link_off">Видео профиля: выкл.</string>
     <string name="profile_video_summary_off">Видео: выкл.</string>
     <string name="profile_times_label">Задержки: %1$s</string>
-    <string name="profile_delete_active_note">Это выбранный профиль. Вместо него будет выбран %1$s.</string>
-    <string name="profile_reset_editor_body">Поля вернутся к стандартным значениям устройства. Проверьте и нажмите Сохранить.</string>
+    <string name="profile_delete_active_note">Это выбранный профиль. Вместо него будет выбран «%1$s».</string>
+    <string name="profile_reset_editor_body">Поля вернутся к стандартным значениям устройства. Проверьте и нажмите «Сохранить профиль».</string>
     <string name="profile_reset_editor_confirm">Сбросить поля</string>
     <string name="profile_reset_editor_title">Сбросить поля?</string>
     <string name="profile_limit_reached">Достигнут лимит профилей. Сначала удалите неиспользуемый профиль.</string>
     <string name="profile_used_by_apps_edit_note">Изменения затронут все приложения с этим профилем.</string>
     <string name="profile_migration_title">Профили обновлены</string>
-    <string name="profile_migration_body">Normal стал Балансом, ECO — Экономией, добавлен профиль Производительность. Назначения теперь ссылаются на сохранённые профили.</string>
+    <string name="profile_migration_body">Normal стал «Балансом», ECO — «Экономией», добавлен профиль «Производительность». Назначения теперь ссылаются на сохранённые профили.</string>
     <string name="profile_migration_more">Подробнее</string>
     <string name="profile_migration_dismiss">Понятно</string>
     <string name="profile_assign">Назначить профиль</string>
@@ -46,7 +46,7 @@
     <string name="empty_configured_title">Нет настроенных приложений</string>
     <string name="empty_suggested_title">Нет рекомендаций</string>
     <string name="empty_suggested_body">Игры, плееры и камеры появятся здесь, если им ещё не назначен профиль.</string>
-    <string name="empty_configured_body">Откройте вкладку Все и нажмите на приложение, чтобы назначить профиль.</string>
+    <string name="empty_configured_body">Откройте вкладку «Все» и нажмите на приложение, чтобы назначить профиль.</string>
     <string name="empty_system_title">Системные приложения не найдены</string>
     <string name="empty_system_body">Попробуйте другой поиск.</string>
     <string name="system_count">Системные (%1$d)</string>
@@ -65,7 +65,7 @@
     <string name="sleep_paused_note">Параметры ниже приостановлены; ваши настройки сохранены.</string>
     <string name="sleep_usage_empty_enabled">Измерений пока нет. Оставьте экран выключенным на некоторое время.</string>
     <string name="sleep_partial_badge">Частичные данные</string>
-    <string name="sleep_measure_note">Измерено OneHZ. Включает Always On Display. Расход зависит от устройства и сценариев.</string>
+    <string name="sleep_measure_note">Измерено OneHZ (с учётом Always On Display). Расход зависит от устройства и сценариев.</string>
     <string name="sleep_whitelist_effect">Меняет системные исключения Doze и может увеличить расход заряда.</string>
     <string name="sleep_failure_hint">Это бывает на некоторых прошивках. Проверьте диагностику или попробуйте лёгкий Doze.</string>
     <string name="sleep_details_hint">Последние 5 сеансов сна. Короткие сеансы тоже отображаются.</string>
@@ -93,7 +93,7 @@
     <string name="backup_includes_title">Включает</string>
     <string name="backup_includes_body">Профили, назначения приложений, видео, AOD, настройки Сна, правила активации и главный переключатель.</string>
     <string name="backup_excludes_title">Не включает</string>
-    <string name="backup_excludes_body">Тему, язык, закрепление уведомления, диагностику, кэш, измерения Сна, состояние паузы и системные исключения Doze.</string>
+    <string name="backup_excludes_body">Тему, язык, закрепление уведомления, диагностику, кэш, измерения Сна, состояние паузы/принудительного режима и системные исключения Doze.</string>
     <string name="backup_export_hint">Сделайте экспорт перед изменениями, чтобы можно было вернуться назад.</string>
     <string name="backup_import_hint">Импорт заменяет текущую конфигурацию поведения.</string>
     <string name="backup_import_success_title">Импорт завершён</string>

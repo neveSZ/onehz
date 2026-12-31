@@ -96,11 +96,11 @@
     <string name="video_rule_codec_title">Требовать видеодекодер</string>
     <string name="video_rule_codec_desc_on">Активное приложение должно удерживать видеокодек.</string>
     <string name="video_rule_codec_desc_off">Видео засчитывается без активного кодека — полезно при позднем открытии декодера.</string>
-    <string name="video_rule_audio_title">Без сессии требовать медиазвук</string>
-    <string name="video_rule_audio_desc_on">Без сессии активный медиаплеер подтверждает воспроизведение.</string>
+    <string name="video_rule_audio_title">Требовать медиазвук без сессии</string>
+    <string name="video_rule_audio_desc_on">Без сессии активное воспроизведение медиа подтверждает видео.</string>
     <string name="video_rule_audio_desc_off">Без сессии требуется только декодер.</string>
     <string name="video_rules_none_warning">Не включено ни одно правило. Видео будет определяться только для приложений из принудительного списка.</string>
-    <string name="video_forced_title">Приложения всегда как видео</string>
+    <string name="video_forced_title">Всегда считать видео</string>
     <string name="video_forced_desc">Минимальная видеочастота действует, пока такое приложение на экране, даже без сессии, декодера и звука.</string>
     <string name="video_forced_manage">Настроить список</string>
     <string name="video_forced_clear">Очистить</string>
@@ -129,6 +129,7 @@
     <string name="profile_issue_not_descending">Шаги должны убывать (например, с 120 до 60).</string>
     <string name="profile_issue_unsupported">Одна из частот не поддерживается этим устройством.</string>
     <string name="profile_issue_hold">Задержка должна быть от %1$.1f с до %2$.1f с.</string>
+    <string name="duration_seconds">%1$.1f с</string>
     <string name="profile_discard_title">Отменить изменения?</string>
     <string name="profile_discard_body">Изменения этого профиля будут потеряны.</string>
     <string name="profile_discard">Отменить</string>
@@ -190,7 +191,7 @@
 
     <string name="about_title">О OneHZ</string>
     <string name="about_version">Версия %1$s</string>
-    <string name="about_description">OneHZ держит частоту экрана под контролем: плавнее при касании, спокойнее в покое и экономичнее при выключенном экране.</string>
+    <string name="about_description">OneHZ держит частоту экрана под контролем: плавнее при касании, тише в простое и экономичнее при выключенном экране.</string>
     <string name="about_links">Ссылки</string>
     <string name="about_repo_title">OneHZ на GitHub</string>
     <string name="about_license">Лицензия OneHZ (%1$s)</string>
@@ -206,7 +207,7 @@
     <string name="about_made_by_handle">OneHZ от @neveSZ</string>
 
     <string name="setup_title">Добро пожаловать в OneHZ</string>
-    <string name="setup_intro">Устройство и Shizuku обязательны. Остальные разрешения рекомендуются.</string>
+    <string name="setup_intro">Совместимое устройство и Shizuku обязательны. Остальные разрешения рекомендуются.</string>
     <string name="setup_compat_title">Совместимость устройства</string>
     <string name="setup_shizuku_title">Подключение Shizuku</string>
     <string name="setup_shizuku_desc">Необходимо для управления экраном.</string>
@@ -217,7 +218,7 @@
     <string name="setup_battery_desc">Не даёт системе приостанавливать OneHZ.</string>
     <string name="setup_battery_button">Открыть настройки батареи</string>
     <string name="setup_doze_title">Оставлять OneHZ активным (Doze)</string>
-    <string name="setup_doze_desc">Добавляет только OneHZ в системные исключения Doze. Это не функция Сон.</string>
+    <string name="setup_doze_desc">Добавляет только OneHZ в системные исключения Doze. Это не функция «Сон».</string>
     <string name="setup_doze_button">Добавить в исключения</string>
     <string name="setup_doze_remove">Убрать из исключений</string>
     <string name="setup_notif_title">Уведомления</string>
@@ -256,7 +257,7 @@
     <string name="diag_route">Маршрут частоты</string>
     <string name="diag_state_on">Вкл.</string>
     <string name="diag_state_off">Выкл.</string>
-    <string name="diag_low_rate_note">На этой панели 30 Hz может снижать яркость. Это ограничение железа; ни одно приложение не может его компенсировать.</string>
+    <string name="diag_low_rate_note">На этой панели 30 Hz может снижать яркость. Это аппаратное ограничение; ни одно приложение не может его компенсировать.</string>
     <string name="log_filter_all">Все</string>
     <string name="log_search">Фильтр журнала</string>
     <string name="log_tag_touch">Касания</string>
@@ -340,11 +341,11 @@
     <string name="about_support_github_subtitle">Международно · ежемесячно или разово</string>
     <string name="about_support_livepix_title">LivePix (Бразилия)</string>
     <string name="about_support_livepix_subtitle">Бразилия · Pix (BRL)</string>
-    <string name="about_support_note">Оба варианта добровольны и никогда не открывают скрытых функций.</string>
+    <string name="about_support_note">Оба варианта добровольны и не открывают дополнительных функций.</string>
     <string name="about_project_status">Личный проект, предоставляется «как есть». Гарантии поддержки нет, но отчёты об ошибках и предложения приветствуются.</string>
-    <string name="about_translation_note">Португальский язык проверен автором. Остальные переводы сгенерированы ИИ и не проверялись носителями языка.</string>
-    <string name="about_llm_note">Разработано с помощью LLM через OpenCode harness, затем проверено и протестировано автором на Galaxy S25+ и POCO X7 Pro.</string>
-    <string name="about_not_affiliated">Не связано с Samsung и Xiaomi. Samsung, Galaxy, One UI, Xiaomi, Redmi, POCO, HyperOS и MIUI являются товарными знаками своих владельцев.</string>
+    <string name="about_translation_note">Бразильский португальский проверен автором. Остальные переводы сгенерированы ИИ и не проверялись носителями языка.</string>
+    <string name="about_llm_note">Разработано с помощью LLM через OpenCode, затем проверено и протестировано автором на Galaxy S25+ и POCO X7 Pro.</string>
+    <string name="about_not_affiliated">OneHZ не связан с Samsung и Xiaomi. Samsung, Galaxy, One UI, Xiaomi, Redmi, POCO, HyperOS и MIUI являются товарными знаками своих владельцев.</string>
 
     <!-- Profiles -->
     <string name="profile_economy_title">Экономия</string>
@@ -385,7 +386,7 @@
     <string name="profile_reset_title">Сбросить по умолчанию?</string>
     <string name="profile_reset_body">Настройки частоты и видео вернутся к стандартным значениям устройства.</string>
     <string name="profile_reset_confirm">Сбросить</string>
-    <string name="profile_battery_override_hint">Включено энергосбережение системы. OneHZ использует Экономию.</string>
+    <string name="profile_battery_override_hint">Включено энергосбережение системы. OneHZ использует «Экономию».</string>
     <string name="profile_idle_off">Профиль не выбран: частота не управляется.</string>
     <string name="profile_video_title">Видео</string>
     <string name="profile_video_desc">Удерживает частоту не ниже минимальной во время воспроизведения видео.</string>
@@ -396,7 +397,7 @@
     <string name="profile_app_remove_title">Убрать назначение?</string>
     <string name="profile_app_remove_body">%1$s снова будет использовать активный профиль.</string>
     <string name="aod_minimum">Минимум панели: %1$d Hz</string>
-    <string name="aod_minimum_hint">Во время AOD OneHZ использует самую низкую частоту панели. Выбор Hz недоступен.</string>
+    <string name="aod_minimum_hint">Во время AOD OneHZ использует самую низкую частоту панели. Выбор частоты недоступен.</string>
     <string name="settings_backup">Резервное копирование</string>
     <string name="settings_backup_desc">Экспорт и импорт профилей и настроек поведения</string>
     <string name="backup_export">Экспорт настроек</string>
@@ -407,7 +408,7 @@
     <string name="backup_import_confirm_body">Будут заменены все текущие профили, назначения приложений, правила активации, настройки видео, AOD, Сна и главный переключатель. Тема, язык, статистика Сна и системные исключения Doze не изменятся.</string>
     <string name="backup_import_success">Профилей: %1$d · Назначений: %2$d.</string>
     <string name="backup_import_adapted">Профилей адаптировано под экран: %1$d.</string>
-    <string name="backup_import_missing">Назначений перенесено на Баланс: %1$d.</string>
+    <string name="backup_import_missing">Назначений перенесено на «Баланс»: %1$d.</string>
     <string name="backup_import_sleep">Настройки Сна восстановлены.</string>
     <string name="settings_section_general">Общие</string>
     <string name="settings_section_quick_controls">Быстрое управление</string>
@@ -418,7 +419,7 @@
     <string name="setup_optional_note">Плитка неактивна, пока вы не нажмёте «Завершить и включить». Правила и диагностика находятся в Настройках.</string>
     <string name="diag_doze_test_title">Тест Doze</string>
     <string name="diag_doze_test_button">Проверить Doze сейчас</string>
-    <string name="diag_doze_test_hint">Переводит устройство в Doze на 10 секунд и возвращает обратно. Экран остаётся включённым.</string>
+    <string name="diag_doze_test_hint">Переводит устройство в Doze на 10 секунд, затем выводит из него. Экран остаётся включённым.</string>
     <string name="diag_doze_test_running">Проверка…</string>
     <string name="diag_doze_test_ok">Doze подтверждён.</string>
     <string name="diag_doze_test_failed">Не удалось подтвердить Doze в этой системе.</string>

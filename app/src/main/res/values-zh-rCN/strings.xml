@@ -36,7 +36,7 @@
     <string name="layer_aod">Always On Display</string>
     <string name="step_of">第 %1$d / %2$d 档</string>
 
-    <string name="aod_title">息屏显示 (AOD)</string>
+    <string name="aod_title">息屏显示（AOD）</string>
     <string name="aod_hint_on">息屏时保持面板最低刷新率。仅在开启 AOD 时生效。</string>
     <string name="aod_hint_off">使用系统自适应刷新率。仅在开启 AOD 时生效。</string>
     <string name="aod_brightness_title">AOD 亮度</string>
@@ -91,10 +91,10 @@
     <string name="video_rule_paused_desc_on">即使解码器仍处于打开状态，暂停的会话也不计为播放。</string>
     <string name="video_rule_paused_desc_off">暂停的会话仍可能被判定为播放中。</string>
     <string name="video_rule_codec_title">要求存在视频解码器</string>
-    <string name="video_rule_codec_desc_on">前台应用必须持有视频编解码器。</string>
-    <string name="video_rule_codec_desc_off">无活跃编解码器也接受判定，适合延迟上报解码器的应用。</string>
-    <string name="video_rule_audio_title">无会话时要求媒体音频播放</string>
-    <string name="video_rule_audio_desc_on">无会话时，通过已启动的媒体播放器确认播放。</string>
+    <string name="video_rule_codec_desc_on">前台应用必须正在使用视频解码器。</string>
+    <string name="video_rule_codec_desc_off">即使没有活跃的视频解码器也判定为视频，适合延迟上报解码器的应用。</string>
+    <string name="video_rule_audio_title">无会话时需有媒体音频播放</string>
+    <string name="video_rule_audio_desc_on">无会话时，正在播放的媒体音频可确认视频播放。</string>
     <string name="video_rule_audio_desc_off">无会话时仅要求存在解码器。</string>
     <string name="video_rules_none_warning">未启用任何检测规则。仅强制列表中的应用会触发视频模式。</string>
     <string name="video_forced_title">始终视为视频的应用</string>
@@ -121,11 +121,12 @@
     <string name="profile_how_title">工作原理</string>
     <string name="profile_how_body">触摸屏幕时刷新率升至第一档，经过设定时间后逐级下降。最后一个档位作为静息状态，无时间限制。</string>
     <string name="profile_low_rate_warning_title">30 Hz 亮度提示</string>
-    <string name="profile_low_rate_warning_body">在此设备上，30 Hz 可能会导致屏幕变暗。这是硬件限制，OneHZ 无法补偿。</string>
+    <string name="profile_low_rate_warning_body">在此设备上，30 Hz 可能会导致屏幕变暗。这是硬件限制，OneHZ 无法通过软件弥补。</string>
     <string name="profile_issue_too_many">最多 5 个档位。</string>
     <string name="profile_issue_not_descending">档位刷新率必须逐级递减（例如 120 降至 60）。</string>
     <string name="profile_issue_unsupported">此设备不支持其中某项刷新率。</string>
     <string name="profile_issue_hold">等待时间必须在 %1$.1f 秒至 %2$.1f 秒之间。</string>
+    <string name="duration_seconds">%1$.1f 秒</string>
     <string name="profile_discard_title">放弃更改？</string>
     <string name="profile_discard_body">对此配置文件所做的更改将会丢失。</string>
     <string name="profile_discard">放弃</string>
@@ -136,15 +137,15 @@
     <string name="filter_configured">已配置</string>
     <string name="filter_suggested">推荐</string>
     <string name="filter_system">系统应用</string>
-    <string name="installed_count">已安装 (%1$d)</string>
-    <string name="configured_count">已配置 (%1$d)</string>
-    <string name="suggested_count">推荐 (%1$d)</string>
+    <string name="installed_count">已安装（%1$d）</string>
+    <string name="configured_count">已配置（%1$d）</string>
+    <string name="suggested_count">推荐（%1$d）</string>
     <string name="empty_apps">未找到应用</string>
     <string name="empty_apps_body">尝试其他关键词或包含系统应用。</string>
     <string name="select_apps">选择应用</string>
     <string name="delete_selected">移除</string>
     <string name="delete_selected_confirm_title">移除配置？</string>
-    <string name="delete_selected_confirm_body">所选应用将不再使用单独配置，OneHZ 将对其应用当前全局配置文件。</string>
+    <string name="delete_selected_confirm_body">所选应用将不再使用单独配置文件，OneHZ 将对其应用当前全局配置文件。</string>
     <string name="app_added">已添加应用</string>
     <string name="app_removed">已移除配置</string>
     <string name="eco_kept">保留配置</string>
@@ -178,16 +179,16 @@
 
     <string name="about_title">关于 OneHZ</string>
     <string name="about_version">版本 %1$s</string>
-    <string name="about_description">OneHZ 让屏幕刷新率尽在掌控：触控时更流畅，静置时更省心，息屏时更省电。</string>
+    <string name="about_description">OneHZ 让屏幕刷新率尽在掌控：触控时更流畅，静置时更平稳，息屏时更省电。</string>
     <string name="about_links">链接</string>
     <string name="about_repo_title">GitHub 上的 OneHZ</string>
-    <string name="about_license">OneHZ 许可证 (%1$s)</string>
+    <string name="about_license">OneHZ 许可证（%1$s）</string>
     <string name="credits_inspired">致谢</string>
     <string name="credits_adaptive_subtitle">衍生部分 · © 2025 Mahmut Alperen Ünal</string>
     <string name="credits_shizuku_api_subtitle">内置客户端 · © 2021 RikkaW</string>
-    <string name="credits_shizuku">Shizuku 应用 (Apache 2.0)</string>
+    <string name="credits_shizuku">Shizuku 应用（Apache 2.0）</string>
     <string name="credits_shizuku_subtitle">未内置 · @RikkaApps</string>
-    <string name="credits_shizuku_fork">Shizuku 分支版 (Apache 2.0)</string>
+    <string name="credits_shizuku_fork">Shizuku 分支版（Apache 2.0）</string>
     <string name="credits_shizuku_fork_subtitle">未内置 · v13.7.0-thedjchi</string>
     <string name="about_thanks_body">OneHZ 使用或借鉴的项目与开源库。</string>
     <string name="about_third_party">第三方开源许可</string>
@@ -204,7 +205,7 @@
     <string name="setup_battery_title">电池优化</string>
     <string name="setup_battery_desc">防止系统暂停 OneHZ。</string>
     <string name="setup_battery_button">打开电池设置</string>
-    <string name="setup_doze_title">保持 OneHZ 活跃 (Doze)</string>
+    <string name="setup_doze_title">保持 OneHZ 活跃（Doze）</string>
     <string name="setup_doze_desc">仅将 OneHZ 加入系统 Doze 白名单，与“休眠”功能无关。</string>
     <string name="setup_doze_button">加入白名单</string>
     <string name="setup_doze_remove">移出白名单</string>
@@ -244,7 +245,7 @@
     <string name="diag_route">刷新率路由</string>
     <string name="diag_state_on">开启</string>
     <string name="diag_state_off">关闭</string>
-    <string name="diag_low_rate_note">此屏幕在 30 Hz 下可能变暗。这是硬件限制，任何应用都无法补偿。</string>
+    <string name="diag_low_rate_note">此屏幕在 30 Hz 下可能变暗。这是硬件限制，任何应用都无法通过软件弥补。</string>
     <string name="log_filter_all">全部</string>
     <string name="log_search">筛选日志</string>
     <string name="log_tag_touch">触控</string>
@@ -311,7 +312,7 @@
     <string name="update_no_releases">尚未发布任何版本。</string>
     <string name="update_error_network">无法连接，请检查网络后重试。</string>
     <string name="update_error_rate_limit">已达到 GitHub 请求上限，请稍后再试。</string>
-    <string name="update_error_http">GitHub 返回错误 (%1$d)。</string>
+    <string name="update_error_http">GitHub 返回错误（%1$d）。</string>
     <string name="update_error_http_generic">GitHub 返回异常响应。</string>
     <string name="update_error_invalid_response">无法解析 GitHub 响应。</string>
     <string name="update_error_version">无法比较已安装的版本。</string>
@@ -327,11 +328,11 @@
     <string name="about_support_body">OneHZ 免费且开源。如果它对您有帮助，可以支持项目开发：</string>
     <string name="about_support_github_subtitle">国际 · 按月或单次</string>
     <string name="about_support_livepix_title">LivePix（巴西）</string>
-    <string name="about_support_livepix_subtitle">巴西 · Pix (BRL)</string>
+    <string name="about_support_livepix_subtitle">巴西 · Pix（BRL）</string>
     <string name="about_support_note">两种方式均完全自愿，且不会解锁任何额外功能。</string>
     <string name="about_project_status">个人项目，按现状提供。不保证持续维护，但欢迎反馈问题和提出建议。</string>
     <string name="about_translation_note">巴西葡萄牙语已由作者审校。其他语言由 AI 生成，尚未经母语者审校。</string>
-    <string name="about_llm_note">借助 LLM 通过 OpenCode harness 开发，随后由作者在 Galaxy S25+ 和 POCO X7 Pro 上审校并测试。</string>
+    <string name="about_llm_note">借助 LLM 通过 OpenCode 开发，随后由作者在 Galaxy S25+ 和 POCO X7 Pro 上审校并测试。</string>
     <string name="about_not_affiliated">与 Samsung 和 Xiaomi 无关。Samsung、Galaxy、One UI、Xiaomi、Redmi、POCO、HyperOS 和 MIUI 均为各自所有者的商标。</string>
 
     <!-- Profiles -->
@@ -353,21 +354,21 @@
     <string name="profile_no_apps">暂无应用使用</string>
     <string name="profile_delete_title">删除配置？</string>
     <plurals name="profile_delete_body">
-        <item quantity="other">此配置正被 %1$d 个应用使用，它们将改用 %2$s。</item>
+        <item quantity="other">此配置文件正被 %1$d 个应用使用，它们将改用 %2$s。</item>
     </plurals>
-    <string name="profile_delete_body_unused">此配置将被移除。</string>
+    <string name="profile_delete_body_unused">此配置文件将被移除。</string>
     <string name="profile_delete_confirm">删除</string>
     <string name="profile_duplicate">复制</string>
     <string name="profile_copy_name">%1$s（副本）</string>
     <string name="profile_deleted">已删除 %1$s</string>
     <string name="undo">撤销</string>
     <string name="profile_create_title">新建配置</string>
-    <string name="profile_create_body">新配置将以 %1$s 的独立副本创建，创建后可自由编辑。</string>
+    <string name="profile_create_body">新配置文件将以 %1$s 的独立副本创建，创建后可自由编辑。</string>
     <string name="profile_create_confirm">创建</string>
     <string name="profile_reset_title">恢复默认？</string>
     <string name="profile_reset_body">刷新率与视频设置将恢复为设备默认值。</string>
     <string name="profile_reset_confirm">恢复</string>
-    <string name="profile_battery_override_hint">系统省电模式已开启，OneHZ 当前正在使用“省电”配置。</string>
+    <string name="profile_battery_override_hint">系统省电模式已开启，OneHZ 当前正在使用“省电”配置文件。</string>
     <string name="profile_idle_off">未选择配置文件：当前未控制刷新率。</string>
     <string name="profile_video_title">视频</string>
     <string name="profile_video_desc">播放视频时使刷新率不低于设定最小值。</string>
@@ -386,10 +387,10 @@
     <string name="backup_export_success">配置已导出。</string>
     <string name="backup_export_failed">无法导出配置。</string>
     <string name="backup_import_confirm_title">导入配置？</string>
-    <string name="backup_import_confirm_body">此操作将替换当前所有配置文件、应用配置、激活规则、视频、AOD、休眠设置和总开关。主题、语言、休眠统计和系统 Doze 白名单不会改变。</string>
-    <string name="backup_import_success">配置文件：%1$d · 应用配置：%2$d。</string>
-    <string name="backup_import_adapted">已适配本机屏幕的配置：%1$d。</string>
-    <string name="backup_import_missing">已回退到“均衡”的应用配置：%1$d。</string>
+    <string name="backup_import_confirm_body">此操作将替换当前所有配置文件、应用分配、激活规则、视频、AOD、休眠设置和总开关。主题、语言、休眠统计和系统 Doze 白名单不会改变。</string>
+    <string name="backup_import_success">配置文件：%1$d · 应用分配：%2$d。</string>
+    <string name="backup_import_adapted">已适配本机屏幕的配置文件：%1$d。</string>
+    <string name="backup_import_missing">已回退到“均衡”的应用分配：%1$d。</string>
     <string name="backup_import_sleep">已恢复休眠设置。</string>
     <string name="settings_section_general">常规</string>
     <string name="settings_section_quick_controls">快捷控制</string>
@@ -397,10 +398,10 @@
     <string name="settings_section_data">数据</string>
     <string name="settings_section_system">系统</string>
     <string name="setup_optional">可选</string>
-    <string name="setup_optional_note">磁贴在点击“完成并启用”前保持关闭。规则和诊断位于“设置”中。</string>
+    <string name="setup_optional_note">磁贴在点按“完成并启用”前保持关闭。规则和诊断位于“设置”中。</string>
     <string name="diag_doze_test_title">Doze 测试</string>
     <string name="diag_doze_test_button">立即测试 Doze</string>
-    <string name="diag_doze_test_hint">让设备进入 Doze 10 秒后自动退出，屏幕保持点亮。</string>
+    <string name="diag_doze_test_hint">将设备置于 Doze 10 秒后自动退出，期间屏幕保持点亮。</string>
     <string name="diag_doze_test_running">测试中…</string>
     <string name="diag_doze_test_ok">Doze 已确认。</string>
     <string name="diag_doze_test_failed">无法在此系统上确认 Doze。</string>
@@ -409,7 +410,7 @@
     <string name="settings_tile_added">已添加磁贴</string>
     <string name="settings_tile_added_desc">如需移除，请编辑系统快捷设置面板。</string>
     <string name="settings_section_about">关于</string>
-    <string name="home_automate_profile">自动化此配置</string>
+    <string name="home_automate_profile">自动化此配置文件</string>
     <string name="diag_tests_card_title">测试</string>
     <string name="diag_open_sleep">打开休眠</string>
     <string name="diag_section_status">状态</string>
@@ -422,5 +423,5 @@
     <string name="diag_details">详情</string>
     <string name="usage_apps_title">应用（最近 7 天）</string>
     <string name="usage_apps_empty">暂无按应用统计的数据。</string>
-    <string name="usage_apps_partial">部分数据：前台应用持续追踪未激活。</string>
+    <string name="usage_apps_partial">部分数据：未启用前台应用持续追踪。</string>
 </resources>

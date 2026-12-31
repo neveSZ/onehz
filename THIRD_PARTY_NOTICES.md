@@ -309,6 +309,30 @@ and is not covered by the MIT license of the OneHZ source code.
 
 ======================================================================
 
+ShizuStore badge
+https://github.com/timschneeb/ShizuStore
+Copyright (c) timschneeb and ShizuStore contributors
+GNU General Public License v3.0 (GPL-3.0)
+
+docs/assets/shizustore-badge.png is the official "Get it on ShizuStore" badge
+from https://github.com/timschneeb/ShizuStore/blob/master/artwork/get-it-on-shizustore.png.
+See LICENSES/GPL-3.0.txt. It is used only in the README and documentation,
+linking to the ShizuStore listing, is not part of the OneHZ APK, and is not
+covered by the MIT license of the OneHZ source code.
+
+======================================================================
+
+GitHub badge
+https://github.com/Kunzisoft/Github-badge
+Artwork by @flocke (based on the F-Droid badge artwork)
+Creative Commons Attribution-ShareAlike 3.0 (CC-BY-SA 3.0)
+
+docs/assets/github-badge.png is the "Get it on GitHub" badge used only in the
+README and documentation, linking to GitHub Releases. It is not part of the
+OneHZ APK and is not covered by the MIT license of the OneHZ source code.
+
+======================================================================
+
 Gradle Wrapper
 https://github.com/gradle/gradle
 Copyright (c) Gradle Inc.
@@ -316,4 +340,23 @@ Apache License, Version 2.0
 
 gradle/wrapper/gradle-wrapper.jar is build tooling and is not part of the
 OneHZ APK.
+
+======================================================================
+
+JUnit 4 (test only)
+https://github.com/junit-team/junit4
+Version: 4.13.2
+Copyright (c) JUnit contributors
+Eclipse Public License 1.0
+
+Used only for local unit tests and not distributed in the OneHZ APK.
+
+======================================================================
+
+org.json:json (test only)
+https://github.com/stleary/JSON-java
+Version: 20260814
+JSON License
+
+Used only for local unit tests and not distributed in the OneHZ APK.
 ======================================================================

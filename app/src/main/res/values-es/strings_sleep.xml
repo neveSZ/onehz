@@ -15,16 +15,16 @@
     <string name="sleep_deep_desc_on">Usa el estado de reposo más profundo. Desactívalo si el AOD se congela.</string>
     <string name="sleep_deep_desc_off">Usa Doze ligero, con ventanas de mantenimiento más frecuentes.</string>
     <string name="sleep_doze_charging_title">Doze mientras carga</string>
-    <string name="sleep_doze_charging_desc_on">El Doze continúa mientras el dispositivo está enchufado.</string>
-    <string name="sleep_doze_charging_desc_off">El Doze se pausa mientras el dispositivo está enchufado.</string>
-    <string name="sleep_state_charging_hint">Activa \"Doze mientras carga\" para mantener Doze activo mientras carga.</string>
-    <string name="sleep_state_music_hint">Activa \"Doze con música\" para mantener el Doze durante el audio.</string>
+    <string name="sleep_doze_charging_desc_on">Doze continúa mientras el dispositivo está enchufado.</string>
+    <string name="sleep_doze_charging_desc_off">Doze se pausa mientras el dispositivo está enchufado.</string>
+    <string name="sleep_state_charging_hint">Activa «Doze mientras carga» para mantener Doze activo mientras el dispositivo está enchufado.</string>
+    <string name="sleep_state_music_hint">Activa «Doze con música» para mantener Doze durante el audio.</string>
     <string name="sleep_doze_music_title">Doze con música</string>
     <string name="sleep_doze_music_on">Doze continúa con música reproduciéndose. El audio puede fallar en algunos dispositivos.</string>
     <string name="sleep_doze_music_off">Doze se pausa mientras se reproduce música.</string>
     <string name="sleep_window_title">Ventana de horario</string>
-    <string name="sleep_window_desc_on">El Doze solo se usa entre %1$s y %2$s.</string>
-    <string name="sleep_window_desc_off">Sin ventana: Doze sigue activo a cualquier hora.</string>
+    <string name="sleep_window_desc_on">Doze solo se usa entre %1$s y %2$s.</string>
+    <string name="sleep_window_desc_off">Sin ventana: Doze se aplica cada vez que se apaga la pantalla.</string>
     <string name="sleep_window_start">Inicio</string>
     <string name="sleep_window_end">Fin</string>
 
@@ -57,15 +57,15 @@
     <string name="sleep_whitelist_failed">No se pudieron actualizar las excepciones de Doze.</string>
     <string name="sleep_whitelist_note">Estas apps se añaden a las excepciones de Doze del sistema mediante Shizuku.</string>
     <plurals name="sleep_maintenance_count">
-        <item quantity="one">%1$d mantenimiento</item>
-        <item quantity="other">%1$d mantenimientos</item>
-        <item quantity="many">%1$d mantenimientos</item>
+        <item quantity="one">%1$d ventana de mantenimiento</item>
+        <item quantity="other">%1$d ventanas de mantenimiento</item>
+        <item quantity="many">%1$d ventanas de mantenimiento</item>
     </plurals>
     <string name="sleep_session_light">ligero</string>
     <string name="sleep_session_deep">profundo</string>
     <string name="sleep_session_charging">cargando</string>
-    <string name="sleep_rest_charging">Sesión cargando: consumo no medido.</string>
+    <string name="sleep_rest_charging">El dispositivo estaba cargando durante la sesión: consumo no medido.</string>
     <string name="sleep_diagnostics_title">¿Problemas con Doze?</string>
     <string name="sleep_diagnostics_desc">Abre el diagnóstico y prueba Doze.</string>
-    <string name="sleep_partial_hint">OneHZ no estuvo activo durante todo el período.</string>
+    <string name="sleep_partial_hint">OneHZ no estuvo activo durante todo el periodo.</string>
 </resources>

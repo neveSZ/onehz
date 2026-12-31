@@ -7,7 +7,7 @@ the OneHZ APK and none are covered by the MIT license of the OneHZ source code.
 
 The three "Get it on" buttons are the official store artwork, all 646×250, so they render
 at the same size (`height="64"` in the README). They are listed in this order: F-Droid,
-Shizu Store, GitHub.
+ShizuStore, GitHub.
 
 ### shizustore-badge.png
 
