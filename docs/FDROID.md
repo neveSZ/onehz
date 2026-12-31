@@ -60,7 +60,7 @@ Binaries: https://github.com/neveSZ/onehz/releases/download/v%v/OneHZ-%v-fdroid.
 Builds:
   - versionName: 1.3.7
     versionCode: 1030800
-    commit: 8bb3e0ebb4e4a0128d75b0ed93a00c8feb92038d
+    commit: 2527dd3e2dfb54dbc04b8c30359c5ea5207c3781
     subdir: app
     sudo:
       - apt-get update
